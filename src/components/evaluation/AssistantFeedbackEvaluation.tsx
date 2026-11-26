@@ -89,7 +89,9 @@ export function AssistantFeedbackEvaluation() {
       <Card>
         <CardContent className="p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-4 space-y-1">
-            <Label htmlFor="ev-q" className="text-xs">بحث (رسالة/تعليق/محادثة)</Label>
+            <Label htmlFor="ev-q" className="text-xs">
+              بحث (رسالة/تعليق/محادثة)
+            </Label>
             <div className="relative">
               <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
               <Input
@@ -104,7 +106,9 @@ export function AssistantFeedbackEvaluation() {
           <div className="md:col-span-3 space-y-1">
             <Label className="text-xs">نوع التقييم</Label>
             <Select value={rating} onValueChange={(v) => setRating(v as RatingFilter)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">الكل</SelectItem>
                 <SelectItem value="positive">إيجابي 👍</SelectItem>
@@ -114,11 +118,20 @@ export function AssistantFeedbackEvaluation() {
             </Select>
           </div>
           <div className="md:col-span-2 space-y-1">
-            <Label htmlFor="ev-from" className="text-xs">من تاريخ</Label>
-            <Input id="ev-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+            <Label htmlFor="ev-from" className="text-xs">
+              من تاريخ
+            </Label>
+            <Input
+              id="ev-from"
+              type="date"
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
+            />
           </div>
           <div className="md:col-span-2 space-y-1">
-            <Label htmlFor="ev-to" className="text-xs">إلى تاريخ</Label>
+            <Label htmlFor="ev-to" className="text-xs">
+              إلى تاريخ
+            </Label>
             <Input id="ev-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
           </div>
           <div className="md:col-span-1 flex items-end">
@@ -150,10 +163,34 @@ export function AssistantFeedbackEvaluation() {
       ) : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <StatCard label="نسبة الرضا" value={s?.satisfaction != null ? `${s.satisfaction}%` : "—"} hint={`${s?.totalFeedback ?? 0} تقييم مسجّل`} icon={<Gauge className="h-5 w-5" />} accent="primary" />
-            <StatCard label="ردود إيجابية" value={String(s?.positive ?? 0)} hint="إعجاب 👍" icon={<ThumbsUp className="h-5 w-5" />} accent="success" />
-            <StatCard label="ردود سلبية" value={String(s?.negative ?? 0)} hint="عدم إعجاب 👎" icon={<ThumbsDown className="h-5 w-5" />} accent="destructive" />
-            <StatCard label="مع تعليقات" value={String(s?.withComments ?? 0)} hint={`من أصل ${s?.totalMessages ?? 0} رد مساعد`} icon={<MessageSquare className="h-5 w-5" />} accent="muted" />
+            <StatCard
+              label="نسبة الرضا"
+              value={s?.satisfaction != null ? `${s.satisfaction}%` : "—"}
+              hint={`${s?.totalFeedback ?? 0} تقييم مسجّل`}
+              icon={<Gauge className="h-5 w-5" />}
+              accent="primary"
+            />
+            <StatCard
+              label="ردود إيجابية"
+              value={String(s?.positive ?? 0)}
+              hint="إعجاب 👍"
+              icon={<ThumbsUp className="h-5 w-5" />}
+              accent="success"
+            />
+            <StatCard
+              label="ردود سلبية"
+              value={String(s?.negative ?? 0)}
+              hint="عدم إعجاب 👎"
+              icon={<ThumbsDown className="h-5 w-5" />}
+              accent="destructive"
+            />
+            <StatCard
+              label="مع تعليقات"
+              value={String(s?.withComments ?? 0)}
+              hint={`من أصل ${s?.totalMessages ?? 0} رد مساعد`}
+              icon={<MessageSquare className="h-5 w-5" />}
+              accent="muted"
+            />
           </div>
 
           {s && s.satisfaction != null && (
@@ -183,10 +220,21 @@ export function AssistantFeedbackEvaluation() {
                     const total = d.positive + d.negative;
                     const h = (total / maxDay) * 100;
                     return (
-                      <div key={d.date} className="flex-1 flex flex-col items-center gap-1 min-w-0" title={`${d.date} — 👍 ${d.positive} / 👎 ${d.negative}`}>
-                        <div className="w-full flex flex-col-reverse rounded-md overflow-hidden bg-muted" style={{ height: `${Math.max(h, 4)}%` }}>
-                          {d.positive > 0 && (<div className="bg-emerald-500" style={{ flex: d.positive }} />)}
-                          {d.negative > 0 && (<div className="bg-destructive" style={{ flex: d.negative }} />)}
+                      <div
+                        key={d.date}
+                        className="flex-1 flex flex-col items-center gap-1 min-w-0"
+                        title={`${d.date} — 👍 ${d.positive} / 👎 ${d.negative}`}
+                      >
+                        <div
+                          className="w-full flex flex-col-reverse rounded-md overflow-hidden bg-muted"
+                          style={{ height: `${Math.max(h, 4)}%` }}
+                        >
+                          {d.positive > 0 && (
+                            <div className="bg-emerald-500" style={{ flex: d.positive }} />
+                          )}
+                          {d.negative > 0 && (
+                            <div className="bg-destructive" style={{ flex: d.negative }} />
+                          )}
                         </div>
                         <div className="text-[9px] text-muted-foreground truncate w-full text-center">
                           {d.date.slice(5)}
@@ -230,20 +278,28 @@ export function AssistantFeedbackEvaluation() {
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <Badge variant="secondary" className="text-[10px]">{r.thread_title}</Badge>
+                      <Badge variant="secondary" className="text-[10px]">
+                        {r.thread_title}
+                      </Badge>
                       <span className="text-[11px] text-muted-foreground">
                         {new Date(r.updated_at).toLocaleString("ar-DZ")}
                       </span>
                     </div>
                     {r.message_snippet && (
-                      <p className="text-sm text-muted-foreground line-clamp-2">{r.message_snippet}</p>
+                      <p className="text-sm text-muted-foreground line-clamp-2">
+                        {r.message_snippet}
+                      </p>
                     )}
                     {r.comment && (
                       <p className="text-sm border-r-2 border-primary/50 pr-3 mt-1">{r.comment}</p>
                     )}
                   </div>
                   {r.thread_id && (
-                    <Link to="/dashboard/ai-chat/$threadId" params={{ threadId: r.thread_id }} className="shrink-0 self-start inline-flex items-center gap-1 text-xs text-primary hover:underline">
+                    <Link
+                      to="/dashboard/ai-chat/$threadId"
+                      params={{ threadId: r.thread_id }}
+                      className="shrink-0 self-start inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                    >
                       فتح
                       <ExternalLink className="h-3 w-3" />
                     </Link>
@@ -258,16 +314,33 @@ export function AssistantFeedbackEvaluation() {
   );
 }
 
-function StatCard({ label, value, hint, icon, accent }: { label: string; value: string; hint: string; icon: React.ReactNode; accent: "primary" | "success" | "destructive" | "muted"; }) {
+function StatCard({
+  label,
+  value,
+  hint,
+  icon,
+  accent,
+}: {
+  label: string;
+  value: string;
+  hint: string;
+  icon: React.ReactNode;
+  accent: "primary" | "success" | "destructive" | "muted";
+}) {
   const accentClass =
-    accent === "success" ? "bg-emerald-500/10 text-emerald-600"
-      : accent === "destructive" ? "bg-destructive/10 text-destructive"
-      : accent === "primary" ? "bg-primary/10 text-primary"
-      : "bg-muted text-muted-foreground";
+    accent === "success"
+      ? "bg-emerald-500/10 text-emerald-600"
+      : accent === "destructive"
+        ? "bg-destructive/10 text-destructive"
+        : accent === "primary"
+          ? "bg-primary/10 text-primary"
+          : "bg-muted text-muted-foreground";
   return (
     <Card>
       <CardContent className="p-4 flex items-center gap-3">
-        <div className={`h-10 w-10 rounded-xl flex items-center justify-center ${accentClass}`}>{icon}</div>
+        <div className={`h-10 w-10 rounded-xl flex items-center justify-center ${accentClass}`}>
+          {icon}
+        </div>
         <div className="min-w-0">
           <div className="text-xs text-muted-foreground">{label}</div>
           <div className="text-xl font-bold leading-tight">{value}</div>

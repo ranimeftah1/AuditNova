@@ -1,14 +1,44 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import {
-  Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
-  SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, SidebarFooter,
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarHeader,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
 import {
-  LayoutDashboard, Bot, Bell, MessageSquare, FileText,
-  Building2, Gauge, ShieldAlert, TrendingUp, Briefcase, Users, BookOpen,
-  Award, GraduationCap, Search, Scale, FolderKanban, LogOut, Rocket,
-  Calculator, Receipt, Wallet, BookMarked, UserCheck, PenLine, Sparkles,
+  LayoutDashboard,
+  Bot,
+  Bell,
+  MessageSquare,
+  FileText,
+  Building2,
+  Gauge,
+  ShieldAlert,
+  TrendingUp,
+  Briefcase,
+  Users,
+  BookOpen,
+  Award,
+  GraduationCap,
+  Search,
+  Scale,
+  FolderKanban,
+  LogOut,
+  Rocket,
+  Calculator,
+  Receipt,
+  Wallet,
+  BookMarked,
+  UserCheck,
+  PenLine,
+  Sparkles,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import type { LucideIcon } from "lucide-react";
@@ -134,7 +164,9 @@ export function AppSidebar({
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <div className="px-2 py-2"><Logo size={28} /></div>
+        <div className="px-2 py-2">
+          <Logo size={28} />
+        </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
@@ -146,7 +178,9 @@ export function AppSidebar({
                   <SidebarMenuButton asChild isActive={path === i.url}>
                     <Link to={i.url}>
                       <i.icon className="h-4 w-4" />
-                      <span>{t(i.titleKey, { name: "" }).replace(",", "").trim() || t(i.titleKey)}</span>
+                      <span>
+                        {t(i.titleKey, { name: "" }).replace(",", "").trim() || t(i.titleKey)}
+                      </span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

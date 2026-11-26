@@ -84,15 +84,17 @@ export const Route = createFileRoute("/api/chat")({
           const { model } = resolveChatModel();
 
           let ragContext = "";
-          const lastUserText = lastMessage?.parts
-            ?.map((p) => (p.type === "text" ? p.text : ""))
-            .join(" ")
-            .toLowerCase() ?? "";
+          const lastUserText =
+            lastMessage?.parts
+              ?.map((p) => (p.type === "text" ? p.text : ""))
+              .join(" ")
+              .toLowerCase() ?? "";
           if (lastUserText) {
             try {
-              const { TAX_KNOWLEDGE_SNIPPETS, LEGAL_DOCUMENTS_MOCK } = await import("@/lib/tax/mock-data");
-              const localHits = TAX_KNOWLEDGE_SNIPPETS.filter(
-                (s) => lastUserText.includes(s.category.toLowerCase()) || lastUserText.includes(s.id.split("-")[0]),
+              const { TAX_KNOWLEDGE_SNIPPETS, LEGAL_DOCUMENTS_MOCK } =
+                await import("@/lib/tax/mock-data");
+              const localHits = TAX_KNOWLEDGE_SNIPPETS.filter((s) =>
+                lastUserText.includes(s.id.split("-")[0]),
               );
               let dbHits: { title: string; content: string }[] = [];
               if (process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY) {
@@ -107,14 +109,20 @@ export const Route = createFileRoute("/api/chat")({
                 dbHits = (docs ?? []).filter(
                   (d) =>
                     lastUserText.includes(d.category.toLowerCase()) ||
-                    d.content.toLowerCase().split(" ").some((w) => w.length > 4 && lastUserText.includes(w)),
+                    d.content
+                      .toLowerCase()
+                      .split(" ")
+                      .some((w) => w.length > 4 && lastUserText.includes(w)),
                 );
               }
               if (dbHits.length === 0) {
                 dbHits = LEGAL_DOCUMENTS_MOCK.filter(
                   (d) =>
                     lastUserText.includes(d.category.toLowerCase()) ||
-                    d.title.toLowerCase().split(" ").some((w) => w.length > 3 && lastUserText.includes(w)),
+                    d.title
+                      .toLowerCase()
+                      .split(" ")
+                      .some((w) => w.length > 3 && lastUserText.includes(w)),
                 ).map((d) => ({ title: d.title, content: d.content }));
               }
               const snippets = [
@@ -126,7 +134,9 @@ export const Route = createFileRoute("/api/chat")({
               }
             } catch {
               const { TAX_KNOWLEDGE_SNIPPETS } = await import("@/lib/tax/mock-data");
-              const localHits = TAX_KNOWLEDGE_SNIPPETS.filter((s) => lastUserText.includes(s.id.split("-")[0]));
+              const localHits = TAX_KNOWLEDGE_SNIPPETS.filter((s) =>
+                lastUserText.includes(s.id.split("-")[0]),
+              );
               if (localHits.length > 0) {
                 ragContext = `\n\n**Contexte RAG local:**\n${localHits.map((s) => s.content).join("\n")}`;
               }

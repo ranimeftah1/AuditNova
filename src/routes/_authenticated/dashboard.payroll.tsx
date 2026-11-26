@@ -10,18 +10,27 @@ import { Label } from "@/components/ui/label";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { getCompany } from "@/lib/enterprise.functions";
 import {
-  deletePayrollSlip, getMockPayrollData, listPayrollSlips, upsertPayrollSlip,
+  deletePayrollSlip,
+  getMockPayrollData,
+  listPayrollSlips,
+  upsertPayrollSlip,
 } from "@/lib/tax.functions";
 import { calcPayrollLine } from "@/lib/tax/calculations";
 import { exportPayrollPdf } from "@/lib/tax/export-payroll-pdf";
 
 export const Route = createFileRoute("/_authenticated/dashboard/payroll")({
-  head: () => ({ meta: [{ title: "فiches de paie — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "فiches de paie — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
   component: PayrollPage,
 });
 
 const fmt = (n: number) =>
-  new Intl.NumberFormat("ar-DZ", { style: "currency", currency: "DZD", maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat("ar-DZ", {
+    style: "currency",
+    currency: "DZD",
+    maximumFractionDigits: 0,
+  }).format(n);
 
 function PayrollPage() {
   const qc = useQueryClient();
@@ -45,18 +54,27 @@ function PayrollPage() {
     days_worked: 26,
   });
 
-  const preview = form.gross_salary > 0
-    ? calcPayrollLine({ employeeName: form.employee_name || "—", grossSalary: form.gross_salary, matricule: form.matricule })
-    : null;
+  const preview =
+    form.gross_salary > 0
+      ? calcPayrollLine({
+          employeeName: form.employee_name || "—",
+          grossSalary: form.gross_salary,
+          matricule: form.matricule,
+        })
+      : null;
 
   const saveMut = useMutation({
-    mutationFn: () => saveFn({
-      ...form,
-      employer_name: coData?.company?.legal_name ?? null,
-      employer_nif: coData?.company?.nif ?? null,
-      employer_address: coData?.company?.address ?? null,
-    } as never),
-    onSuccess: () => { toast.success("تم حفظ fiche de paie"); qc.invalidateQueries({ queryKey: ["payroll-slips"] }); },
+    mutationFn: () =>
+      saveFn({
+        ...form,
+        employer_name: coData?.company?.legal_name ?? null,
+        employer_nif: coData?.company?.nif ?? null,
+        employer_address: coData?.company?.address ?? null,
+      } as never),
+    onSuccess: () => {
+      toast.success("تم حفظ fiche de paie");
+      qc.invalidateQueries({ queryKey: ["payroll-slips"] });
+    },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -70,7 +88,10 @@ function PayrollPage() {
 
   const delMut = useMutation({
     mutationFn: (id: string) => delFn({ id }),
-    onSuccess: () => { toast.success("تم الحذف"); qc.invalidateQueries({ queryKey: ["payroll-slips"] }); },
+    onSuccess: () => {
+      toast.success("تم الحذف");
+      qc.invalidateQueries({ queryKey: ["payroll-slips"] });
+    },
   });
 
   return (
@@ -79,18 +100,69 @@ function PayrollPage() {
         <h1 className="text-2xl font-bold flex items-center gap-2">
           <Users className="h-7 w-7 text-primary" /> فiches de paie
         </h1>
-        <Button variant="outline" onClick={() => mockMut.mutate()}><Sparkles className="h-4 w-4 ml-1" /> تجريبي</Button>
+        <Button variant="outline" onClick={() => mockMut.mutate()}>
+          <Sparkles className="h-4 w-4 ml-1" /> تجريبي
+        </Button>
       </div>
 
       <Card>
-        <CardHeader><CardTitle>إنشاء fiche de paie</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle>إنشاء fiche de paie</CardTitle>
+        </CardHeader>
         <CardContent className="grid md:grid-cols-2 gap-4">
-          <div><Label>الموظف</Label><Input value={form.employee_name} onChange={(e) => setForm({ ...form, employee_name: e.target.value })} className="mt-1" /></div>
-          <div><Label>Matricule</Label><Input value={form.matricule} onChange={(e) => setForm({ ...form, matricule: e.target.value })} className="mt-1" /></div>
-          <div><Label>Poste</Label><Input value={form.job_title} onChange={(e) => setForm({ ...form, job_title: e.target.value })} className="mt-1" /></div>
-          <div><Label>Salaire brut</Label><Input type="number" value={form.gross_salary || ""} onChange={(e) => setForm({ ...form, gross_salary: Number(e.target.value) })} className="mt-1" /></div>
-          <div><Label>الشهر</Label><Input type="number" min={1} max={12} value={form.period_month} onChange={(e) => setForm({ ...form, period_month: Number(e.target.value) })} className="mt-1" /></div>
-          <div><Label>السنة</Label><Input type="number" value={form.period_year} onChange={(e) => setForm({ ...form, period_year: Number(e.target.value) })} className="mt-1" /></div>
+          <div>
+            <Label>الموظف</Label>
+            <Input
+              value={form.employee_name}
+              onChange={(e) => setForm({ ...form, employee_name: e.target.value })}
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label>Matricule</Label>
+            <Input
+              value={form.matricule}
+              onChange={(e) => setForm({ ...form, matricule: e.target.value })}
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label>Poste</Label>
+            <Input
+              value={form.job_title}
+              onChange={(e) => setForm({ ...form, job_title: e.target.value })}
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label>Salaire brut</Label>
+            <Input
+              type="number"
+              value={form.gross_salary || ""}
+              onChange={(e) => setForm({ ...form, gross_salary: Number(e.target.value) })}
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label>الشهر</Label>
+            <Input
+              type="number"
+              min={1}
+              max={12}
+              value={form.period_month}
+              onChange={(e) => setForm({ ...form, period_month: Number(e.target.value) })}
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label>السنة</Label>
+            <Input
+              type="number"
+              value={form.period_year}
+              onChange={(e) => setForm({ ...form, period_year: Number(e.target.value) })}
+              className="mt-1"
+            />
+          </div>
           {preview && (
             <div className="md:col-span-2 grid sm:grid-cols-4 gap-2 p-3 bg-muted rounded-lg text-sm">
               <div>CNAS sal.: {fmt(preview.cnasEmployee)}</div>
@@ -100,43 +172,74 @@ function PayrollPage() {
             </div>
           )}
           <div className="md:col-span-2 flex gap-2">
-            <Button onClick={() => saveMut.mutate()} disabled={saveMut.isPending}><Save className="h-4 w-4 ml-1" /> حفظ</Button>
+            <Button onClick={() => saveMut.mutate()} disabled={saveMut.isPending}>
+              <Save className="h-4 w-4 ml-1" /> حفظ
+            </Button>
             {preview && (
-              <Button variant="outline" onClick={() => exportPayrollPdf({
-                slip: {
-                  ...preview,
-                  period_year: form.period_year,
-                  period_month: form.period_month,
-                  job_title: form.job_title,
-                  employer_name: coData?.company?.legal_name ?? undefined,
-                  employer_nif: coData?.company?.nif ?? undefined,
-                  employer_address: coData?.company?.address ?? undefined,
-                },
-              })}><Download className="h-4 w-4 ml-1" /> PDF</Button>
+              <Button
+                variant="outline"
+                onClick={() =>
+                  exportPayrollPdf({
+                    slip: {
+                      ...preview,
+                      period_year: form.period_year,
+                      period_month: form.period_month,
+                      job_title: form.job_title,
+                      employer_name: coData?.company?.legal_name ?? undefined,
+                      employer_nif: coData?.company?.nif ?? undefined,
+                      employer_address: coData?.company?.address ?? undefined,
+                    },
+                  })
+                }
+              >
+                <Download className="h-4 w-4 ml-1" /> PDF
+              </Button>
             )}
           </div>
         </CardContent>
       </Card>
 
       <Card>
-        <CardHeader><CardTitle>السجل</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle>السجل</CardTitle>
+        </CardHeader>
         <CardContent>
-          {isLoading ? <Loader2 className="animate-spin h-6 w-6" /> : (
+          {isLoading ? (
+            <Loader2 className="animate-spin h-6 w-6" />
+          ) : (
             <div className="space-y-2">
-              {(data?.slips ?? []).map((s: {
-                id: string; employee_name: string; period_year: number; period_month: number;
-                gross_salary: number; net_salary: number; irg: number;
-              }) => (
-                <div key={s.id} className="flex items-center justify-between border rounded-lg p-3">
-                  <div>
-                    <p className="font-medium">{s.employee_name}</p>
-                    <p className="text-xs text-muted-foreground">{s.period_month}/{s.period_year}</p>
+              {(data?.slips ?? []).map(
+                (s: {
+                  id: string;
+                  employee_name: string;
+                  period_year: number;
+                  period_month: number;
+                  gross_salary: number;
+                  net_salary: number;
+                  irg: number;
+                }) => (
+                  <div
+                    key={s.id}
+                    className="flex items-center justify-between border rounded-lg p-3"
+                  >
+                    <div>
+                      <p className="font-medium">{s.employee_name}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {s.period_month}/{s.period_year}
+                      </p>
+                    </div>
+                    <div className="text-sm">
+                      Brut: {fmt(Number(s.gross_salary))} → Net: {fmt(Number(s.net_salary))}
+                    </div>
+                    <Button size="icon" variant="ghost" onClick={() => delMut.mutate(s.id)}>
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
                   </div>
-                  <div className="text-sm">Brut: {fmt(Number(s.gross_salary))} → Net: {fmt(Number(s.net_salary))}</div>
-                  <Button size="icon" variant="ghost" onClick={() => delMut.mutate(s.id)}><Trash2 className="h-4 w-4" /></Button>
-                </div>
-              ))}
-              {(data?.slips ?? []).length === 0 && <p className="text-muted-foreground">لا توجد fiches.</p>}
+                ),
+              )}
+              {(data?.slips ?? []).length === 0 && (
+                <p className="text-muted-foreground">لا توجد fiches.</p>
+              )}
             </div>
           )}
         </CardContent>

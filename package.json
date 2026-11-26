@@ -1,5 +1,5 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "auditnova",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -10,7 +10,10 @@
     "start": "node render-server.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "preview:worker": "npm run build && wrangler dev -c dist/server/wrangler.json",
+    "deploy": "npm run build && wrangler deploy -c dist/server/wrangler.json",
+    "typecheck": "tsc --noEmit"
   },
   "engines": {
     "node": "22.x"
@@ -103,6 +106,7 @@
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "^7.3.1"
+    "vite": "^7.3.1",
+    "wrangler": "^4.168.0"
   }
 }

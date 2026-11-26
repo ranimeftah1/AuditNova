@@ -1,8 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import {
-  BrainCircuit, ShieldAlert, Gauge, Handshake, GraduationCap, Rocket,
-  ArrowRight, CheckCircle2, Building2, Briefcase, BookOpen, Coins,
+  BrainCircuit,
+  ShieldAlert,
+  Gauge,
+  Handshake,
+  GraduationCap,
+  Rocket,
+  ArrowRight,
+  CheckCircle2,
+  Building2,
+  Briefcase,
+  BookOpen,
+  Coins,
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -14,9 +24,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "AuditNova — AI Audit & Compliance for Algerian SMEs" },
-      { name: "description", content: "Automate internal audit, tax compliance, learning and startup incubation with AuditNova — built for Algeria's SCF." },
+      {
+        name: "description",
+        content:
+          "Automate internal audit, tax compliance, learning and startup incubation with AuditNova — built for Algeria's SCF.",
+      },
       { property: "og:title", content: "AuditNova — Trust Meets Innovation" },
-      { property: "og:description", content: "AI-powered audit & compliance platform for Algerian SMEs and startups." },
+      {
+        property: "og:description",
+        content: "AI-powered audit & compliance platform for Algerian SMEs and startups.",
+      },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
@@ -89,7 +106,10 @@ function LandingPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map(({ k, Icon }) => (
-              <Card key={k} className="group hover:shadow-elegant transition-shadow border-border/60">
+              <Card
+                key={k}
+                className="group hover:shadow-elegant transition-shadow border-border/60"
+              >
                 <CardContent className="p-6">
                   <div className="h-12 w-12 rounded-xl gradient-brand flex items-center justify-center text-primary-foreground mb-4">
                     <Icon className="h-6 w-6" />
@@ -132,7 +152,9 @@ function LandingPage() {
             <h2 className="text-3xl md:text-4xl font-bold">{t("landing.ctaBottom")}</h2>
             <p className="mt-3 opacity-90">{t("landing.ctaBottomDesc")}</p>
             <Button asChild size="lg" variant="secondary" className="mt-8">
-              <Link to="/auth" search={{ mode: "signup" }}>{t("landing.ctaStart")}</Link>
+              <Link to="/auth" search={{ mode: "signup" }}>
+                {t("landing.ctaStart")}
+              </Link>
             </Button>
           </div>
         </section>

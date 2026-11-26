@@ -8,7 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import { buildPrintHtml, openPrintDocument } from "@/lib/export-html-pdf";
 
 export const Route = createFileRoute("/_authenticated/dashboard/schema")({
-  head: () => ({ meta: [{ title: "مخطط قاعدة البيانات — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "مخطط قاعدة البيانات — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
   component: SchemaPage,
 });
 
@@ -83,11 +85,43 @@ const ERD = `erDiagram
 `;
 
 const GROUPS = [
-  { label: "الهوية", color: "bg-blue-500/10 text-blue-700", tables: ["profiles", "user_roles", "subscriptions", "wilayas"] },
-  { label: "المؤسسات", color: "bg-green-500/10 text-green-700", tables: ["companies", "financial_periods", "risk_items", "audit_reports", "investment_rounds"] },
-  { label: "السوق", color: "bg-amber-500/10 text-amber-700", tables: ["company_listings", "investment_opportunities"] },
-  { label: "التواصل", color: "bg-purple-500/10 text-purple-700", tables: ["notifications", "direct_messages", "chat_threads", "chat_messages", "message_feedback"] },
-  { label: "الاحترافي", color: "bg-rose-500/10 text-rose-700", tables: ["pro_clients", "pro_engagements", "pro_analyses", "pro_compliance_checks", "pro_appointments"] },
+  {
+    label: "الهوية",
+    color: "bg-blue-500/10 text-blue-700",
+    tables: ["profiles", "user_roles", "subscriptions", "wilayas"],
+  },
+  {
+    label: "المؤسسات",
+    color: "bg-green-500/10 text-green-700",
+    tables: ["companies", "financial_periods", "risk_items", "audit_reports", "investment_rounds"],
+  },
+  {
+    label: "السوق",
+    color: "bg-amber-500/10 text-amber-700",
+    tables: ["company_listings", "investment_opportunities"],
+  },
+  {
+    label: "التواصل",
+    color: "bg-purple-500/10 text-purple-700",
+    tables: [
+      "notifications",
+      "direct_messages",
+      "chat_threads",
+      "chat_messages",
+      "message_feedback",
+    ],
+  },
+  {
+    label: "الاحترافي",
+    color: "bg-rose-500/10 text-rose-700",
+    tables: [
+      "pro_clients",
+      "pro_engagements",
+      "pro_analyses",
+      "pro_compliance_checks",
+      "pro_appointments",
+    ],
+  },
 ];
 
 function SchemaPage() {
@@ -107,9 +141,15 @@ function SchemaPage() {
     });
     mermaid
       .render("erd-graph", ERD)
-      .then(({ svg }) => { if (mounted) setSvg(svg); })
-      .catch((e) => { if (mounted) setErr(String(e?.message ?? e)); });
-    return () => { mounted = false; };
+      .then(({ svg }) => {
+        if (mounted) setSvg(svg);
+      })
+      .catch((e) => {
+        if (mounted) setErr(String(e?.message ?? e));
+      });
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   const download = () => {
@@ -117,7 +157,9 @@ function SchemaPage() {
     const blob = new Blob([svg], { type: "image/svg+xml" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = "database-erd.svg"; a.click();
+    a.href = url;
+    a.download = "database-erd.svg";
+    a.click();
     URL.revokeObjectURL(url);
   };
 
@@ -125,7 +167,8 @@ function SchemaPage() {
     if (!svg) return;
     const date = new Date().toLocaleString("ar-DZ");
     const groupsHtml = GROUPS.map(
-      (g) => `<div class="group"><span class="badge">${g.label}</span> ${g.tables.map((t) => `<code>${t}</code>`).join(" ")}</div>`,
+      (g) =>
+        `<div class="group"><span class="badge">${g.label}</span> ${g.tables.map((t) => `<code>${t}</code>`).join(" ")}</div>`,
     ).join("");
     const SCHEMA_STYLES = `
       header { border-bottom: 2px solid #2563eb; padding-bottom: 8px; margin-bottom: 14px; }
@@ -145,7 +188,12 @@ function SchemaPage() {
       <div class="diagram" dir="ltr">${svg}</div>
       <footer>© ${new Date().getFullYear()} AuditNova</footer>`;
     openPrintDocument(
-      buildPrintHtml({ title: "مخطط قاعدة البيانات — AuditNova", body, extraStyles: SCHEMA_STYLES, pageSize: "A3 landscape" }),
+      buildPrintHtml({
+        title: "مخطط قاعدة البيانات — AuditNova",
+        body,
+        extraStyles: SCHEMA_STYLES,
+        pageSize: "A3 landscape",
+      }),
       { width: 1200, height: 900 },
     );
   };
@@ -158,11 +206,31 @@ function SchemaPage() {
           <h2 className="text-2xl font-bold">مخطط قاعدة البيانات (ERD)</h2>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => setZoom((z) => Math.max(0.4, z - 0.1))}><ZoomOut className="h-4 w-4" /></Button>
-          <Button variant="outline" size="sm" onClick={() => setZoom(1)}><RotateCcw className="h-4 w-4" /></Button>
-          <Button variant="outline" size="sm" onClick={() => setZoom((z) => Math.min(2.5, z + 0.1))}><ZoomIn className="h-4 w-4" /></Button>
-          <Button variant="outline" onClick={download} disabled={!svg}><Download className="h-4 w-4 ml-2" />SVG</Button>
-          <Button onClick={exportPdf} disabled={!svg}><FileText className="h-4 w-4 ml-2" />تصدير PDF</Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setZoom((z) => Math.max(0.4, z - 0.1))}
+          >
+            <ZoomOut className="h-4 w-4" />
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => setZoom(1)}>
+            <RotateCcw className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setZoom((z) => Math.min(2.5, z + 0.1))}
+          >
+            <ZoomIn className="h-4 w-4" />
+          </Button>
+          <Button variant="outline" onClick={download} disabled={!svg}>
+            <Download className="h-4 w-4 ml-2" />
+            SVG
+          </Button>
+          <Button onClick={exportPdf} disabled={!svg}>
+            <FileText className="h-4 w-4 ml-2" />
+            تصدير PDF
+          </Button>
         </div>
       </div>
 
@@ -175,7 +243,9 @@ function SchemaPage() {
             <div key={g.label} className="flex flex-wrap items-center gap-2">
               <Badge className={g.color + " font-semibold"}>{g.label}</Badge>
               {g.tables.map((t) => (
-                <Badge key={t} variant="outline" className="font-mono text-xs">{t}</Badge>
+                <Badge key={t} variant="outline" className="font-mono text-xs">
+                  {t}
+                </Badge>
               ))}
             </div>
           ))}
@@ -189,11 +259,19 @@ function SchemaPage() {
           ) : !svg ? (
             <p className="text-muted-foreground text-sm text-center py-8">جارٍ توليد المخطط...</p>
           ) : (
-            <div className="overflow-auto border rounded-lg bg-background" style={{ maxHeight: "75vh" }}>
+            <div
+              className="overflow-auto border rounded-lg bg-background"
+              style={{ maxHeight: "75vh" }}
+            >
               <div
                 ref={ref}
                 dir="ltr"
-                style={{ transform: `scale(${zoom})`, transformOrigin: "top left", display: "inline-block", padding: "1rem" }}
+                style={{
+                  transform: `scale(${zoom})`,
+                  transformOrigin: "top left",
+                  display: "inline-block",
+                  padding: "1rem",
+                }}
                 dangerouslySetInnerHTML={{ __html: svg }}
               />
             </div>

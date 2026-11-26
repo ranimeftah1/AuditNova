@@ -12,7 +12,10 @@ export const Route = createFileRoute("/verify/$code")({
   head: ({ params }) => ({
     meta: [
       { title: `Verify Certificate ${params.code} — AuditNova` },
-      { name: "description", content: "Verify the authenticity of an AuditNova course certificate." },
+      {
+        name: "description",
+        content: "Verify the authenticity of an AuditNova course certificate.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -42,10 +45,17 @@ function VerifyPage() {
                 </div>
                 <h1 className="text-2xl font-bold">{t("lms.verifyValid")}</h1>
                 <div className="mt-6 space-y-3 text-start">
-                  <Row label={t("lms.verifyCourse")} value={data.certificate.course?.title ?? "—"} />
+                  <Row
+                    label={t("lms.verifyCourse")}
+                    value={data.certificate.course?.title ?? "—"}
+                  />
                   <Row label={t("lms.verifyLearner")} value={data.certificate.learner || "—"} />
-                  <Row label={t("lms.issuedOn", { date: "" }).replace("{{date}}", "").trim() || "Issued on"}
-                       value={new Date(data.certificate.issued_at).toLocaleDateString()} />
+                  <Row
+                    label={
+                      t("lms.issuedOn", { date: "" }).replace("{{date}}", "").trim() || "Issued on"
+                    }
+                    value={new Date(data.certificate.issued_at).toLocaleDateString()}
+                  />
                   <Row label="Code" value={data.certificate.code} mono />
                 </div>
                 <div className="mt-6 flex items-center justify-center gap-2 text-xs text-muted-foreground">

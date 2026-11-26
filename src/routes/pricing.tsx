@@ -40,9 +40,17 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Pricing — AuditNova" },
-      { name: "description", content: "Simple, flexible pricing for SMEs, professionals, students and investors. Start free, upgrade when you grow." },
+      {
+        name: "description",
+        content:
+          "Simple, flexible pricing for SMEs, professionals, students and investors. Start free, upgrade when you grow.",
+      },
       { property: "og:title", content: "Pricing — AuditNova" },
-      { property: "og:description", content: "Free plan + monthly and annual subscriptions. 50% discount for students and professors." },
+      {
+        property: "og:description",
+        content:
+          "Free plan + monthly and annual subscriptions. 50% discount for students and professors.",
+      },
     ],
     links: [{ rel: "canonical", href: "/pricing" }],
   }),
@@ -66,14 +74,42 @@ function PricingPage() {
     { k: "startup", featured: false, cta: "subscribe" },
     { k: "incubator", featured: false, cta: "subscribe" },
     { k: "enterprise", featured: false, cta: "contact" },
-  ] as const satisfies ReadonlyArray<{ k: SubscriptionPlanId; featured: boolean; cta: "signup" | "subscribe" | "contact" }>;
+  ] as const satisfies ReadonlyArray<{
+    k: SubscriptionPlanId;
+    featured: boolean;
+    cta: "signup" | "subscribe" | "contact";
+  }>;
 
   const planFeatures: Record<SubscriptionPlanId, string[]> = {
     discovery: ["account", "1275", "upload", "progress", "library"],
     student_plus: ["ai_thesis", "swot", "bmc", "pitch", "readiness", "innovation"],
-    mentor_pro: ["multi_projects", "student_followup", "evaluation", "reports", "feedback", "mentor_dashboard"],
-    startup: ["pro_dashboard", "growth_kpis", "risk", "tasks", "investors", "performance_reports", "investment_readiness"],
-    incubator: ["unlimited_students", "mentor_management", "project_management", "stats", "readiness_classification", "incubator_kpis", "ai_evaluation", "pdf_reports"],
+    mentor_pro: [
+      "multi_projects",
+      "student_followup",
+      "evaluation",
+      "reports",
+      "feedback",
+      "mentor_dashboard",
+    ],
+    startup: [
+      "pro_dashboard",
+      "growth_kpis",
+      "risk",
+      "tasks",
+      "investors",
+      "performance_reports",
+      "investment_readiness",
+    ],
+    incubator: [
+      "unlimited_students",
+      "mentor_management",
+      "project_management",
+      "stats",
+      "readiness_classification",
+      "incubator_kpis",
+      "ai_evaluation",
+      "pdf_reports",
+    ],
     enterprise: ["custom_users_services"],
   };
 
@@ -85,11 +121,16 @@ function PricingPage() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h1 className="text-4xl md:text-5xl font-bold">{t("pricing.title")}</h1>
             <p className="mt-3 text-muted-foreground">{t("pricing.subtitle")}</p>
-            <Badge variant="secondary" className="mt-4">{t("pricing.trial")}</Badge>
+            <Badge variant="secondary" className="mt-4">
+              {t("pricing.trial")}
+            </Badge>
           </div>
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {plans.map(({ k, featured, cta }) => (
-              <Card key={k} className={featured ? "border-primary shadow-elegant relative" : "border-border/60"}>
+              <Card
+                key={k}
+                className={featured ? "border-primary shadow-elegant relative" : "border-border/60"}
+              >
                 {featured && <Badge className="absolute -top-3 start-6">★</Badge>}
                 <CardContent className="p-8">
                   <h3 className="text-lg font-semibold">{t(`pricing.plans.${k}.name`)}</h3>
@@ -97,7 +138,9 @@ function PricingPage() {
 
                   {k === "enterprise" ? (
                     <div className="mt-6">
-                      <span className="text-2xl font-extrabold">{t("pricing.plans.enterprise.customPrice")}</span>
+                      <span className="text-2xl font-extrabold">
+                        {t("pricing.plans.enterprise.customPrice")}
+                      </span>
                     </div>
                   ) : (
                     <PlanPrice
@@ -119,17 +162,26 @@ function PricingPage() {
                   <div className="mt-6 space-y-2 text-sm">
                     {t(`pricing.plans.${k}.goal`, { defaultValue: "" }) ? (
                       <p className="text-muted-foreground">
-                        <span className="font-medium text-foreground">{t("pricing.labels.goal")}:</span> {t(`pricing.plans.${k}.goal`)}
+                        <span className="font-medium text-foreground">
+                          {t("pricing.labels.goal")}:
+                        </span>{" "}
+                        {t(`pricing.plans.${k}.goal`)}
                       </p>
                     ) : null}
                     {t(`pricing.plans.${k}.value`, { defaultValue: "" }) ? (
                       <p className="text-muted-foreground">
-                        <span className="font-medium text-foreground">{t("pricing.labels.value")}:</span> {t(`pricing.plans.${k}.value`)}
+                        <span className="font-medium text-foreground">
+                          {t("pricing.labels.value")}:
+                        </span>{" "}
+                        {t(`pricing.plans.${k}.value`)}
                       </p>
                     ) : null}
                     {t(`pricing.plans.${k}.target`, { defaultValue: "" }) ? (
                       <p className="text-muted-foreground">
-                        <span className="font-medium text-foreground">{t("pricing.labels.target")}:</span> {t(`pricing.plans.${k}.target`)}
+                        <span className="font-medium text-foreground">
+                          {t("pricing.labels.target")}:
+                        </span>{" "}
+                        {t(`pricing.plans.${k}.target`)}
                       </p>
                     ) : null}
                   </div>
@@ -145,7 +197,11 @@ function PricingPage() {
                       <Link to="/contact">{t("pricing.ctaContact")}</Link>
                     </Button>
                   ) : (
-                    <Button className="w-full mt-8" variant={featured ? "default" : "outline"} onClick={() => openSubscribe(k)}>
+                    <Button
+                      className="w-full mt-8"
+                      variant={featured ? "default" : "outline"}
+                      onClick={() => openSubscribe(k)}
+                    >
                       {t("pricing.ctaPremium")}
                     </Button>
                   )}
@@ -157,7 +213,11 @@ function PricingPage() {
 
         <SubscribeSection />
       </main>
-      <SubscribeDialog open={subscribeOpen} onOpenChange={setSubscribeOpen} defaultPlan={subscribePlan} />
+      <SubscribeDialog
+        open={subscribeOpen}
+        onOpenChange={setSubscribeOpen}
+        defaultPlan={subscribePlan}
+      />
       <SiteFooter />
     </div>
   );

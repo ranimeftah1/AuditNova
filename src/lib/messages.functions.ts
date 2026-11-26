@@ -36,14 +36,20 @@ export const listConversations = createServerFn({ method: "GET" })
     }
 
     const peers = Array.from(byPeer.keys());
-    let profiles: Record<string, { first_name: string | null; last_name: string | null; email: string | null }> = {};
+    let profiles: Record<
+      string,
+      { first_name: string | null; last_name: string | null; email: string | null }
+    > = {};
     if (peers.length) {
       const { data: profs } = await context.supabase
         .from("profiles")
         .select("id,first_name,last_name,email")
         .in("id", peers);
       profiles = Object.fromEntries(
-        (profs ?? []).map((p) => [p.id, { first_name: p.first_name, last_name: p.last_name, email: p.email }]),
+        (profs ?? []).map((p) => [
+          p.id,
+          { first_name: p.first_name, last_name: p.last_name, email: p.email },
+        ]),
       );
     }
     return Array.from(byPeer.values())
@@ -107,9 +113,7 @@ export const heartbeat = createServerFn({ method: "POST" })
 export const sendMessage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) =>
-    z
-      .object({ recipientId: z.string().uuid(), body: z.string().min(1).max(5000) })
-      .parse(input),
+    z.object({ recipientId: z.string().uuid(), body: z.string().min(1).max(5000) }).parse(input),
   )
   .handler(async ({ context, data }) => {
     if (data.recipientId === context.userId) throw new Error("لا يمكنك مراسلة نفسك");

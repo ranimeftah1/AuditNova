@@ -1,7 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { hasCdeAccess, isStartup, requireEnterpriseAccount } from "@/lib/enterprise-access";
-import { computeFinancialPlan, financialPlanSchema, uid, type FinancialPlanInput } from "@/lib/financial-plan";
+import {
+  computeFinancialPlan,
+  financialPlanSchema,
+  uid,
+  type FinancialPlanInput,
+} from "@/lib/financial-plan";
 import { z } from "zod";
 
 const planAuth = [requireSupabaseAuth, requireEnterpriseAccount] as const;
@@ -74,7 +79,10 @@ function assertFinancialPlanAccess(accountType: string, subtype: string | null) 
 export const getFinancialPlan = createServerFn({ method: "GET" })
   .middleware([...planAuth])
   .handler(async ({ context }) => {
-    const profile = context.enterpriseProfile as { account_type: string; account_subtype: string | null };
+    const profile = context.enterpriseProfile as {
+      account_type: string;
+      account_subtype: string | null;
+    };
     assertFinancialPlanAccess(profile.account_type, profile.account_subtype);
 
     const { data, error } = await context.supabase
@@ -97,7 +105,10 @@ export const saveFinancialPlan = createServerFn({ method: "POST" })
   .middleware([...planAuth])
   .inputValidator((d) => financialPlanSchema.parse(d))
   .handler(async ({ data, context }) => {
-    const profile = context.enterpriseProfile as { account_type: string; account_subtype: string | null };
+    const profile = context.enterpriseProfile as {
+      account_type: string;
+      account_subtype: string | null;
+    };
     assertFinancialPlanAccess(profile.account_type, profile.account_subtype);
 
     const report = computeFinancialPlan(data);
@@ -134,7 +145,10 @@ export const generateFinancialPlanDraft = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data, context }) => {
-    const profile = context.enterpriseProfile as { account_type: string; account_subtype: string | null };
+    const profile = context.enterpriseProfile as {
+      account_type: string;
+      account_subtype: string | null;
+    };
     assertFinancialPlanAccess(profile.account_type, profile.account_subtype);
 
     let draft: FinancialPlanInput | null = null;

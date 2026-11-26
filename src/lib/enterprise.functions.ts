@@ -27,7 +27,10 @@ export const getCompany = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase
-      .from("companies").select("*").eq("user_id", context.userId).maybeSingle();
+      .from("companies")
+      .select("*")
+      .eq("user_id", context.userId)
+      .maybeSingle();
     if (error) throw new Error(error.message);
     return { company: data };
   });
@@ -38,7 +41,10 @@ export const upsertCompany = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const payload = { ...data, user_id: context.userId };
     const { data: row, error } = await context.supabase
-      .from("companies").upsert(payload, { onConflict: "user_id" }).select().single();
+      .from("companies")
+      .upsert(payload, { onConflict: "user_id" })
+      .select()
+      .single();
     if (error) throw new Error(error.message);
     return { company: row };
   });
@@ -66,8 +72,11 @@ export const listPeriods = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase
-      .from("financial_periods").select("*").eq("user_id", context.userId)
-      .order("period_end", { ascending: false }).limit(60);
+      .from("financial_periods")
+      .select("*")
+      .eq("user_id", context.userId)
+      .order("period_end", { ascending: false })
+      .limit(60);
     if (error) throw new Error(error.message);
     return { periods: data ?? [] };
   });
@@ -78,7 +87,10 @@ export const upsertPeriod = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const payload = { ...data, user_id: context.userId };
     const { data: row, error } = await context.supabase
-      .from("financial_periods").upsert(payload).select().single();
+      .from("financial_periods")
+      .upsert(payload)
+      .select()
+      .single();
     if (error) throw new Error(error.message);
     return { period: row };
   });
@@ -88,7 +100,10 @@ export const deletePeriod = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
-      .from("financial_periods").delete().eq("id", data.id).eq("user_id", context.userId);
+      .from("financial_periods")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -110,7 +125,9 @@ export const listRisks = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase
-      .from("risk_items").select("*").eq("user_id", context.userId)
+      .from("risk_items")
+      .select("*")
+      .eq("user_id", context.userId)
       .order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
     return { risks: data ?? [] };
@@ -122,7 +139,10 @@ export const upsertRisk = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const payload = { ...data, user_id: context.userId };
     const { data: row, error } = await context.supabase
-      .from("risk_items").upsert(payload).select().single();
+      .from("risk_items")
+      .upsert(payload)
+      .select()
+      .single();
     if (error) throw new Error(error.message);
     return { risk: row };
   });
@@ -132,7 +152,10 @@ export const deleteRisk = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
-      .from("risk_items").delete().eq("id", data.id).eq("user_id", context.userId);
+      .from("risk_items")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -151,7 +174,9 @@ export const listAudits = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase
-      .from("audit_reports").select("*").eq("user_id", context.userId)
+      .from("audit_reports")
+      .select("*")
+      .eq("user_id", context.userId)
       .order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
     return { audits: data ?? [] };
@@ -163,7 +188,10 @@ export const upsertAudit = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const payload = { ...data, user_id: context.userId };
     const { data: row, error } = await context.supabase
-      .from("audit_reports").upsert(payload).select().single();
+      .from("audit_reports")
+      .upsert(payload)
+      .select()
+      .single();
     if (error) throw new Error(error.message);
     return { audit: row };
   });
@@ -173,7 +201,10 @@ export const deleteAudit = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
-      .from("audit_reports").delete().eq("id", data.id).eq("user_id", context.userId);
+      .from("audit_reports")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -195,7 +226,9 @@ export const listRounds = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase
-      .from("investment_rounds").select("*").eq("user_id", context.userId)
+      .from("investment_rounds")
+      .select("*")
+      .eq("user_id", context.userId)
       .order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
     return { rounds: data ?? [] };
@@ -207,7 +240,10 @@ export const upsertRound = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const payload = { ...data, user_id: context.userId };
     const { data: row, error } = await context.supabase
-      .from("investment_rounds").upsert(payload).select().single();
+      .from("investment_rounds")
+      .upsert(payload)
+      .select()
+      .single();
     if (error) throw new Error(error.message);
     return { round: row };
   });
@@ -217,7 +253,10 @@ export const deleteRound = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
-      .from("investment_rounds").delete().eq("id", data.id).eq("user_id", context.userId);
+      .from("investment_rounds")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });

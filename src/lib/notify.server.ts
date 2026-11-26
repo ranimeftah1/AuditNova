@@ -16,8 +16,8 @@ export async function notifyUser(
   const payload = {
     p_user_id: input.userId,
     p_title: input.title,
-    p_body: input.body ?? null,
-    p_link: input.link ?? null,
+    p_body: input.body ?? undefined,
+    p_link: input.link ?? undefined,
     p_type: input.type ?? "info",
   };
 

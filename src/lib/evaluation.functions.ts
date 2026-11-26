@@ -45,10 +45,9 @@ function snippetFromParts(parts: unknown): string {
   return text.length > 220 ? `${text.slice(0, 220)}…` : text;
 }
 
-function applyDateRange<T extends { gte: (c: string, v: string) => T; lte: (c: string, v: string) => T }>(
-  q: T,
-  f: Filters,
-): T {
+function applyDateRange<
+  T extends { gte: (c: string, v: string) => T; lte: (c: string, v: string) => T },
+>(q: T, f: Filters): T {
   let out = q;
   if (f?.from) out = out.gte("updated_at", f.from);
   if (f?.to) out = out.lte("updated_at", f.to);

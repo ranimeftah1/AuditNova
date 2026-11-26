@@ -24,7 +24,12 @@ export const MOCK_G50_INPUT = (): G50Input => {
       { label: "مبيعات خدمات (19%)", baseHt: 2_500_000, rateKey: "standard", type: "collectee" },
       { label: "مبيعات منتجات (9%)", baseHt: 800_000, rateKey: "reduced", type: "collectee" },
       { label: "مشتريات معدات (19%)", baseHt: 450_000, rateKey: "standard", type: "deductible" },
-      { label: "مشتريات مست consumables (19%)", baseHt: 120_000, rateKey: "standard", type: "deductible" },
+      {
+        label: "مشتريات مست consumables (19%)",
+        baseHt: 120_000,
+        rateKey: "standard",
+        type: "deductible",
+      },
     ],
     payrollLines: [
       { employeeName: "أحمد بن علي", matricule: "EMP-001", grossSalary: 85_000 },
@@ -47,9 +52,24 @@ export const MOCK_INVOICE = {
   buyer_nif: "0987654321098765",
   buyer_address: "وهران، حي السلام",
   lines: [
-    { description: "تطوير موقع إلكتروني", quantity: 1, unitPrice: 350_000, tvaRateKey: "standard" as const },
-    { description: "استضافة سنوية", quantity: 1, unitPrice: 45_000, tvaRateKey: "standard" as const },
-    { description: "تدريب فريق (9%)", quantity: 2, unitPrice: 25_000, tvaRateKey: "reduced" as const },
+    {
+      description: "تطوير موقع إلكتروني",
+      quantity: 1,
+      unitPrice: 350_000,
+      tvaRateKey: "standard" as const,
+    },
+    {
+      description: "استضافة سنوية",
+      quantity: 1,
+      unitPrice: 45_000,
+      tvaRateKey: "standard" as const,
+    },
+    {
+      description: "تدريب فريق (9%)",
+      quantity: 2,
+      unitPrice: 25_000,
+      tvaRateKey: "reduced" as const,
+    },
   ],
 };
 
@@ -86,17 +106,20 @@ export const TAX_KNOWLEDGE_SNIPPETS = [
   {
     id: "tap-2024",
     title: "TAP — Taxe sur l'activité professionnelle",
-    content: "1,5% pour production de biens, 2% pour prestations de services et autres activités. Base: chiffre d'affaires HT.",
+    content:
+      "1,5% pour production de biens, 2% pour prestations de services et autres activités. Base: chiffre d'affaires HT.",
   },
   {
     id: "cnas-2024",
     title: "CNAS — Cotisations sociales",
-    content: "Part patronale 26%, part salariale 9% du salaire brut. DAS (Déclaration Annuelle des Salaires) à déposer avant le 31 janvier.",
+    content:
+      "Part patronale 26%, part salariale 9% du salaire brut. DAS (Déclaration Annuelle des Salaires) à déposer avant le 31 janvier.",
   },
   {
     id: "g50-deadline",
     title: "Échéance G50",
-    content: "Le formulaire G50 (TVA, IRG salaires, TAP, acomptes IBS) doit être déposé et payé au plus tard le 20 de chaque mois pour l'activité du mois précédent.",
+    content:
+      "Le formulaire G50 (TVA, IRG salaires, TAP, acomptes IBS) doit être déposé et payé au plus tard le 20 de chaque mois pour l'activité du mois précédent.",
   },
 ] as const;
 
@@ -106,7 +129,8 @@ export const LEGAL_DOCUMENTS_MOCK = [
     title: "TVA — Loi de finances 2024",
     category: "TVA",
     year: 2024,
-    content: "Taux normal 19%, réduit 9%, exonéré 0%. TVA nette = collectée − déductible. G50 avant le 20.",
+    content:
+      "Taux normal 19%, réduit 9%, exonéré 0%. TVA nette = collectée − déductible. G50 avant le 20.",
   },
   {
     id: "legal-irg",
@@ -141,7 +165,8 @@ export const LEGAL_DOCUMENTS_MOCK = [
     title: "Code de commerce — Dispositions générales",
     category: "Juridique",
     year: null,
-    content: "Référence pour facturation, registre commerce, obligations comptables des commerçants.",
+    content:
+      "Référence pour facturation, registre commerce, obligations comptables des commerçants.",
   },
   {
     id: "legal-scf",

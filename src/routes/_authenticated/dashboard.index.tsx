@@ -9,14 +9,39 @@ import { getDashboardStats } from "@/lib/dashboard.functions";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
-  Bot, FileText, ShieldAlert, TrendingUp, Building2, Gauge, Users, Briefcase,
-  Scale, BookOpen, GraduationCap, Award, Search, FolderKanban,
-  ArrowUpRight, Sparkles, CheckCircle2, Clock, Rocket, BookMarked, BarChart3, Grid3x3, Wallet,
+  Bot,
+  FileText,
+  ShieldAlert,
+  TrendingUp,
+  Building2,
+  Gauge,
+  Users,
+  Briefcase,
+  Scale,
+  BookOpen,
+  GraduationCap,
+  Award,
+  Search,
+  FolderKanban,
+  ArrowUpRight,
+  Sparkles,
+  CheckCircle2,
+  Clock,
+  Rocket,
+  BookMarked,
+  BarChart3,
+  Grid3x3,
+  Wallet,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 type AccountType = "enterprise" | "professional" | "academic" | "investor";
-type Profile = { first_name: string | null; last_name: string | null; account_type: AccountType; account_subtype: string | null };
+type Profile = {
+  first_name: string | null;
+  last_name: string | null;
+  account_type: AccountType;
+  account_subtype: string | null;
+};
 
 export const Route = createFileRoute("/_authenticated/dashboard/")({
   component: DashboardHome,
@@ -25,7 +50,10 @@ export const Route = createFileRoute("/_authenticated/dashboard/")({
 type Stat = { label: string; value: string; hint: string; icon: LucideIcon };
 type Action = { title: string; desc: string; to: string; icon: LucideIcon };
 
-const CONTENT: Record<AccountType | "academicProfessor" | "enterpriseMicro" | "enterpriseStartup" | "enterpriseSme", { tagline: string; stats: Stat[]; actions: Action[]; tasks: string[] }> = {
+const CONTENT: Record<
+  AccountType | "academicProfessor" | "enterpriseMicro" | "enterpriseStartup" | "enterpriseSme",
+  { tagline: string; stats: Stat[]; actions: Action[]; tasks: string[] }
+> = {
   enterpriseStartup: {
     tagline: "8 خدمات ابتكارية لرفع جاهزية مؤسستك الناشئة — من التقييم إلى جذب الاستثمار.",
     stats: [
@@ -35,10 +63,30 @@ const CONTENT: Record<AccountType | "academicProfessor" | "enterpriseMicro" | "e
       { label: "امتثال مفتوح", value: "0", hint: "Smart Compliance", icon: Scale },
     ],
     actions: [
-      { title: "مركز Startup", desc: "الوصول إلى الـ 8 خدمات الابتكارية.", to: "/dashboard/startup", icon: Rocket },
-      { title: "نموذج BMC", desc: "صمّم نموذج عملك للتوسع والاستثمار.", to: "/dashboard/startup/bmc", icon: Grid3x3 },
-      { title: "الجوانب المالية", desc: "نقطة التعادل والربحية والتدفقات.", to: "/dashboard/startup/financial", icon: Wallet },
-      { title: "مسار 1275", desc: "CDE أم حاضنة؟ قيّم مشروعك.", to: "/dashboard/startup/label1275", icon: Award },
+      {
+        title: "مركز Startup",
+        desc: "الوصول إلى الـ 8 خدمات الابتكارية.",
+        to: "/dashboard/startup",
+        icon: Rocket,
+      },
+      {
+        title: "نموذج BMC",
+        desc: "صمّم نموذج عملك للتوسع والاستثمار.",
+        to: "/dashboard/startup/bmc",
+        icon: Grid3x3,
+      },
+      {
+        title: "الجوانب المالية",
+        desc: "نقطة التعادل والربحية والتدفقات.",
+        to: "/dashboard/startup/financial",
+        icon: Wallet,
+      },
+      {
+        title: "مسار 1275",
+        desc: "CDE أم حاضنة؟ قيّم مشروعك.",
+        to: "/dashboard/startup/label1275",
+        icon: Award,
+      },
     ],
     tasks: [
       "أكمل بطاقة المؤسسة",
@@ -49,16 +97,41 @@ const CONTENT: Record<AccountType | "academicProfessor" | "enterpriseMicro" | "e
   enterpriseMicro: {
     tagline: "أدوات مذكرة CDE — من دراسة السوق إلى الجوانب المالية لمشروع Micro Enterprise.",
     stats: [
-      { label: "وحدات المذكرة", value: "6", hint: "سوق، SWOT، BMC، تقني، تكاليف، مالي", icon: BookMarked },
+      {
+        label: "وحدات المذكرة",
+        value: "6",
+        hint: "سوق، SWOT، BMC، تقني، تكاليف، مالي",
+        icon: BookMarked,
+      },
       { label: "مسودات محفوظة", value: "0", hint: "ابدأ أول وحدة", icon: FileText },
       { label: "درجة النضج", value: "—", hint: "قيّم مؤسستك", icon: Gauge },
       { label: "التقارير", value: "0", hint: "أنشئ أول تقرير", icon: FileText },
     ],
     actions: [
-      { title: "مذكرة CDE", desc: "الوصول إلى الـ 6 وحدات الأساسية.", to: "/dashboard/cde", icon: BookMarked },
-      { title: "دراسة السوق", desc: "حجم السوق والمنافسون والعملاء.", to: "/dashboard/cde/market", icon: BarChart3 },
-      { title: "نموذج العمل BMC", desc: "القيمة المقترحة والقنوات والإيرادات.", to: "/dashboard/cde/bmc", icon: Grid3x3 },
-      { title: "الجوانب المالية", desc: "نقطة التعادل والربحية والتدفقات.", to: "/dashboard/cde/financial", icon: Wallet },
+      {
+        title: "مذكرة CDE",
+        desc: "الوصول إلى الـ 6 وحدات الأساسية.",
+        to: "/dashboard/cde",
+        icon: BookMarked,
+      },
+      {
+        title: "دراسة السوق",
+        desc: "حجم السوق والمنافسون والعملاء.",
+        to: "/dashboard/cde/market",
+        icon: BarChart3,
+      },
+      {
+        title: "نموذج العمل BMC",
+        desc: "القيمة المقترحة والقنوات والإيرادات.",
+        to: "/dashboard/cde/bmc",
+        icon: Grid3x3,
+      },
+      {
+        title: "الجوانب المالية",
+        desc: "نقطة التعادل والربحية والتدفقات.",
+        to: "/dashboard/cde/financial",
+        icon: Wallet,
+      },
     ],
     tasks: [
       "أكمل بطاقة المؤسسة",
@@ -75,16 +148,32 @@ const CONTENT: Record<AccountType | "academicProfessor" | "enterpriseMicro" | "e
       { label: "التزامات مستحقة", value: "0", hint: "رزنامة الامتثال", icon: Scale },
     ],
     actions: [
-      { title: "مركز SME", desc: "الوصول إلى الـ 6 أدوات الذكية.", to: "/dashboard/sme", icon: Briefcase },
-      { title: "التدقيق الذكي", desc: "تحليل الوثائق المحاسبية واكتشاف الأخطاء.", to: "/dashboard/sme/ai-audit", icon: Bot },
-      { title: "لوحة KPI", desc: "الربحية والسيولة والمديونية والإنتاجية.", to: "/dashboard/sme/kpi", icon: Gauge },
-      { title: "المساعد الذكي", desc: "إجابات وتوصيات لتحسين الأداء.", to: "/dashboard/sme/ai-assistant", icon: Sparkles },
+      {
+        title: "مركز SME",
+        desc: "الوصول إلى الـ 6 أدوات الذكية.",
+        to: "/dashboard/sme",
+        icon: Briefcase,
+      },
+      {
+        title: "التدقيق الذكي",
+        desc: "تحليل الوثائق المحاسبية واكتشاف الأخطاء.",
+        to: "/dashboard/sme/ai-audit",
+        icon: Bot,
+      },
+      {
+        title: "لوحة KPI",
+        desc: "الربحية والسيولة والمديونية والإنتاجية.",
+        to: "/dashboard/sme/kpi",
+        icon: Gauge,
+      },
+      {
+        title: "المساعد الذكي",
+        desc: "إجابات وتوصيات لتحسين الأداء.",
+        to: "/dashboard/sme/ai-assistant",
+        icon: Sparkles,
+      },
     ],
-    tasks: [
-      "أكمل بطاقة المؤسسة",
-      "أضف فترات مالية في التقارير",
-      "فعّل رزنامة الامتثال القانوني",
-    ],
+    tasks: ["أكمل بطاقة المؤسسة", "أضف فترات مالية في التقارير", "فعّل رزنامة الامتثال القانوني"],
   },
   enterprise: {
     tagline: "أدِر التدقيق الداخلي، الامتثال الجبائي، ومؤشرات نضج مؤسستك من مكان واحد.",
@@ -95,10 +184,30 @@ const CONTENT: Record<AccountType | "academicProfessor" | "enterpriseMicro" | "e
       { label: "الجاهزية الاستثمارية", value: "—", hint: "قيّم جاهزيتك", icon: TrendingUp },
     ],
     actions: [
-      { title: "بطاقة المؤسسة", desc: "أكمل بيانات شركتك ووثائق التأسيس.", to: "/dashboard/company", icon: Building2 },
-      { title: "مساعد التدقيق الذكي", desc: "اطرح أسئلة محاسبية أو امتثالية الآن.", to: "/dashboard/ai-chat", icon: Bot },
-      { title: "تقييم النضج", desc: "احصل على درجة حوكمة شركتك.", to: "/dashboard/health", icon: Gauge },
-      { title: "إدارة المخاطر", desc: "سجّل المخاطر وخطط المعالجة.", to: "/dashboard/risk", icon: ShieldAlert },
+      {
+        title: "بطاقة المؤسسة",
+        desc: "أكمل بيانات شركتك ووثائق التأسيس.",
+        to: "/dashboard/company",
+        icon: Building2,
+      },
+      {
+        title: "مساعد التدقيق الذكي",
+        desc: "اطرح أسئلة محاسبية أو امتثالية الآن.",
+        to: "/dashboard/ai-chat",
+        icon: Bot,
+      },
+      {
+        title: "تقييم النضج",
+        desc: "احصل على درجة حوكمة شركتك.",
+        to: "/dashboard/health",
+        icon: Gauge,
+      },
+      {
+        title: "إدارة المخاطر",
+        desc: "سجّل المخاطر وخطط المعالجة.",
+        to: "/dashboard/risk",
+        icon: ShieldAlert,
+      },
     ],
     tasks: [
       "أكمل ملف المؤسسة (السجل التجاري، NIF/NIS)",
@@ -116,15 +225,26 @@ const CONTENT: Record<AccountType | "academicProfessor" | "enterpriseMicro" | "e
     ],
     actions: [
       { title: "العملاء", desc: "أنشئ ملفات لعملاء مكتبك.", to: "/dashboard/clients", icon: Users },
-      { title: "ورشة التدقيق", desc: "نظّم مهام الفريق والإجراءات.", to: "/dashboard/workspace", icon: Briefcase },
-      { title: "الامتثال", desc: "تتبّع التزامات IFRS / SCF والضرائب.", to: "/dashboard/compliance", icon: Scale },
-      { title: "مساعد التدقيق الذكي", desc: "احصل على رأي ثانٍ خبير.", to: "/dashboard/ai-chat", icon: Bot },
+      {
+        title: "ورشة التدقيق",
+        desc: "نظّم مهام الفريق والإجراءات.",
+        to: "/dashboard/workspace",
+        icon: Briefcase,
+      },
+      {
+        title: "الامتثال",
+        desc: "تتبّع التزامات IFRS / SCF والضرائب.",
+        to: "/dashboard/compliance",
+        icon: Scale,
+      },
+      {
+        title: "مساعد التدقيق الذكي",
+        desc: "احصل على رأي ثانٍ خبير.",
+        to: "/dashboard/ai-chat",
+        icon: Bot,
+      },
     ],
-    tasks: [
-      "أضف عميلك الأول",
-      "ادعُ زملاءك إلى ورشة التدقيق",
-      "حدّد قالب تقريرك الافتراضي",
-    ],
+    tasks: ["أضف عميلك الأول", "ادعُ زملاءك إلى ورشة التدقيق", "حدّد قالب تقريرك الافتراضي"],
   },
   academic: {
     tagline: "تعلّم التدقيق والمحاسبة الجزائرية بدورات تفاعلية وشهادات معتمدة.",
@@ -135,10 +255,30 @@ const CONTENT: Record<AccountType | "academicProfessor" | "enterpriseMicro" | "e
       { label: "الشهادات", value: "0", hint: "اربح شهادتك الأولى", icon: Award },
     ],
     actions: [
-      { title: "مركز التعلم", desc: "تصفّح المسارات وفق تخصصك.", to: "/dashboard/learning", icon: BookOpen },
-      { title: "الدورات", desc: "ابدأ دورة جديدة في التدقيق أو SCF.", to: "/dashboard/courses", icon: GraduationCap },
-      { title: "الاختبارات", desc: "قِس فهمك بعد كل وحدة.", to: "/dashboard/quizzes", icon: Sparkles },
-      { title: "مساعد التدقيق الذكي", desc: "اسأل عن أي مفهوم محاسبي.", to: "/dashboard/ai-chat", icon: Bot },
+      {
+        title: "مركز التعلم",
+        desc: "تصفّح المسارات وفق تخصصك.",
+        to: "/dashboard/learning",
+        icon: BookOpen,
+      },
+      {
+        title: "الدورات",
+        desc: "ابدأ دورة جديدة في التدقيق أو SCF.",
+        to: "/dashboard/courses",
+        icon: GraduationCap,
+      },
+      {
+        title: "الاختبارات",
+        desc: "قِس فهمك بعد كل وحدة.",
+        to: "/dashboard/quizzes",
+        icon: Sparkles,
+      },
+      {
+        title: "مساعد التدقيق الذكي",
+        desc: "اسأل عن أي مفهوم محاسبي.",
+        to: "/dashboard/ai-chat",
+        icon: Bot,
+      },
     ],
     tasks: [
       "اختر مسارك الأكاديمي (تدقيق / SCF / جباية)",
@@ -155,16 +295,32 @@ const CONTENT: Record<AccountType | "academicProfessor" | "enterpriseMicro" | "e
       { label: "الطلاب", value: "0", hint: "—", icon: Users },
     ],
     actions: [
-      { title: "نشر الدروس", desc: "أنشئ دورة بعنوان وملخص وتخصص ومستوى.", to: "/dashboard/teaching", icon: GraduationCap },
-      { title: "طلبات التسجيل", desc: "اقبل أو ارفض طلبات الطلاب.", to: "/dashboard/enrollments", icon: Users },
-      { title: "مركز التعلم", desc: "تصفّح كتالوج الدورات.", to: "/dashboard/learning", icon: BookOpen },
-      { title: "مساعد التدقيق الذكي", desc: "ساعد في إعداد المحتوى.", to: "/dashboard/ai-chat", icon: Bot },
+      {
+        title: "نشر الدروس",
+        desc: "أنشئ دورة بعنوان وملخص وتخصص ومستوى.",
+        to: "/dashboard/teaching",
+        icon: GraduationCap,
+      },
+      {
+        title: "طلبات التسجيل",
+        desc: "اقبل أو ارفض طلبات الطلاب.",
+        to: "/dashboard/enrollments",
+        icon: Users,
+      },
+      {
+        title: "مركز التعلم",
+        desc: "تصفّح كتالوج الدورات.",
+        to: "/dashboard/learning",
+        icon: BookOpen,
+      },
+      {
+        title: "مساعد التدقيق الذكي",
+        desc: "ساعد في إعداد المحتوى.",
+        to: "/dashboard/ai-chat",
+        icon: Bot,
+      },
     ],
-    tasks: [
-      "انشر أول درس مع وصف المحتوى",
-      "راجع طلبات التسجيل المعلّقة",
-      "أنشئ اختباراً للطلاب",
-    ],
+    tasks: ["انشر أول درس مع وصف المحتوى", "راجع طلبات التسجيل المعلّقة", "أنشئ اختباراً للطلاب"],
   },
   investor: {
     tagline: "اكتشف الشركات الواعدة، قيّم الجاهزية الاستثمارية، وأدر محفظتك.",
@@ -175,16 +331,32 @@ const CONTENT: Record<AccountType | "academicProfessor" | "enterpriseMicro" | "e
       { label: "متوسط جاهزية الصفقة", value: "—", hint: "—", icon: TrendingUp },
     ],
     actions: [
-      { title: "اكتشاف الشركات", desc: "ابحث في قاعدة الشركات الناشئة.", to: "/dashboard/discovery", icon: Search },
-      { title: "تقييم الفرص", desc: "احصل على درجة جاهزية مؤتمتة.", to: "/dashboard/evaluation", icon: Gauge },
-      { title: "العناية الواجبة", desc: "أدوات تحقق وامتثال للصفقات.", to: "/dashboard/diligence", icon: Scale },
-      { title: "المحفظة", desc: "تابع أداء استثماراتك.", to: "/dashboard/portfolio", icon: FolderKanban },
+      {
+        title: "اكتشاف الشركات",
+        desc: "ابحث في قاعدة الشركات الناشئة.",
+        to: "/dashboard/discovery",
+        icon: Search,
+      },
+      {
+        title: "تقييم الفرص",
+        desc: "احصل على درجة جاهزية مؤتمتة.",
+        to: "/dashboard/evaluation",
+        icon: Gauge,
+      },
+      {
+        title: "العناية الواجبة",
+        desc: "أدوات تحقق وامتثال للصفقات.",
+        to: "/dashboard/diligence",
+        icon: Scale,
+      },
+      {
+        title: "المحفظة",
+        desc: "تابع أداء استثماراتك.",
+        to: "/dashboard/portfolio",
+        icon: FolderKanban,
+      },
     ],
-    tasks: [
-      "حدّد قطاعاتك المفضّلة",
-      "اضبط معايير التقييم",
-      "أضف أول فرصة إلى قائمة المتابعة",
-    ],
+    tasks: ["حدّد قطاعاتك المفضّلة", "اضبط معايير التقييم", "أضف أول فرصة إلى قائمة المتابعة"],
   },
 };
 
@@ -213,7 +385,12 @@ function DashboardHome() {
   });
 
   const accountType = profile?.account_type ?? "enterprise";
-  const contentKey: AccountType | "academicProfessor" | "enterpriseMicro" | "enterpriseStartup" | "enterpriseSme" =
+  const contentKey:
+    | AccountType
+    | "academicProfessor"
+    | "enterpriseMicro"
+    | "enterpriseStartup"
+    | "enterpriseSme" =
     accountType === "academic" && profile?.account_subtype === "Professor"
       ? "academicProfessor"
       : accountType === "enterprise" && isMicroEnterprise(profile?.account_subtype)
@@ -256,7 +433,12 @@ function DashboardHome() {
                 ابدأ محادثة مع المساعد
               </Link>
             </Button>
-            <Button asChild variant="outline" size="sm" className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            >
               <a href="/dashboard/documents">
                 <FileText className="h-4 w-4" />
                 المستندات
@@ -329,7 +511,8 @@ function DashboardHome() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                استخدم المساعد الذكي لطرح أسئلتك حول SCF، الضرائب، أو CASNOS/CNAS — مدرّب على السياق الجزائري.
+                استخدم المساعد الذكي لطرح أسئلتك حول SCF، الضرائب، أو CASNOS/CNAS — مدرّب على السياق
+                الجزائري.
               </CardContent>
             </Card>
           </div>

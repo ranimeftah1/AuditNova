@@ -1,5 +1,6 @@
 import { redirect } from "@tanstack/react-router";
 import { createMiddleware } from "@tanstack/react-start";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabase } from "@/integrations/supabase/client";
 
 export type EnterpriseProfile = {
@@ -19,7 +20,10 @@ export function isSme(subtype: string | null | undefined) {
   return subtype === "SME";
 }
 
-export function hasCdeAccess(accountType: string | null | undefined, subtype: string | null | undefined) {
+export function hasCdeAccess(
+  accountType: string | null | undefined,
+  subtype: string | null | undefined,
+) {
   return accountType === "enterprise" && isMicroEnterprise(subtype);
 }
 
@@ -68,46 +72,54 @@ async function loadProfile(supabaseClient: { from: typeof supabase.from }, userI
   return data as EnterpriseProfile | null;
 }
 
-export const requireEnterpriseAccount = createMiddleware({ type: "function" }).server(async ({ next, context }) => {
-  const supabaseClient = context?.supabase;
-  const userId = context?.userId;
-  if (!supabaseClient || !userId) throw new Error("Unauthorized");
-  const profile = await loadProfile(supabaseClient, userId);
-  if (profile?.account_type !== "enterprise") {
-    throw new Error("هذه الصفحة مخصصة لحسابات المؤسسات فقط");
-  }
-  return next({ context: { ...context, enterpriseProfile: profile } });
-});
+export const requireEnterpriseAccount = createMiddleware({ type: "function" })
+  .middleware([requireSupabaseAuth])
+  .server(async ({ next, context }) => {
+    const supabaseClient = context.supabase;
+    const userId = context.userId;
+    if (!supabaseClient || !userId) throw new Error("Unauthorized");
+    const profile = await loadProfile(supabaseClient, userId);
+    if (profile?.account_type !== "enterprise") {
+      throw new Error("هذه الصفحة مخصصة لحسابات المؤسسات فقط");
+    }
+    return next({ context: { enterpriseProfile: profile } });
+  });
 
-export const requireStartupAccount = createMiddleware({ type: "function" }).server(async ({ next, context }) => {
-  const supabaseClient = context?.supabase;
-  const userId = context?.userId;
-  if (!supabaseClient || !userId) throw new Error("Unauthorized");
-  const profile = await loadProfile(supabaseClient, userId);
-  if (profile?.account_type !== "enterprise" || !isStartup(profile.account_subtype)) {
-    throw new Error("هذه الصفحة مخصصة للمؤسسات الناشئة (Startup) فقط");
-  }
-  return next({ context: { ...context, enterpriseProfile: profile } });
-});
+export const requireStartupAccount = createMiddleware({ type: "function" })
+  .middleware([requireSupabaseAuth])
+  .server(async ({ next, context }) => {
+    const supabaseClient = context.supabase;
+    const userId = context.userId;
+    if (!supabaseClient || !userId) throw new Error("Unauthorized");
+    const profile = await loadProfile(supabaseClient, userId);
+    if (profile?.account_type !== "enterprise" || !isStartup(profile.account_subtype)) {
+      throw new Error("هذه الصفحة مخصصة للمؤسسات الناشئة (Startup) فقط");
+    }
+    return next({ context: { enterpriseProfile: profile } });
+  });
 
-export const requireCdeAccount = createMiddleware({ type: "function" }).server(async ({ next, context }) => {
-  const supabaseClient = context?.supabase;
-  const userId = context?.userId;
-  if (!supabaseClient || !userId) throw new Error("Unauthorized");
-  const profile = await loadProfile(supabaseClient, userId);
-  if (!hasCdeAccess(profile?.account_type, profile?.account_subtype)) {
-    throw new Error("مذكرة CDE متاحة لحساب Micro Enterprise فقط");
-  }
-  return next({ context: { ...context, enterpriseProfile: profile } });
-});
+export const requireCdeAccount = createMiddleware({ type: "function" })
+  .middleware([requireSupabaseAuth])
+  .server(async ({ next, context }) => {
+    const supabaseClient = context.supabase;
+    const userId = context.userId;
+    if (!supabaseClient || !userId) throw new Error("Unauthorized");
+    const profile = await loadProfile(supabaseClient, userId);
+    if (!hasCdeAccess(profile?.account_type, profile?.account_subtype)) {
+      throw new Error("مذكرة CDE متاحة لحساب Micro Enterprise فقط");
+    }
+    return next({ context: { enterpriseProfile: profile } });
+  });
 
-export const requireSmeAccount = createMiddleware({ type: "function" }).server(async ({ next, context }) => {
-  const supabaseClient = context?.supabase;
-  const userId = context?.userId;
-  if (!supabaseClient || !userId) throw new Error("Unauthorized");
-  const profile = await loadProfile(supabaseClient, userId);
-  if (profile?.account_type !== "enterprise" || !isSme(profile.account_subtype)) {
-    throw new Error("هذه الصفحة مخصصة لحساب SME فقط");
-  }
-  return next({ context: { ...context, enterpriseProfile: profile } });
-});
+export const requireSmeAccount = createMiddleware({ type: "function" })
+  .middleware([requireSupabaseAuth])
+  .server(async ({ next, context }) => {
+    const supabaseClient = context.supabase;
+    const userId = context.userId;
+    if (!supabaseClient || !userId) throw new Error("Unauthorized");
+    const profile = await loadProfile(supabaseClient, userId);
+    if (profile?.account_type !== "enterprise" || !isSme(profile.account_subtype)) {
+      throw new Error("هذه الصفحة مخصصة لحساب SME فقط");
+    }
+    return next({ context: { enterpriseProfile: profile } });
+  });

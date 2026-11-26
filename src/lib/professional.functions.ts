@@ -19,7 +19,9 @@ export const listClients = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await (context.supabase as any)
-      .from("pro_clients").select("*").eq("user_id", context.userId)
+      .from("pro_clients")
+      .select("*")
+      .eq("user_id", context.userId)
       .order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
     return { clients: data ?? [] };
@@ -31,7 +33,10 @@ export const upsertClient = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const payload = { ...data, user_id: context.userId };
     const { data: row, error } = await (context.supabase as any)
-      .from("pro_clients").upsert(payload).select().single();
+      .from("pro_clients")
+      .upsert(payload)
+      .select()
+      .single();
     if (error) throw new Error(error.message);
     return { client: row };
   });
@@ -41,7 +46,10 @@ export const deleteClient = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await (context.supabase as any)
-      .from("pro_clients").delete().eq("id", data.id).eq("user_id", context.userId);
+      .from("pro_clients")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -64,8 +72,10 @@ export const listEngagements = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await (context.supabase as any)
-      .from("pro_engagements").select("*, pro_clients(full_name, company)")
-      .eq("user_id", context.userId).order("created_at", { ascending: false });
+      .from("pro_engagements")
+      .select("*, pro_clients(full_name, company)")
+      .eq("user_id", context.userId)
+      .order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
     return { engagements: data ?? [] };
   });
@@ -76,7 +86,10 @@ export const upsertEngagement = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const payload = { ...data, user_id: context.userId };
     const { data: row, error } = await (context.supabase as any)
-      .from("pro_engagements").upsert(payload).select().single();
+      .from("pro_engagements")
+      .upsert(payload)
+      .select()
+      .single();
     if (error) throw new Error(error.message);
     return { engagement: row };
   });
@@ -86,7 +99,10 @@ export const deleteEngagement = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await (context.supabase as any)
-      .from("pro_engagements").delete().eq("id", data.id).eq("user_id", context.userId);
+      .from("pro_engagements")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -106,8 +122,10 @@ export const listAnalyses = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await (context.supabase as any)
-      .from("pro_analyses").select("*, pro_clients(full_name)")
-      .eq("user_id", context.userId).order("created_at", { ascending: false });
+      .from("pro_analyses")
+      .select("*, pro_clients(full_name)")
+      .eq("user_id", context.userId)
+      .order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
     return { analyses: data ?? [] };
   });
@@ -118,7 +136,10 @@ export const upsertAnalysis = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const payload = { ...data, user_id: context.userId };
     const { data: row, error } = await (context.supabase as any)
-      .from("pro_analyses").upsert(payload).select().single();
+      .from("pro_analyses")
+      .upsert(payload)
+      .select()
+      .single();
     if (error) throw new Error(error.message);
     return { analysis: row };
   });
@@ -128,7 +149,10 @@ export const deleteAnalysis = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await (context.supabase as any)
-      .from("pro_analyses").delete().eq("id", data.id).eq("user_id", context.userId);
+      .from("pro_analyses")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -149,8 +173,10 @@ export const listCompliance = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await (context.supabase as any)
-      .from("pro_compliance_checks").select("*, pro_clients(full_name)")
-      .eq("user_id", context.userId).order("created_at", { ascending: false });
+      .from("pro_compliance_checks")
+      .select("*, pro_clients(full_name)")
+      .eq("user_id", context.userId)
+      .order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
     return { checks: data ?? [] };
   });
@@ -161,7 +187,10 @@ export const upsertCompliance = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const payload = { ...data, user_id: context.userId };
     const { data: row, error } = await (context.supabase as any)
-      .from("pro_compliance_checks").upsert(payload).select().single();
+      .from("pro_compliance_checks")
+      .upsert(payload)
+      .select()
+      .single();
     if (error) throw new Error(error.message);
     return { check: row };
   });
@@ -171,7 +200,10 @@ export const deleteCompliance = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await (context.supabase as any)
-      .from("pro_compliance_checks").delete().eq("id", data.id).eq("user_id", context.userId);
+      .from("pro_compliance_checks")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -192,8 +224,10 @@ export const listAppointments = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await (context.supabase as any)
-      .from("pro_appointments").select("*, pro_clients(full_name, company)")
-      .eq("user_id", context.userId).order("scheduled_at", { ascending: true });
+      .from("pro_appointments")
+      .select("*, pro_clients(full_name, company)")
+      .eq("user_id", context.userId)
+      .order("scheduled_at", { ascending: true });
     if (error) throw new Error(error.message);
     return { appointments: data ?? [] };
   });
@@ -204,7 +238,10 @@ export const upsertAppointment = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const payload = { ...data, user_id: context.userId };
     const { data: row, error } = await (context.supabase as any)
-      .from("pro_appointments").upsert(payload).select().single();
+      .from("pro_appointments")
+      .upsert(payload)
+      .select()
+      .single();
     if (error) throw new Error(error.message);
     return { appointment: row };
   });
@@ -214,7 +251,10 @@ export const deleteAppointment = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await (context.supabase as any)
-      .from("pro_appointments").delete().eq("id", data.id).eq("user_id", context.userId);
+      .from("pro_appointments")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });

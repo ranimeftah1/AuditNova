@@ -9,11 +9,19 @@ import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { searchLegalDocs } from "@/lib/tax.functions";
 
 export const Route = createFileRoute("/_authenticated/dashboard/legal-library")({
-  head: () => ({ meta: [{ title: "Bibliothèque juridique — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "Bibliothèque juridique — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
   component: LegalLibraryPage,
 });
 
-type LegalDoc = { id: string; title: string; category: string; year: number | null; content: string };
+type LegalDoc = {
+  id: string;
+  title: string;
+  category: string;
+  year: number | null;
+  content: string;
+};
 
 function LegalLibraryPage() {
   const searchFn = useTypedServerFn(searchLegalDocs);
@@ -32,13 +40,16 @@ function LegalLibraryPage() {
       </h1>
       <div className="relative">
         <Search className="absolute right-3 top-3 h-4 w-4 text-muted-foreground" />
-        <Input placeholder="ابحث في النصوص القانونية..." value={q} onChange={(e) => setQ(e.target.value)} className="pr-10" />
+        <Input
+          placeholder="ابحث في النصوص القانونية..."
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          className="pr-10"
+        />
       </div>
       {isLoading && <p className="text-muted-foreground">جارٍ التحميل…</p>}
       {isError && (
-        <p className="text-destructive text-sm">
-          تعذّر تحميل المكتبة: {(error as Error).message}
-        </p>
+        <p className="text-destructive text-sm">تعذّر تحميل المكتبة: {(error as Error).message}</p>
       )}
       {!isLoading && !isError && documents.length === 0 && (
         <p className="text-muted-foreground">لا توجد نتائج مطابقة لبحثك.</p>
@@ -53,7 +64,9 @@ function LegalLibraryPage() {
                 {d.year && <Badge variant="outline">{d.year}</Badge>}
               </div>
             </CardHeader>
-            <CardContent><p className="text-sm text-muted-foreground">{d.content}</p></CardContent>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">{d.content}</p>
+            </CardContent>
           </Card>
         ))}
       </div>

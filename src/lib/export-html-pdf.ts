@@ -8,16 +8,27 @@ export function escapeHtml(s: string): string {
 }
 
 export function fmtDzd(n: number): string {
-  return new Intl.NumberFormat("fr-DZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+  return new Intl.NumberFormat("fr-DZ", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(n);
 }
 
 export function fmtDzdAr(n: number): string {
-  return new Intl.NumberFormat("ar-DZ", { style: "currency", currency: "DZD", maximumFractionDigits: 2 }).format(n);
+  return new Intl.NumberFormat("ar-DZ", {
+    style: "currency",
+    currency: "DZD",
+    maximumFractionDigits: 2,
+  }).format(n);
 }
 
 export function fmtDzdArInt(n: number | null): string {
   if (n == null) return "—";
-  return new Intl.NumberFormat("ar-DZ", { style: "currency", currency: "DZD", maximumFractionDigits: 0 }).format(n);
+  return new Intl.NumberFormat("ar-DZ", {
+    style: "currency",
+    currency: "DZD",
+    maximumFractionDigits: 0,
+  }).format(n);
 }
 
 export const PDF_PRINT_STYLES = `
@@ -104,7 +115,11 @@ export const PDF_PRINT_STYLES = `
 `;
 
 export function openPrintDocument(html: string, size?: { width?: number; height?: number }) {
-  const win = window.open("", "_blank", `width=${size?.width ?? 960},height=${size?.height ?? 1100}`);
+  const win = window.open(
+    "",
+    "_blank",
+    `width=${size?.width ?? 960},height=${size?.height ?? 1100}`,
+  );
   if (!win) {
     alert("الرجاء السماح بالنوافذ المنبثقة لتصدير PDF.");
     return;

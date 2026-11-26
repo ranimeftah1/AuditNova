@@ -3,6 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requireStartupAccount } from "@/lib/enterprise-access";
 import { z } from "zod";
 import { BMC_GENERATION_PROMPT, bmcBlocksSchema } from "@/lib/bmc";
+import type { Json } from "@/integrations/supabase/types";
 
 const startupAuth = [requireSupabaseAuth, requireStartupAccount] as const;
 
@@ -355,7 +356,7 @@ export const runReadinessAssessment = createServerFn({ method: "POST" })
         kind: "readiness",
         score: baseScore,
         payload: data,
-        report,
+        report: report as Json,
       })
       .select("id,score,report,created_at")
       .single();
@@ -412,8 +413,16 @@ Pitch: ${data.pitchSummary}
         score: 55,
         summary: "تحتاج لتوضيح نموذج الإيرادات والتوقعات المالية قبل مقابلة المستثمرين.",
         feedback: [
-          { area: "Pitch Deck", rating: "needs_work", comment: "أضف قيمة مضافة واضحة ومؤشرات نمو." },
-          { area: "النموذج المالي", rating: "needs_work", comment: "اربط التوقعات ببيانات KPI الفعلية." },
+          {
+            area: "Pitch Deck",
+            rating: "needs_work",
+            comment: "أضف قيمة مضافة واضحة ومؤشرات نمو.",
+          },
+          {
+            area: "النموذج المالي",
+            rating: "needs_work",
+            comment: "اربط التوقعات ببيانات KPI الفعلية.",
+          },
         ],
       };
     }
@@ -425,7 +434,7 @@ Pitch: ${data.pitchSummary}
         kind: "investor",
         score: (report as { score: number }).score,
         payload: data,
-        report,
+        report: report as Json,
       })
       .select("id,score,report,created_at")
       .single();
@@ -456,8 +465,7 @@ export const runLabel1275Assessment = createServerFn({ method: "POST" })
     if (data.hasPitchDeck) points += 15;
     if (data.hasGrowthMetrics) points += 20;
 
-    const recommendedPath =
-      data.isInnovative || data.hasTechComponent ? "incubator_1275" : "cde";
+    const recommendedPath = data.isInnovative || data.hasTechComponent ? "incubator_1275" : "cde";
 
     let report: Record<string, unknown> = {
       recommendedPath,
@@ -513,7 +521,7 @@ ${JSON.stringify(data)}
         kind: "label1275",
         score: points,
         payload: data,
-        report,
+        report: report as Json,
       })
       .select("id,score,report,created_at")
       .single();
@@ -611,7 +619,10 @@ export const generateStartupWork = createServerFn({ method: "POST" })
       if (data.module === "bmc") {
         const { object } = await generateObject({
           model,
-          schema: z.object({ blocks: bmcBlocksSchema, checklist: z.array(z.string()).max(10).optional() }),
+          schema: z.object({
+            blocks: bmcBlocksSchema,
+            checklist: z.array(z.string()).max(10).optional(),
+          }),
           prompt: basePrompt,
         });
         report = object;
@@ -646,7 +657,7 @@ export const generateStartupWork = createServerFn({ method: "POST" })
           module: data.module,
           project_title: data.projectTitle,
           payload,
-          report,
+          report: report as Json,
           updated_at: new Date().toISOString(),
         },
         { onConflict: "user_id,module" },

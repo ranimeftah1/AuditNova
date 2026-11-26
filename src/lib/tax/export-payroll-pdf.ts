@@ -1,5 +1,11 @@
 import type { PayrollResult } from "./calculations";
-import { buildPrintHtml, escapeHtml, fmtDzd, fmtDzdAr, openPrintDocument } from "@/lib/export-html-pdf";
+import {
+  buildPrintHtml,
+  escapeHtml,
+  fmtDzd,
+  fmtDzdAr,
+  openPrintDocument,
+} from "@/lib/export-html-pdf";
 
 export function exportPayrollPdf(opts: {
   slip: PayrollResult & {

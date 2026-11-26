@@ -17,10 +17,7 @@ type Subscription = { plan: string; status: string; trial_ends_at: string | null
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
-    meta: [
-      { title: "لوحة التحكم — AuditNova" },
-      { name: "robots", content: "noindex" },
-    ],
+    meta: [{ title: "لوحة التحكم — AuditNova" }, { name: "robots", content: "noindex" }],
   }),
   component: DashboardLayout,
 });
@@ -35,8 +32,16 @@ function DashboardLayout() {
       const { data: user } = await supabase.auth.getUser();
       if (!user.user) return;
       const [{ data: p }, { data: s }] = await Promise.all([
-        supabase.from("profiles").select("first_name,last_name,account_type,account_subtype").eq("id", user.user.id).maybeSingle(),
-        supabase.from("subscriptions").select("plan,status,trial_ends_at").eq("user_id", user.user.id).maybeSingle(),
+        supabase
+          .from("profiles")
+          .select("first_name,last_name,account_type,account_subtype")
+          .eq("id", user.user.id)
+          .maybeSingle(),
+        supabase
+          .from("subscriptions")
+          .select("plan,status,trial_ends_at")
+          .eq("user_id", user.user.id)
+          .maybeSingle(),
       ]);
       setProfile(p as Profile | null);
       setSub(s as Subscription | null);
@@ -54,24 +59,26 @@ function DashboardLayout() {
           <header className="h-14 flex items-center justify-between border-b bg-background px-4 sticky top-0 z-30">
             <div className="flex items-center gap-2">
               <SidebarTrigger />
-            <div className="flex flex-col min-w-0">
-              <h1 className="font-semibold text-sm md:text-base truncate">
-                {name ? t("dashboard.welcome", { name }) : t("nav.dashboard")}
-              </h1>
-              {profile && (
-                <p className="text-[11px] md:text-xs text-muted-foreground truncate">
-                  {t(`accounts.${accountType}.title`)}
-                  {profile.account_subtype
-                    ? ` · ${t(`accounts.subtypes.${profile.account_subtype}`, { defaultValue: profile.account_subtype })}`
-                    : ""}
-                </p>
-              )}
-            </div>
+              <div className="flex flex-col min-w-0">
+                <h1 className="font-semibold text-sm md:text-base truncate">
+                  {name ? t("dashboard.welcome", { name }) : t("nav.dashboard")}
+                </h1>
+                {profile && (
+                  <p className="text-[11px] md:text-xs text-muted-foreground truncate">
+                    {t(`accounts.${accountType}.title`)}
+                    {profile.account_subtype
+                      ? ` · ${t(`accounts.subtypes.${profile.account_subtype}`, { defaultValue: profile.account_subtype })}`
+                      : ""}
+                  </p>
+                )}
+              </div>
             </div>
             <div className="flex items-center gap-1">
               {sub?.status === "trialing" && sub.trial_ends_at && (
                 <span className="hidden md:inline text-xs px-3 py-1 rounded-full bg-primary/10 text-primary font-medium">
-                  {t("dashboard.trialBadge", { date: new Date(sub.trial_ends_at).toLocaleDateString() })}
+                  {t("dashboard.trialBadge", {
+                    date: new Date(sub.trial_ends_at).toLocaleDateString(),
+                  })}
                 </span>
               )}
               <LanguageSwitcher />

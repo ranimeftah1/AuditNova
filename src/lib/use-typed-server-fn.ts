@@ -40,8 +40,7 @@ export function useTypedServerFn<F extends AnyServerFn>(
   }) => Promise<ServerFnOutput<F>>;
 
   return useCallback(
-    (input?: unknown) =>
-      input === undefined ? bound() : bound({ data: input }),
+    (input?: unknown) => (input === undefined ? bound() : bound({ data: input })),
     [bound],
   ) as any;
 }

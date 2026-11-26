@@ -38,8 +38,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/discovery")({
       { title: "اكتشاف الشركات — AuditNova" },
       {
         name: "description",
-        content:
-          "تصفّح الشركات الناشئة الباحثة عن استثمار وفلترها حسب القطاع والولاية والحجم.",
+        content: "تصفّح الشركات الناشئة الباحثة عن استثمار وفلترها حسب القطاع والولاية والحجم.",
       },
     ],
   }),
@@ -233,9 +232,7 @@ function CompanyCard({
       </CardHeader>
       <CardContent className="space-y-3">
         {c.description && (
-          <p className="text-sm text-muted-foreground line-clamp-3">
-            {c.description}
-          </p>
+          <p className="text-sm text-muted-foreground line-clamp-3">{c.description}</p>
         )}
         <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-1.5">

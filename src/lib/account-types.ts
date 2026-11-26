@@ -24,7 +24,8 @@ export function plansForAccount(accountType: AccountType, subtype: string): Subs
   if (accountType === "academic" && subtype === "Student") return ["discovery", "student_plus"];
   if (accountType === "academic" && subtype === "Professor") return ["mentor_pro"];
   if (accountType === "professional") return ["mentor_pro"];
-  if (accountType === "enterprise" && subtype === "Startup") return ["startup", "incubator", "enterprise"];
+  if (accountType === "enterprise" && subtype === "Startup")
+    return ["startup", "incubator", "enterprise"];
   if (accountType === "enterprise" && subtype !== "Startup") return ["incubator", "enterprise"];
   if (accountType === "investor") return ["startup", "enterprise"];
   return ["discovery", "student_plus", "mentor_pro", "startup", "incubator", "enterprise"];

@@ -18,7 +18,9 @@ export function BusinessModelCanvas({ blocks }: { blocks: BmcBlocks }) {
           >
             <div className="flex items-start justify-between gap-2 mb-2">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">{block.code}</p>
+                <p className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+                  {block.code}
+                </p>
                 <p className="text-xs font-bold leading-tight">{t(block.titleKey)}</p>
               </div>
               <span className="shrink-0 w-6 h-6 rounded-full bg-amber-400 text-foreground text-xs font-bold flex items-center justify-center">

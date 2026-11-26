@@ -3,6 +3,7 @@ import { requireCdeAccount } from "@/lib/enterprise-access";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import { BMC_GENERATION_PROMPT, bmcBlocksSchema } from "@/lib/bmc";
+import type { Json } from "@/integrations/supabase/types";
 
 const cdeAuth = [requireSupabaseAuth, requireCdeAccount] as const;
 
@@ -20,12 +21,15 @@ function throwIfCdeDbError(error: { message: string } | null): void {
 }
 
 const MODULE_PROMPTS: Record<CdeModuleId, string> = {
-  market: "أنشئ دراسة سوق لمذكرة CDE تتضمن: حجم السوق، العرض والطلب، المنافسون، الفئة المستهدفة، قنوات التوزيع.",
+  market:
+    "أنشئ دراسة سوق لمذكرة CDE تتضمن: حجم السوق، العرض والطلب، المنافسون، الفئة المستهدفة، قنوات التوزيع.",
   swot: "أنشئ تحليل SWOT كامل (نقاط القوة، الضعف، الفرص، التهديدات) لمشروع CDE.",
   bmc: BMC_GENERATION_PROMPT,
-  technical: "أنشئ الدراسة التقنية لمشروع CDE: الموارد البشرية، المعدات، العمليات، الجدولة، الموقع.",
+  technical:
+    "أنشئ الدراسة التقنية لمشروع CDE: الموارد البشرية، المعدات، العمليات، الجدولة، الموقع.",
   costs: "أنشئ جدول التكاليف والإيرادات التقديرية لمشروع CDE مع تفصيل بنود الاستثمار والتشغيل.",
-  financial: "أنشئ الجوانب المالية للمشروع: نقطة التعادل، الربحية المتوقعة، التدفقات النقدية المبسطة، مؤشرات الجدوى.",
+  financial:
+    "أنشئ الجوانب المالية للمشروع: نقطة التعادل، الربحية المتوقعة، التدفقات النقدية المبسطة، مؤشرات الجدوى.",
 };
 
 export const listCdeWorks = createServerFn({ method: "GET" })
@@ -97,7 +101,10 @@ export const generateCdeWork = createServerFn({ method: "POST" })
       if (data.module === "bmc") {
         const { object } = await generateObject({
           model,
-          schema: z.object({ blocks: bmcBlocksSchema, checklist: z.array(z.string()).max(10).optional() }),
+          schema: z.object({
+            blocks: bmcBlocksSchema,
+            checklist: z.array(z.string()).max(10).optional(),
+          }),
           prompt: basePrompt,
         });
         report = object;
@@ -132,7 +139,7 @@ export const generateCdeWork = createServerFn({ method: "POST" })
           module: data.module,
           project_title: data.projectTitle,
           payload,
-          report,
+          report: report as Json,
           updated_at: new Date().toISOString(),
         },
         { onConflict: "user_id,module" },

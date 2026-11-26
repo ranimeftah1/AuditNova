@@ -20,7 +20,9 @@ import {
 export const Route = createFileRoute("/_authenticated/dashboard/notifications")({
   component: NotificationsPage,
   errorComponent: ({ error }) => (
-    <div role="alert" className="p-6 text-destructive">{error.message}</div>
+    <div role="alert" className="p-6 text-destructive">
+      {error.message}
+    </div>
   ),
   notFoundComponent: () => <div className="p-6">404</div>,
 });
@@ -37,10 +39,14 @@ function timeAgo(iso: string, locale: string) {
 
 function typeColor(type: string) {
   switch (type) {
-    case "success": return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20";
-    case "warning": return "bg-amber-500/10 text-amber-600 border-amber-500/20";
-    case "error":   return "bg-destructive/10 text-destructive border-destructive/20";
-    default:        return "bg-primary/10 text-primary border-primary/20";
+    case "success":
+      return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20";
+    case "warning":
+      return "bg-amber-500/10 text-amber-600 border-amber-500/20";
+    case "error":
+      return "bg-destructive/10 text-destructive border-destructive/20";
+    default:
+      return "bg-primary/10 text-primary border-primary/20";
   }
 }
 
@@ -60,10 +66,8 @@ function NotificationsPage() {
   useEffect(() => {
     const ch = supabase
       .channel("notif-realtime")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "notifications" },
-        () => qc.invalidateQueries({ queryKey: ["notifications"] }),
+      .on("postgres_changes", { event: "*", schema: "public", table: "notifications" }, () =>
+        qc.invalidateQueries({ queryKey: ["notifications"] }),
       )
       .subscribe();
     return () => {
@@ -79,11 +83,17 @@ function NotificationsPage() {
   });
   const mReadAll = useMutation({
     mutationFn: () => readAllFn(),
-    onSuccess: () => { invalidate(); toast.success(t("notifications.allMarkedRead")); },
+    onSuccess: () => {
+      invalidate();
+      toast.success(t("notifications.allMarkedRead"));
+    },
   });
   const mDel = useMutation({
     mutationFn: (id: string) => delFn({ id }),
-    onSuccess: () => { invalidate(); toast.success(t("notifications.deleted")); },
+    onSuccess: () => {
+      invalidate();
+      toast.success(t("notifications.deleted"));
+    },
   });
 
   const items = (data ?? []) as Notification[];
@@ -131,9 +141,7 @@ function NotificationsPage() {
                   <Badge variant="outline" className={typeColor(n.type)}>
                     {n.type}
                   </Badge>
-                  <CardTitle className="text-base leading-snug truncate">
-                    {n.title}
-                  </CardTitle>
+                  <CardTitle className="text-base leading-snug truncate">{n.title}</CardTitle>
                 </div>
                 <span className="text-xs text-muted-foreground shrink-0">
                   {timeAgo(n.created_at, i18n.language)}
@@ -141,13 +149,11 @@ function NotificationsPage() {
               </CardHeader>
               <CardContent className="pt-0 space-y-2">
                 {n.body && (
-                  <p className="text-sm text-muted-foreground whitespace-pre-wrap">
-                    {n.body}
-                  </p>
+                  <p className="text-sm text-muted-foreground whitespace-pre-wrap">{n.body}</p>
                 )}
                 <div className="flex items-center gap-2 flex-wrap">
-                  {n.link && (
-                    n.link.startsWith("/") ? (
+                  {n.link &&
+                    (n.link.startsWith("/") ? (
                       <Button asChild size="sm" variant="ghost">
                         <Link to={n.link}>
                           <ExternalLink className="h-4 w-4 me-1" />
@@ -161,8 +167,7 @@ function NotificationsPage() {
                           {t("notifications.open")}
                         </a>
                       </Button>
-                    )
-                  )}
+                    ))}
                   {!n.read_at && (
                     <Button
                       size="sm"

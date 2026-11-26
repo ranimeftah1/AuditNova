@@ -13,13 +13,21 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { PenLine, Plus, FileUp, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/teaching")({
   beforeLoad: ensureProfessorAccount,
-  head: () => ({ meta: [{ title: "نشر الدروس — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "نشر الدروس — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
   component: TeachingPage,
 });
 
@@ -132,21 +140,35 @@ function TeachingPage() {
       </h1>
 
       <Card>
-        <CardHeader><CardTitle className="text-base">دورة جديدة</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle className="text-base">دورة جديدة</CardTitle>
+        </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>عنوان الدورة *</Label>
-              <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="مثال: مقدمة في التدقيق الداخلي" />
+              <Input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="مثال: مقدمة في التدقيق الداخلي"
+              />
             </div>
             <div className="space-y-2">
               <Label>ملخص قصير</Label>
-              <Input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="سطر واحد يصف الدورة" />
+              <Input
+                value={subtitle}
+                onChange={(e) => setSubtitle(e.target.value)}
+                placeholder="سطر واحد يصف الدورة"
+              />
             </div>
           </div>
           <div className="space-y-2">
             <Label>وصف المحتوى *</Label>
-            <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={4} />
+            <Textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              rows={4}
+            />
           </div>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="space-y-2">
@@ -156,7 +178,9 @@ function TeachingPage() {
             <div className="space-y-2">
               <Label>المستوى</Label>
               <Select value={level} onValueChange={(v) => setLevel(v as typeof level)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="beginner">{t("lms.levels.beginner")}</SelectItem>
                   <SelectItem value="intermediate">{t("lms.levels.intermediate")}</SelectItem>
@@ -167,7 +191,9 @@ function TeachingPage() {
             <div className="space-y-2">
               <Label>اللغة</Label>
               <Select value={language} onValueChange={(v) => setLanguage(v as typeof language)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="ar">العربية</SelectItem>
                   <SelectItem value="fr">Français</SelectItem>
@@ -184,7 +210,11 @@ function TeachingPage() {
             </div>
             <div className="space-y-2">
               <Label>محتوى الدرس *</Label>
-              <Textarea value={lessonContent} onChange={(e) => setLessonContent(e.target.value)} rows={8} />
+              <Textarea
+                value={lessonContent}
+                onChange={(e) => setLessonContent(e.target.value)}
+                rows={8}
+              />
             </div>
             <div className="space-y-2">
               <Label>ملف PDF (اختياري)</Label>
@@ -225,14 +255,26 @@ function TeachingPage() {
                         </Badge>
                       ) : null}
                     </div>
-                    {(c as { quizzes?: Array<{ id: string; title: string; pass_score: number; time_limit_minutes: number | null }> }).quizzes?.map((q) => (
+                    {(
+                      c as {
+                        quizzes?: Array<{
+                          id: string;
+                          title: string;
+                          pass_score: number;
+                          time_limit_minutes: number | null;
+                        }>;
+                      }
+                    ).quizzes?.map((q) => (
                       <p key={q.id} className="text-xs text-muted-foreground mt-1">
-                        · {q.title} — {q.pass_score}%{q.time_limit_minutes ? ` · ${q.time_limit_minutes} د` : ""}
+                        · {q.title} — {q.pass_score}%
+                        {q.time_limit_minutes ? ` · ${q.time_limit_minutes} د` : ""}
                       </p>
                     ))}
                   </div>
                   <Button variant="outline" size="sm" asChild>
-                    <Link to="/dashboard/courses/$slug" params={{ slug: c.slug }}>عرض</Link>
+                    <Link to="/dashboard/courses/$slug" params={{ slug: c.slug }}>
+                      عرض
+                    </Link>
                   </Button>
                 </div>
                 {quizCourseId === c.id ? (
@@ -240,17 +282,59 @@ function TeachingPage() {
                     <p className="text-sm font-medium flex items-center gap-2">
                       <Sparkles className="h-4 w-4" /> اختبار الشهادة
                     </p>
-                    <Input placeholder="عنوان الاختبار *" value={quizTitle} onChange={(e) => setQuizTitle(e.target.value)} />
+                    <Input
+                      placeholder="عنوان الاختبار *"
+                      value={quizTitle}
+                      onChange={(e) => setQuizTitle(e.target.value)}
+                    />
                     <div className="grid grid-cols-2 gap-2">
-                      <Input type="number" min={1} max={100} placeholder="نسبة النجاح %" value={quizPassScore} onChange={(e) => setQuizPassScore(e.target.value)} />
-                      <Input type="number" min={1} max={180} placeholder="الوقت (دقيقة)" value={quizTimeLimit} onChange={(e) => setQuizTimeLimit(e.target.value)} />
+                      <Input
+                        type="number"
+                        min={1}
+                        max={100}
+                        placeholder="نسبة النجاح %"
+                        value={quizPassScore}
+                        onChange={(e) => setQuizPassScore(e.target.value)}
+                      />
+                      <Input
+                        type="number"
+                        min={1}
+                        max={180}
+                        placeholder="الوقت (دقيقة)"
+                        value={quizTimeLimit}
+                        onChange={(e) => setQuizTimeLimit(e.target.value)}
+                      />
                     </div>
-                    <Input placeholder="السؤال *" value={quizQ} onChange={(e) => setQuizQ(e.target.value)} />
-                    <Input type="number" min={1} max={100} placeholder="نقاط السؤال" value={quizPoints} onChange={(e) => setQuizPoints(e.target.value)} />
-                    <Input placeholder="الإجابة أ *" value={quizA} onChange={(e) => setQuizA(e.target.value)} />
-                    <Input placeholder="الإجابة ب *" value={quizB} onChange={(e) => setQuizB(e.target.value)} />
-                    <Select value={quizCorrect} onValueChange={(v) => setQuizCorrect(v as "a" | "b")}>
-                      <SelectTrigger><SelectValue placeholder="الإجابة الصحيحة" /></SelectTrigger>
+                    <Input
+                      placeholder="السؤال *"
+                      value={quizQ}
+                      onChange={(e) => setQuizQ(e.target.value)}
+                    />
+                    <Input
+                      type="number"
+                      min={1}
+                      max={100}
+                      placeholder="نقاط السؤال"
+                      value={quizPoints}
+                      onChange={(e) => setQuizPoints(e.target.value)}
+                    />
+                    <Input
+                      placeholder="الإجابة أ *"
+                      value={quizA}
+                      onChange={(e) => setQuizA(e.target.value)}
+                    />
+                    <Input
+                      placeholder="الإجابة ب *"
+                      value={quizB}
+                      onChange={(e) => setQuizB(e.target.value)}
+                    />
+                    <Select
+                      value={quizCorrect}
+                      onValueChange={(v) => setQuizCorrect(v as "a" | "b")}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="الإجابة الصحيحة" />
+                      </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="a">الإجابة أ</SelectItem>
                         <SelectItem value="b">الإجابة ب</SelectItem>
@@ -260,11 +344,19 @@ function TeachingPage() {
                       <Button
                         size="sm"
                         onClick={() => createQuiz.mutate()}
-                        disabled={createQuiz.isPending || !quizTitle.trim() || !quizQ.trim() || !quizA.trim() || !quizB.trim()}
+                        disabled={
+                          createQuiz.isPending ||
+                          !quizTitle.trim() ||
+                          !quizQ.trim() ||
+                          !quizA.trim() ||
+                          !quizB.trim()
+                        }
                       >
                         حفظ الاختبار
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => setQuizCourseId(null)}>إلغاء</Button>
+                      <Button size="sm" variant="ghost" onClick={() => setQuizCourseId(null)}>
+                        إلغاء
+                      </Button>
                     </div>
                   </div>
                 ) : (

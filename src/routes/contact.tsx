@@ -33,7 +33,11 @@ function ContactPage() {
         <p className="mt-3 text-center text-muted-foreground">{t("contact.subtitle")}</p>
         <form
           className="mt-10 space-y-4"
-          onSubmit={(e) => { e.preventDefault(); setSent(true); toast.success(t("contact.sent")); }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSent(true);
+            toast.success(t("contact.sent"));
+          }}
         >
           <div>
             <Label htmlFor="name">{t("contact.name")}</Label>

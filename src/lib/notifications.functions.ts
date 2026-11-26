@@ -66,10 +66,7 @@ export const deleteNotification = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("notifications")
-      .delete()
-      .eq("id", data.id);
+    const { error } = await context.supabase.from("notifications").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });

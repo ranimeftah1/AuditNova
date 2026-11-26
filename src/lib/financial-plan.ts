@@ -14,8 +14,12 @@ const yearTuple = z.tuple([
 export const financialPlanSchema = z.object({
   projectTitle: z.string().max(200),
   depreciationYears: z.number().int().min(1).max(20).default(5),
-  variableCosts: z.array(z.object({ id: z.string(), label: z.string().max(120), unitCost: z.number().min(0) })),
-  fixedCosts: z.array(z.object({ id: z.string(), label: z.string().max(120), annualAmount: z.number().min(0) })),
+  variableCosts: z.array(
+    z.object({ id: z.string(), label: z.string().max(120), unitCost: z.number().min(0) }),
+  ),
+  fixedCosts: z.array(
+    z.object({ id: z.string(), label: z.string().max(120), annualAmount: z.number().min(0) }),
+  ),
   sellingPrice: z.number().min(0),
   expectedAnnualQty: z.number().min(0),
   products: z.array(
@@ -112,7 +116,9 @@ export function emptyFinancialPlan(): FinancialPlanInput {
     directCosts: [{ id: uid(), designation: "", quantities: [0, 0, 0, 0, 0], unitCost: 0 }],
     payroll: [{ id: uid(), role: "", baseSalaryMonthly: 0, etp: [0, 0, 0, 0, 0] }],
     externalCharges: [{ id: uid(), label: "", amounts: [0, 0, 0, 0, 0] }],
-    investments: [{ id: uid(), designation: "", functionality: "", unitPrice: 0, amounts: [0, 0, 0, 0, 0] }],
+    investments: [
+      { id: uid(), designation: "", functionality: "", unitPrice: 0, amounts: [0, 0, 0, 0, 0] },
+    ],
     comments: "",
   };
 }
@@ -127,7 +133,10 @@ export function computeFinancialPlan(plan: FinancialPlanInput): FinancialPlanRep
 
   for (let y = 0; y < PLAN_YEARS; y++) {
     const revenue = plan.products.reduce((acc, p) => acc + p.quantities[y] * p.unitPrice, 0);
-    const directPurchases = plan.directCosts.reduce((acc, d) => acc + d.quantities[y] * d.unitCost, 0);
+    const directPurchases = plan.directCosts.reduce(
+      (acc, d) => acc + d.quantities[y] * d.unitCost,
+      0,
+    );
     const grossMargin = revenue - directPurchases;
     const externalCharges = plan.externalCharges.reduce((acc, c) => acc + c.amounts[y], 0);
     const payroll = plan.payroll.reduce((acc, p) => acc + payrollYear(p, y), 0);
@@ -164,14 +173,10 @@ export function computeFinancialPlan(plan: FinancialPlanInput): FinancialPlanRep
     plan.payroll.reduce((acc, p) => acc + payrollYear(p, 0), 0);
 
   const sellingPrice =
-    plan.sellingPrice > 0
-      ? plan.sellingPrice
-      : plan.products[0]?.unitPrice ?? 0;
+    plan.sellingPrice > 0 ? plan.sellingPrice : (plan.products[0]?.unitPrice ?? 0);
 
   const expectedQuantity =
-    plan.expectedAnnualQty > 0
-      ? plan.expectedAnnualQty
-      : plan.products[0]?.quantities[0] ?? 0;
+    plan.expectedAnnualQty > 0 ? plan.expectedAnnualQty : (plan.products[0]?.quantities[0] ?? 0);
 
   const profitMarginPerUnit = sellingPrice - unitVariableCost;
   const breakEvenQuantity =

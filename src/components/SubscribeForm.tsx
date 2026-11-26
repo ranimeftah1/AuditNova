@@ -67,7 +67,11 @@ function planLabelKey(planId: SubscriptionPlanId) {
   return `pricing.plans.${planId}.name`;
 }
 
-export function SubscribeForm({ defaultPlan = "student_plus", onSuccess, variant = "inline" }: SubscribeFormProps) {
+export function SubscribeForm({
+  defaultPlan = "student_plus",
+  onSuccess,
+  variant = "inline",
+}: SubscribeFormProps) {
   const { t, i18n } = useTranslation();
   const submitFn = useServerFn(submitSubscription);
   const wilayas = useWilayas();
@@ -81,7 +85,10 @@ export function SubscribeForm({ defaultPlan = "student_plus", onSuccess, variant
   const [wilayaCode, setWilayaCode] = useState("");
   const [planId, setPlanId] = useState<SubscriptionPlanId>(defaultPlan);
 
-  const availablePlans = useMemo(() => plansForAccount(accountType, subtype), [accountType, subtype]);
+  const availablePlans = useMemo(
+    () => plansForAccount(accountType, subtype),
+    [accountType, subtype],
+  );
 
   useEffect(() => setPlanId(defaultPlan), [defaultPlan]);
 
@@ -154,22 +161,49 @@ export function SubscribeForm({ defaultPlan = "student_plus", onSuccess, variant
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <Label htmlFor={`sub-first-${variant}`}>{t("pricing.subscribe.firstName")}</Label>
-          <Input id={`sub-first-${variant}`} name="firstName" required maxLength={60} className="mt-1" />
+          <Input
+            id={`sub-first-${variant}`}
+            name="firstName"
+            required
+            maxLength={60}
+            className="mt-1"
+          />
         </div>
         <div>
           <Label htmlFor={`sub-last-${variant}`}>{t("pricing.subscribe.lastName")}</Label>
-          <Input id={`sub-last-${variant}`} name="lastName" required maxLength={60} className="mt-1" />
+          <Input
+            id={`sub-last-${variant}`}
+            name="lastName"
+            required
+            maxLength={60}
+            className="mt-1"
+          />
         </div>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <Label htmlFor={`sub-email-${variant}`}>{t("pricing.subscribe.email")}</Label>
-          <Input id={`sub-email-${variant}`} name="email" type="email" required maxLength={255} className="mt-1" />
+          <Input
+            id={`sub-email-${variant}`}
+            name="email"
+            type="email"
+            required
+            maxLength={255}
+            className="mt-1"
+          />
         </div>
         <div>
           <Label htmlFor={`sub-phone-${variant}`}>{t("pricing.subscribe.phone")}</Label>
-          <Input id={`sub-phone-${variant}`} name="phone" type="tel" required maxLength={20} className="mt-1" dir="ltr" />
+          <Input
+            id={`sub-phone-${variant}`}
+            name="phone"
+            type="tel"
+            required
+            maxLength={20}
+            className="mt-1"
+            dir="ltr"
+          />
         </div>
       </div>
 
@@ -245,10 +279,21 @@ export function SubscribeForm({ defaultPlan = "student_plus", onSuccess, variant
         </Select>
       </div>
 
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden
+      />
 
       <Button type="submit" className="w-full" disabled={loading || sent}>
-        {sent ? t("pricing.subscribe.sent") : loading ? t("common.loading") : t("pricing.subscribe.submit")}
+        {sent
+          ? t("pricing.subscribe.sent")
+          : loading
+            ? t("common.loading")
+            : t("pricing.subscribe.submit")}
       </Button>
     </form>
   );
@@ -260,7 +305,11 @@ type SubscribeDialogProps = {
   defaultPlan?: SubscriptionPlanId;
 };
 
-export function SubscribeDialog({ open, onOpenChange, defaultPlan = "student_plus" }: SubscribeDialogProps) {
+export function SubscribeDialog({
+  open,
+  onOpenChange,
+  defaultPlan = "student_plus",
+}: SubscribeDialogProps) {
   const { t } = useTranslation();
 
   return (

@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireAcademicAccount, requireProfessorAccount } from "@/lib/academic-access";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import type { Database } from "@/integrations/supabase/types";
+import type { Database, TablesInsert } from "@/integrations/supabase/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
@@ -117,11 +117,18 @@ export const getCourseBySlug = createServerFn({ method: "GET" })
       .select("id,course_id,title,position")
       .eq("course_id", course.id)
       .order("position");
-    const moduleRows = (modules ?? []) as Array<{ id: string; course_id: string; title: string; position: number }>;
+    const moduleRows = (modules ?? []) as Array<{
+      id: string;
+      course_id: string;
+      title: string;
+      position: number;
+    }>;
     const moduleIds = moduleRows.map((m) => m.id);
     const { data: lessons } = await supabaseAdmin
       .from("lms_lessons")
-      .select("id,module_id,title,content_md,video_url,pdf_url,duration_minutes,position,is_free_preview")
+      .select(
+        "id,module_id,title,content_md,video_url,pdf_url,duration_minutes,position,is_free_preview",
+      )
       .in("module_id", moduleIds.length ? moduleIds : ["00000000-0000-0000-0000-000000000000"])
       .order("position");
     const lessonRows = (lessons ?? []) as Lesson[];
@@ -145,7 +152,11 @@ export const myEnrollment = createServerFn({ method: "POST" })
       .eq("course_id", data.courseId)
       .eq("user_id", userId)
       .maybeSingle();
-    if (enrErr && !enrErr.message.includes("status") && !enrErr.message.includes("exam_requested_at")) {
+    if (
+      enrErr &&
+      !enrErr.message.includes("status") &&
+      !enrErr.message.includes("exam_requested_at")
+    ) {
       throw new Error(enrErr.message);
     }
     let enrollment: EnrollmentRow | null = enr as EnrollmentRow | null;
@@ -173,7 +184,9 @@ export const myEnrollment = createServerFn({ method: "POST" })
       .from("lms_lesson_progress")
       .select("lesson_id,is_completed")
       .eq("user_id", userId);
-    const completed = new Set((progress ?? []).filter((p) => p.is_completed).map((p) => p.lesson_id));
+    const completed = new Set(
+      (progress ?? []).filter((p) => p.is_completed).map((p) => p.lesson_id),
+    );
     const progressPct = enrollment?.progress_pct ?? 0;
     return {
       enrollment,
@@ -190,11 +203,19 @@ export const myEnrollment = createServerFn({ method: "POST" })
   });
 
 async function profileName(supabase: Supa, userId: string): Promise<string> {
-  const { data } = await supabase.from("profiles").select("first_name,last_name").eq("id", userId).maybeSingle();
+  const { data } = await supabase
+    .from("profiles")
+    .select("first_name,last_name")
+    .eq("id", userId)
+    .maybeSingle();
   return data ? `${data.first_name ?? ""} ${data.last_name ?? ""}`.trim() || "مستخدم" : "مستخدم";
 }
 
-async function maybeIssueCertificate(supabase: Supa, userId: string, courseId: string): Promise<string | null> {
+async function maybeIssueCertificate(
+  supabase: Supa,
+  userId: string,
+  courseId: string,
+): Promise<string | null> {
   const { data: enr } = await supabase
     .from("lms_enrollments")
     .select("progress_pct,status")
@@ -204,7 +225,10 @@ async function maybeIssueCertificate(supabase: Supa, userId: string, courseId: s
   if ((enr as { status?: string } | null)?.status === "rejected") return null;
   if ((enr?.progress_pct ?? 0) < 100) return null;
 
-  const { data: profQuiz } = await supabase.from("lms_quizzes").select("id,source").eq("course_id", courseId);
+  const { data: profQuiz } = await supabase
+    .from("lms_quizzes")
+    .select("id,source")
+    .eq("course_id", courseId);
   const professorQuizIds = (profQuiz ?? [])
     .filter((q) => (q as { source?: string }).source !== "ai")
     .map((q) => q.id);
@@ -304,12 +328,15 @@ export const completeLesson = createServerFn({ method: "POST" })
     if (status === "pending") throw new Error("في انتظار موافقة الأستاذ");
     if (status === "rejected") throw new Error("تم رفض طلب التسجيل");
     // Mark lesson done (upsert)
-    const { error: upErr } = await supabase
-      .from("lms_lesson_progress")
-      .upsert(
-        { user_id: userId, lesson_id: data.lessonId, is_completed: true, completed_at: new Date().toISOString() },
-        { onConflict: "user_id,lesson_id" },
-      );
+    const { error: upErr } = await supabase.from("lms_lesson_progress").upsert(
+      {
+        user_id: userId,
+        lesson_id: data.lessonId,
+        is_completed: true,
+        completed_at: new Date().toISOString(),
+      },
+      { onConflict: "user_id,lesson_id" },
+    );
     if (upErr) throw new Error(upErr.message);
 
     // Recompute progress
@@ -345,7 +372,11 @@ export const completeLesson = createServerFn({ method: "POST" })
       .select("title,instructor_id,slug")
       .eq("id", data.courseId)
       .maybeSingle();
-    const { data: lesson } = await supabase.from("lms_lessons").select("title").eq("id", data.lessonId).maybeSingle();
+    const { data: lesson } = await supabase
+      .from("lms_lessons")
+      .select("title")
+      .eq("id", data.lessonId)
+      .maybeSingle();
 
     if (course?.instructor_id && course.instructor_id !== userId) {
       const { notifyUser } = await import("@/lib/notify.server");
@@ -369,7 +400,12 @@ export const completeLesson = createServerFn({ method: "POST" })
       }
     }
 
-    return { progress_pct: pct, completed: pct >= 100, certificateId: null, needsProfessorQuiz: pct >= 100 };
+    return {
+      progress_pct: pct,
+      completed: pct >= 100,
+      certificateId: null,
+      needsProfessorQuiz: pct >= 100,
+    };
   });
 
 // ============ AUTH: my enrolled courses ============
@@ -473,7 +509,7 @@ export const publishCourse = createServerFn({ method: "POST" })
       .single();
     if (mErr) throw new Error(mErr.message);
 
-    const lessonInsert: Record<string, unknown> = {
+    const lessonInsert: TablesInsert<"lms_lessons"> = {
       module_id: mod.id,
       title: data.lessonTitle,
       content_md: data.lessonContent,
@@ -505,7 +541,10 @@ export const myTeachingCourses = createServerFn({ method: "GET" })
           .select("id,title,course_id,source,pass_score,time_limit_minutes")
           .in("course_id", ids)
       : { data: [] };
-    const quizzesByCourse = new Map<string, Array<{ id: string; title: string; pass_score: number; time_limit_minutes: number | null }>>();
+    const quizzesByCourse = new Map<
+      string,
+      Array<{ id: string; title: string; pass_score: number; time_limit_minutes: number | null }>
+    >();
     for (const q of quizzes ?? []) {
       if ((q as { source?: string }).source === "ai") continue;
       const list = quizzesByCourse.get(q.course_id!) ?? [];
@@ -529,7 +568,10 @@ export const listPendingEnrollments = createServerFn({ method: "GET" })
   .middleware([...professorAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
-    const { data: courses } = await supabase.from("lms_courses").select("id,title").eq("instructor_id", userId);
+    const { data: courses } = await supabase
+      .from("lms_courses")
+      .select("id,title")
+      .eq("instructor_id", userId);
     const ids = (courses ?? []).map((c) => c.id);
     if (!ids.length) return { requests: [] };
 
@@ -537,7 +579,10 @@ export const listPendingEnrollments = createServerFn({ method: "GET" })
       .from("lms_quizzes")
       .select("id,title,course_id,source,time_limit_minutes,pass_score")
       .in("course_id", ids);
-    const quizzesByCourse = new Map<string, Array<{ id: string; title: string; time_limit_minutes: number | null; pass_score: number }>>();
+    const quizzesByCourse = new Map<
+      string,
+      Array<{ id: string; title: string; time_limit_minutes: number | null; pass_score: number }>
+    >();
     for (const qz of quizzes ?? []) {
       if ((qz as { source?: string }).source === "ai") continue;
       const list = quizzesByCourse.get(qz.course_id!) ?? [];
@@ -596,7 +641,12 @@ export const listPendingEnrollments = createServerFn({ method: "GET" })
 export const reviewEnrollment = createServerFn({ method: "POST" })
   .middleware([...professorAuth])
   .inputValidator((d) =>
-    z.object({ enrollmentId: z.string().uuid(), action: z.enum(["pending", "approved", "rejected"]) }).parse(d),
+    z
+      .object({
+        enrollmentId: z.string().uuid(),
+        action: z.enum(["pending", "approved", "rejected"]),
+      })
+      .parse(d),
   )
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
@@ -700,7 +750,13 @@ export const requestProfessorExam = createServerFn({ method: "POST" })
 export const assignQuizToStudent = createServerFn({ method: "POST" })
   .middleware([...professorAuth])
   .inputValidator((d) =>
-    z.object({ quizId: z.string().uuid(), studentId: z.string().uuid(), courseId: z.string().uuid() }).parse(d),
+    z
+      .object({
+        quizId: z.string().uuid(),
+        studentId: z.string().uuid(),
+        courseId: z.string().uuid(),
+      })
+      .parse(d),
   )
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
@@ -718,7 +774,8 @@ export const assignQuizToStudent = createServerFn({ method: "POST" })
       .eq("course_id", data.courseId)
       .maybeSingle();
     const st = (enr as { status?: string } | null)?.status;
-    if (st !== "approved" && st !== undefined && st !== null) throw new Error("الطالب غير مقبول في الدورة");
+    if (st !== "approved" && st !== undefined && st !== null)
+      throw new Error("الطالب غير مقبول في الدورة");
     if ((enr?.progress_pct ?? 0) < 100) throw new Error("يجب أن يكمل الطالب جميع الدروس أولاً");
 
     const { data: quiz } = await supabase
@@ -739,7 +796,12 @@ export const assignQuizToStudent = createServerFn({ method: "POST" })
     if (existing) {
       await supabase
         .from("lms_quiz_assignments")
-        .update({ status: "assigned", assigned_at: new Date().toISOString(), started_at: null, expires_at: null })
+        .update({
+          status: "assigned",
+          assigned_at: new Date().toISOString(),
+          started_at: null,
+          expires_at: null,
+        })
         .eq("id", existing.id);
     } else {
       const { error } = await supabase.from("lms_quiz_assignments").insert({
@@ -779,21 +841,37 @@ export const listStudentQuizzes = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
 
-    let professorQuizzes: Array<Record<string, unknown>> = [];
+    type QuizSummary = {
+      id: string;
+      title: string;
+      description: string | null;
+      pass_score: number;
+      time_limit_minutes: number | null;
+      source: string;
+      course_id: string | null;
+    };
+    type AssignedQuiz = QuizSummary & {
+      assignmentId: string;
+      assignmentStatus: string;
+      expiresAt: string | null;
+    };
+
+    let professorQuizzes: AssignedQuiz[] = [];
     const { data: assignments, error: assignErr } = await supabase
       .from("lms_quiz_assignments")
-      .select("id,status,expires_at,quiz:lms_quizzes(id,title,description,pass_score,time_limit_minutes,source,course_id)")
+      .select(
+        "id,status,expires_at,quiz:lms_quizzes(id,title,description,pass_score,time_limit_minutes,source,course_id)",
+      )
       .eq("student_id", userId)
       .in("status", ["assigned", "in_progress"]);
     if (!assignErr) {
-      professorQuizzes = (assignments ?? [])
-        .map((a) => ({
-          ...(a.quiz as Record<string, unknown>),
-          assignmentId: a.id,
-          assignmentStatus: a.status,
-          expiresAt: a.expires_at,
-        }))
-        .filter((q) => q.id && (q as { source?: string }).source !== "ai");
+      professorQuizzes = (assignments ?? []).flatMap((a) => {
+        const quiz = a.quiz as QuizSummary | null;
+        if (!quiz?.id || quiz.source === "ai") return [];
+        return [
+          { ...quiz, assignmentId: a.id, assignmentStatus: a.status, expiresAt: a.expires_at },
+        ];
+      });
     }
 
     const { data: enr } = await supabase
@@ -801,19 +879,20 @@ export const listStudentQuizzes = createServerFn({ method: "GET" })
       .select("course_id,status")
       .eq("user_id", userId);
     const approvedIds = (enr ?? [])
-      .filter((e) => (e as { status?: string }).status === "approved" || !(e as { status?: string }).status)
+      .filter((e) => e.status === "approved" || !e.status)
       .map((e) => e.course_id);
 
-    let aiQuizzes: Array<Record<string, unknown>> = [];
+    let aiQuizzes: QuizSummary[] = [];
     if (approvedIds.length) {
-      let q = supabase
+      const { data: quizzes, error } = await supabase
         .from("lms_quizzes")
-        .select("id,title,description,course_id,lesson_id,pass_score,source,time_limit_minutes,created_at")
+        .select(
+          "id,title,description,course_id,lesson_id,pass_score,source,time_limit_minutes,created_at",
+        )
         .in("course_id", approvedIds)
         .order("created_at", { ascending: false });
-      const { data: quizzes, error } = await q;
       if (!error) {
-        aiQuizzes = (quizzes ?? []).filter((x) => (x as { source?: string }).source === "ai");
+        aiQuizzes = (quizzes ?? []).filter((x) => x.source === "ai");
       }
     }
 
@@ -835,7 +914,10 @@ export const createProfessorQuiz = createServerFn({ method: "POST" })
             z.object({
               text: z.string().min(3),
               points: z.number().int().min(1).max(100).default(1),
-              choices: z.array(z.object({ text: z.string().min(1), correct: z.boolean() })).min(2).max(6),
+              choices: z
+                .array(z.object({ text: z.string().min(1), correct: z.boolean() }))
+                .min(2)
+                .max(6),
             }),
           )
           .min(1)
@@ -855,7 +937,7 @@ export const createProfessorQuiz = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const db = supabaseAdmin;
 
-    const insertQuiz: Record<string, unknown> = {
+    const insertQuiz: TablesInsert<"lms_quizzes"> = {
       course_id: data.courseId,
       title: data.title,
       description: data.description ?? null,
@@ -864,7 +946,11 @@ export const createProfessorQuiz = createServerFn({ method: "POST" })
       source: "professor",
       created_by: userId,
     };
-    let { data: quiz, error: qErr } = await db.from("lms_quizzes").insert(insertQuiz).select("id").single();
+    let { data: quiz, error: qErr } = await db
+      .from("lms_quizzes")
+      .insert(insertQuiz)
+      .select("id")
+      .single();
     if (qErr?.message.includes("source")) {
       ({ data: quiz, error: qErr } = await db
         .from("lms_quizzes")
@@ -934,7 +1020,10 @@ export const startQuizAttempt = createServerFn({ method: "POST" })
 
     const now = new Date();
     if (assignment.expires_at && new Date(assignment.expires_at) < now) {
-      await supabase.from("lms_quiz_assignments").update({ status: "expired" }).eq("id", assignment.id);
+      await supabase
+        .from("lms_quiz_assignments")
+        .update({ status: "expired" })
+        .eq("id", assignment.id);
       throw new Error("انتهى وقت الاختبار");
     }
 
@@ -943,7 +1032,11 @@ export const startQuizAttempt = createServerFn({ method: "POST" })
       const expires = new Date(now.getTime() + limitMin * 60_000);
       await supabase
         .from("lms_quiz_assignments")
-        .update({ started_at: now.toISOString(), expires_at: expires.toISOString(), status: "in_progress" })
+        .update({
+          started_at: now.toISOString(),
+          expires_at: expires.toISOString(),
+          status: "in_progress",
+        })
         .eq("id", assignment.id);
       return { expiresAt: expires.toISOString(), timeLimitMinutes: limitMin };
     }
@@ -953,7 +1046,9 @@ export const startQuizAttempt = createServerFn({ method: "POST" })
 
 export const generateAiQuizForLesson = createServerFn({ method: "POST" })
   .middleware([...lmsAuth])
-  .inputValidator((d) => z.object({ lessonId: z.string().uuid(), courseId: z.string().uuid() }).parse(d))
+  .inputValidator((d) =>
+    z.object({ lessonId: z.string().uuid(), courseId: z.string().uuid() }).parse(d),
+  )
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: enr } = await supabase
@@ -963,7 +1058,8 @@ export const generateAiQuizForLesson = createServerFn({ method: "POST" })
       .eq("course_id", data.courseId)
       .maybeSingle();
     const st = (enr as { status?: string } | null)?.status;
-    if (st === "pending" || st === "rejected") throw new Error("لا يمكن إنشاء اختبار قبل قبول التسجيل");
+    if (st === "pending" || st === "rejected")
+      throw new Error("لا يمكن إنشاء اختبار قبل قبول التسجيل");
 
     const { data: lesson } = await supabase
       .from("lms_lessons")
@@ -989,7 +1085,7 @@ export const generateAiQuizForLesson = createServerFn({ method: "POST" })
       prompt: `أنشئ اختباراً قصيراً (5 أسئلة) بالعربية من محتوى الدرس التالي. عنوان الدرس: ${lesson.title}\n\n${lesson.content_md.slice(0, 6000)}`,
     });
 
-    const insertQuiz: Record<string, unknown> = {
+    const insertQuiz: TablesInsert<"lms_quizzes"> = {
       course_id: data.courseId,
       lesson_id: data.lessonId,
       title: object.title,
@@ -997,7 +1093,11 @@ export const generateAiQuizForLesson = createServerFn({ method: "POST" })
       source: "ai",
       created_by: userId,
     };
-    let { data: quiz, error: qErr } = await supabase.from("lms_quizzes").insert(insertQuiz).select("id").single();
+    let { data: quiz, error: qErr } = await supabase
+      .from("lms_quizzes")
+      .insert(insertQuiz)
+      .select("id")
+      .single();
     if (qErr?.message.includes("source")) {
       ({ data: quiz, error: qErr } = await supabase
         .from("lms_quizzes")
@@ -1059,7 +1159,9 @@ export const getQuizDetail = createServerFn({ method: "GET" })
 
     const withChoices = (questions ?? []).map((q) => ({
       ...q,
-      choices: (choices ?? []).filter((c) => c.question_id === q.id).map(({ is_correct, ...rest }) => rest),
+      choices: (choices ?? [])
+        .filter((c) => c.question_id === q.id)
+        .map(({ is_correct, ...rest }) => rest),
       _answers: (choices ?? []).filter((c) => c.question_id === q.id),
     }));
 
@@ -1096,7 +1198,10 @@ export const submitQuizAttempt = createServerFn({ method: "POST" })
       if (!assignment) throw new Error("لم يُعيَّن هذا الاختبار لك");
       if (assignment.status === "expired") throw new Error("انتهى وقت الاختبار");
       if (assignment.expires_at && new Date(assignment.expires_at) < new Date()) {
-        await supabase.from("lms_quiz_assignments").update({ status: "expired" }).eq("id", assignment.id);
+        await supabase
+          .from("lms_quiz_assignments")
+          .update({ status: "expired" })
+          .eq("id", assignment.id);
         throw new Error("انتهى وقت الاختبار");
       }
     }
