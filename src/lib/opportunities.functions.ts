@@ -3,13 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 
 const RecommendationEnum = z.enum(["go", "hold", "no_go", "pending"]);
-const StatusEnum = z.enum([
-  "screening",
-  "due_diligence",
-  "negotiation",
-  "closed",
-  "passed",
-]);
+const StatusEnum = z.enum(["screening", "due_diligence", "negotiation", "closed", "passed"]);
 
 const ListFilters = z
   .object({
@@ -41,12 +35,7 @@ export type OpportunityRow = {
   score_team: number | null;
   score_overall: number | null;
   recommendation: "go" | "hold" | "no_go" | "pending";
-  status:
-    | "screening"
-    | "due_diligence"
-    | "negotiation"
-    | "closed"
-    | "passed";
+  status: "screening" | "due_diligence" | "negotiation" | "closed" | "passed";
   created_at: string;
   updated_at: string;
 };
@@ -67,9 +56,7 @@ export const listOpportunities = createServerFn({ method: "POST" })
     if (data?.recommendation) qb = qb.eq("recommendation", data.recommendation);
     if (data?.q && data.q.trim()) {
       const term = data.q.trim().replace(/[%_,]/g, " ");
-      qb = qb.or(
-        `company_name.ilike.%${term}%,sector.ilike.%${term}%,description.ilike.%${term}%`,
-      );
+      qb = qb.or(`company_name.ilike.%${term}%,sector.ilike.%${term}%,description.ilike.%${term}%`);
     }
 
     const { data: rows, error } = await qb;
@@ -92,18 +79,12 @@ export const getInvestorStats = createServerFn({ method: "POST" })
     const hold = rows.filter((r) => r.recommendation === "hold").length;
     const noGo = rows.filter((r) => r.recommendation === "no_go").length;
     const pending = rows.filter((r) => r.recommendation === "pending").length;
-    const scored = rows
-      .map((r) => Number(r.score_overall))
-      .filter((n) => Number.isFinite(n));
+    const scored = rows.map((r) => Number(r.score_overall)).filter((n) => Number.isFinite(n));
     const avgScore =
       scored.length > 0
-        ? Math.round((scored.reduce((a, b) => a + b, 0) / scored.length) * 10) /
-          10
+        ? Math.round((scored.reduce((a, b) => a + b, 0) / scored.length) * 10) / 10
         : null;
-    const totalTicket = rows.reduce(
-      (a, r) => a + (Number(r.ticket_size_dzd) || 0),
-      0,
-    );
+    const totalTicket = rows.reduce((a, r) => a + (Number(r.ticket_size_dzd) || 0), 0);
     const byStatus = {
       screening: rows.filter((r) => r.status === "screening").length,
       due_diligence: rows.filter((r) => r.status === "due_diligence").length,

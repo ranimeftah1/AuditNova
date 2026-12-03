@@ -9,9 +9,16 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About — AuditNova" },
-      { name: "description", content: "AuditNova digitizes internal audit and tax compliance for Algerian SMEs and startups under the SCF framework." },
+      {
+        name: "description",
+        content:
+          "AuditNova digitizes internal audit and tax compliance for Algerian SMEs and startups under the SCF framework.",
+      },
       { property: "og:title", content: "About AuditNova" },
-      { property: "og:description", content: "Trust meets innovation — built for Algerian businesses." },
+      {
+        property: "og:description",
+        content: "Trust meets innovation — built for Algerian businesses.",
+      },
     ],
     links: [{ rel: "canonical", href: "/about" }],
   }),
@@ -43,7 +50,9 @@ function AboutPage() {
                 <CardContent className="p-6">
                   <Icon className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold">{t(`about.values.${k}.title`)}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{t(`about.values.${k}.desc`)}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {t(`about.values.${k}.desc`)}
+                  </p>
                 </CardContent>
               </Card>
             ))}

@@ -2,8 +2,8 @@
 // Server-side Supabase client with service role key - bypasses RLS.
 // Use this for admin operations in server functions and server routes only.
 // For user-authenticated queries (with RLS), use the auth middleware instead.
-import { createClient } from '@supabase/supabase-js';
-import type { Database } from './types';
+import { createClient } from "@supabase/supabase-js";
+import type { Database } from "./types";
 
 let _serviceRoleWarned = false;
 
@@ -15,17 +15,17 @@ function createSupabaseAdminClient() {
 
   if (!SUPABASE_URL || !key) {
     const missing = [
-      ...(!SUPABASE_URL ? ['SUPABASE_URL'] : []),
-      ...(!key ? ['SUPABASE_PUBLISHABLE_KEY'] : []),
+      ...(!SUPABASE_URL ? ["SUPABASE_URL"] : []),
+      ...(!key ? ["SUPABASE_PUBLISHABLE_KEY"] : []),
     ];
-    const message = `Missing Supabase environment variable(s): ${missing.join(', ')}. Connect Supabase in Lovable Cloud.`;
+    const message = `Missing Supabase environment variable(s): ${missing.join(", ")}. Connect Supabase in Lovable Cloud.`;
     console.error(`[Supabase] ${message}`);
     throw new Error(message);
   }
 
   if (!SUPABASE_SERVICE_ROLE_KEY && !_serviceRoleWarned) {
     console.warn(
-      '[Supabase] SUPABASE_SERVICE_ROLE_KEY not set — using publishable key for server reads (RLS applies).',
+      "[Supabase] SUPABASE_SERVICE_ROLE_KEY not set — using publishable key for server reads (RLS applies).",
     );
     _serviceRoleWarned = true;
   }
@@ -35,7 +35,7 @@ function createSupabaseAdminClient() {
       storage: undefined,
       persistSession: false,
       autoRefreshToken: false,
-    }
+    },
   });
 }
 

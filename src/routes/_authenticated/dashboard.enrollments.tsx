@@ -7,13 +7,21 @@ import { assignQuizToStudent, listPendingEnrollments, reviewEnrollment } from "@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { UserCheck, GraduationCap, Bell } from "lucide-react";
 import { useState } from "react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/enrollments")({
   beforeLoad: ensureProfessorAccount,
-  head: () => ({ meta: [{ title: "طلبات التسجيل — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "طلبات التسجيل — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
   component: EnrollmentsPage,
 });
 
@@ -26,8 +34,17 @@ type RequestRow = {
   user_id: string;
   progress_pct?: number;
   exam_requested_at?: string | null;
-  student: { first_name: string | null; last_name: string | null; account_subtype: string | null } | null;
-  quizzes: Array<{ id: string; title: string; time_limit_minutes: number | null; pass_score: number }>;
+  student: {
+    first_name: string | null;
+    last_name: string | null;
+    account_subtype: string | null;
+  } | null;
+  quizzes: Array<{
+    id: string;
+    title: string;
+    time_limit_minutes: number | null;
+    pass_score: number;
+  }>;
 };
 
 function EnrollmentsPage() {
@@ -35,11 +52,15 @@ function EnrollmentsPage() {
   const listFn = useTypedServerFn(listPendingEnrollments);
   const reviewFn = useTypedServerFn(reviewEnrollment);
   const assignFn = useTypedServerFn(assignQuizToStudent);
-  const { data, isLoading } = useQuery({ queryKey: ["pending-enrollments"], queryFn: () => listFn() });
+  const { data, isLoading } = useQuery({
+    queryKey: ["pending-enrollments"],
+    queryFn: () => listFn(),
+  });
   const [selectedQuiz, setSelectedQuiz] = useState<Record<string, string>>({});
 
   const review = useMutation({
-    mutationFn: (p: { enrollmentId: string; action: "pending" | "approved" | "rejected" }) => reviewFn(p),
+    mutationFn: (p: { enrollmentId: string; action: "pending" | "approved" | "rejected" }) =>
+      reviewFn(p),
     onSuccess: () => {
       toast.success("تم تحديث حالة الطلب");
       qc.invalidateQueries({ queryKey: ["pending-enrollments"] });
@@ -73,14 +94,20 @@ function EnrollmentsPage() {
       )}
       <div className="space-y-3">
         {(data?.requests ?? []).map((r: RequestRow) => {
-          const canAssign = r.status === "approved" && (r.progress_pct ?? 0) >= 100 && r.quizzes.length > 0 && r.user_id;
+          const canAssign =
+            r.status === "approved" &&
+            (r.progress_pct ?? 0) >= 100 &&
+            r.quizzes.length > 0 &&
+            r.user_id;
           return (
             <Card key={r.id}>
               <CardContent className="p-4 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <p className="font-medium">
-                      {r.student ? `${r.student.first_name ?? ""} ${r.student.last_name ?? ""}`.trim() : "طالب"}
+                      {r.student
+                        ? `${r.student.first_name ?? ""} ${r.student.last_name ?? ""}`.trim()
+                        : "طالب"}
                     </p>
                     <p className="text-sm text-muted-foreground">{r.course_title}</p>
                     <p className="text-xs text-muted-foreground mt-1">
@@ -97,7 +124,10 @@ function EnrollmentsPage() {
                     <Select
                       value={r.status ?? "pending"}
                       onValueChange={(v) =>
-                        review.mutate({ enrollmentId: r.id, action: v as "pending" | "approved" | "rejected" })
+                        review.mutate({
+                          enrollmentId: r.id,
+                          action: v as "pending" | "approved" | "rejected",
+                        })
                       }
                     >
                       <SelectTrigger className="w-[140px]">
@@ -118,7 +148,9 @@ function EnrollmentsPage() {
                       value={selectedQuiz[r.id] ?? r.quizzes[0]?.id ?? ""}
                       onValueChange={(v) => setSelectedQuiz((prev) => ({ ...prev, [r.id]: v }))}
                     >
-                      <SelectTrigger className="flex-1"><SelectValue placeholder="اختر الامتحان" /></SelectTrigger>
+                      <SelectTrigger className="flex-1">
+                        <SelectValue placeholder="اختر الامتحان" />
+                      </SelectTrigger>
                       <SelectContent>
                         {r.quizzes.map((q) => (
                           <SelectItem key={q.id} value={q.id}>
@@ -144,11 +176,13 @@ function EnrollmentsPage() {
                     </Button>
                   </div>
                 )}
-                {r.status === "approved" && (r.progress_pct ?? 0) >= 100 && r.quizzes.length === 0 && (
-                  <p className="text-xs text-muted-foreground border-t pt-2">
-                    أنشئ اختباراً من صفحة «نشر الدروس» لتعيينه للطالب.
-                  </p>
-                )}
+                {r.status === "approved" &&
+                  (r.progress_pct ?? 0) >= 100 &&
+                  r.quizzes.length === 0 && (
+                    <p className="text-xs text-muted-foreground border-t pt-2">
+                      أنشئ اختباراً من صفحة «نشر الدروس» لتعيينه للطالب.
+                    </p>
+                  )}
               </CardContent>
             </Card>
           );

@@ -44,48 +44,68 @@ function MyCourses() {
           </h1>
           <p className="text-muted-foreground mt-1">{t("lms.myCoursesSubtitle")}</p>
         </div>
-        <Button asChild variant="outline"><Link to="/dashboard/learning"><BookOpen className="h-4 w-4 me-2" />{t("lms.browse")}</Link></Button>
+        <Button asChild variant="outline">
+          <Link to="/dashboard/learning">
+            <BookOpen className="h-4 w-4 me-2" />
+            {t("lms.browse")}
+          </Link>
+        </Button>
       </div>
 
       {isLoading && <p className="text-muted-foreground">{t("common.loading")}</p>}
       {!isLoading && enrollments.length === 0 && (
-        <Card><CardContent className="p-8 text-center text-muted-foreground">
-          {t("lms.noEnrollments")}
-          <div className="mt-4"><Button asChild><Link to="/dashboard/learning">{t("lms.browse")}</Link></Button></div>
-        </CardContent></Card>
+        <Card>
+          <CardContent className="p-8 text-center text-muted-foreground">
+            {t("lms.noEnrollments")}
+            <div className="mt-4">
+              <Button asChild>
+                <Link to="/dashboard/learning">{t("lms.browse")}</Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       )}
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {enrollments.map((e) => e.course && (
-          <Link key={e.id} to="/dashboard/courses/$slug" params={{ slug: e.course.slug }}>
-            <Card className="overflow-hidden hover:shadow-elegant transition-shadow h-full border-border/60">
-              <div className="aspect-video bg-muted">
-                {e.course.cover_url ? (
-                  <img src={e.course.cover_url} alt={e.course.title} className="w-full h-full object-cover" loading="lazy" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center gradient-brand">
-                    <GraduationCap className="h-12 w-12 text-primary-foreground/80" />
+        {enrollments.map(
+          (e) =>
+            e.course && (
+              <Link key={e.id} to="/dashboard/courses/$slug" params={{ slug: e.course.slug }}>
+                <Card className="overflow-hidden hover:shadow-elegant transition-shadow h-full border-border/60">
+                  <div className="aspect-video bg-muted">
+                    {e.course.cover_url ? (
+                      <img
+                        src={e.course.cover_url}
+                        alt={e.course.title}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center gradient-brand">
+                        <GraduationCap className="h-12 w-12 text-primary-foreground/80" />
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-              <CardContent className="p-4">
-                <h3 className="font-semibold line-clamp-2">{e.course.title}</h3>
-                <div className="mt-3 space-y-2">
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>{t("lms.progress")}</span>
-                    <span className="font-medium">{e.progress_pct}%</span>
-                  </div>
-                  <Progress value={e.progress_pct} className="h-2" />
-                </div>
-                {e.completed_at && (
-                  <Badge className="mt-3" variant="default">
-                    <CheckCircle2 className="h-3 w-3 me-1" />{t("lms.completed")}
-                  </Badge>
-                )}
-              </CardContent>
-            </Card>
-          </Link>
-        ))}
+                  <CardContent className="p-4">
+                    <h3 className="font-semibold line-clamp-2">{e.course.title}</h3>
+                    <div className="mt-3 space-y-2">
+                      <div className="flex items-center justify-between text-xs text-muted-foreground">
+                        <span>{t("lms.progress")}</span>
+                        <span className="font-medium">{e.progress_pct}%</span>
+                      </div>
+                      <Progress value={e.progress_pct} className="h-2" />
+                    </div>
+                    {e.completed_at && (
+                      <Badge className="mt-3" variant="default">
+                        <CheckCircle2 className="h-3 w-3 me-1" />
+                        {t("lms.completed")}
+                      </Badge>
+                    )}
+                  </CardContent>
+                </Card>
+              </Link>
+            ),
+        )}
       </div>
     </div>
   );

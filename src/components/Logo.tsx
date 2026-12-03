@@ -25,7 +25,9 @@ export function Logo({
       className={[
         stacked ? "flex flex-col items-center gap-3 group" : "flex items-center gap-2 group",
         className ?? "",
-      ].join(" ").trim()}
+      ]
+        .join(" ")
+        .trim()}
     >
       {withWordmark && stacked && (
         <span
@@ -33,7 +35,9 @@ export function Logo({
             "font-display font-bold text-3xl tracking-tight text-current/95 drop-shadow-sm",
             "group-hover:text-primary-foreground transition-colors",
             wordmarkClassName ?? "",
-          ].join(" ").trim()}
+          ]
+            .join(" ")
+            .trim()}
         >
           {t("brand.name")}
         </span>
@@ -46,11 +50,20 @@ export function Logo({
         className={[
           stacked ? "rounded-full object-cover" : "rounded-md object-contain",
           imageClassName ?? "",
-        ].join(" ").trim()}
+        ]
+          .join(" ")
+          .trim()}
         style={{ width: size, height: size }}
       />
       {withWordmark && !stacked && (
-        <span className={["font-display font-bold text-lg tracking-tight text-secondary group-hover:text-primary transition-colors", wordmarkClassName ?? ""].join(" ").trim()}>
+        <span
+          className={[
+            "font-display font-bold text-lg tracking-tight text-secondary group-hover:text-primary transition-colors",
+            wordmarkClassName ?? "",
+          ]
+            .join(" ")
+            .trim()}
+        >
           {t("brand.name")}
         </span>
       )}

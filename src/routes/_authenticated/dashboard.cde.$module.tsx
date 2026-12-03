@@ -74,7 +74,15 @@ function CdeStandardModule({ mod }: { mod: (typeof cdeModuleIds)[number] }) {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  const report = (data?.work as { report?: { sections?: Array<{ title: string; content: string }>; checklist?: string[]; blocks?: BmcBlocks } } | null)?.report;
+  const report = (
+    data?.work as {
+      report?: {
+        sections?: Array<{ title: string; content: string }>;
+        checklist?: string[];
+        blocks?: BmcBlocks;
+      };
+    } | null
+  )?.report;
   const bmcBlocks = report?.blocks;
   const emptyBmc: BmcBlocks = {
     customerSegments: "",
@@ -89,7 +97,10 @@ function CdeStandardModule({ mod }: { mod: (typeof cdeModuleIds)[number] }) {
   };
 
   return (
-    <div className={`p-4 md:p-6 mx-auto space-y-6 ${mod === "bmc" ? "max-w-6xl" : "max-w-4xl"}`} dir="rtl">
+    <div
+      className={`p-4 md:p-6 mx-auto space-y-6 ${mod === "bmc" ? "max-w-6xl" : "max-w-4xl"}`}
+      dir="rtl"
+    >
       <Button variant="ghost" size="sm" asChild>
         <Link to="/dashboard/cde">
           <ArrowLeft className="h-4 w-4 ml-2" />
@@ -124,7 +135,11 @@ function CdeStandardModule({ mod }: { mod: (typeof cdeModuleIds)[number] }) {
           </div>
           <div>
             <Label>{t("cde.form.projectSummary")}</Label>
-            <Textarea value={projectSummary} onChange={(e) => setProjectSummary(e.target.value)} rows={6} />
+            <Textarea
+              value={projectSummary}
+              onChange={(e) => setProjectSummary(e.target.value)}
+              rows={6}
+            />
           </div>
           <div>
             <Label>{t("cde.form.extraNotes")}</Label>
@@ -132,7 +147,11 @@ function CdeStandardModule({ mod }: { mod: (typeof cdeModuleIds)[number] }) {
           </div>
           <Button
             onClick={() => generate.mutate()}
-            disabled={generate.isPending || projectTitle.trim().length < 2 || projectSummary.trim().length < 20}
+            disabled={
+              generate.isPending ||
+              projectTitle.trim().length < 2 ||
+              projectSummary.trim().length < 20
+            }
           >
             {generate.isPending && <Loader2 className="h-4 w-4 ml-2 animate-spin" />}
             {t("cde.form.generate")}

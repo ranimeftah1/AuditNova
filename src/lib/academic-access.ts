@@ -1,5 +1,6 @@
 import { redirect } from "@tanstack/react-router";
 import { createMiddleware } from "@tanstack/react-start";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabase } from "@/integrations/supabase/client";
 
 export type AcademicProfile = {
@@ -47,24 +48,28 @@ async function loadProfile(supabaseClient: { from: typeof supabase.from }, userI
   return data as AcademicProfile | null;
 }
 
-export const requireAcademicAccount = createMiddleware({ type: "function" }).server(async ({ next, context }) => {
-  const supabaseClient = context?.supabase;
-  const userId = context?.userId;
-  if (!supabaseClient || !userId) throw new Error("Unauthorized");
-  const profile = await loadProfile(supabaseClient, userId);
-  if (profile?.account_type !== "academic") {
-    throw new Error("مركز التعلم متاح لحساب Academic فقط");
-  }
-  return next({ context: { ...context, academicProfile: profile } });
-});
+export const requireAcademicAccount = createMiddleware({ type: "function" })
+  .middleware([requireSupabaseAuth])
+  .server(async ({ next, context }) => {
+    const supabaseClient = context.supabase;
+    const userId = context.userId;
+    if (!supabaseClient || !userId) throw new Error("Unauthorized");
+    const profile = await loadProfile(supabaseClient, userId);
+    if (profile?.account_type !== "academic") {
+      throw new Error("مركز التعلم متاح لحساب Academic فقط");
+    }
+    return next({ context: { academicProfile: profile } });
+  });
 
-export const requireProfessorAccount = createMiddleware({ type: "function" }).server(async ({ next, context }) => {
-  const supabaseClient = context?.supabase;
-  const userId = context?.userId;
-  if (!supabaseClient || !userId) throw new Error("Unauthorized");
-  const profile = await loadProfile(supabaseClient, userId);
-  if (profile?.account_type !== "academic" || !isProfessor(profile.account_subtype)) {
-    throw new Error("هذه الصفحة مخصصة للأساتذة فقط");
-  }
-  return next({ context: { ...context, academicProfile: profile } });
-});
+export const requireProfessorAccount = createMiddleware({ type: "function" })
+  .middleware([requireSupabaseAuth])
+  .server(async ({ next, context }) => {
+    const supabaseClient = context.supabase;
+    const userId = context.userId;
+    if (!supabaseClient || !userId) throw new Error("Unauthorized");
+    const profile = await loadProfile(supabaseClient, userId);
+    if (profile?.account_type !== "academic" || !isProfessor(profile.account_subtype)) {
+      throw new Error("هذه الصفحة مخصصة للأساتذة فقط");
+    }
+    return next({ context: { academicProfile: profile } });
+  });

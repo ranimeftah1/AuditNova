@@ -49,7 +49,10 @@ export const getDashboardStats = createServerFn({ method: "GET" })
     const subtype = profile?.account_subtype;
 
     if (accountType === "academic" && subtype === "Professor") {
-      const { data: courses } = await supabase.from("lms_courses").select("id").eq("instructor_id", userId);
+      const { data: courses } = await supabase
+        .from("lms_courses")
+        .select("id")
+        .eq("instructor_id", userId);
       const courseIds = (courses ?? []).map((c) => c.id);
       const coursesCount = courseIds.length;
 
@@ -63,10 +66,12 @@ export const getDashboardStats = createServerFn({ method: "GET" })
         const rows = enrollments ?? [];
         pendingCount = rows.filter((e) => (e as { status?: string }).status === "pending").length;
         studentsCount = new Set(
-          rows.filter((e) => {
-            const st = (e as { status?: string }).status;
-            return st === "approved" || !st;
-          }).map((e) => e.user_id),
+          rows
+            .filter((e) => {
+              const st = (e as { status?: string }).status;
+              return st === "approved" || !st;
+            })
+            .map((e) => e.user_id),
         ).size;
       }
 
@@ -76,14 +81,25 @@ export const getDashboardStats = createServerFn({ method: "GET" })
           .from("lms_quizzes")
           .select("id,source")
           .in("course_id", courseIds);
-        quizzesCount = (quizzes ?? []).filter((q) => (q as { source?: string }).source !== "ai").length;
+        quizzesCount = (quizzes ?? []).filter(
+          (q) => (q as { source?: string }).source !== "ai",
+        ).length;
       }
 
       return {
         stats: [
-          { value: String(coursesCount), hint: coursesCount ? "دوراتك المنشورة" : "أنشئ دورتك الأولى" },
-          { value: String(pendingCount), hint: pendingCount ? "بانتظار مراجعتك" : "لا طلبات معلّقة" },
-          { value: String(quizzesCount), hint: quizzesCount ? "اختبارات منشورة" : "أنشئ اختباراً للطلاب" },
+          {
+            value: String(coursesCount),
+            hint: coursesCount ? "دوراتك المنشورة" : "أنشئ دورتك الأولى",
+          },
+          {
+            value: String(pendingCount),
+            hint: pendingCount ? "بانتظار مراجعتك" : "لا طلبات معلّقة",
+          },
+          {
+            value: String(quizzesCount),
+            hint: quizzesCount ? "اختبارات منشورة" : "أنشئ اختباراً للطلاب",
+          },
           { value: String(studentsCount), hint: studentsCount ? "طلاب مقبولون" : "لا طلاب بعد" },
         ] satisfies DashboardStat[],
       };
@@ -119,8 +135,14 @@ export const getDashboardStats = createServerFn({ method: "GET" })
         stats: [
           { value: String(enrolledCount), hint: enrolledCount ? "دورات مسجّلة" : "تصفّح المسارات" },
           { value: `${avgProgress}%`, hint: avgProgress ? "متوسط تقدّمك" : "ابدأ أول درس" },
-          { value: String(quizDone ?? 0), hint: (quizDone ?? 0) ? "اختبارات ناجحة" : "لا اختبارات بعد" },
-          { value: String(certCount ?? 0), hint: (certCount ?? 0) ? "شهادات ممنوحة" : "اربح شهادتك الأولى" },
+          {
+            value: String(quizDone ?? 0),
+            hint: (quizDone ?? 0) ? "اختبارات ناجحة" : "لا اختبارات بعد",
+          },
+          {
+            value: String(certCount ?? 0),
+            hint: (certCount ?? 0) ? "شهادات ممنوحة" : "اربح شهادتك الأولى",
+          },
         ] satisfies DashboardStat[],
       };
     }
@@ -155,10 +177,19 @@ export const getDashboardStats = createServerFn({ method: "GET" })
 
       return {
         stats: [
-          { value: String(clientsCount ?? 0), hint: (clientsCount ?? 0) ? "عملاء نشطون" : "أضف عميلك الأول" },
-          { value: String(tasksCount ?? 0), hint: (tasksCount ?? 0) ? "مهام مفتوحة" : "لا مهام مفتوحة" },
+          {
+            value: String(clientsCount ?? 0),
+            hint: (clientsCount ?? 0) ? "عملاء نشطون" : "أضف عميلك الأول",
+          },
+          {
+            value: String(tasksCount ?? 0),
+            hint: (tasksCount ?? 0) ? "مهام مفتوحة" : "لا مهام مفتوحة",
+          },
           { value: String(apptCount ?? 0), hint: "خلال 7 أيام" },
-          { value: String(reportsCount ?? 0), hint: (reportsCount ?? 0) ? "تحليلات محفوظة" : "ابدأ تقريراً جديداً" },
+          {
+            value: String(reportsCount ?? 0),
+            hint: (reportsCount ?? 0) ? "تحليلات محفوظة" : "ابدأ تقريراً جديداً",
+          },
         ] satisfies DashboardStat[],
       };
     }
@@ -171,7 +202,10 @@ export const getDashboardStats = createServerFn({ method: "GET" })
       const all = rows ?? [];
       const total = all.length;
       const evaluating = all.filter(
-        (r) => r.recommendation === "pending" || r.status === "screening" || r.status === "due_diligence",
+        (r) =>
+          r.recommendation === "pending" ||
+          r.status === "screening" ||
+          r.status === "due_diligence",
       ).length;
       const portfolio = all.filter((r) => r.status === "closed").length;
       const scored = all.map((r) => Number(r.score_overall)).filter((n) => Number.isFinite(n));
@@ -183,19 +217,30 @@ export const getDashboardStats = createServerFn({ method: "GET" })
           { value: String(total), hint: total ? "فرص في المحفظة" : "ابدأ بالبحث" },
           { value: String(evaluating), hint: evaluating ? "قيد التقييم" : "لا تقييمات نشطة" },
           { value: String(portfolio), hint: portfolio ? "صفقات مغلقة" : "محفظتك فارغة" },
-          { value: avgScore !== null ? String(avgScore) : "—", hint: avgScore !== null ? "متوسط الجاهزية" : "—" },
+          {
+            value: avgScore !== null ? String(avgScore) : "—",
+            hint: avgScore !== null ? "متوسط الجاهزية" : "—",
+          },
         ] satisfies DashboardStat[],
       };
     }
 
-    const [{ data: periods }, { data: company }, { data: risks }, { data: reports }, { data: rounds }] =
-      await Promise.all([
-        supabase.from("financial_periods").select("*").eq("user_id", userId).order("period_end"),
-        supabase.from("companies").select("id").eq("user_id", userId).maybeSingle(),
-        supabase.from("risk_items").select("status").eq("user_id", userId),
-        supabase.from("audit_reports").select("created_at").eq("user_id", userId),
-        supabase.from("investment_rounds").select("target_amount_dzd,raised_amount_dzd,status").eq("user_id", userId),
-      ]);
+    const [
+      { data: periods },
+      { data: company },
+      { data: risks },
+      { data: reports },
+      { data: rounds },
+    ] = await Promise.all([
+      supabase.from("financial_periods").select("*").eq("user_id", userId).order("period_end"),
+      supabase.from("companies").select("id").eq("user_id", userId).maybeSingle(),
+      supabase.from("risk_items").select("status").eq("user_id", userId),
+      supabase.from("audit_reports").select("created_at").eq("user_id", userId),
+      supabase
+        .from("investment_rounds")
+        .select("target_amount_dzd,raised_amount_dzd,status")
+        .eq("user_id", userId),
+    ]);
 
     const sorted = [...(periods ?? [])].sort((a, b) => a.period_end.localeCompare(b.period_end));
     const latest = sorted[sorted.length - 1] ?? null;
@@ -205,7 +250,9 @@ export const getDashboardStats = createServerFn({ method: "GET" })
     const monthStart = new Date();
     monthStart.setDate(1);
     monthStart.setHours(0, 0, 0, 0);
-    const reportsThisMonth = (reports ?? []).filter((r) => new Date(r.created_at) >= monthStart).length;
+    const reportsThisMonth = (reports ?? []).filter(
+      (r) => new Date(r.created_at) >= monthStart,
+    ).length;
 
     const activeRounds = (rounds ?? []).filter((r) => r.status !== "closed");
     let readiness = "—";
@@ -217,9 +264,15 @@ export const getDashboardStats = createServerFn({ method: "GET" })
 
     return {
       stats: [
-        { value: latest ? String(score) : "—", hint: latest ? "من آخر فترة مالية" : "ابدأ التقييم الذاتي" },
+        {
+          value: latest ? String(score) : "—",
+          hint: latest ? "من آخر فترة مالية" : "ابدأ التقييم الذاتي",
+        },
         { value: String(openRisks), hint: openRisks ? "مخاطر تحت المتابعة" : "لا مخاطر مسجّلة" },
-        { value: String(reportsThisMonth), hint: reportsThisMonth ? "هذا الشهر" : "أنشئ أول تقرير" },
+        {
+          value: String(reportsThisMonth),
+          hint: reportsThisMonth ? "هذا الشهر" : "أنشئ أول تقرير",
+        },
         { value: readiness, hint: activeRounds.length ? "جاهزية التمويل" : "قيّم جاهزيتك" },
       ] satisfies DashboardStat[],
     };

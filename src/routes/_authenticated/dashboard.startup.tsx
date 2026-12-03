@@ -8,8 +8,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Rocket, ClipboardCheck, TrendingUp, Shield, Brain, BarChart3, Award,
-  GraduationCap, ArrowLeft, AlertCircle, BookOpen, Wallet,
+  Rocket,
+  ClipboardCheck,
+  TrendingUp,
+  Shield,
+  Brain,
+  BarChart3,
+  Award,
+  GraduationCap,
+  ArrowLeft,
+  AlertCircle,
+  BookOpen,
+  Wallet,
 } from "lucide-react";
 
 const SERVICES = [
@@ -25,7 +35,9 @@ const SERVICES = [
 
 export const Route = createFileRoute("/_authenticated/dashboard/startup")({
   beforeLoad: ensureStartupAccount,
-  head: () => ({ meta: [{ title: "خدمات Startup — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "خدمات Startup — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
   component: StartupLayout,
 });
 
@@ -59,7 +71,13 @@ function StartupHubPage() {
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <div className="flex-1">
             <p>{(error as Error)?.message ?? t("startup.hub.loadError")}</p>
-            <Button variant="outline" size="sm" className="mt-2" onClick={() => refetch()} disabled={isFetching}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-2"
+              onClick={() => refetch()}
+              disabled={isFetching}
+            >
               {t("startup.hub.retry")}
             </Button>
           </div>
@@ -72,7 +90,9 @@ function StartupHubPage() {
             <p className="text-xs text-muted-foreground">{t("startup.hub.readinessScore")}</p>
             <p className="text-3xl font-bold text-primary">
               {data?.readinessScore ?? "—"}
-              {data?.readinessScore != null && <span className="text-lg text-muted-foreground">/100</span>}
+              {data?.readinessScore != null && (
+                <span className="text-lg text-muted-foreground">/100</span>
+              )}
             </p>
           </CardContent>
         </Card>
@@ -81,7 +101,9 @@ function StartupHubPage() {
             <p className="text-xs text-muted-foreground">Runway</p>
             <p className="text-3xl font-bold">
               {data?.growth?.runwayMonths != null ? `${data.growth.runwayMonths}` : "—"}
-              {data?.growth?.runwayMonths != null && <span className="text-sm text-muted-foreground"> شهر</span>}
+              {data?.growth?.runwayMonths != null && (
+                <span className="text-sm text-muted-foreground"> شهر</span>
+              )}
             </p>
           </CardContent>
         </Card>
@@ -113,7 +135,9 @@ function StartupHubPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t(`startup.services.${s.id}.desc`)}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`startup.services.${s.id}.desc`)}
+                  </p>
                   <Badge variant="secondary">{t(`startup.pricing.${s.id}`)}</Badge>
                   <Button asChild size="sm" className="w-full">
                     <Link to="/dashboard/startup/$service" params={{ service: s.id }}>
@@ -140,17 +164,21 @@ function StartupHubPage() {
             <div className="rounded-lg border p-4 space-y-2">
               <p className="font-medium">{t("startup.cdeGuide.cdeTitle")}</p>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
-                {(t("startup.cdeGuide.cdeItems", { returnObjects: true }) as string[]).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
+                {(t("startup.cdeGuide.cdeItems", { returnObjects: true }) as string[]).map(
+                  (item) => (
+                    <li key={item}>{item}</li>
+                  ),
+                )}
               </ul>
             </div>
             <div className="rounded-lg border p-4 space-y-2">
               <p className="font-medium">{t("startup.cdeGuide.incubatorTitle")}</p>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
-                {(t("startup.cdeGuide.incubatorItems", { returnObjects: true }) as string[]).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
+                {(t("startup.cdeGuide.incubatorItems", { returnObjects: true }) as string[]).map(
+                  (item) => (
+                    <li key={item}>{item}</li>
+                  ),
+                )}
               </ul>
             </div>
           </div>

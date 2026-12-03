@@ -18,7 +18,18 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { GraduationCap, Clock, CheckCircle2, PlayCircle, BookOpen, Award, Bot, AlertCircle, MessageSquare, FileText } from "lucide-react";
+import {
+  GraduationCap,
+  Clock,
+  CheckCircle2,
+  PlayCircle,
+  BookOpen,
+  Award,
+  Bot,
+  AlertCircle,
+  MessageSquare,
+  FileText,
+} from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/courses/$slug")({
   beforeLoad: ensureAcademicAccount,
@@ -104,7 +115,8 @@ function CourseDetail() {
 
   const isInstructor = !!user?.id && course.instructor_id === user.id;
   const enrolled = !!enrData?.enrollment;
-  const enrollmentStatus = (enrData?.enrollment as { status?: string } | null)?.status ?? (enrolled ? "approved" : null);
+  const enrollmentStatus =
+    (enrData?.enrollment as { status?: string } | null)?.status ?? (enrolled ? "approved" : null);
   const approved = enrData?.approved ?? enrollmentStatus === "approved";
   const pending = enrollmentStatus === "pending";
   const rejected = enrollmentStatus === "rejected";
@@ -121,7 +133,11 @@ function CourseDetail() {
         <div className="grid md:grid-cols-2">
           <div className="aspect-video md:aspect-auto bg-muted">
             {course.cover_url ? (
-              <img src={course.cover_url} alt={course.title} className="w-full h-full object-cover" />
+              <img
+                src={course.cover_url}
+                alt={course.title}
+                className="w-full h-full object-cover"
+              />
             ) : (
               <div className="w-full h-full flex items-center justify-center gradient-brand min-h-[200px]">
                 <GraduationCap className="h-16 w-16 text-primary-foreground/80" />
@@ -141,7 +157,9 @@ function CourseDetail() {
             </div>
             <h1 className="text-2xl md:text-3xl font-bold">{course.title}</h1>
             {course.subtitle && <p className="text-muted-foreground mt-2">{course.subtitle}</p>}
-            {course.description && <p className="text-sm mt-3 whitespace-pre-line">{course.description}</p>}
+            {course.description && (
+              <p className="text-sm mt-3 whitespace-pre-line">{course.description}</p>
+            )}
 
             {pending && (
               <div className="mt-5 flex items-start gap-2 p-3 rounded-lg bg-amber-500/10 text-sm">
@@ -163,7 +181,10 @@ function CourseDetail() {
                 </div>
                 <Progress value={enrData?.enrollment?.progress_pct ?? 0} className="h-2" />
                 {enrData?.enrollment?.completed_at && (
-                  <Badge className="mt-2"><Award className="h-3 w-3 me-1" />{t("lms.completed")}</Badge>
+                  <Badge className="mt-2">
+                    <Award className="h-3 w-3 me-1" />
+                    {t("lms.completed")}
+                  </Badge>
                 )}
                 {enrData?.canRequestExam && (
                   <Button
@@ -176,7 +197,9 @@ function CourseDetail() {
                   </Button>
                 )}
                 {enrData?.examRequested && !enrData?.assignedQuizId && (
-                  <p className="text-sm text-muted-foreground mt-2">{t("lms.examRequestPending")}</p>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    {t("lms.examRequestPending")}
+                  </p>
                 )}
                 {enrData?.assignedQuizId && (
                   <Button className="mt-3" asChild>
@@ -196,12 +219,21 @@ function CourseDetail() {
                 )}
               </div>
             ) : !enrolled && !isInstructor ? (
-              <Button className="mt-5" size="lg" onClick={() => enroll.mutate()} disabled={enroll.isPending}>
+              <Button
+                className="mt-5"
+                size="lg"
+                onClick={() => enroll.mutate()}
+                disabled={enroll.isPending}
+              >
                 <BookOpen className="h-4 w-4 me-2" />
-                {course.price_dzd === 0 ? t("lms.enrollFree") : `${t("lms.enroll")} — ${course.price_dzd.toLocaleString()} ${t("pricing.currency")}`}
+                {course.price_dzd === 0
+                  ? t("lms.enrollFree")
+                  : `${t("lms.enroll")} — ${course.price_dzd.toLocaleString()} ${t("pricing.currency")}`}
               </Button>
             ) : isInstructor ? (
-              <Badge className="mt-5" variant="secondary">دورتك — لا يمكنك التسجيل</Badge>
+              <Badge className="mt-5" variant="secondary">
+                دورتك — لا يمكنك التسجيل
+              </Badge>
             ) : null}
           </CardContent>
         </div>
@@ -218,7 +250,9 @@ function CourseDetail() {
             )}
             {modules.map((m) => (
               <div key={m.id} className="mb-3">
-                <div className="text-xs font-semibold uppercase text-muted-foreground px-2 py-1">{m.title}</div>
+                <div className="text-xs font-semibold uppercase text-muted-foreground px-2 py-1">
+                  {m.title}
+                </div>
                 <ul className="space-y-1">
                   {m.lessons.map((l) => {
                     const done = completedIds.has(l.id);
@@ -241,7 +275,9 @@ function CourseDetail() {
                           )}
                           <span className="flex-1 line-clamp-2">{l.title}</span>
                           {l.is_free_preview && !enrolled && (
-                            <Badge variant="outline" className="text-[10px] px-1">{t("lms.preview")}</Badge>
+                            <Badge variant="outline" className="text-[10px] px-1">
+                              {t("lms.preview")}
+                            </Badge>
                           )}
                         </button>
                       </li>
@@ -269,71 +305,73 @@ function CourseDetail() {
                 <p>{t("lms.contentLockedRejected")}</p>
               </div>
             )}
-            {activeLesson && ((approved && enrolled) || activeLesson.is_free_preview || isInstructor) && (
-              <>
-                <h2 className="text-xl font-bold mb-3">{activeLesson.title}</h2>
-                {activeLesson.video_url && (
-                  <div className="aspect-video bg-black rounded-lg overflow-hidden mb-4">
-                    <iframe
-                      src={toEmbedUrl(activeLesson.video_url)}
-                      title={activeLesson.title}
-                      className="w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                )}
-                {activeLesson.content_md && (
-                  <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-line">
-                    {activeLesson.content_md}
-                  </div>
-                )}
-                {activeLesson.pdf_url && (
-                  <div className="mt-4 space-y-2">
-                    <p className="text-sm font-medium flex items-center gap-2">
-                      <FileText className="h-4 w-4" /> {t("lms.lessonPdf")}
-                    </p>
-                    <iframe
-                      src={activeLesson.pdf_url}
-                      title={activeLesson.title}
-                      className="w-full h-[min(70vh,600px)] rounded-lg border bg-muted"
-                    />
-                    <Button variant="outline" size="sm" asChild>
-                      <a href={activeLesson.pdf_url} target="_blank" rel="noopener noreferrer">
-                        {t("lms.downloadPdf")}
-                      </a>
-                    </Button>
-                  </div>
-                )}
-                {approved && enrolled && !isInstructor && (
-                  <div className="mt-6 flex flex-wrap items-center gap-2">
-                    {completedIds.has(activeLesson.id) ? (
-                      <Badge variant="default" className="gap-1">
-                        <CheckCircle2 className="h-3 w-3" />{t("lms.lessonDone")}
-                      </Badge>
-                    ) : (
-                      <Button
-                        onClick={() => complete.mutate(activeLesson.id)}
-                        disabled={complete.isPending}
-                      >
-                        <CheckCircle2 className="h-4 w-4 me-2" />
-                        {t("lms.markComplete")}
+            {activeLesson &&
+              ((approved && enrolled) || activeLesson.is_free_preview || isInstructor) && (
+                <>
+                  <h2 className="text-xl font-bold mb-3">{activeLesson.title}</h2>
+                  {activeLesson.video_url && (
+                    <div className="aspect-video bg-black rounded-lg overflow-hidden mb-4">
+                      <iframe
+                        src={toEmbedUrl(activeLesson.video_url)}
+                        title={activeLesson.title}
+                        className="w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  )}
+                  {activeLesson.content_md && (
+                    <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-line">
+                      {activeLesson.content_md}
+                    </div>
+                  )}
+                  {activeLesson.pdf_url && (
+                    <div className="mt-4 space-y-2">
+                      <p className="text-sm font-medium flex items-center gap-2">
+                        <FileText className="h-4 w-4" /> {t("lms.lessonPdf")}
+                      </p>
+                      <iframe
+                        src={activeLesson.pdf_url}
+                        title={activeLesson.title}
+                        className="w-full h-[min(70vh,600px)] rounded-lg border bg-muted"
+                      />
+                      <Button variant="outline" size="sm" asChild>
+                        <a href={activeLesson.pdf_url} target="_blank" rel="noopener noreferrer">
+                          {t("lms.downloadPdf")}
+                        </a>
                       </Button>
-                    )}
-                    {activeLesson.content_md && (
-                      <Button
-                        variant="outline"
-                        onClick={() => aiQuiz.mutate(activeLesson.id)}
-                        disabled={aiQuiz.isPending}
-                      >
-                        <Bot className="h-4 w-4 me-2" />
-                        {t("lms.generateAiQuiz")}
-                      </Button>
-                    )}
-                  </div>
-                )}
-              </>
-            )}
+                    </div>
+                  )}
+                  {approved && enrolled && !isInstructor && (
+                    <div className="mt-6 flex flex-wrap items-center gap-2">
+                      {completedIds.has(activeLesson.id) ? (
+                        <Badge variant="default" className="gap-1">
+                          <CheckCircle2 className="h-3 w-3" />
+                          {t("lms.lessonDone")}
+                        </Badge>
+                      ) : (
+                        <Button
+                          onClick={() => complete.mutate(activeLesson.id)}
+                          disabled={complete.isPending}
+                        >
+                          <CheckCircle2 className="h-4 w-4 me-2" />
+                          {t("lms.markComplete")}
+                        </Button>
+                      )}
+                      {activeLesson.content_md && (
+                        <Button
+                          variant="outline"
+                          onClick={() => aiQuiz.mutate(activeLesson.id)}
+                          disabled={aiQuiz.isPending}
+                        >
+                          <Bot className="h-4 w-4 me-2" />
+                          {t("lms.generateAiQuiz")}
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
           </CardContent>
         </Card>
       </div>

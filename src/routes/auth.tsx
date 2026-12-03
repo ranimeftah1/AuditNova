@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 import { Logo } from "@/components/Logo";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -14,7 +13,11 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
 import { ACCOUNT_TYPES, SUBTYPES } from "@/lib/account-types";
 
@@ -76,7 +79,9 @@ function AuthPage() {
       {/* Form panel */}
       <main className="flex flex-col">
         <div className="flex items-center justify-between p-4">
-          <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">← {t("auth.back")}</Link>
+          <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">
+            ← {t("auth.back")}
+          </Link>
           <div className="flex items-center gap-1">
             <LanguageSwitcher />
             <ThemeToggle />
@@ -109,7 +114,9 @@ function AuthPage() {
               </Tabs>
 
               <div className="relative my-6">
-                <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t" />
+                </div>
                 <div className="relative flex justify-center text-xs uppercase">
                   <span className="bg-card px-2 text-muted-foreground">{t("auth.or")}</span>
                 </div>
@@ -120,29 +127,14 @@ function AuthPage() {
                 variant="outline"
                 className="w-full"
                 onClick={async () => {
-                  const result = await lovable.auth.signInWithOAuth("google", {
-                    redirect_uri: window.location.origin + "/dashboard",
+                  const { error } = await supabase.auth.signInWithOAuth({
+                    provider: "google",
+                    options: { redirectTo: window.location.origin + "/dashboard" },
                   });
-                  if (result.error) toast.error(result.error.message);
-                  else if (!result.redirected) navigate({ to: "/dashboard" });
+                  if (error) toast.error(error.message);
                 }}
               >
                 {t("auth.google")}
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full mt-2"
-                onClick={async () => {
-                  const result = await lovable.auth.signInWithOAuth("apple", {
-                    redirect_uri: window.location.origin + "/dashboard",
-                  });
-                  if (result.error) toast.error(result.error.message);
-                  else if (!result.redirected) navigate({ to: "/dashboard" });
-                }}
-              >
-                Apple
               </Button>
             </CardContent>
           </Card>
@@ -168,8 +160,14 @@ function SignInForm() {
       onSubmit={async (e) => {
         e.preventDefault();
         const fd = new FormData(e.currentTarget);
-        const parsed = signinSchema.safeParse({ email: fd.get("email"), password: fd.get("password") });
-        if (!parsed.success) { toast.error(parsed.error.issues[0].message); return; }
+        const parsed = signinSchema.safeParse({
+          email: fd.get("email"),
+          password: fd.get("password"),
+        });
+        if (!parsed.success) {
+          toast.error(parsed.error.issues[0].message);
+          return;
+        }
         setLoading(true);
         const { error } = await supabase.auth.signInWithPassword(parsed.data);
         setLoading(false);
@@ -179,14 +177,30 @@ function SignInForm() {
     >
       <div>
         <Label htmlFor="si-email">{t("auth.email")}</Label>
-        <Input id="si-email" name="email" type="email" autoComplete="email" required className="mt-1" />
+        <Input
+          id="si-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          className="mt-1"
+        />
       </div>
       <div>
         <Label htmlFor="si-password">{t("auth.password")}</Label>
-        <Input id="si-password" name="password" type="password" autoComplete="current-password" required className="mt-1" />
+        <Input
+          id="si-password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          className="mt-1"
+        />
       </div>
       <div className="text-right rtl:text-left">
-        <Link to="/reset-password" className="text-sm text-primary hover:underline">{t("auth.forgot")}</Link>
+        <Link to="/reset-password" className="text-sm text-primary hover:underline">
+          {t("auth.forgot")}
+        </Link>
       </div>
       <Button type="submit" className="w-full" disabled={loading}>
         {loading ? t("common.loading") : t("auth.submitSignin")}
@@ -195,17 +209,19 @@ function SignInForm() {
   );
 }
 
-const signupSchema = z.object({
-  first_name: z.string().trim().min(1).max(60),
-  last_name: z.string().trim().min(1).max(60),
-  email: z.string().trim().email().max(255),
-  phone: z.string().trim().min(6).max(20),
-  wilaya_code: z.string().min(1),
-  password: z.string().min(6).max(72),
-  confirm: z.string(),
-  account_type: z.enum(ACCOUNT_TYPES),
-  account_subtype: z.string().min(1),
-}).refine((d) => d.password === d.confirm, { path: ["confirm"], message: "auth.passwordMismatch" });
+const signupSchema = z
+  .object({
+    first_name: z.string().trim().min(1).max(60),
+    last_name: z.string().trim().min(1).max(60),
+    email: z.string().trim().email().max(255),
+    phone: z.string().trim().min(6).max(20),
+    wilaya_code: z.string().min(1),
+    password: z.string().min(6).max(72),
+    confirm: z.string(),
+    account_type: z.enum(ACCOUNT_TYPES),
+    account_subtype: z.string().min(1),
+  })
+  .refine((d) => d.password === d.confirm, { path: ["confirm"], message: "auth.passwordMismatch" });
 
 function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) {
   const { t } = useTranslation();
@@ -237,7 +253,9 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
         const parsed = signupSchema.safeParse(payload);
         if (!parsed.success) {
           const issue = parsed.error.issues[0];
-          toast.error(issue.message === "auth.passwordMismatch" ? t("auth.passwordMismatch") : issue.message);
+          toast.error(
+            issue.message === "auth.passwordMismatch" ? t("auth.passwordMismatch") : issue.message,
+          );
           return;
         }
         setLoading(true);
@@ -258,7 +276,10 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
           },
         });
         setLoading(false);
-        if (error) { toast.error(error.message); return; }
+        if (error) {
+          toast.error(error.message);
+          return;
+        }
         if (signUpData.session) {
           toast.success(t("auth.welcome", { defaultValue: "مرحباً بك" }));
           navigate({ to: "/dashboard" });
@@ -295,7 +316,9 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
         <div>
           <Label>{t("auth.wilaya")}</Label>
           <Select value={wilayaCode} onValueChange={setWilayaCode}>
-            <SelectTrigger className="mt-1"><SelectValue placeholder={t("auth.wilayaPlaceholder")} /></SelectTrigger>
+            <SelectTrigger className="mt-1">
+              <SelectValue placeholder={t("auth.wilayaPlaceholder")} />
+            </SelectTrigger>
             <SelectContent>
               {wilayas.map((w) => (
                 <SelectItem key={w.code} value={String(w.code)}>
@@ -317,10 +340,14 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
               setSubtype(SUBTYPES[at][0]);
             }}
           >
-            <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="mt-1">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {ACCOUNT_TYPES.map((a) => (
-                <SelectItem key={a} value={a}>{t(`accounts.${a}.title`)}</SelectItem>
+                <SelectItem key={a} value={a}>
+                  {t(`accounts.${a}.title`)}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>
@@ -328,7 +355,9 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
         <div>
           <Label>{t("auth.accountSubtype")}</Label>
           <Select value={subtype} onValueChange={setSubtype}>
-            <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="mt-1">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {SUBTYPES[accountType].map((s) => (
                 <SelectItem key={s} value={s}>
@@ -342,11 +371,27 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
       <div className="grid grid-cols-2 gap-3">
         <div>
           <Label htmlFor="su-pw">{t("auth.password")}</Label>
-          <Input id="su-pw" name="password" type="password" required minLength={6} maxLength={72} className="mt-1" />
+          <Input
+            id="su-pw"
+            name="password"
+            type="password"
+            required
+            minLength={6}
+            maxLength={72}
+            className="mt-1"
+          />
         </div>
         <div>
           <Label htmlFor="su-cf">{t("auth.confirmPassword")}</Label>
-          <Input id="su-cf" name="confirm" type="password" required minLength={6} maxLength={72} className="mt-1" />
+          <Input
+            id="su-cf"
+            name="confirm"
+            type="password"
+            required
+            minLength={6}
+            maxLength={72}
+            className="mt-1"
+          />
         </div>
       </div>
       <Button type="submit" className="w-full mt-2" disabled={loading}>

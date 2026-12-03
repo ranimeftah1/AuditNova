@@ -5,11 +5,7 @@ import { ThumbsUp, ThumbsDown, MessageSquare, Loader2, Check } from "lucide-reac
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { listFeedback, upsertFeedback, removeFeedback } from "@/lib/feedback.functions";
 
@@ -23,13 +19,7 @@ type FeedbackRow = {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export function MessageFeedback({
-  messageId,
-  threadId,
-}: {
-  messageId: string;
-  threadId: string;
-}) {
+export function MessageFeedback({ messageId, threadId }: { messageId: string; threadId: string }) {
   const queryClient = useQueryClient();
   const listFn = useServerFn(listFeedback);
   const upsertFn = useServerFn(upsertFeedback);
@@ -182,12 +172,7 @@ export function MessageFeedback({
               className="resize-none"
             />
             <div className="flex justify-end gap-2">
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => setOpen(false)}
-                disabled={saving}
-              >
+              <Button size="sm" variant="ghost" onClick={() => setOpen(false)} disabled={saving}>
                 إلغاء
               </Button>
               <Button size="sm" onClick={saveComment} disabled={saving}>

@@ -190,9 +190,7 @@ export function calcG50(input: G50Input): G50Result {
   };
   const tap = calcTap(input.tapBase, input.tapActivity);
   const ibs = calcIbsAcompte(input.ibsBase, input.ibsRegime, input.previousIbsAnnual);
-  const totalDue = roundDzd(
-    Math.max(0, tva.net) + payroll.totalIrg + tap.amount + ibs.acompte,
-  );
+  const totalDue = roundDzd(Math.max(0, tva.net) + payroll.totalIrg + tap.amount + ibs.acompte);
   const monthLabel = `${input.year}-${String(input.month).padStart(2, "0")}`;
   return {
     period: { year: input.year, month: input.month, label: monthLabel },

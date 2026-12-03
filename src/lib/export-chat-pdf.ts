@@ -67,8 +67,8 @@ export function exportChatToPdf(opts: {
   ${messagesHtml || '<div class="meta">لا توجد رسائل.</div>'}
   <div class="footer">تم إنشاء هذا المستند بواسطة AuditNova — © ${new Date().getFullYear()}</div>`;
 
-  openPrintDocument(
-    buildPrintHtml({ title, body, extraStyles: CHAT_EXTRA_STYLES }),
-    { width: 900, height: 1000 },
-  );
+  openPrintDocument(buildPrintHtml({ title, body, extraStyles: CHAT_EXTRA_STYLES }), {
+    width: 900,
+    height: 1000,
+  });
 }

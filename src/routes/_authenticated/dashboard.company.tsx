@@ -12,7 +12,9 @@ import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { getCompany, upsertCompany } from "@/lib/enterprise.functions";
 
 export const Route = createFileRoute("/_authenticated/dashboard/company")({
-  head: () => ({ meta: [{ title: "بطاقة المؤسسة — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "بطاقة المؤسسة — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
   component: CompanyPage,
 });
 
@@ -60,13 +62,19 @@ function CompanyPage() {
       for (const f of FIELDS) {
         if (f.k === "legal_name") continue;
         const v = form[f.k];
-        if (v === undefined || v === "") { payload[f.k] = null; continue; }
+        if (v === undefined || v === "") {
+          payload[f.k] = null;
+          continue;
+        }
         payload[f.k] = f.type === "number" ? Number(v) : v;
       }
       payload.description = form.description ?? null;
       return save(payload as never);
     },
-    onSuccess: () => { toast.success("تم الحفظ"); qc.invalidateQueries({ queryKey: ["company"] }); },
+    onSuccess: () => {
+      toast.success("تم الحفظ");
+      qc.invalidateQueries({ queryKey: ["company"] });
+    },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -77,12 +85,22 @@ function CompanyPage() {
         <h2 className="text-2xl font-bold">بطاقة المؤسسة</h2>
       </div>
       <Card>
-        <CardHeader><CardTitle>المعلومات الأساسية</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle>المعلومات الأساسية</CardTitle>
+        </CardHeader>
         <CardContent>
           {isLoading ? (
-            <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin" /></div>
+            <div className="flex justify-center py-10">
+              <Loader2 className="h-6 w-6 animate-spin" />
+            </div>
           ) : (
-            <form className="grid grid-cols-1 md:grid-cols-2 gap-4" onSubmit={(e) => { e.preventDefault(); mut.mutate(); }}>
+            <form
+              className="grid grid-cols-1 md:grid-cols-2 gap-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                mut.mutate();
+              }}
+            >
               {FIELDS.map((f) => (
                 <div key={f.k} className={f.full ? "md:col-span-2" : ""}>
                   <Label>{f.label}</Label>
@@ -97,11 +115,20 @@ function CompanyPage() {
               ))}
               <div className="md:col-span-2">
                 <Label>وصف الشركة</Label>
-                <Textarea value={form.description ?? ""} onChange={(e) => setForm({ ...form, description: e.target.value })} className="mt-1" rows={4} />
+                <Textarea
+                  value={form.description ?? ""}
+                  onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  className="mt-1"
+                  rows={4}
+                />
               </div>
               <div className="md:col-span-2 flex justify-end">
                 <Button type="submit" disabled={mut.isPending}>
-                  {mut.isPending ? <Loader2 className="h-4 w-4 animate-spin ml-2" /> : <Save className="h-4 w-4 ml-2" />}
+                  {mut.isPending ? (
+                    <Loader2 className="h-4 w-4 animate-spin ml-2" />
+                  ) : (
+                    <Save className="h-4 w-4 ml-2" />
+                  )}
                   حفظ
                 </Button>
               </div>

@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requireSmeAccount } from "@/lib/enterprise-access";
 import { z } from "zod";
+import type { Database, TablesUpdate } from "@/integrations/supabase/types";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 const smeAuth = [requireSupabaseAuth, requireSmeAccount] as const;
 
@@ -38,23 +40,24 @@ function throwIfSmeDbError(error: { message: string } | null): void {
   throw new Error(error.message);
 }
 
-async function loadContext(supabase: { from: (t: string) => any }, userId: string) {
-  const [{ data: company }, { data: periods }, { data: risks }, { data: audits }] = await Promise.all([
-    supabase.from("companies").select("*").eq("user_id", userId).maybeSingle(),
-    supabase
-      .from("financial_periods")
-      .select("*")
-      .eq("user_id", userId)
-      .order("period_end", { ascending: false })
-      .limit(12),
-    supabase.from("risk_items").select("*").eq("user_id", userId).limit(50),
-    supabase
-      .from("audit_reports")
-      .select("id,title,score,created_at")
-      .eq("user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(10),
-  ]);
+async function loadContext(supabase: SupabaseClient<Database>, userId: string) {
+  const [{ data: company }, { data: periods }, { data: risks }, { data: audits }] =
+    await Promise.all([
+      supabase.from("companies").select("*").eq("user_id", userId).maybeSingle(),
+      supabase
+        .from("financial_periods")
+        .select("*")
+        .eq("user_id", userId)
+        .order("period_end", { ascending: false })
+        .limit(12),
+      supabase.from("risk_items").select("*").eq("user_id", userId).limit(50),
+      supabase
+        .from("audit_reports")
+        .select("id,title,score,created_at")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(10),
+    ]);
   return {
     company,
     periods: periods ?? [],
@@ -94,7 +97,14 @@ function computeKpiMetrics(periods: Array<Record<string, unknown>>, employees: n
   );
   const latest = sorted[sorted.length - 1];
   if (!latest) {
-    return { hasData: false, profitability: null, liquidity: null, debt: null, productivity: null, chart: [] };
+    return {
+      hasData: false,
+      profitability: null,
+      liquidity: null,
+      debt: null,
+      productivity: null,
+      chart: [],
+    };
   }
   const rev = Number(latest.revenue_dzd) || 0;
   const cogs = Number(latest.cogs_dzd) || 0;
@@ -111,8 +121,7 @@ function computeKpiMetrics(periods: Array<Record<string, unknown>>, employees: n
   const chart = sorted.slice(-12).map((p) => ({
     label: String(p.period_label ?? ""),
     revenue: Number(p.revenue_dzd) || 0,
-    netMargin:
-      (Number(p.net_income_dzd) || 0) / Math.max(Number(p.revenue_dzd) || 0, 1) * 100,
+    netMargin: ((Number(p.net_income_dzd) || 0) / Math.max(Number(p.revenue_dzd) || 0, 1)) * 100,
     cash: Number(p.cash_dzd) || 0,
   }));
 
@@ -217,7 +226,9 @@ function smeRiskAlerts(
     const supplierRisks = risks.filter(
       (r) =>
         (r.status === "open" || r.status === "mitigating") &&
-        String(r.category ?? "").toLowerCase().includes("supplier"),
+        String(r.category ?? "")
+          .toLowerCase()
+          .includes("supplier"),
     );
     if (supplierRisks.length >= 2) {
       alerts.push({
@@ -232,7 +243,10 @@ function smeRiskAlerts(
   const openCritical = risks.filter(
     (r) =>
       (r.status === "open" || r.status === "mitigating") &&
-      (r.likelihood === "critical" || r.likelihood === "high" || r.impact === "critical" || r.impact === "high"),
+      (r.likelihood === "critical" ||
+        r.likelihood === "high" ||
+        r.impact === "critical" ||
+        r.impact === "high"),
   );
   if (openCritical.length >= 3) {
     alerts.push({
@@ -246,13 +260,20 @@ function smeRiskAlerts(
   return alerts;
 }
 
-function groupRisksByCategory(risks: Array<Record<string, unknown>>) {
-  const cats = { liquidity: [] as typeof risks, collection: [] as typeof risks, suppliers: [] as typeof risks, other: [] as typeof risks };
+function groupRisksByCategory<T extends { category?: string | null }>(risks: T[]) {
+  const cats = {
+    liquidity: [] as typeof risks,
+    collection: [] as typeof risks,
+    suppliers: [] as typeof risks,
+    other: [] as typeof risks,
+  };
   for (const r of risks) {
     const c = String(r.category ?? "").toLowerCase();
     if (c.includes("liquid") || c.includes("cash") || c.includes("سيولة")) cats.liquidity.push(r);
-    else if (c.includes("collect") || c.includes("client") || c.includes("تحصيل")) cats.collection.push(r);
-    else if (c.includes("supplier") || c.includes("vendor") || c.includes("مورد")) cats.suppliers.push(r);
+    else if (c.includes("collect") || c.includes("client") || c.includes("تحصيل"))
+      cats.collection.push(r);
+    else if (c.includes("supplier") || c.includes("vendor") || c.includes("مورد"))
+      cats.suppliers.push(r);
     else cats.other.push(r);
   }
   return cats;
@@ -372,7 +393,8 @@ ${data.documentContent.slice(0, 12000)}
       };
     }
 
-    const title = data.title ?? `تدقيق ذكي — ${data.periodLabel ?? new Date().toISOString().slice(0, 10)}`;
+    const title =
+      data.title ?? `تدقيق ذكي — ${data.periodLabel ?? new Date().toISOString().slice(0, 10)}`;
     const payload = {
       user_id: userId,
       title,
@@ -381,7 +403,11 @@ ${data.documentContent.slice(0, 12000)}
       findings: report.findings,
       score: report.score,
     };
-    const { data: row, error } = await supabase.from("audit_reports").insert(payload).select().single();
+    const { data: row, error } = await supabase
+      .from("audit_reports")
+      .insert(payload)
+      .select()
+      .single();
     if (error) throw new Error(error.message);
 
     return {
@@ -445,7 +471,9 @@ export const runInternalControlAssessment = createServerFn({ method: "POST" })
       actionPlan: z.array(z.string()).min(3).max(8),
     });
 
-    let report: z.infer<typeof reportSchema> & { dimensions?: Array<{ id: string; score: number }> };
+    let report: z.infer<typeof reportSchema> & {
+      dimensions?: Array<{ id: string; score: number }>;
+    };
     const dimensions = CONTROL_QUESTION_IDS.map((id, i) => ({
       id,
       score: values[i] * 20,
@@ -455,9 +483,7 @@ export const runInternalControlAssessment = createServerFn({ method: "POST" })
       const { generateObject } = await import("ai");
       const { resolveChatModel } = await import("@/lib/ai-model.server");
       const { model } = resolveChatModel();
-      const scoresText = CONTROL_QUESTION_IDS.map(
-        (id, i) => `${id}: ${values[i]}/5`,
-      ).join("، ");
+      const scoresText = CONTROL_QUESTION_IDS.map((id, i) => `${id}: ${values[i]}/5`).join("، ");
       const { object } = await generateObject({
         model,
         schema: reportSchema,
@@ -548,7 +574,7 @@ export const updateSmeObligation = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data, context }) => {
-    const patch: Record<string, unknown> = {};
+    const patch: TablesUpdate<"sme_compliance_obligations"> = {};
     if (data.status) patch.status = data.status;
     if (data.notes !== undefined) patch.notes = data.notes;
     const { error } = await context.supabase

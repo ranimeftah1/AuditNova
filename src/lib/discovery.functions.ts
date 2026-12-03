@@ -57,15 +57,11 @@ export const discoverCompanies = createServerFn({ method: "POST" })
     if (data?.sector) qb = qb.eq("sector", data.sector);
     if (data?.stage) qb = qb.eq("stage", data.stage);
     if (data?.wilaya_code) qb = qb.eq("wilaya_code", data.wilaya_code);
-    if (typeof data?.min_ticket === "number")
-      qb = qb.gte("ticket_size_dzd", data.min_ticket);
-    if (typeof data?.max_ticket === "number")
-      qb = qb.lte("ticket_size_dzd", data.max_ticket);
+    if (typeof data?.min_ticket === "number") qb = qb.gte("ticket_size_dzd", data.min_ticket);
+    if (typeof data?.max_ticket === "number") qb = qb.lte("ticket_size_dzd", data.max_ticket);
     if (data?.q && data.q.trim()) {
       const term = data.q.trim().replace(/[%_,]/g, " ");
-      qb = qb.or(
-        `company_name.ilike.%${term}%,sector.ilike.%${term}%,description.ilike.%${term}%`,
-      );
+      qb = qb.or(`company_name.ilike.%${term}%,sector.ilike.%${term}%,description.ilike.%${term}%`);
     }
 
     const { data: rows, error } = await qb;
@@ -90,9 +86,7 @@ export const getDiscoveryFacets = createServerFn({ method: "POST" })
     const sectors = Array.from(
       new Set(rows.map((r) => r.sector).filter(Boolean) as string[]),
     ).sort();
-    const stages = Array.from(
-      new Set(rows.map((r) => r.stage).filter(Boolean) as string[]),
-    ).sort();
+    const stages = Array.from(new Set(rows.map((r) => r.stage).filter(Boolean) as string[])).sort();
     const wilayas = Array.from(
       new Set(rows.map((r) => r.wilaya_code).filter(Boolean) as number[]),
     ).sort((a, b) => a - b);
@@ -103,14 +97,10 @@ const AddToPipelineSchema = z.object({ company_id: z.string().uuid() });
 
 export const addListingToPipeline = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: z.input<typeof AddToPipelineSchema>) =>
-    AddToPipelineSchema.parse(data),
-  )
+  .inputValidator((data: z.input<typeof AddToPipelineSchema>) => AddToPipelineSchema.parse(data))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
-    const { data: listing, error: lerr } = await (supabase.from as any)(
-      "company_listings",
-    )
+    const { data: listing, error: lerr } = await (supabase.from as any)("company_listings")
       .select(PUBLIC_COLS)
       .eq("id", data.company_id)
       .eq("is_published", true)
@@ -241,9 +231,7 @@ const TogglePublishSchema = z.object({
 
 export const toggleListingPublished = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: z.input<typeof TogglePublishSchema>) =>
-    TogglePublishSchema.parse(data),
-  )
+  .inputValidator((data: z.input<typeof TogglePublishSchema>) => TogglePublishSchema.parse(data))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { error } = await (supabase.from as any)("company_listings")

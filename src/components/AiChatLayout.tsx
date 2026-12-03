@@ -81,7 +81,7 @@ export function AiChatLayout({
     },
   });
 
-  const allThreads = threadsQ.data ?? [];
+  const allThreads = useMemo(() => threadsQ.data ?? [], [threadsQ.data]);
   const filteredThreads = useMemo(() => {
     const q = search.trim().toLowerCase();
     return allThreads.filter((t) => {
@@ -104,7 +104,11 @@ export function AiChatLayout({
             className="w-full justify-start gap-2"
             variant="default"
           >
-            {createMut.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+            {createMut.isPending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Plus className="h-4 w-4" />
+            )}
             محادثة جديدة
           </Button>
           <div className="relative">

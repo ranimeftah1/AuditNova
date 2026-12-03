@@ -8,7 +8,13 @@ import { listCourses } from "@/lib/lms.functions";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { BookOpen, Clock, GraduationCap } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/learning")({
@@ -58,7 +64,9 @@ function LearningCatalog() {
           onChange={(e) => setQ(e.target.value)}
         />
         <Select value={level} onValueChange={setLevel}>
-          <SelectTrigger><SelectValue placeholder={t("lms.level")} /></SelectTrigger>
+          <SelectTrigger>
+            <SelectValue placeholder={t("lms.level")} />
+          </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{t("lms.allLevels")}</SelectItem>
             <SelectItem value="beginner">{t("lms.levels.beginner")}</SelectItem>
@@ -67,7 +75,9 @@ function LearningCatalog() {
           </SelectContent>
         </Select>
         <Select value={language} onValueChange={setLanguage}>
-          <SelectTrigger><SelectValue placeholder={t("lms.language")} /></SelectTrigger>
+          <SelectTrigger>
+            <SelectValue placeholder={t("lms.language")} />
+          </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{t("lms.allLanguages")}</SelectItem>
             <SelectItem value="ar">العربية</SelectItem>
@@ -80,9 +90,11 @@ function LearningCatalog() {
       {isLoading && <p className="text-muted-foreground">{t("common.loading")}</p>}
 
       {!isLoading && courses.length === 0 && (
-        <Card><CardContent className="p-8 text-center text-muted-foreground">
-          {t("lms.empty")}
-        </CardContent></Card>
+        <Card>
+          <CardContent className="p-8 text-center text-muted-foreground">
+            {t("lms.empty")}
+          </CardContent>
+        </Card>
       )}
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -96,14 +108,21 @@ function LearningCatalog() {
             <Card className="overflow-hidden h-full hover:shadow-elegant transition-shadow border-border/60">
               <div className="aspect-video bg-muted relative overflow-hidden">
                 {c.cover_url ? (
-                  <img src={c.cover_url} alt={c.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" loading="lazy" />
+                  <img
+                    src={c.cover_url}
+                    alt={c.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                    loading="lazy"
+                  />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center gradient-brand">
                     <GraduationCap className="h-12 w-12 text-primary-foreground/80" />
                   </div>
                 )}
                 {c.price_dzd === 0 && (
-                  <Badge className="absolute top-2 start-2" variant="secondary">{t("lms.free")}</Badge>
+                  <Badge className="absolute top-2 start-2" variant="secondary">
+                    {t("lms.free")}
+                  </Badge>
                 )}
               </div>
               <CardContent className="p-4">
@@ -112,7 +131,8 @@ function LearningCatalog() {
                   {c.duration_minutes ? (
                     <span className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />
-                      {Math.round((c.duration_minutes ?? 0) / 60)}{t("lms.hours")}
+                      {Math.round((c.duration_minutes ?? 0) / 60)}
+                      {t("lms.hours")}
                     </span>
                   ) : null}
                 </div>
@@ -123,7 +143,9 @@ function LearningCatalog() {
                   <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{c.subtitle}</p>
                 )}
                 <div className="mt-3 text-sm font-medium" dir={isRTL ? "rtl" : "ltr"}>
-                  {c.price_dzd === 0 ? t("lms.free") : `${c.price_dzd.toLocaleString()} ${t("pricing.currency")}`}
+                  {c.price_dzd === 0
+                    ? t("lms.free")
+                    : `${c.price_dzd.toLocaleString()} ${t("pricing.currency")}`}
                 </div>
               </CardContent>
             </Card>

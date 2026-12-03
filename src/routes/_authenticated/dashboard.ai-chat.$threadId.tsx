@@ -5,7 +5,20 @@ import { DefaultChatTransport, type UIMessage } from "ai";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import ReactMarkdown from "react-markdown";
-import { Bot, Send, Square, User, Sparkles, Loader2, FileDown, Paperclip, X, FileSpreadsheet, FileText, Image as ImageIcon } from "lucide-react";
+import {
+  Bot,
+  Send,
+  Square,
+  User,
+  Sparkles,
+  Loader2,
+  FileDown,
+  Paperclip,
+  X,
+  FileSpreadsheet,
+  FileText,
+  Image as ImageIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
@@ -218,7 +231,8 @@ function ChatInner({
               </div>
               <h2 className="text-xl font-bold mb-2">مرحباً بك في مساعد AuditNova</h2>
               <p className="text-sm text-muted-foreground max-w-md mx-auto mb-6">
-                خبيرك الذكي في التدقيق المحاسبي، الامتثال الجبائي الجزائري، وإدارة المخاطر. اسألني أي شيء.
+                خبيرك الذكي في التدقيق المحاسبي، الامتثال الجبائي الجزائري، وإدارة المخاطر. اسألني
+                أي شيء.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-2xl mx-auto">
                 {SUGGESTIONS.map((s) => (
@@ -236,7 +250,12 @@ function ChatInner({
           )}
 
           {messages.map((m) => (
-            <MessageBubble key={m.id} message={m} threadId={threadId} isStreaming={status === "streaming"} />
+            <MessageBubble
+              key={m.id}
+              message={m}
+              threadId={threadId}
+              isStreaming={status === "streaming"}
+            />
           ))}
 
           {status === "submitted" && (
@@ -308,7 +327,13 @@ function ChatInner({
               disabled={isBusy && status === "submitted"}
             />
             {isBusy ? (
-              <Button type="button" size="icon" variant="secondary" onClick={() => stop()} aria-label="إيقاف">
+              <Button
+                type="button"
+                size="icon"
+                variant="secondary"
+                onClick={() => stop()}
+                aria-label="إيقاف"
+              >
                 <Square className="h-4 w-4" />
               </Button>
             ) : (
@@ -318,7 +343,11 @@ function ChatInner({
                 disabled={(!input.trim() && attachments.length === 0) || processing}
                 aria-label="إرسال"
               >
-                {processing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {processing ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
               </Button>
             )}
           </form>
@@ -331,9 +360,19 @@ function ChatInner({
   );
 }
 
-function AttachmentChip({ attachment, onRemove }: { attachment: AttachedFile; onRemove: () => void }) {
+function AttachmentChip({
+  attachment,
+  onRemove,
+}: {
+  attachment: AttachedFile;
+  onRemove: () => void;
+}) {
   const Icon =
-    attachment.kind === "image" ? ImageIcon : attachment.kind === "pdf" ? FileText : FileSpreadsheet;
+    attachment.kind === "image"
+      ? ImageIcon
+      : attachment.kind === "pdf"
+        ? FileText
+        : FileSpreadsheet;
   return (
     <div className="flex items-center gap-2 bg-muted border rounded-lg px-2.5 py-1.5 text-xs max-w-xs">
       <Icon className="h-4 w-4 shrink-0 text-primary" />
@@ -352,7 +391,6 @@ function AttachmentChip({ attachment, onRemove }: { attachment: AttachedFile; on
     </div>
   );
 }
-
 
 function Avatar({ role }: { role: "user" | "assistant" }) {
   if (role === "user") {
@@ -387,7 +425,12 @@ function MessageBubble({
   return (
     <div className={cn("flex gap-3", role === "user" && "flex-row-reverse")}>
       <Avatar role={role} />
-      <div className={cn("max-w-[85%] min-w-0 space-y-2", role === "user" ? "text-right" : "text-left")}>
+      <div
+        className={cn(
+          "max-w-[85%] min-w-0 space-y-2",
+          role === "user" ? "text-right" : "text-left",
+        )}
+      >
         {fileParts.length > 0 && (
           <div className={cn("flex flex-wrap gap-2", role === "user" && "justify-end")}>
             {fileParts.map((fp, i) => {
@@ -428,9 +471,7 @@ function MessageBubble({
             <div className="prose prose-sm dark:prose-invert max-w-none text-foreground prose-headings:font-semibold prose-pre:bg-muted prose-pre:text-foreground prose-code:text-primary prose-code:before:content-none prose-code:after:content-none">
               <ReactMarkdown>{text || "…"}</ReactMarkdown>
             </div>
-            {!isStreaming && text && (
-              <MessageFeedback messageId={message.id} threadId={threadId} />
-            )}
+            {!isStreaming && text && <MessageFeedback messageId={message.id} threadId={threadId} />}
           </>
         )}
       </div>

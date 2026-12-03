@@ -8,7 +8,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  BookOpen, BarChart3, Grid3x3, Wrench, Calculator, Wallet, ArrowLeft, CheckCircle2,
+  BookOpen,
+  BarChart3,
+  Grid3x3,
+  Wrench,
+  Calculator,
+  Wallet,
+  ArrowLeft,
+  CheckCircle2,
 } from "lucide-react";
 
 const MODULES = [
@@ -22,7 +29,9 @@ const MODULES = [
 
 export const Route = createFileRoute("/_authenticated/dashboard/cde")({
   beforeLoad: ensureCdeAccount,
-  head: () => ({ meta: [{ title: "مذكرة CDE — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "مذكرة CDE — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
   component: CdeLayout,
 });
 
@@ -43,7 +52,9 @@ function CdeHubPage() {
       <div>
         <h1 className="text-2xl font-bold">{t("cde.hub.title")}</h1>
         <p className="text-muted-foreground text-sm mt-1">{t("cde.hub.subtitle")}</p>
-        <Badge className="mt-2" variant="secondary">{t("cde.hub.badge")}</Badge>
+        <Badge className="mt-2" variant="secondary">
+          {t("cde.hub.badge")}
+        </Badge>
       </div>
 
       <div className="grid md:grid-cols-2 gap-4">

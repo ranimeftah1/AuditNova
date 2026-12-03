@@ -1,5 +1,11 @@
 import type { G50Result } from "./calculations";
-import { buildPrintHtml, escapeHtml, fmtDzd, fmtDzdAr, openPrintDocument } from "@/lib/export-html-pdf";
+import {
+  buildPrintHtml,
+  escapeHtml,
+  fmtDzd,
+  fmtDzdAr,
+  openPrintDocument,
+} from "@/lib/export-html-pdf";
 
 export function exportG50Pdf(opts: {
   company: Record<string, string | number | null | undefined>;
@@ -149,6 +155,9 @@ export function exportG50Excel(opts: {
     const ws = XLSX.utils.aoa_to_sheet(rows);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "G50");
-    XLSX.writeFile(wb, `G50_${result.period.year}-${String(result.period.month).padStart(2, "0")}.xlsx`);
+    XLSX.writeFile(
+      wb,
+      `G50_${result.period.year}-${String(result.period.month).padStart(2, "0")}.xlsx`,
+    );
   });
 }

@@ -37,7 +37,9 @@ function ResetPasswordPage() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4">
-      <Link to="/" className="mb-6"><Logo /></Link>
+      <Link to="/" className="mb-6">
+        <Logo />
+      </Link>
       <Card className="w-full max-w-md border-border/60">
         <CardContent className="p-8">
           <h1 className="text-2xl font-bold text-center">{t("reset.title")}</h1>
@@ -53,12 +55,23 @@ function ResetPasswordPage() {
                 const { error } = await supabase.auth.updateUser({ password });
                 setLoading(false);
                 if (error) toast.error(error.message);
-                else { toast.success(t("reset.updated")); window.location.href = "/dashboard"; }
+                else {
+                  toast.success(t("reset.updated"));
+                  window.location.href = "/dashboard";
+                }
               }}
             >
               <div>
                 <Label htmlFor="np">{t("reset.newPassword")}</Label>
-                <Input id="np" name="password" type="password" required minLength={6} maxLength={72} className="mt-1" />
+                <Input
+                  id="np"
+                  name="password"
+                  type="password"
+                  required
+                  minLength={6}
+                  maxLength={72}
+                  className="mt-1"
+                />
               </div>
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? t("common.loading") : t("reset.submit")}
@@ -82,7 +95,14 @@ function ResetPasswordPage() {
             >
               <div>
                 <Label htmlFor="re">{t("auth.email")}</Label>
-                <Input id="re" name="email" type="email" required maxLength={255} className="mt-1" />
+                <Input
+                  id="re"
+                  name="email"
+                  type="email"
+                  required
+                  maxLength={255}
+                  className="mt-1"
+                />
               </div>
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? t("common.loading") : t("reset.request")}
@@ -90,7 +110,11 @@ function ResetPasswordPage() {
             </form>
           )}
           <div className="text-center mt-6">
-            <Link to="/auth" search={{ mode: "signin" }} className="text-sm text-muted-foreground hover:text-foreground">
+            <Link
+              to="/auth"
+              search={{ mode: "signin" }}
+              className="text-sm text-muted-foreground hover:text-foreground"
+            >
               ← {t("auth.back")}
             </Link>
           </div>

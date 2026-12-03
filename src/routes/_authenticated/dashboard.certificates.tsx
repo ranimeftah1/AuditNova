@@ -12,7 +12,9 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/certificates")({
   beforeLoad: ensureAcademicAccount,
-  head: () => ({ meta: [{ title: "شهاداتي — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "شهاداتي — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
   component: CertificatesPage,
 });
 
@@ -27,7 +29,7 @@ function CertificatesPage() {
     course: { title: string; slug: string; cover_url: string | null } | null;
   }>;
 
-  const downloadPdf = (cert: typeof certs[number]) => {
+  const downloadPdf = (cert: (typeof certs)[number]) => {
     try {
       exportCertificatePdf({
         courseTitle: cert.course?.title ?? "—",
@@ -52,10 +54,16 @@ function CertificatesPage() {
 
       {isLoading && <p className="text-muted-foreground">{t("common.loading")}</p>}
       {!isLoading && certs.length === 0 && (
-        <Card><CardContent className="p-8 text-center text-muted-foreground">
-          {t("lms.noCertificates")}
-          <div className="mt-4"><Button asChild><Link to="/dashboard/learning">{t("lms.browse")}</Link></Button></div>
-        </CardContent></Card>
+        <Card>
+          <CardContent className="p-8 text-center text-muted-foreground">
+            {t("lms.noCertificates")}
+            <div className="mt-4">
+              <Button asChild>
+                <Link to="/dashboard/learning">{t("lms.browse")}</Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       )}
 
       <div className="grid md:grid-cols-2 gap-4">
@@ -78,11 +86,13 @@ function CertificatesPage() {
               </div>
               <div className="mt-4 flex gap-2 flex-wrap">
                 <Button size="sm" onClick={() => downloadPdf(c)}>
-                  <Download className="h-4 w-4 me-2" />{t("lms.download")}
+                  <Download className="h-4 w-4 me-2" />
+                  {t("lms.download")}
                 </Button>
                 <Button size="sm" variant="outline" asChild>
                   <Link to="/verify/$code" params={{ code: c.verification_code }} target="_blank">
-                    <ShieldCheck className="h-4 w-4 me-2" />{t("lms.verify")}
+                    <ShieldCheck className="h-4 w-4 me-2" />
+                    {t("lms.verify")}
                   </Link>
                 </Button>
               </div>

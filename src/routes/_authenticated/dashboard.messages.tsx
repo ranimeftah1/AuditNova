@@ -53,7 +53,9 @@ export const Route = createFileRoute("/_authenticated/dashboard/messages")({
   head: () => ({ meta: [{ title: "الرسائل — AuditNova" }] }),
   component: MessagesPage,
   errorComponent: ({ error }) => (
-    <div role="alert" className="p-6 text-destructive">{error.message}</div>
+    <div role="alert" className="p-6 text-destructive">
+      {error.message}
+    </div>
   ),
   notFoundComponent: () => <div className="p-6">404</div>,
 });
@@ -151,8 +153,7 @@ function MessagesPage() {
     queryKey: ["dm-thread-inf", activePeer],
     enabled: !!activePeer,
     initialPageParam: undefined as string | undefined,
-    queryFn: ({ pageParam }) =>
-      threadFn({ peerId: activePeer!, before: pageParam, limit: 30 }),
+    queryFn: ({ pageParam }) => threadFn({ peerId: activePeer!, before: pageParam, limit: 30 }),
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
   });
 
@@ -198,14 +199,10 @@ function MessagesPage() {
     if (!user?.id) return;
     const ch = supabase
       .channel("dm-realtime")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "direct_messages" },
-        () => {
-          qc.invalidateQueries({ queryKey: ["dm-conversations"] });
-          if (activePeer) qc.invalidateQueries({ queryKey: ["dm-thread-inf", activePeer] });
-        },
-      )
+      .on("postgres_changes", { event: "*", schema: "public", table: "direct_messages" }, () => {
+        qc.invalidateQueries({ queryKey: ["dm-conversations"] });
+        if (activePeer) qc.invalidateQueries({ queryKey: ["dm-thread-inf", activePeer] });
+      })
       .on(
         "postgres_changes",
         { event: "UPDATE", schema: "public", table: "profiles" },
@@ -246,11 +243,7 @@ function MessagesPage() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (
-            e.isIntersecting &&
-            threadInfQ.hasNextPage &&
-            !threadInfQ.isFetchingNextPage
-          ) {
+          if (e.isIntersecting && threadInfQ.hasNextPage && !threadInfQ.isFetchingNextPage) {
             prevScrollHeight.current = root.scrollHeight;
             stickToBottom.current = false;
             threadInfQ.fetchNextPage();

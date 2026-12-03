@@ -16,7 +16,9 @@ export const listThreads = createServerFn({ method: "GET" })
 
 export const createThread = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ title: z.string().min(1).max(200).optional() }).parse(input ?? {}))
+  .inputValidator((input: unknown) =>
+    z.object({ title: z.string().min(1).max(200).optional() }).parse(input ?? {}),
+  )
   .handler(async ({ context, data }) => {
     const { data: row, error } = await context.supabase
       .from("chat_threads")

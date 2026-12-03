@@ -25,10 +25,7 @@ export function classifyFile(file: File): AttachedFile["kind"] | null {
   const name = file.name.toLowerCase();
   if (IMAGE_TYPES.includes(file.type)) return "image";
   if (PDF_TYPES.includes(file.type) || name.endsWith(".pdf")) return "pdf";
-  if (
-    SPREADSHEET_MIMES.includes(file.type) ||
-    SPREADSHEET_EXTS.some((ext) => name.endsWith(ext))
-  ) {
+  if (SPREADSHEET_MIMES.includes(file.type) || SPREADSHEET_EXTS.some((ext) => name.endsWith(ext))) {
     return "spreadsheet";
   }
   return null;

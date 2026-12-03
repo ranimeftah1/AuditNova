@@ -10,9 +10,16 @@ export const Route = createFileRoute("/features")({
   head: () => ({
     meta: [
       { title: "Features — AuditNova" },
-      { name: "description", content: "Explore AuditNova's AI audit assistant, risk detection, maturity score, investor matching, learning center, and incubation copilot." },
+      {
+        name: "description",
+        content:
+          "Explore AuditNova's AI audit assistant, risk detection, maturity score, investor matching, learning center, and incubation copilot.",
+      },
       { property: "og:title", content: "Features — AuditNova" },
-      { property: "og:description", content: "AI-powered audit, risk, learning and incubation features for SMEs and startups." },
+      {
+        property: "og:description",
+        content: "AI-powered audit, risk, learning and incubation features for SMEs and startups.",
+      },
     ],
     links: [{ rel: "canonical", href: "/features" }],
   }),
@@ -53,7 +60,9 @@ function FeaturesPage() {
         </div>
         <div className="text-center mt-12">
           <Button asChild size="lg">
-            <Link to="/auth" search={{ mode: "signup" }}>{t("landing.ctaStart")}</Link>
+            <Link to="/auth" search={{ mode: "signup" }}>
+              {t("landing.ctaStart")}
+            </Link>
           </Button>
         </div>
       </main>

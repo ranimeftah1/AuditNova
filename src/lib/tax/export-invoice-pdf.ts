@@ -1,5 +1,11 @@
 import type { InvoiceTotals } from "./calculations";
-import { buildPrintHtml, escapeHtml, fmtDzd, fmtDzdAr, openPrintDocument } from "@/lib/export-html-pdf";
+import {
+  buildPrintHtml,
+  escapeHtml,
+  fmtDzd,
+  fmtDzdAr,
+  openPrintDocument,
+} from "@/lib/export-html-pdf";
 
 export function exportInvoicePdf(opts: {
   invoiceNumber: string;
@@ -102,7 +108,12 @@ export function exportInvoiceExcel(opts: {
     for (const l of opts.totals.lines) {
       rows.push([l.description, l.quantity, l.unitPrice, l.rate * 100, l.ht, l.tva, l.ttc]);
     }
-    rows.push([], ["Total HT", opts.totals.totalHt], ["Total TVA", opts.totals.totalTva], ["Total TTC", opts.totals.totalTtc]);
+    rows.push(
+      [],
+      ["Total HT", opts.totals.totalHt],
+      ["Total TVA", opts.totals.totalTva],
+      ["Total TTC", opts.totals.totalTtc],
+    );
     const ws = XLSX.utils.aoa_to_sheet(rows);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Facture");

@@ -55,7 +55,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <p className="mt-2 text-sm text-muted-foreground">Please try again.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            onClick={() => { router.invalidate(); reset(); }}
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Try again
@@ -79,10 +82,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#0B1E47" },
       { title: "AuditNova — Trust Meets Innovation" },
-      { name: "description", content: "AuditNova: AI-powered audit, compliance, learning and startup incubation platform for Algerian SMEs and startups." },
+      {
+        name: "description",
+        content:
+          "AuditNova: AI-powered audit, compliance, learning and startup incubation platform for Algerian SMEs and startups.",
+      },
       { name: "author", content: "AuditNova" },
       { property: "og:title", content: "AuditNova — Trust Meets Innovation" },
-      { property: "og:description", content: "AI-powered audit & compliance platform for Algerian SMEs and startups." },
+      {
+        property: "og:description",
+        content: "AI-powered audit & compliance platform for Algerian SMEs and startups.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "AuditNova" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -94,7 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap",
+      },
     ],
     scripts: [
       {

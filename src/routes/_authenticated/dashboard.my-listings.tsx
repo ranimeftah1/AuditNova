@@ -3,15 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useState } from "react";
 import { toast } from "sonner";
-import {
-  Plus,
-  Loader2,
-  Pencil,
-  Trash2,
-  Eye,
-  EyeOff,
-  Building2,
-} from "lucide-react";
+import { Plus, Loader2, Pencil, Trash2, Eye, EyeOff, Building2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -157,17 +149,13 @@ function MyListingsPage() {
               </CardHeader>
               <CardContent className="flex-1 flex flex-col gap-3">
                 {l.description && (
-                  <p className="text-sm text-muted-foreground line-clamp-3">
-                    {l.description}
-                  </p>
+                  <p className="text-sm text-muted-foreground line-clamp-3">{l.description}</p>
                 )}
                 <div className="flex items-center justify-between mt-auto pt-2 border-t">
                   <div className="flex items-center gap-2">
                     <Switch
                       checked={l.is_published}
-                      onCheckedChange={(v) =>
-                        togglePub.mutate({ id: l.id, is_published: v })
-                      }
+                      onCheckedChange={(v) => togglePub.mutate({ id: l.id, is_published: v })}
                     />
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
                       {l.is_published ? (
@@ -204,11 +192,7 @@ function MyListingsPage() {
                     >
                       <Pencil className="h-4 w-4" />
                     </Button>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      onClick={() => setConfirmDelete(l)}
-                    >
+                    <Button size="icon" variant="ghost" onClick={() => setConfirmDelete(l)}>
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   </div>
@@ -226,10 +210,7 @@ function MyListingsPage() {
         saving={upsert.isPending}
       />
 
-      <AlertDialog
-        open={!!confirmDelete}
-        onOpenChange={(o) => !o && setConfirmDelete(null)}
-      >
+      <AlertDialog open={!!confirmDelete} onOpenChange={(o) => !o && setConfirmDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>حذف القائمة</AlertDialogTitle>
@@ -239,9 +220,7 @@ function MyListingsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>إلغاء</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => confirmDelete && remove.mutate(confirmDelete.id)}
-            >
+            <AlertDialogAction onClick={() => confirmDelete && remove.mutate(confirmDelete.id)}>
               حذف
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -284,9 +263,7 @@ function EditDialog({
             <Label>اسم الشركة *</Label>
             <Input
               value={form.company_name}
-              onChange={(e) =>
-                setForm({ ...form, company_name: e.target.value })
-              }
+              onChange={(e) => setForm({ ...form, company_name: e.target.value })}
             />
           </div>
           <div>
@@ -324,9 +301,7 @@ function EditDialog({
               onChange={(e) =>
                 setForm({
                   ...form,
-                  founded_year: e.target.value
-                    ? Number(e.target.value)
-                    : undefined,
+                  founded_year: e.target.value ? Number(e.target.value) : undefined,
                 })
               }
             />
@@ -339,9 +314,7 @@ function EditDialog({
               onChange={(e) =>
                 setForm({
                   ...form,
-                  ticket_size_dzd: e.target.value
-                    ? Number(e.target.value)
-                    : undefined,
+                  ticket_size_dzd: e.target.value ? Number(e.target.value) : undefined,
                 })
               }
             />
@@ -354,9 +327,7 @@ function EditDialog({
               onChange={(e) =>
                 setForm({
                   ...form,
-                  valuation_dzd: e.target.value
-                    ? Number(e.target.value)
-                    : undefined,
+                  valuation_dzd: e.target.value ? Number(e.target.value) : undefined,
                 })
               }
             />
@@ -369,9 +340,7 @@ function EditDialog({
               onChange={(e) =>
                 setForm({
                   ...form,
-                  revenue_dzd: e.target.value
-                    ? Number(e.target.value)
-                    : undefined,
+                  revenue_dzd: e.target.value ? Number(e.target.value) : undefined,
                 })
               }
             />
@@ -384,9 +353,7 @@ function EditDialog({
               onChange={(e) =>
                 setForm({
                   ...form,
-                  employees_count: e.target.value
-                    ? Number(e.target.value)
-                    : undefined,
+                  employees_count: e.target.value ? Number(e.target.value) : undefined,
                 })
               }
             />
@@ -405,9 +372,7 @@ function EditDialog({
             <Input
               type="email"
               value={form.contact_email ?? ""}
-              onChange={(e) =>
-                setForm({ ...form, contact_email: e.target.value })
-              }
+              onChange={(e) => setForm({ ...form, contact_email: e.target.value })}
             />
           </div>
           <div className="md:col-span-2">
@@ -415,9 +380,7 @@ function EditDialog({
             <Textarea
               rows={4}
               value={form.description ?? ""}
-              onChange={(e) =>
-                setForm({ ...form, description: e.target.value })
-              }
+              onChange={(e) => setForm({ ...form, description: e.target.value })}
             />
           </div>
           <div className="md:col-span-2 flex items-center gap-3 pt-2 border-t">
@@ -432,10 +395,7 @@ function EditDialog({
           <Button variant="outline" onClick={onClose} disabled={saving}>
             إلغاء
           </Button>
-          <Button
-            onClick={() => onSave(form)}
-            disabled={saving || !form.company_name.trim()}
-          >
+          <Button onClick={() => onSave(form)} disabled={saving || !form.company_name.trim()}>
             {saving && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
             حفظ
           </Button>

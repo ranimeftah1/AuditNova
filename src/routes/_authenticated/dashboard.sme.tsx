@@ -8,8 +8,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Briefcase, Bot, ShieldAlert, Gauge, ClipboardCheck, Scale, Sparkles,
-  ArrowLeft, AlertCircle,
+  Briefcase,
+  Bot,
+  ShieldAlert,
+  Gauge,
+  ClipboardCheck,
+  Scale,
+  Sparkles,
+  ArrowLeft,
+  AlertCircle,
 } from "lucide-react";
 
 const SERVICES = [
@@ -23,7 +30,9 @@ const SERVICES = [
 
 export const Route = createFileRoute("/_authenticated/dashboard/sme")({
   beforeLoad: ensureSmeAccount,
-  head: () => ({ meta: [{ title: "خدمات SME — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "خدمات SME — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
   component: SmeLayout,
 });
 
@@ -57,7 +66,13 @@ function SmeHubPage() {
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <div className="flex-1">
             <p>{(error as Error)?.message ?? t("sme.hub.loadError")}</p>
-            <Button variant="outline" size="sm" className="mt-2" onClick={() => refetch()} disabled={isFetching}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-2"
+              onClick={() => refetch()}
+              disabled={isFetching}
+            >
               {t("sme.hub.retry")}
             </Button>
           </div>
@@ -82,7 +97,9 @@ function SmeHubPage() {
             <p className="text-xs text-muted-foreground">{t("sme.hub.controlScore")}</p>
             <p className="text-3xl font-bold">
               {data?.controlScore ?? "—"}
-              {data?.controlScore != null && <span className="text-lg text-muted-foreground">/100</span>}
+              {data?.controlScore != null && (
+                <span className="text-lg text-muted-foreground">/100</span>
+              )}
             </p>
           </CardContent>
         </Card>
