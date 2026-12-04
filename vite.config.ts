@@ -17,6 +17,10 @@ export default defineConfig({
   // with a generated wrangler config, so `npm run deploy` can publish it.
   nitro: {
     preset: "cloudflare-module",
+    // Pinned so every build gets the same Workers runtime behaviour (otherwise it
+    // follows the build day and can be newer than local tooling). Nitro reads this
+    // option, but the Lovable wrapper's type does not list it yet.
+    ...({ compatibilityDate: "2026-11-01" } as object),
     output: { dir: "dist", serverDir: "dist/server", publicDir: "dist/client" },
     cloudflare: {
       nodeCompat: true,

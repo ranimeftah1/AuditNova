@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -22,18 +22,24 @@ export const Route = createFileRoute("/reset-password")({
 
 function ResetPasswordPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [isRecovery, setIsRecovery] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const hash = window.location.hash;
-    if (hash.includes("type=recovery")) setIsRecovery(true);
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    if (hash.get("type") === "recovery") setIsRecovery(true);
+    // An expired or already used e-mail link comes back with an error instead of a session.
+    if (hash.get("error_code") || hash.get("error")) {
+      toast.error(t("reset.linkExpired"));
+      window.history.replaceState(null, "", window.location.pathname);
+    }
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       if (event === "PASSWORD_RECOVERY") setIsRecovery(true);
     });
     return () => sub.subscription.unsubscribe();
-  }, []);
+  }, [t]);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4">
@@ -45,6 +51,7 @@ function ResetPasswordPage() {
           <h1 className="text-2xl font-bold text-center">{t("reset.title")}</h1>
           {isRecovery ? (
             <form
+              method="post"
               className="space-y-4 mt-6"
               onSubmit={async (e) => {
                 e.preventDefault();
@@ -57,7 +64,7 @@ function ResetPasswordPage() {
                 if (error) toast.error(error.message);
                 else {
                   toast.success(t("reset.updated"));
-                  window.location.href = "/dashboard";
+                  navigate({ to: "/dashboard" });
                 }
               }}
             >
@@ -79,6 +86,7 @@ function ResetPasswordPage() {
             </form>
           ) : (
             <form
+              method="post"
               className="space-y-4 mt-6"
               onSubmit={async (e) => {
                 e.preventDefault();
