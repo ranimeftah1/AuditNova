@@ -25,9 +25,9 @@ export default defineConfig({
     cloudflare: {
       nodeCompat: true,
       deployConfig: true,
-      // Worker name (auditnova.<account>.workers.dev). Nitro reads this option,
+      // Worker name: the site is www.auditnova.workers.dev. Nitro reads this option,
       // but the Lovable wrapper's type does not list it yet.
-      ...({ wrangler: { name: "auditnova" } } as object),
+      ...({ wrangler: { name: "www" } } as object),
     },
   },
 });

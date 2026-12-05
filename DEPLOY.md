@@ -9,7 +9,7 @@
 | الذكاء الاصطناعي | Google AI Studio (Gemini) | مفتاح مجاني |
 | الكود والتحديث التلقائي | GitHub | مجاني |
 
-النتيجة: `https://auditnova.<اسم-حسابك>.workers.dev`، ويمكن ربط دومين خاص لاحقاً.
+النتيجة: `https://www.auditnova.workers.dev`، ويمكن ربط دومين خاص لاحقاً.
 
 ---
 
@@ -29,8 +29,8 @@
    الأمر الأخير يطبّق كل ملفات `supabase/migrations` (29 ملفاً) ويُنشئ كل الجداول.
 
 4. في **Authentication > URL Configuration**:
-   - Site URL: `https://auditnova.<اسم-حسابك>.workers.dev`
-   - Redirect URLs: أضف `https://auditnova.<اسم-حسابك>.workers.dev/**` و `http://localhost:8080/**`
+   - Site URL: `https://www.auditnova.workers.dev`
+   - Redirect URLs: أضف `https://www.auditnova.workers.dev/**` و `http://localhost:8080/**`
      (يغطي `/dashboard` بعد Google وتأكيد البريد، و `/reset-password` لرابط استرجاع كلمة المرور)
 5. **طرق تسجيل الدخول** في **Authentication > Sign In / Providers**:
 
@@ -68,7 +68,7 @@
    | `VITE_SUPABASE_PROJECT_ID` | معرّف المشروع |
 
 5. ادفع أي تعديل إلى `main` (أو شغّل **Actions > Deploy to Cloudflare > Run workflow**): يُبنى الموقع ويُنشر تلقائياً.
-6. بعد أول نشر، في Cloudflare: **Workers & Pages > auditnova > Settings > Variables and Secrets** أضف (كـ Secret):
+6. بعد أول نشر، في Cloudflare: **Workers & Pages > www > Settings > Variables and Secrets** أضف (كـ Secret):
 
    | المتغير | القيمة |
    | --- | --- |
@@ -85,9 +85,9 @@
 
 ## 5. دومين خاص (اختياري)
 
-- مجاني: `auditnova.<اسم-حسابك>.workers.dev`.
+- مجاني: `www.auditnova.workers.dev`.
 - دومين مدفوع (مثل `auditnova.com`، حوالي 10–15 دولار في السنة): بعد شرائه، أضفه في
-  **Workers & Pages > auditnova > Settings > Domains & Routes**، ثم حدّث Site URL في Supabase.
+  **Workers & Pages > www > Settings > Domains & Routes**، ثم حدّث Site URL في Supabase.
 
 ## التشغيل المحلي
 
