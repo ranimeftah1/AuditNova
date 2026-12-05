@@ -280,7 +280,8 @@
     "submit": "Mettre à jour",
     "request": "Envoyer le lien",
     "sent": "Lien envoyé à votre e-mail.",
-    "updated": "Mot de passe mis à jour."
+    "updated": "Mot de passe mis à jour.",
+    "linkExpired": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau."
   },
   "dashboard": {
     "welcome": "Bienvenue, {{name}}",

@@ -9,7 +9,7 @@
 | الذكاء الاصطناعي | Google AI Studio (Gemini) | مفتاح مجاني |
 | الكود والتحديث التلقائي | GitHub | مجاني |
 
-النتيجة: `https://auditnova.<اسم-حسابك>.workers.dev`، ويمكن ربط دومين خاص لاحقاً.
+النتيجة: `https://www.auditnova.workers.dev`، ويمكن ربط دومين خاص لاحقاً.
 
 ---
 
@@ -29,9 +29,24 @@
    الأمر الأخير يطبّق كل ملفات `supabase/migrations` (29 ملفاً) ويُنشئ كل الجداول.
 
 4. في **Authentication > URL Configuration**:
-   - Site URL: `https://auditnova.<اسم-حسابك>.workers.dev`
-   - Redirect URLs: أضف `https://auditnova.<اسم-حسابك>.workers.dev/**` و `http://localhost:8080/**`
-5. (اختياري) تسجيل الدخول بـ Google: **Authentication > Providers > Google**، وأدخل Client ID و Secret من Google Cloud Console.
+   - Site URL: `https://www.auditnova.workers.dev`
+   - Redirect URLs: أضف `https://www.auditnova.workers.dev/**` و `http://localhost:8080/**`
+     (يغطي `/dashboard` بعد Google وتأكيد البريد، و `/reset-password` لرابط استرجاع كلمة المرور)
+5. **طرق تسجيل الدخول** في **Authentication > Sign In / Providers**:
+
+   | الطريقة | الحالة |
+   | --- | --- |
+   | Email (البريد وكلمة المرور، مع تأكيد البريد) | مفعّلة |
+   | Google | فعّلها، وأدخل Client ID و Client Secret |
+   | Apple وكل الطرق الأخرى | تبقى معطّلة (المنصة لا تستعملها) |
+
+   لإنشاء مفاتيح Google: في Google Cloud Console أنشئ **OAuth client ID** من نوع **Web application**،
+   وأضف في **Authorized redirect URIs** العنوان: `https://<PROJECT_ID>.supabase.co/auth/v1/callback`.
+
+6. **البريد الإلكتروني (ضروري لاسترجاع كلمة المرور):** خادم البريد المدمج في Supabase لا يرسل
+   إلا لأعضاء فريق المشروع، وبحد رسالتين في الساعة. لكي تصل رسائل التأكيد واسترجاع كلمة المرور
+   لكل المستخدمين، فعّل **Authentication > Emails > SMTP Settings > Enable Custom SMTP**
+   بخدمة لها خطة مجانية مثل Brevo أو Resend، ثم ارفع الحد في **Authentication > Rate Limits** عند الحاجة.
 
 ## 2. مفتاح الذكاء الاصطناعي
 
@@ -53,7 +68,7 @@
    | `VITE_SUPABASE_PROJECT_ID` | معرّف المشروع |
 
 5. ادفع أي تعديل إلى `main` (أو شغّل **Actions > Deploy to Cloudflare > Run workflow**): يُبنى الموقع ويُنشر تلقائياً.
-6. بعد أول نشر، في Cloudflare: **Workers & Pages > auditnova > Settings > Variables and Secrets** أضف (كـ Secret):
+6. بعد أول نشر، في Cloudflare: **Workers & Pages > www > Settings > Variables and Secrets** أضف (كـ Secret):
 
    | المتغير | القيمة |
    | --- | --- |
@@ -70,9 +85,9 @@
 
 ## 5. دومين خاص (اختياري)
 
-- مجاني: `auditnova.<اسم-حسابك>.workers.dev`.
+- مجاني: `www.auditnova.workers.dev`.
 - دومين مدفوع (مثل `auditnova.com`، حوالي 10–15 دولار في السنة): بعد شرائه، أضفه في
-  **Workers & Pages > auditnova > Settings > Domains & Routes**، ثم حدّث Site URL في Supabase.
+  **Workers & Pages > www > Settings > Domains & Routes**، ثم حدّث Site URL في Supabase.
 
 ## التشغيل المحلي
 

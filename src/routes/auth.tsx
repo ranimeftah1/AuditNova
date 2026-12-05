@@ -156,6 +156,7 @@ function SignInForm() {
 
   return (
     <form
+      method="post"
       className="space-y-4"
       onSubmit={async (e) => {
         e.preventDefault();
@@ -235,6 +236,7 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
 
   return (
     <form
+      method="post"
       className="space-y-3"
       onSubmit={async (e) => {
         e.preventDefault();

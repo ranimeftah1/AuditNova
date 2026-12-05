@@ -280,7 +280,8 @@
     "submit": "Update password",
     "request": "Send reset link",
     "sent": "Reset link sent to your email.",
-    "updated": "Password updated."
+    "updated": "Password updated.",
+    "linkExpired": "This link has expired or was already used. Request a new one."
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
