@@ -1,0 +1,2321 @@
+-- AuditNova: full database setup for a NEW, EMPTY Supabase project.
+-- Supabase dashboard > SQL Editor > New query > paste this whole file > Run.
+-- Generated from supabase/migrations (29 files). Run it once only.
+
+-- ===== 20260606173954_a8bdf257-4ad1-48b3-870b-bd7ad29fae0d.sql =====
+
+-- ENUMS
+CREATE TYPE public.app_role AS ENUM ('admin', 'user');
+CREATE TYPE public.account_type AS ENUM ('enterprise', 'professional', 'academic', 'investor');
+CREATE TYPE public.subscription_plan AS ENUM ('free', 'monthly', 'annual');
+CREATE TYPE public.subscription_status AS ENUM ('trialing', 'active', 'past_due', 'canceled');
+
+-- WILAYAS
+CREATE TABLE public.wilayas (
+  code INT PRIMARY KEY,
+  name_ar TEXT NOT NULL,
+  name_fr TEXT NOT NULL,
+  name_en TEXT NOT NULL
+);
+GRANT SELECT ON public.wilayas TO anon, authenticated;
+GRANT ALL ON public.wilayas TO service_role;
+ALTER TABLE public.wilayas ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Wilayas are publicly readable" ON public.wilayas FOR SELECT USING (true);
+
+INSERT INTO public.wilayas (code, name_ar, name_fr, name_en) VALUES
+(1,'أدرار','Adrar','Adrar'),(2,'الشلف','Chlef','Chlef'),(3,'الأغواط','Laghouat','Laghouat'),
+(4,'أم البواقي','Oum El Bouaghi','Oum El Bouaghi'),(5,'باتنة','Batna','Batna'),(6,'بجاية','Béjaïa','Bejaia'),
+(7,'بسكرة','Biskra','Biskra'),(8,'بشار','Béchar','Bechar'),(9,'البليدة','Blida','Blida'),
+(10,'البويرة','Bouira','Bouira'),(11,'تمنراست','Tamanrasset','Tamanrasset'),(12,'تبسة','Tébessa','Tebessa'),
+(13,'تلمسان','Tlemcen','Tlemcen'),(14,'تيارت','Tiaret','Tiaret'),(15,'تيزي وزو','Tizi Ouzou','Tizi Ouzou'),
+(16,'الجزائر','Alger','Algiers'),(17,'الجلفة','Djelfa','Djelfa'),(18,'جيجل','Jijel','Jijel'),
+(19,'سطيف','Sétif','Setif'),(20,'سعيدة','Saïda','Saida'),(21,'سكيكدة','Skikda','Skikda'),
+(22,'سيدي بلعباس','Sidi Bel Abbès','Sidi Bel Abbes'),(23,'عنابة','Annaba','Annaba'),(24,'قالمة','Guelma','Guelma'),
+(25,'قسنطينة','Constantine','Constantine'),(26,'المدية','Médéa','Medea'),(27,'مستغانم','Mostaganem','Mostaganem'),
+(28,'المسيلة','M''Sila','MSila'),(29,'معسكر','Mascara','Mascara'),(30,'ورقلة','Ouargla','Ouargla'),
+(31,'وهران','Oran','Oran'),(32,'البيض','El Bayadh','El Bayadh'),(33,'إليزي','Illizi','Illizi'),
+(34,'برج بوعريريج','Bordj Bou Arréridj','Bordj Bou Arreridj'),(35,'بومرداس','Boumerdès','Boumerdes'),
+(36,'الطارف','El Tarf','El Tarf'),(37,'تندوف','Tindouf','Tindouf'),(38,'تيسمسيلت','Tissemsilt','Tissemsilt'),
+(39,'الوادي','El Oued','El Oued'),(40,'خنشلة','Khenchela','Khenchela'),(41,'سوق أهراس','Souk Ahras','Souk Ahras'),
+(42,'تيبازة','Tipaza','Tipaza'),(43,'ميلة','Mila','Mila'),(44,'عين الدفلى','Aïn Defla','Ain Defla'),
+(45,'النعامة','Naâma','Naama'),(46,'عين تموشنت','Aïn Témouchent','Ain Temouchent'),(47,'غرداية','Ghardaïa','Ghardaia'),
+(48,'غليزان','Relizane','Relizane'),(49,'تيميمون','Timimoun','Timimoun'),(50,'برج باجي مختار','Bordj Badji Mokhtar','Bordj Badji Mokhtar'),
+(51,'أولاد جلال','Ouled Djellal','Ouled Djellal'),(52,'بني عباس','Béni Abbès','Beni Abbes'),(53,'عين صالح','In Salah','In Salah'),
+(54,'عين قزام','In Guezzam','In Guezzam'),(55,'تقرت','Touggourt','Touggourt'),(56,'جانت','Djanet','Djanet'),
+(57,'المغير','El M''Ghair','El MGhair'),(58,'المنيعة','El Meniaa','El Meniaa');
+
+-- PROFILES
+CREATE TABLE public.profiles (
+  id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  first_name TEXT,
+  last_name TEXT,
+  email TEXT,
+  phone TEXT,
+  wilaya_code INT REFERENCES public.wilayas(code),
+  account_type public.account_type NOT NULL DEFAULT 'enterprise',
+  account_subtype TEXT,
+  locale TEXT NOT NULL DEFAULT 'ar',
+  avatar_url TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles TO authenticated;
+GRANT ALL ON public.profiles TO service_role;
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users view own profile" ON public.profiles FOR SELECT TO authenticated USING (auth.uid() = id);
+CREATE POLICY "Users insert own profile" ON public.profiles FOR INSERT TO authenticated WITH CHECK (auth.uid() = id);
+CREATE POLICY "Users update own profile" ON public.profiles FOR UPDATE TO authenticated USING (auth.uid() = id) WITH CHECK (auth.uid() = id);
+
+-- USER ROLES
+CREATE TABLE public.user_roles (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  role public.app_role NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, role)
+);
+GRANT SELECT ON public.user_roles TO authenticated;
+GRANT ALL ON public.user_roles TO service_role;
+ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users view own roles" ON public.user_roles FOR SELECT TO authenticated USING (auth.uid() = user_id);
+
+CREATE OR REPLACE FUNCTION public.has_role(_user_id UUID, _role public.app_role)
+RETURNS BOOLEAN
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public
+AS $$
+  SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role)
+$$;
+
+CREATE POLICY "Admins manage roles" ON public.user_roles FOR ALL TO authenticated
+  USING (public.has_role(auth.uid(), 'admin')) WITH CHECK (public.has_role(auth.uid(), 'admin'));
+
+-- SUBSCRIPTIONS
+CREATE TABLE public.subscriptions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
+  plan public.subscription_plan NOT NULL DEFAULT 'free',
+  status public.subscription_status NOT NULL DEFAULT 'trialing',
+  trial_ends_at TIMESTAMPTZ,
+  current_period_end TIMESTAMPTZ,
+  discount_code TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE ON public.subscriptions TO authenticated;
+GRANT ALL ON public.subscriptions TO service_role;
+ALTER TABLE public.subscriptions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users view own subscription" ON public.subscriptions FOR SELECT TO authenticated USING (auth.uid() = user_id);
+
+-- updated_at helper
+CREATE OR REPLACE FUNCTION public.tg_set_updated_at()
+RETURNS TRIGGER LANGUAGE plpgsql SET search_path = public AS $$
+BEGIN NEW.updated_at = now(); RETURN NEW; END; $$;
+
+CREATE TRIGGER profiles_updated_at BEFORE UPDATE ON public.profiles
+  FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+CREATE TRIGGER subscriptions_updated_at BEFORE UPDATE ON public.subscriptions
+  FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+-- HANDLE NEW USER
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  _acct public.account_type;
+  _subtype TEXT;
+  _wilaya INT;
+BEGIN
+  BEGIN
+    _acct := COALESCE((NEW.raw_user_meta_data->>'account_type')::public.account_type, 'enterprise');
+  EXCEPTION WHEN OTHERS THEN _acct := 'enterprise';
+  END;
+  _subtype := NEW.raw_user_meta_data->>'account_subtype';
+  BEGIN
+    _wilaya := NULLIF(NEW.raw_user_meta_data->>'wilaya_code','')::INT;
+  EXCEPTION WHEN OTHERS THEN _wilaya := NULL;
+  END;
+
+  INSERT INTO public.profiles (id, first_name, last_name, email, phone, wilaya_code, account_type, account_subtype, locale)
+  VALUES (
+    NEW.id,
+    NEW.raw_user_meta_data->>'first_name',
+    NEW.raw_user_meta_data->>'last_name',
+    NEW.email,
+    NEW.raw_user_meta_data->>'phone',
+    _wilaya,
+    _acct,
+    NEW.raw_user_meta_data->>'account_subtype',
+    COALESCE(NEW.raw_user_meta_data->>'locale','ar')
+  );
+
+  INSERT INTO public.user_roles (user_id, role) VALUES (NEW.id, 'user');
+
+  INSERT INTO public.subscriptions (user_id, plan, status, trial_ends_at)
+  VALUES (NEW.id, 'free', 'trialing', now() + INTERVAL '14 days');
+
+  RETURN NEW;
+END; $$;
+
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+commit;
+
+-- ===== 20260606174008_164869f5-9461-4e18-9cf4-59ded02c8954.sql =====
+
+REVOKE EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.tg_set_updated_at() FROM PUBLIC, anon, authenticated;
+commit;
+
+-- ===== 20260608120651_email_infra.sql =====
+-- Email infrastructure
+-- Creates the queue system, send log, send state, suppression, and unsubscribe
+-- tables used by both auth and transactional emails.
+
+-- Extensions required for queue processing
+CREATE EXTENSION IF NOT EXISTS pg_net SCHEMA extensions;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
+    CREATE EXTENSION pg_cron;
+  END IF;
+END $$;
+CREATE EXTENSION IF NOT EXISTS supabase_vault;
+CREATE EXTENSION IF NOT EXISTS pgmq;
+
+-- Create email queues (auth = high priority, transactional = normal)
+-- Wrapped in DO blocks to handle "queue already exists" errors idempotently.
+DO $$ BEGIN PERFORM pgmq.create('auth_emails'); EXCEPTION WHEN OTHERS THEN NULL; END $$;
+DO $$ BEGIN PERFORM pgmq.create('transactional_emails'); EXCEPTION WHEN OTHERS THEN NULL; END $$;
+
+-- Dead-letter queues for messages that exceed max retries
+DO $$ BEGIN PERFORM pgmq.create('auth_emails_dlq'); EXCEPTION WHEN OTHERS THEN NULL; END $$;
+DO $$ BEGIN PERFORM pgmq.create('transactional_emails_dlq'); EXCEPTION WHEN OTHERS THEN NULL; END $$;
+
+-- Email send log table (audit trail for all send attempts)
+-- UPDATE is allowed for the service role so the suppression edge function
+-- can update a log record's status when a bounce/complaint/unsubscribe occurs.
+CREATE TABLE IF NOT EXISTS public.email_send_log (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  message_id TEXT,
+  template_name TEXT NOT NULL,
+  recipient_email TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending', 'sent', 'suppressed', 'failed', 'bounced', 'complained', 'dlq')),
+  error_message TEXT,
+  metadata JSONB,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Supabase no longer grants public-schema access to service_role by default;
+-- emit the grant explicitly so edge functions can reach the table via PostgREST.
+GRANT ALL ON public.email_send_log TO service_role;
+
+ALTER TABLE public.email_send_log ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can read send log"
+    ON public.email_send_log FOR SELECT
+    USING (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can insert send log"
+    ON public.email_send_log FOR INSERT
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can update send log"
+    ON public.email_send_log FOR UPDATE
+    USING (auth.role() = 'service_role')
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_email_send_log_created ON public.email_send_log(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_email_send_log_recipient ON public.email_send_log(recipient_email);
+
+-- Backfill: add message_id column to existing tables that predate this migration
+DO $$ BEGIN
+  ALTER TABLE public.email_send_log ADD COLUMN message_id TEXT;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_email_send_log_message ON public.email_send_log(message_id);
+
+-- Prevent duplicate sends: only one 'sent' row per message_id.
+-- If VT expires and another worker picks up the same message, the pre-send
+-- check catches it. This index is a DB-level safety net for race conditions.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_email_send_log_message_sent_unique
+  ON public.email_send_log(message_id) WHERE status = 'sent';
+
+-- Backfill: update status CHECK constraint for existing tables that predate new statuses
+DO $$ BEGIN
+  ALTER TABLE public.email_send_log DROP CONSTRAINT IF EXISTS email_send_log_status_check;
+  ALTER TABLE public.email_send_log ADD CONSTRAINT email_send_log_status_check
+    CHECK (status IN ('pending', 'sent', 'suppressed', 'failed', 'bounced', 'complained', 'dlq'));
+END $$;
+
+-- Rate-limit state and queue config (single row, tracks Retry-After cooldown + throughput settings)
+CREATE TABLE IF NOT EXISTS public.email_send_state (
+  id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  retry_after_until TIMESTAMPTZ,
+  batch_size INTEGER NOT NULL DEFAULT 10,
+  send_delay_ms INTEGER NOT NULL DEFAULT 200,
+  auth_email_ttl_minutes INTEGER NOT NULL DEFAULT 15,
+  transactional_email_ttl_minutes INTEGER NOT NULL DEFAULT 60,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+INSERT INTO public.email_send_state (id) VALUES (1) ON CONFLICT DO NOTHING;
+
+-- Backfill: add config columns to existing tables that predate this migration
+DO $$ BEGIN
+  ALTER TABLE public.email_send_state ADD COLUMN batch_size INTEGER NOT NULL DEFAULT 10;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
+DO $$ BEGIN
+  ALTER TABLE public.email_send_state ADD COLUMN send_delay_ms INTEGER NOT NULL DEFAULT 200;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
+DO $$ BEGIN
+  ALTER TABLE public.email_send_state ADD COLUMN auth_email_ttl_minutes INTEGER NOT NULL DEFAULT 15;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
+DO $$ BEGIN
+  ALTER TABLE public.email_send_state ADD COLUMN transactional_email_ttl_minutes INTEGER NOT NULL DEFAULT 60;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
+
+GRANT ALL ON public.email_send_state TO service_role;
+
+ALTER TABLE public.email_send_state ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can manage send state"
+    ON public.email_send_state FOR ALL
+    USING (auth.role() = 'service_role')
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+-- RPC wrappers so Edge Functions can interact with pgmq via supabase.rpc()
+-- (PostgREST only exposes functions in the public schema; pgmq functions are in the pgmq schema)
+-- All wrappers auto-create the queue on undefined_table (42P01) so emails
+-- are never lost if the queue was dropped (extension upgrade, restore, etc.).
+CREATE OR REPLACE FUNCTION public.enqueue_email(queue_name TEXT, payload JSONB)
+RETURNS BIGINT
+LANGUAGE plpgsql SECURITY DEFINER
+AS $$
+BEGIN
+  RETURN pgmq.send(queue_name, payload);
+EXCEPTION WHEN undefined_table THEN
+  PERFORM pgmq.create(queue_name);
+  RETURN pgmq.send(queue_name, payload);
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.read_email_batch(queue_name TEXT, batch_size INT, vt INT)
+RETURNS TABLE(msg_id BIGINT, read_ct INT, message JSONB)
+LANGUAGE plpgsql SECURITY DEFINER
+AS $$
+BEGIN
+  RETURN QUERY SELECT r.msg_id, r.read_ct, r.message FROM pgmq.read(queue_name, vt, batch_size) r;
+EXCEPTION WHEN undefined_table THEN
+  PERFORM pgmq.create(queue_name);
+  RETURN;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.delete_email(queue_name TEXT, message_id BIGINT)
+RETURNS BOOLEAN
+LANGUAGE plpgsql SECURITY DEFINER
+AS $$
+BEGIN
+  RETURN pgmq.delete(queue_name, message_id);
+EXCEPTION WHEN undefined_table THEN
+  RETURN FALSE;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.move_to_dlq(
+  source_queue TEXT, dlq_name TEXT, message_id BIGINT, payload JSONB
+)
+RETURNS BIGINT
+LANGUAGE plpgsql SECURITY DEFINER
+AS $$
+DECLARE new_id BIGINT;
+BEGIN
+  SELECT pgmq.send(dlq_name, payload) INTO new_id;
+  PERFORM pgmq.delete(source_queue, message_id);
+  RETURN new_id;
+EXCEPTION WHEN undefined_table THEN
+  BEGIN
+    PERFORM pgmq.create(dlq_name);
+  EXCEPTION WHEN OTHERS THEN
+    NULL;
+  END;
+  SELECT pgmq.send(dlq_name, payload) INTO new_id;
+  BEGIN
+    PERFORM pgmq.delete(source_queue, message_id);
+  EXCEPTION WHEN undefined_table THEN
+    NULL;
+  END;
+  RETURN new_id;
+END;
+$$;
+
+-- Restrict queue RPC wrappers to service_role only (SECURITY DEFINER runs as owner,
+-- so without this any authenticated user could manipulate the email queues)
+REVOKE EXECUTE ON FUNCTION public.enqueue_email(TEXT, JSONB) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.enqueue_email(TEXT, JSONB) TO service_role;
+
+REVOKE EXECUTE ON FUNCTION public.read_email_batch(TEXT, INT, INT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.read_email_batch(TEXT, INT, INT) TO service_role;
+
+REVOKE EXECUTE ON FUNCTION public.delete_email(TEXT, BIGINT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.delete_email(TEXT, BIGINT) TO service_role;
+
+REVOKE EXECUTE ON FUNCTION public.move_to_dlq(TEXT, TEXT, BIGINT, JSONB) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.move_to_dlq(TEXT, TEXT, BIGINT, JSONB) TO service_role;
+
+-- Suppressed emails table (tracks unsubscribes, bounces, complaints)
+-- Append-only: no DELETE or UPDATE policies to prevent bypassing suppression.
+CREATE TABLE IF NOT EXISTS public.suppressed_emails (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email TEXT NOT NULL,
+  reason TEXT NOT NULL CHECK (reason IN ('unsubscribe', 'bounce', 'complaint')),
+  metadata JSONB,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(email)
+);
+
+GRANT ALL ON public.suppressed_emails TO service_role;
+
+ALTER TABLE public.suppressed_emails ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can read suppressed emails"
+    ON public.suppressed_emails FOR SELECT
+    USING (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can insert suppressed emails"
+    ON public.suppressed_emails FOR INSERT
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_suppressed_emails_email ON public.suppressed_emails(email);
+
+-- Email unsubscribe tokens table (one token per email address for unsubscribe links)
+-- No DELETE policy to prevent removing tokens. UPDATE allowed only to mark tokens as used.
+CREATE TABLE IF NOT EXISTS public.email_unsubscribe_tokens (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  token TEXT NOT NULL UNIQUE,
+  email TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  used_at TIMESTAMPTZ
+);
+
+GRANT ALL ON public.email_unsubscribe_tokens TO service_role;
+
+ALTER TABLE public.email_unsubscribe_tokens ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can read tokens"
+    ON public.email_unsubscribe_tokens FOR SELECT
+    USING (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can insert tokens"
+    ON public.email_unsubscribe_tokens FOR INSERT
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can mark tokens as used"
+    ON public.email_unsubscribe_tokens FOR UPDATE
+    USING (auth.role() = 'service_role')
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_unsubscribe_tokens_token ON public.email_unsubscribe_tokens(token);
+
+-- ============================================================
+-- POST-MIGRATION STEPS (applied dynamically by setup_email_infra)
+-- These steps contain project-specific secrets and URLs and
+-- cannot be expressed as static SQL. They are applied via the
+-- Supabase Management API (ExecuteSQL) each time the tool runs.
+-- ============================================================
+--
+-- 1. VAULT SECRET
+--    Stores (or updates) the Supabase service_role key in
+--    vault as 'email_queue_service_role_key'.
+--    Uses vault.create_secret / vault.update_secret (upsert).
+--    To revert: DELETE FROM vault.secrets WHERE name = 'email_queue_service_role_key';
+--
+-- 2. CRON JOB (pg_cron)
+--    Creates job 'process-email-queue' with a 5-second interval.
+--    The job checks:
+--      a) rate-limit cooldown (email_send_state.retry_after_until)
+--      b) whether auth_emails or transactional_emails queues have messages
+--    If conditions are met, it calls the process-email-queue Edge Function
+--    via net.http_post using the vault-stored service_role key.
+--    To revert: SELECT cron.unschedule('process-email-queue');
+commit;
+
+-- ===== 20260608121434_email_infra.sql =====
+-- Email infrastructure
+-- Creates the queue system, send log, send state, suppression, and unsubscribe
+-- tables used by both auth and transactional emails.
+
+-- Extensions required for queue processing
+CREATE EXTENSION IF NOT EXISTS pg_net SCHEMA extensions;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
+    CREATE EXTENSION pg_cron;
+  END IF;
+END $$;
+CREATE EXTENSION IF NOT EXISTS supabase_vault;
+CREATE EXTENSION IF NOT EXISTS pgmq;
+
+-- Create email queues (auth = high priority, transactional = normal)
+-- Wrapped in DO blocks to handle "queue already exists" errors idempotently.
+DO $$ BEGIN PERFORM pgmq.create('auth_emails'); EXCEPTION WHEN OTHERS THEN NULL; END $$;
+DO $$ BEGIN PERFORM pgmq.create('transactional_emails'); EXCEPTION WHEN OTHERS THEN NULL; END $$;
+
+-- Dead-letter queues for messages that exceed max retries
+DO $$ BEGIN PERFORM pgmq.create('auth_emails_dlq'); EXCEPTION WHEN OTHERS THEN NULL; END $$;
+DO $$ BEGIN PERFORM pgmq.create('transactional_emails_dlq'); EXCEPTION WHEN OTHERS THEN NULL; END $$;
+
+-- Email send log table (audit trail for all send attempts)
+-- UPDATE is allowed for the service role so the suppression edge function
+-- can update a log record's status when a bounce/complaint/unsubscribe occurs.
+CREATE TABLE IF NOT EXISTS public.email_send_log (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  message_id TEXT,
+  template_name TEXT NOT NULL,
+  recipient_email TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending', 'sent', 'suppressed', 'failed', 'bounced', 'complained', 'dlq')),
+  error_message TEXT,
+  metadata JSONB,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Supabase no longer grants public-schema access to service_role by default;
+-- emit the grant explicitly so edge functions can reach the table via PostgREST.
+GRANT ALL ON public.email_send_log TO service_role;
+
+ALTER TABLE public.email_send_log ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can read send log"
+    ON public.email_send_log FOR SELECT
+    USING (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can insert send log"
+    ON public.email_send_log FOR INSERT
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can update send log"
+    ON public.email_send_log FOR UPDATE
+    USING (auth.role() = 'service_role')
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_email_send_log_created ON public.email_send_log(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_email_send_log_recipient ON public.email_send_log(recipient_email);
+
+-- Backfill: add message_id column to existing tables that predate this migration
+DO $$ BEGIN
+  ALTER TABLE public.email_send_log ADD COLUMN message_id TEXT;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_email_send_log_message ON public.email_send_log(message_id);
+
+-- Prevent duplicate sends: only one 'sent' row per message_id.
+-- If VT expires and another worker picks up the same message, the pre-send
+-- check catches it. This index is a DB-level safety net for race conditions.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_email_send_log_message_sent_unique
+  ON public.email_send_log(message_id) WHERE status = 'sent';
+
+-- Backfill: update status CHECK constraint for existing tables that predate new statuses
+DO $$ BEGIN
+  ALTER TABLE public.email_send_log DROP CONSTRAINT IF EXISTS email_send_log_status_check;
+  ALTER TABLE public.email_send_log ADD CONSTRAINT email_send_log_status_check
+    CHECK (status IN ('pending', 'sent', 'suppressed', 'failed', 'bounced', 'complained', 'dlq'));
+END $$;
+
+-- Rate-limit state and queue config (single row, tracks Retry-After cooldown + throughput settings)
+CREATE TABLE IF NOT EXISTS public.email_send_state (
+  id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  retry_after_until TIMESTAMPTZ,
+  batch_size INTEGER NOT NULL DEFAULT 10,
+  send_delay_ms INTEGER NOT NULL DEFAULT 200,
+  auth_email_ttl_minutes INTEGER NOT NULL DEFAULT 15,
+  transactional_email_ttl_minutes INTEGER NOT NULL DEFAULT 60,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+INSERT INTO public.email_send_state (id) VALUES (1) ON CONFLICT DO NOTHING;
+
+-- Backfill: add config columns to existing tables that predate this migration
+DO $$ BEGIN
+  ALTER TABLE public.email_send_state ADD COLUMN batch_size INTEGER NOT NULL DEFAULT 10;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
+DO $$ BEGIN
+  ALTER TABLE public.email_send_state ADD COLUMN send_delay_ms INTEGER NOT NULL DEFAULT 200;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
+DO $$ BEGIN
+  ALTER TABLE public.email_send_state ADD COLUMN auth_email_ttl_minutes INTEGER NOT NULL DEFAULT 15;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
+DO $$ BEGIN
+  ALTER TABLE public.email_send_state ADD COLUMN transactional_email_ttl_minutes INTEGER NOT NULL DEFAULT 60;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
+
+GRANT ALL ON public.email_send_state TO service_role;
+
+ALTER TABLE public.email_send_state ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can manage send state"
+    ON public.email_send_state FOR ALL
+    USING (auth.role() = 'service_role')
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+-- RPC wrappers so Edge Functions can interact with pgmq via supabase.rpc()
+-- (PostgREST only exposes functions in the public schema; pgmq functions are in the pgmq schema)
+-- All wrappers auto-create the queue on undefined_table (42P01) so emails
+-- are never lost if the queue was dropped (extension upgrade, restore, etc.).
+CREATE OR REPLACE FUNCTION public.enqueue_email(queue_name TEXT, payload JSONB)
+RETURNS BIGINT
+LANGUAGE plpgsql SECURITY DEFINER
+AS $$
+BEGIN
+  RETURN pgmq.send(queue_name, payload);
+EXCEPTION WHEN undefined_table THEN
+  PERFORM pgmq.create(queue_name);
+  RETURN pgmq.send(queue_name, payload);
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.read_email_batch(queue_name TEXT, batch_size INT, vt INT)
+RETURNS TABLE(msg_id BIGINT, read_ct INT, message JSONB)
+LANGUAGE plpgsql SECURITY DEFINER
+AS $$
+BEGIN
+  RETURN QUERY SELECT r.msg_id, r.read_ct, r.message FROM pgmq.read(queue_name, vt, batch_size) r;
+EXCEPTION WHEN undefined_table THEN
+  PERFORM pgmq.create(queue_name);
+  RETURN;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.delete_email(queue_name TEXT, message_id BIGINT)
+RETURNS BOOLEAN
+LANGUAGE plpgsql SECURITY DEFINER
+AS $$
+BEGIN
+  RETURN pgmq.delete(queue_name, message_id);
+EXCEPTION WHEN undefined_table THEN
+  RETURN FALSE;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.move_to_dlq(
+  source_queue TEXT, dlq_name TEXT, message_id BIGINT, payload JSONB
+)
+RETURNS BIGINT
+LANGUAGE plpgsql SECURITY DEFINER
+AS $$
+DECLARE new_id BIGINT;
+BEGIN
+  SELECT pgmq.send(dlq_name, payload) INTO new_id;
+  PERFORM pgmq.delete(source_queue, message_id);
+  RETURN new_id;
+EXCEPTION WHEN undefined_table THEN
+  BEGIN
+    PERFORM pgmq.create(dlq_name);
+  EXCEPTION WHEN OTHERS THEN
+    NULL;
+  END;
+  SELECT pgmq.send(dlq_name, payload) INTO new_id;
+  BEGIN
+    PERFORM pgmq.delete(source_queue, message_id);
+  EXCEPTION WHEN undefined_table THEN
+    NULL;
+  END;
+  RETURN new_id;
+END;
+$$;
+
+-- Restrict queue RPC wrappers to service_role only (SECURITY DEFINER runs as owner,
+-- so without this any authenticated user could manipulate the email queues)
+REVOKE EXECUTE ON FUNCTION public.enqueue_email(TEXT, JSONB) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.enqueue_email(TEXT, JSONB) TO service_role;
+
+REVOKE EXECUTE ON FUNCTION public.read_email_batch(TEXT, INT, INT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.read_email_batch(TEXT, INT, INT) TO service_role;
+
+REVOKE EXECUTE ON FUNCTION public.delete_email(TEXT, BIGINT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.delete_email(TEXT, BIGINT) TO service_role;
+
+REVOKE EXECUTE ON FUNCTION public.move_to_dlq(TEXT, TEXT, BIGINT, JSONB) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.move_to_dlq(TEXT, TEXT, BIGINT, JSONB) TO service_role;
+
+-- Suppressed emails table (tracks unsubscribes, bounces, complaints)
+-- Append-only: no DELETE or UPDATE policies to prevent bypassing suppression.
+CREATE TABLE IF NOT EXISTS public.suppressed_emails (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email TEXT NOT NULL,
+  reason TEXT NOT NULL CHECK (reason IN ('unsubscribe', 'bounce', 'complaint')),
+  metadata JSONB,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(email)
+);
+
+GRANT ALL ON public.suppressed_emails TO service_role;
+
+ALTER TABLE public.suppressed_emails ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can read suppressed emails"
+    ON public.suppressed_emails FOR SELECT
+    USING (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can insert suppressed emails"
+    ON public.suppressed_emails FOR INSERT
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_suppressed_emails_email ON public.suppressed_emails(email);
+
+-- Email unsubscribe tokens table (one token per email address for unsubscribe links)
+-- No DELETE policy to prevent removing tokens. UPDATE allowed only to mark tokens as used.
+CREATE TABLE IF NOT EXISTS public.email_unsubscribe_tokens (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  token TEXT NOT NULL UNIQUE,
+  email TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  used_at TIMESTAMPTZ
+);
+
+GRANT ALL ON public.email_unsubscribe_tokens TO service_role;
+
+ALTER TABLE public.email_unsubscribe_tokens ENABLE ROW LEVEL SECURITY;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can read tokens"
+    ON public.email_unsubscribe_tokens FOR SELECT
+    USING (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can insert tokens"
+    ON public.email_unsubscribe_tokens FOR INSERT
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$ BEGIN
+  CREATE POLICY "Service role can mark tokens as used"
+    ON public.email_unsubscribe_tokens FOR UPDATE
+    USING (auth.role() = 'service_role')
+    WITH CHECK (auth.role() = 'service_role');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_unsubscribe_tokens_token ON public.email_unsubscribe_tokens(token);
+
+-- ============================================================
+-- POST-MIGRATION STEPS (applied dynamically by setup_email_infra)
+-- These steps contain project-specific secrets and URLs and
+-- cannot be expressed as static SQL. They are applied via the
+-- Supabase Management API (ExecuteSQL) each time the tool runs.
+-- ============================================================
+--
+-- 1. VAULT SECRET
+--    Stores (or updates) the Supabase service_role key in
+--    vault as 'email_queue_service_role_key'.
+--    Uses vault.create_secret / vault.update_secret (upsert).
+--    To revert: DELETE FROM vault.secrets WHERE name = 'email_queue_service_role_key';
+--
+-- 2. CRON JOB (pg_cron)
+--    Creates job 'process-email-queue' with a 5-second interval.
+--    The job checks:
+--      a) rate-limit cooldown (email_send_state.retry_after_until)
+--      b) whether auth_emails or transactional_emails queues have messages
+--    If conditions are met, it calls the process-email-queue Edge Function
+--    via net.http_post using the vault-stored service_role key.
+--    To revert: SELECT cron.unschedule('process-email-queue');
+commit;
+
+-- ===== 20260609223339_ac43bde5-d2ee-4d4a-8e7f-4244bebd0f23.sql =====
+
+CREATE TABLE public.chat_threads (
+  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL DEFAULT 'محادثة جديدة',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.chat_threads TO authenticated;
+GRANT ALL ON public.chat_threads TO service_role;
+ALTER TABLE public.chat_threads ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "users manage own threads" ON public.chat_threads
+  FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE INDEX chat_threads_user_idx ON public.chat_threads(user_id, updated_at DESC);
+CREATE TRIGGER chat_threads_updated_at BEFORE UPDATE ON public.chat_threads
+  FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+CREATE TABLE public.chat_messages (
+  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  thread_id UUID NOT NULL REFERENCES public.chat_threads(id) ON DELETE CASCADE,
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  role TEXT NOT NULL CHECK (role IN ('user','assistant','system')),
+  parts JSONB NOT NULL DEFAULT '[]'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.chat_messages TO authenticated;
+GRANT ALL ON public.chat_messages TO service_role;
+ALTER TABLE public.chat_messages ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "users manage own messages" ON public.chat_messages
+  FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE INDEX chat_messages_thread_idx ON public.chat_messages(thread_id, created_at);
+commit;
+
+-- ===== 20260610184344_5e183d8e-991c-442c-835f-22804387b33f.sql =====
+
+CREATE TABLE public.message_feedback (
+  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  message_id UUID NOT NULL REFERENCES public.chat_messages(id) ON DELETE CASCADE,
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  rating SMALLINT NOT NULL CHECK (rating IN (-1, 1)),
+  comment TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (message_id, user_id)
+);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.message_feedback TO authenticated;
+GRANT ALL ON public.message_feedback TO service_role;
+
+ALTER TABLE public.message_feedback ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users manage their own feedback"
+ON public.message_feedback
+FOR ALL
+TO authenticated
+USING (auth.uid() = user_id)
+WITH CHECK (auth.uid() = user_id);
+
+CREATE TRIGGER trg_message_feedback_updated_at
+BEFORE UPDATE ON public.message_feedback
+FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+CREATE INDEX idx_message_feedback_message ON public.message_feedback(message_id);
+commit;
+
+-- ===== 20260610191215_44864d9c-ea34-462e-bd07-8352476b7b2f.sql =====
+
+-- Enums
+CREATE TYPE public.opportunity_recommendation AS ENUM ('go','hold','no_go','pending');
+CREATE TYPE public.opportunity_status AS ENUM ('screening','due_diligence','negotiation','closed','passed');
+
+-- Table
+CREATE TABLE public.investment_opportunities (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  company_name TEXT NOT NULL,
+  sector TEXT,
+  stage TEXT,
+  wilaya_code INT,
+  ticket_size_dzd NUMERIC,
+  valuation_dzd NUMERIC,
+  revenue_dzd NUMERIC,
+  ebitda_dzd NUMERIC,
+  description TEXT,
+  notes TEXT,
+  score_financial INT CHECK (score_financial BETWEEN 0 AND 100),
+  score_legal INT CHECK (score_legal BETWEEN 0 AND 100),
+  score_market INT CHECK (score_market BETWEEN 0 AND 100),
+  score_risk INT CHECK (score_risk BETWEEN 0 AND 100),
+  score_team INT CHECK (score_team BETWEEN 0 AND 100),
+  score_overall NUMERIC,
+  recommendation public.opportunity_recommendation NOT NULL DEFAULT 'pending',
+  status public.opportunity_status NOT NULL DEFAULT 'screening',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX idx_invopps_user ON public.investment_opportunities(user_id);
+CREATE INDEX idx_invopps_status ON public.investment_opportunities(user_id, status);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.investment_opportunities TO authenticated;
+GRANT ALL ON public.investment_opportunities TO service_role;
+
+ALTER TABLE public.investment_opportunities ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "users manage own opportunities"
+ON public.investment_opportunities
+FOR ALL TO authenticated
+USING (auth.uid() = user_id)
+WITH CHECK (auth.uid() = user_id);
+
+-- Trigger: updated_at + auto compute score_overall
+CREATE OR REPLACE FUNCTION public.tg_invopps_before_write()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public
+AS $$
+DECLARE
+  vals NUMERIC[];
+  s NUMERIC := 0;
+  c INT := 0;
+  v NUMERIC;
+BEGIN
+  NEW.updated_at := now();
+  vals := ARRAY[NEW.score_financial, NEW.score_legal, NEW.score_market, NEW.score_risk, NEW.score_team]::NUMERIC[];
+  FOREACH v IN ARRAY vals LOOP
+    IF v IS NOT NULL THEN s := s + v; c := c + 1; END IF;
+  END LOOP;
+  IF c > 0 THEN NEW.score_overall := ROUND(s / c, 2); ELSE NEW.score_overall := NULL; END IF;
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER invopps_before_write
+BEFORE INSERT OR UPDATE ON public.investment_opportunities
+FOR EACH ROW EXECUTE FUNCTION public.tg_invopps_before_write();
+commit;
+
+-- ===== 20260610194123_98de3168-8639-4477-8a21-8dd177e90fe5.sql =====
+
+-- Catalog of companies seeking investment (visible to investors)
+CREATE TABLE public.company_listings (
+  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  company_name TEXT NOT NULL,
+  sector TEXT,
+  stage TEXT,
+  wilaya_code INT REFERENCES public.wilayas(code),
+  ticket_size_dzd NUMERIC,
+  valuation_dzd NUMERIC,
+  revenue_dzd NUMERIC,
+  employees_count INT,
+  founded_year INT,
+  website TEXT,
+  contact_email TEXT,
+  description TEXT,
+  tags TEXT[],
+  logo_url TEXT,
+  is_published BOOLEAN NOT NULL DEFAULT false,
+  status TEXT NOT NULL DEFAULT 'open',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.company_listings TO authenticated;
+GRANT ALL ON public.company_listings TO service_role;
+
+ALTER TABLE public.company_listings ENABLE ROW LEVEL SECURITY;
+
+-- Owners can fully manage their own listings
+CREATE POLICY "Owners manage their listings" ON public.company_listings
+  FOR ALL TO authenticated
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+-- Any authenticated user can browse PUBLISHED listings
+CREATE POLICY "Authenticated read published listings" ON public.company_listings
+  FOR SELECT TO authenticated
+  USING (is_published = true);
+
+CREATE TRIGGER company_listings_updated_at
+  BEFORE UPDATE ON public.company_listings
+  FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+CREATE INDEX company_listings_published_idx ON public.company_listings (is_published, updated_at DESC);
+CREATE INDEX company_listings_sector_idx ON public.company_listings (sector);
+CREATE INDEX company_listings_wilaya_idx ON public.company_listings (wilaya_code);
+commit;
+
+-- ===== 20260610195624_d691d92f-0ce8-4a23-bc93-d35751ff3e4b.sql =====
+CREATE TABLE public.notifications (
+  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  body TEXT,
+  type TEXT NOT NULL DEFAULT 'info',
+  link TEXT,
+  read_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX notifications_user_created_idx ON public.notifications(user_id, created_at DESC);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.notifications TO authenticated;
+GRANT ALL ON public.notifications TO service_role;
+ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users manage own notifications" ON public.notifications FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+ALTER PUBLICATION supabase_realtime ADD TABLE public.notifications;
+commit;
+
+-- ===== 20260610202044_d2a340fb-12ab-4878-bd64-c4707a5e1003.sql =====
+
+CREATE TABLE public.direct_messages (
+  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  sender_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  recipient_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  body TEXT NOT NULL CHECK (char_length(body) BETWEEN 1 AND 5000),
+  read_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX idx_dm_pair ON public.direct_messages (sender_id, recipient_id, created_at DESC);
+CREATE INDEX idx_dm_recipient ON public.direct_messages (recipient_id, created_at DESC);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.direct_messages TO authenticated;
+GRANT ALL ON public.direct_messages TO service_role;
+
+ALTER TABLE public.direct_messages ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "users see their messages"
+  ON public.direct_messages FOR SELECT TO authenticated
+  USING (auth.uid() = sender_id OR auth.uid() = recipient_id);
+
+CREATE POLICY "users send as themselves"
+  ON public.direct_messages FOR INSERT TO authenticated
+  WITH CHECK (auth.uid() = sender_id);
+
+CREATE POLICY "recipient marks read"
+  ON public.direct_messages FOR UPDATE TO authenticated
+  USING (auth.uid() = recipient_id)
+  WITH CHECK (auth.uid() = recipient_id);
+
+CREATE POLICY "sender deletes own"
+  ON public.direct_messages FOR DELETE TO authenticated
+  USING (auth.uid() = sender_id);
+
+ALTER PUBLICATION supabase_realtime ADD TABLE public.direct_messages;
+commit;
+
+-- ===== 20260610202456_759dfb99-f687-4358-90f7-34feaef3623c.sql =====
+
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS last_seen_at TIMESTAMPTZ;
+
+DROP POLICY IF EXISTS "authenticated can view profile basics" ON public.profiles;
+CREATE POLICY "authenticated can view profile basics"
+  ON public.profiles FOR SELECT TO authenticated
+  USING (true);
+commit;
+
+-- ===== 20260610203310_4c8abd1c-b4db-4e07-bc45-d7c9f2dbf989.sql =====
+
+-- Enterprise companies primary profile
+CREATE TABLE public.companies (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE UNIQUE,
+  legal_name TEXT NOT NULL,
+  trade_name TEXT,
+  nif TEXT, nis TEXT, rc TEXT,
+  sector TEXT, stage TEXT,
+  wilaya_code INT REFERENCES public.wilayas(code),
+  address TEXT,
+  founded_year INT,
+  employees_count INT,
+  website TEXT, contact_email TEXT, contact_phone TEXT,
+  logo_url TEXT,
+  description TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.companies TO authenticated;
+GRANT ALL ON public.companies TO service_role;
+ALTER TABLE public.companies ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "owners manage own company" ON public.companies FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER companies_updated_at BEFORE UPDATE ON public.companies FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+-- Financial periods (for health, kpi, investment, reports)
+CREATE TABLE public.financial_periods (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  period_label TEXT NOT NULL,
+  period_start DATE NOT NULL,
+  period_end DATE NOT NULL,
+  revenue_dzd NUMERIC DEFAULT 0,
+  cogs_dzd NUMERIC DEFAULT 0,
+  opex_dzd NUMERIC DEFAULT 0,
+  ebitda_dzd NUMERIC DEFAULT 0,
+  net_income_dzd NUMERIC DEFAULT 0,
+  cash_dzd NUMERIC DEFAULT 0,
+  assets_dzd NUMERIC DEFAULT 0,
+  liabilities_dzd NUMERIC DEFAULT 0,
+  equity_dzd NUMERIC DEFAULT 0,
+  customers_count INT DEFAULT 0,
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.financial_periods TO authenticated;
+GRANT ALL ON public.financial_periods TO service_role;
+ALTER TABLE public.financial_periods ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "owners manage own periods" ON public.financial_periods FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE INDEX fp_user_idx ON public.financial_periods(user_id, period_end DESC);
+CREATE TRIGGER fp_updated_at BEFORE UPDATE ON public.financial_periods FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+-- Risk register
+CREATE TYPE public.risk_level AS ENUM ('low','medium','high','critical');
+CREATE TYPE public.risk_status AS ENUM ('open','mitigating','closed');
+CREATE TABLE public.risk_items (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  category TEXT,
+  likelihood public.risk_level NOT NULL DEFAULT 'medium',
+  impact public.risk_level NOT NULL DEFAULT 'medium',
+  status public.risk_status NOT NULL DEFAULT 'open',
+  mitigation TEXT,
+  owner TEXT,
+  due_date DATE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.risk_items TO authenticated;
+GRANT ALL ON public.risk_items TO service_role;
+ALTER TABLE public.risk_items ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "owners manage own risks" ON public.risk_items FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER risk_updated_at BEFORE UPDATE ON public.risk_items FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+-- Audit reports
+CREATE TABLE public.audit_reports (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  period_label TEXT,
+  summary TEXT,
+  findings JSONB DEFAULT '[]'::jsonb,
+  score INT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.audit_reports TO authenticated;
+GRANT ALL ON public.audit_reports TO service_role;
+ALTER TABLE public.audit_reports ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "owners manage own audit" ON public.audit_reports FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER audit_updated_at BEFORE UPDATE ON public.audit_reports FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+-- Investment rounds (fundraising tracker)
+CREATE TABLE public.investment_rounds (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  round_name TEXT NOT NULL,
+  target_amount_dzd NUMERIC,
+  raised_amount_dzd NUMERIC DEFAULT 0,
+  pre_money_dzd NUMERIC,
+  status TEXT NOT NULL DEFAULT 'open',
+  open_date DATE,
+  close_date DATE,
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.investment_rounds TO authenticated;
+GRANT ALL ON public.investment_rounds TO service_role;
+ALTER TABLE public.investment_rounds ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "owners manage own rounds" ON public.investment_rounds FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER rounds_updated_at BEFORE UPDATE ON public.investment_rounds FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+commit;
+
+-- ===== 20260610205356_50e4c9f0-d50e-4634-a780-a8e1165bb0be.sql =====
+
+-- pro_clients
+CREATE TABLE public.pro_clients (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  full_name TEXT NOT NULL,
+  company TEXT,
+  email TEXT,
+  phone TEXT,
+  sector TEXT,
+  wilaya_code INT,
+  status TEXT NOT NULL DEFAULT 'active',
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.pro_clients TO authenticated;
+GRANT ALL ON public.pro_clients TO service_role;
+ALTER TABLE public.pro_clients ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "own pro_clients" ON public.pro_clients FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER set_updated_at_pro_clients BEFORE UPDATE ON public.pro_clients FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+CREATE INDEX idx_pro_clients_user ON public.pro_clients(user_id);
+
+-- pro_engagements
+CREATE TABLE public.pro_engagements (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  client_id UUID REFERENCES public.pro_clients(id) ON DELETE SET NULL,
+  title TEXT NOT NULL,
+  engagement_type TEXT,
+  status TEXT NOT NULL DEFAULT 'active',
+  start_date DATE,
+  end_date DATE,
+  fee_dzd NUMERIC,
+  progress INT NOT NULL DEFAULT 0,
+  description TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.pro_engagements TO authenticated;
+GRANT ALL ON public.pro_engagements TO service_role;
+ALTER TABLE public.pro_engagements ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "own pro_engagements" ON public.pro_engagements FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER set_updated_at_pro_engagements BEFORE UPDATE ON public.pro_engagements FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+CREATE INDEX idx_pro_engagements_user ON public.pro_engagements(user_id);
+
+-- pro_analyses
+CREATE TABLE public.pro_analyses (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  client_id UUID REFERENCES public.pro_clients(id) ON DELETE SET NULL,
+  title TEXT NOT NULL,
+  analysis_type TEXT,
+  score NUMERIC,
+  summary TEXT,
+  data JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.pro_analyses TO authenticated;
+GRANT ALL ON public.pro_analyses TO service_role;
+ALTER TABLE public.pro_analyses ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "own pro_analyses" ON public.pro_analyses FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER set_updated_at_pro_analyses BEFORE UPDATE ON public.pro_analyses FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+-- pro_compliance_checks
+CREATE TABLE public.pro_compliance_checks (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  client_id UUID REFERENCES public.pro_clients(id) ON DELETE SET NULL,
+  framework TEXT NOT NULL,
+  item TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',
+  severity TEXT NOT NULL DEFAULT 'medium',
+  notes TEXT,
+  reviewed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.pro_compliance_checks TO authenticated;
+GRANT ALL ON public.pro_compliance_checks TO service_role;
+ALTER TABLE public.pro_compliance_checks ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "own pro_compliance" ON public.pro_compliance_checks FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER set_updated_at_pro_compliance BEFORE UPDATE ON public.pro_compliance_checks FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+-- pro_appointments
+CREATE TABLE public.pro_appointments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  client_id UUID REFERENCES public.pro_clients(id) ON DELETE SET NULL,
+  title TEXT NOT NULL,
+  scheduled_at TIMESTAMPTZ NOT NULL,
+  duration_minutes INT NOT NULL DEFAULT 60,
+  location TEXT,
+  status TEXT NOT NULL DEFAULT 'scheduled',
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.pro_appointments TO authenticated;
+GRANT ALL ON public.pro_appointments TO service_role;
+ALTER TABLE public.pro_appointments ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "own pro_appointments" ON public.pro_appointments FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER set_updated_at_pro_appointments BEFORE UPDATE ON public.pro_appointments FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+CREATE INDEX idx_pro_appointments_user_time ON public.pro_appointments(user_id, scheduled_at);
+commit;
+
+-- ===== 20260610225515_70040413-19bd-4d19-b951-efce86804b2f.sql =====
+
+-- 1) Tighten profiles SELECT
+DROP POLICY IF EXISTS "authenticated can view profile basics" ON public.profiles;
+
+CREATE POLICY "View profiles of DM peers"
+ON public.profiles
+FOR SELECT
+TO authenticated
+USING (
+  EXISTS (
+    SELECT 1 FROM public.direct_messages dm
+    WHERE (dm.sender_id = auth.uid() AND dm.recipient_id = profiles.id)
+       OR (dm.recipient_id = auth.uid() AND dm.sender_id = profiles.id)
+  )
+);
+
+-- 2) Hide contact_email column on company_listings from authenticated readers
+REVOKE SELECT (contact_email) ON public.company_listings FROM authenticated;
+REVOKE SELECT (contact_email) ON public.company_listings FROM anon;
+
+-- 3) Lock down SECURITY DEFINER queue helpers + add fixed search_path
+ALTER FUNCTION public.read_email_batch(text, integer, integer) SET search_path = public, pgmq;
+ALTER FUNCTION public.enqueue_email(text, jsonb)               SET search_path = public, pgmq;
+ALTER FUNCTION public.delete_email(text, bigint)               SET search_path = public, pgmq;
+ALTER FUNCTION public.move_to_dlq(text, text, bigint, jsonb)   SET search_path = public, pgmq;
+
+REVOKE ALL ON FUNCTION public.read_email_batch(text, integer, integer) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.enqueue_email(text, jsonb)               FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.delete_email(text, bigint)               FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.move_to_dlq(text, text, bigint, jsonb)   FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.read_email_batch(text, integer, integer) TO service_role;
+GRANT EXECUTE ON FUNCTION public.enqueue_email(text, jsonb)               TO service_role;
+GRANT EXECUTE ON FUNCTION public.delete_email(text, bigint)               TO service_role;
+GRANT EXECUTE ON FUNCTION public.move_to_dlq(text, text, bigint, jsonb)   TO service_role;
+
+-- Also lock down has_role: only callable by signed-in users (it leaks role membership otherwise)
+REVOKE ALL ON FUNCTION public.has_role(uuid, public.app_role) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO authenticated, service_role;
+
+-- 4) Default-deny on Realtime broadcast/presence channels
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.tables
+    WHERE table_schema='realtime' AND table_name='messages'
+  ) THEN
+    EXECUTE 'ALTER TABLE realtime.messages ENABLE ROW LEVEL SECURITY';
+    EXECUTE 'DROP POLICY IF EXISTS "deny all broadcast/presence by default" ON realtime.messages';
+    EXECUTE $p$CREATE POLICY "deny all broadcast/presence by default"
+      ON realtime.messages FOR SELECT TO authenticated, anon USING (false)$p$;
+  END IF;
+END $$;
+commit;
+
+-- ===== 20260612210730_91867cef-a03f-4b94-a1f9-d9914999ea81.sql =====
+INSERT INTO public.wilayas (code, name_ar, name_fr, name_en) VALUES
+  (1, 'أدرار', 'Adrar', 'Adrar'),
+  (2, 'الشلف', 'Chlef', 'Chlef'),
+  (3, 'الأغواط', 'Laghouat', 'Laghouat'),
+  (4, 'أم البواقي', 'Oum El Bouaghi', 'Oum El Bouaghi'),
+  (5, 'باتنة', 'Batna', 'Batna'),
+  (6, 'بجاية', 'Béjaïa', 'Bejaia'),
+  (7, 'بسكرة', 'Biskra', 'Biskra'),
+  (8, 'بشار', 'Béchar', 'Bechar'),
+  (9, 'البليدة', 'Blida', 'Blida'),
+  (10, 'البويرة', 'Bouira', 'Bouira'),
+  (11, 'تمنراست', 'Tamanrasset', 'Tamanrasset'),
+  (12, 'تبسة', 'Tébessa', 'Tebessa'),
+  (13, 'تلمسان', 'Tlemcen', 'Tlemcen'),
+  (14, 'تيارت', 'Tiaret', 'Tiaret'),
+  (15, 'تيزي وزو', 'Tizi Ouzou', 'Tizi Ouzou'),
+  (16, 'الجزائر', 'Alger', 'Algiers'),
+  (17, 'الجلفة', 'Djelfa', 'Djelfa'),
+  (18, 'جيجل', 'Jijel', 'Jijel'),
+  (19, 'سطيف', 'Sétif', 'Setif'),
+  (20, 'سعيدة', 'Saïda', 'Saida'),
+  (21, 'سكيكدة', 'Skikda', 'Skikda'),
+  (22, 'سيدي بلعباس', 'Sidi Bel Abbès', 'Sidi Bel Abbes'),
+  (23, 'عنابة', 'Annaba', 'Annaba'),
+  (24, 'قالمة', 'Guelma', 'Guelma'),
+  (25, 'قسنطينة', 'Constantine', 'Constantine'),
+  (26, 'المدية', 'Médéa', 'Medea'),
+  (27, 'مستغانم', 'Mostaganem', 'Mostaganem'),
+  (28, 'المسيلة', 'M''Sila', 'MSila'),
+  (29, 'معسكر', 'Mascara', 'Mascara'),
+  (30, 'ورقلة', 'Ouargla', 'Ouargla'),
+  (31, 'وهران', 'Oran', 'Oran'),
+  (32, 'البيض', 'El Bayadh', 'El Bayadh'),
+  (33, 'إليزي', 'Illizi', 'Illizi'),
+  (34, 'برج بوعريريج', 'Bordj Bou Arréridj', 'Bordj Bou Arreridj'),
+  (35, 'بومرداس', 'Boumerdès', 'Boumerdes'),
+  (36, 'الطارف', 'El Tarf', 'El Tarf'),
+  (37, 'تندوف', 'Tindouf', 'Tindouf'),
+  (38, 'تيسمسيلت', 'Tissemsilt', 'Tissemsilt'),
+  (39, 'الوادي', 'El Oued', 'El Oued'),
+  (40, 'خنشلة', 'Khenchela', 'Khenchela'),
+  (41, 'سوق أهراس', 'Souk Ahras', 'Souk Ahras'),
+  (42, 'تيبازة', 'Tipaza', 'Tipaza'),
+  (43, 'ميلة', 'Mila', 'Mila'),
+  (44, 'عين الدفلى', 'Aïn Defla', 'Ain Defla'),
+  (45, 'النعامة', 'Naâma', 'Naama'),
+  (46, 'عين تموشنت', 'Aïn Témouchent', 'Ain Temouchent'),
+  (47, 'غرداية', 'Ghardaïa', 'Ghardaia'),
+  (48, 'غليزان', 'Relizane', 'Relizane'),
+  (49, 'تيميمون', 'Timimoun', 'Timimoun'),
+  (50, 'برج باجي مختار', 'Bordj Badji Mokhtar', 'Bordj Badji Mokhtar'),
+  (51, 'أولاد جلال', 'Ouled Djellal', 'Ouled Djellal'),
+  (52, 'بني عباس', 'Béni Abbès', 'Beni Abbes'),
+  (53, 'عين صالح', 'In Salah', 'In Salah'),
+  (54, 'عين قزام', 'In Guezzam', 'In Guezzam'),
+  (55, 'تقرت', 'Touggourt', 'Touggourt'),
+  (56, 'جانت', 'Djanet', 'Djanet'),
+  (57, 'المغير', 'El M''Ghair', 'El MGhair'),
+  (58, 'المنيعة', 'El Meniaa', 'El Meniaa')
+ON CONFLICT (code) DO UPDATE SET
+  name_ar = EXCLUDED.name_ar,
+  name_fr = EXCLUDED.name_fr,
+  name_en = EXCLUDED.name_en;
+commit;
+
+-- ===== 20260612211314_1ca5f097-8009-4c61-9d55-d958a271fd48.sql =====
+ALTER TYPE public.app_role ADD VALUE IF NOT EXISTS 'instructor';
+commit;
+
+-- ===== 20260612211410_3c5f3a1c-4fea-43ba-9817-44b305de6d7d.sql =====
+-- Helper: updated_at trigger
+CREATE OR REPLACE FUNCTION public.lms_set_updated_at()
+RETURNS TRIGGER LANGUAGE plpgsql SET search_path = public AS $$
+BEGIN NEW.updated_at = now(); RETURN NEW; END $$;
+
+-- ============ COURSES ============
+CREATE TABLE public.lms_courses (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  subtitle TEXT,
+  description TEXT,
+  cover_url TEXT,
+  language TEXT NOT NULL DEFAULT 'ar' CHECK (language IN ('ar','fr','en')),
+  level TEXT NOT NULL DEFAULT 'beginner' CHECK (level IN ('beginner','intermediate','advanced')),
+  category TEXT,
+  duration_minutes INTEGER DEFAULT 0,
+  price_dzd INTEGER NOT NULL DEFAULT 0,
+  is_published BOOLEAN NOT NULL DEFAULT false,
+  instructor_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT ON public.lms_courses TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.lms_courses TO authenticated;
+GRANT ALL ON public.lms_courses TO service_role;
+ALTER TABLE public.lms_courses ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "courses_select" ON public.lms_courses FOR SELECT
+  USING (is_published = true OR public.has_role(auth.uid(),'admin') OR auth.uid() = instructor_id);
+CREATE POLICY "courses_admin_all" ON public.lms_courses FOR ALL TO authenticated
+  USING (public.has_role(auth.uid(),'admin')) WITH CHECK (public.has_role(auth.uid(),'admin'));
+CREATE POLICY "courses_instructor_own" ON public.lms_courses FOR ALL TO authenticated
+  USING (auth.uid() = instructor_id AND public.has_role(auth.uid(),'instructor'))
+  WITH CHECK (auth.uid() = instructor_id AND public.has_role(auth.uid(),'instructor'));
+CREATE TRIGGER trg_lms_courses_upd BEFORE UPDATE ON public.lms_courses
+  FOR EACH ROW EXECUTE FUNCTION public.lms_set_updated_at();
+
+-- ============ MODULES ============
+CREATE TABLE public.lms_modules (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  course_id UUID NOT NULL REFERENCES public.lms_courses(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  position INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_lms_modules_course ON public.lms_modules(course_id, position);
+GRANT SELECT ON public.lms_modules TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.lms_modules TO authenticated;
+GRANT ALL ON public.lms_modules TO service_role;
+ALTER TABLE public.lms_modules ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "modules_select" ON public.lms_modules FOR SELECT
+  USING (EXISTS (SELECT 1 FROM public.lms_courses c WHERE c.id = course_id
+    AND (c.is_published OR public.has_role(auth.uid(),'admin') OR auth.uid() = c.instructor_id)));
+CREATE POLICY "modules_manage" ON public.lms_modules FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.lms_courses c WHERE c.id = course_id
+    AND (public.has_role(auth.uid(),'admin') OR auth.uid() = c.instructor_id)))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.lms_courses c WHERE c.id = course_id
+    AND (public.has_role(auth.uid(),'admin') OR auth.uid() = c.instructor_id)));
+
+-- ============ LESSONS ============
+CREATE TABLE public.lms_lessons (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  module_id UUID NOT NULL REFERENCES public.lms_modules(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  content_md TEXT,
+  video_url TEXT,
+  duration_minutes INTEGER DEFAULT 0,
+  position INTEGER NOT NULL DEFAULT 0,
+  is_free_preview BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_lms_lessons_module ON public.lms_lessons(module_id, position);
+GRANT SELECT ON public.lms_lessons TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.lms_lessons TO authenticated;
+GRANT ALL ON public.lms_lessons TO service_role;
+ALTER TABLE public.lms_lessons ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "lessons_select" ON public.lms_lessons FOR SELECT
+  USING (EXISTS (SELECT 1 FROM public.lms_modules m
+    JOIN public.lms_courses c ON c.id = m.course_id
+    WHERE m.id = module_id
+    AND (c.is_published OR public.has_role(auth.uid(),'admin') OR auth.uid() = c.instructor_id)));
+CREATE POLICY "lessons_manage" ON public.lms_lessons FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.lms_modules m
+    JOIN public.lms_courses c ON c.id = m.course_id
+    WHERE m.id = module_id
+    AND (public.has_role(auth.uid(),'admin') OR auth.uid() = c.instructor_id)))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.lms_modules m
+    JOIN public.lms_courses c ON c.id = m.course_id
+    WHERE m.id = module_id
+    AND (public.has_role(auth.uid(),'admin') OR auth.uid() = c.instructor_id)));
+
+-- ============ QUIZZES ============
+CREATE TABLE public.lms_quizzes (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  lesson_id UUID REFERENCES public.lms_lessons(id) ON DELETE CASCADE,
+  course_id UUID REFERENCES public.lms_courses(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  description TEXT,
+  pass_score INTEGER NOT NULL DEFAULT 70,
+  time_limit_minutes INTEGER,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK (lesson_id IS NOT NULL OR course_id IS NOT NULL)
+);
+GRANT SELECT ON public.lms_quizzes TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.lms_quizzes TO authenticated;
+GRANT ALL ON public.lms_quizzes TO service_role;
+ALTER TABLE public.lms_quizzes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "quizzes_select" ON public.lms_quizzes FOR SELECT USING (true);
+CREATE POLICY "quizzes_manage" ON public.lms_quizzes FOR ALL TO authenticated
+  USING (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'instructor'))
+  WITH CHECK (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'instructor'));
+
+-- ============ QUIZ QUESTIONS ============
+CREATE TABLE public.lms_quiz_questions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  quiz_id UUID NOT NULL REFERENCES public.lms_quizzes(id) ON DELETE CASCADE,
+  question_text TEXT NOT NULL,
+  question_type TEXT NOT NULL DEFAULT 'single' CHECK (question_type IN ('single','multiple','true_false')),
+  points INTEGER NOT NULL DEFAULT 1,
+  position INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_lms_qq_quiz ON public.lms_quiz_questions(quiz_id, position);
+GRANT SELECT ON public.lms_quiz_questions TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.lms_quiz_questions TO authenticated;
+GRANT ALL ON public.lms_quiz_questions TO service_role;
+ALTER TABLE public.lms_quiz_questions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "qq_select" ON public.lms_quiz_questions FOR SELECT USING (true);
+CREATE POLICY "qq_manage" ON public.lms_quiz_questions FOR ALL TO authenticated
+  USING (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'instructor'))
+  WITH CHECK (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'instructor'));
+
+-- ============ QUIZ CHOICES ============
+CREATE TABLE public.lms_quiz_choices (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  question_id UUID NOT NULL REFERENCES public.lms_quiz_questions(id) ON DELETE CASCADE,
+  choice_text TEXT NOT NULL,
+  is_correct BOOLEAN NOT NULL DEFAULT false,
+  position INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX idx_lms_qc_q ON public.lms_quiz_choices(question_id, position);
+GRANT SELECT ON public.lms_quiz_choices TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.lms_quiz_choices TO authenticated;
+GRANT ALL ON public.lms_quiz_choices TO service_role;
+ALTER TABLE public.lms_quiz_choices ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "qc_select" ON public.lms_quiz_choices FOR SELECT USING (true);
+CREATE POLICY "qc_manage" ON public.lms_quiz_choices FOR ALL TO authenticated
+  USING (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'instructor'))
+  WITH CHECK (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'instructor'));
+
+-- ============ ENROLLMENTS ============
+CREATE TABLE public.lms_enrollments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  course_id UUID NOT NULL REFERENCES public.lms_courses(id) ON DELETE CASCADE,
+  progress_pct INTEGER NOT NULL DEFAULT 0 CHECK (progress_pct BETWEEN 0 AND 100),
+  enrolled_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  completed_at TIMESTAMPTZ,
+  UNIQUE (user_id, course_id)
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.lms_enrollments TO authenticated;
+GRANT ALL ON public.lms_enrollments TO service_role;
+ALTER TABLE public.lms_enrollments ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "enr_select" ON public.lms_enrollments FOR SELECT TO authenticated
+  USING (auth.uid() = user_id OR public.has_role(auth.uid(),'admin'));
+CREATE POLICY "enr_insert" ON public.lms_enrollments FOR INSERT TO authenticated
+  WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "enr_update" ON public.lms_enrollments FOR UPDATE TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "enr_delete" ON public.lms_enrollments FOR DELETE TO authenticated
+  USING (auth.uid() = user_id OR public.has_role(auth.uid(),'admin'));
+
+-- ============ LESSON PROGRESS ============
+CREATE TABLE public.lms_lesson_progress (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  lesson_id UUID NOT NULL REFERENCES public.lms_lessons(id) ON DELETE CASCADE,
+  is_completed BOOLEAN NOT NULL DEFAULT false,
+  completed_at TIMESTAMPTZ,
+  UNIQUE (user_id, lesson_id)
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.lms_lesson_progress TO authenticated;
+GRANT ALL ON public.lms_lesson_progress TO service_role;
+ALTER TABLE public.lms_lesson_progress ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "lp_all" ON public.lms_lesson_progress FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+-- ============ QUIZ ATTEMPTS ============
+CREATE TABLE public.lms_quiz_attempts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  quiz_id UUID NOT NULL REFERENCES public.lms_quizzes(id) ON DELETE CASCADE,
+  score INTEGER NOT NULL DEFAULT 0,
+  max_score INTEGER NOT NULL DEFAULT 0,
+  passed BOOLEAN NOT NULL DEFAULT false,
+  answers JSONB,
+  attempted_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT ON public.lms_quiz_attempts TO authenticated;
+GRANT ALL ON public.lms_quiz_attempts TO service_role;
+ALTER TABLE public.lms_quiz_attempts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "qa_select" ON public.lms_quiz_attempts FOR SELECT TO authenticated
+  USING (auth.uid() = user_id OR public.has_role(auth.uid(),'admin'));
+CREATE POLICY "qa_insert" ON public.lms_quiz_attempts FOR INSERT TO authenticated
+  WITH CHECK (auth.uid() = user_id);
+
+-- ============ CERTIFICATES ============
+CREATE TABLE public.lms_certificates (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  course_id UUID NOT NULL REFERENCES public.lms_courses(id) ON DELETE CASCADE,
+  verification_code TEXT NOT NULL UNIQUE DEFAULT encode(gen_random_bytes(12),'hex'),
+  issued_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, course_id)
+);
+GRANT SELECT ON public.lms_certificates TO anon, authenticated;
+GRANT INSERT ON public.lms_certificates TO authenticated;
+GRANT ALL ON public.lms_certificates TO service_role;
+ALTER TABLE public.lms_certificates ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "cert_select_public_verify" ON public.lms_certificates FOR SELECT USING (true);
+CREATE POLICY "cert_insert_own" ON public.lms_certificates FOR INSERT TO authenticated
+  WITH CHECK (auth.uid() = user_id);
+commit;
+
+-- ===== 20260613013001_8a8f650d-36e9-472b-a28c-afeab4aaae6d.sql =====
+
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_at text := COALESCE(NEW.raw_user_meta_data->>'account_type', 'enterprise');
+  v_wc text := NEW.raw_user_meta_data->>'wilaya_code';
+BEGIN
+  INSERT INTO public.profiles (id, first_name, last_name, email, phone, wilaya_code, account_type, account_subtype, locale)
+  VALUES (
+    NEW.id,
+    NEW.raw_user_meta_data->>'first_name',
+    NEW.raw_user_meta_data->>'last_name',
+    NEW.email,
+    NEW.raw_user_meta_data->>'phone',
+    CASE WHEN v_wc ~ '^\d+$' THEN v_wc::int ELSE NULL END,
+    v_at::account_type,
+    NEW.raw_user_meta_data->>'account_subtype',
+    COALESCE(NEW.raw_user_meta_data->>'locale', 'ar')
+  )
+  ON CONFLICT (id) DO NOTHING;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
+-- Backfill missing profiles for existing users
+INSERT INTO public.profiles (id, first_name, last_name, email, phone, wilaya_code, account_type, account_subtype, locale)
+SELECT
+  u.id,
+  u.raw_user_meta_data->>'first_name',
+  u.raw_user_meta_data->>'last_name',
+  u.email,
+  u.raw_user_meta_data->>'phone',
+  CASE WHEN (u.raw_user_meta_data->>'wilaya_code') ~ '^\d+$' THEN (u.raw_user_meta_data->>'wilaya_code')::int ELSE NULL END,
+  COALESCE(u.raw_user_meta_data->>'account_type', 'enterprise')::account_type,
+  u.raw_user_meta_data->>'account_subtype',
+  COALESCE(u.raw_user_meta_data->>'locale', 'ar')
+FROM auth.users u
+LEFT JOIN public.profiles p ON p.id = u.id
+WHERE p.id IS NULL;
+commit;
+
+-- ===== 20260615000001_tax_mvp.sql =====
+
+ALTER TABLE public.companies ADD COLUMN IF NOT EXISTS ai TEXT;
+
+CREATE TABLE public.g50_declarations (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  period_year INT NOT NULL CHECK (period_year BETWEEN 2000 AND 2100),
+  period_month INT NOT NULL CHECK (period_month BETWEEN 1 AND 12),
+  status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','validated','submitted','paid')),
+  input_data JSONB NOT NULL DEFAULT '{}',
+  computed_data JSONB NOT NULL DEFAULT '{}',
+  total_due NUMERIC NOT NULL DEFAULT 0,
+  deadline_date DATE,
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, period_year, period_month)
+);
+CREATE INDEX idx_g50_user_period ON public.g50_declarations(user_id, period_year DESC, period_month DESC);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.g50_declarations TO authenticated;
+GRANT ALL ON public.g50_declarations TO service_role;
+ALTER TABLE public.g50_declarations ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "g50_own" ON public.g50_declarations FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER trg_g50_upd BEFORE UPDATE ON public.g50_declarations
+  FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+CREATE TABLE public.tax_invoices (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  invoice_number TEXT NOT NULL,
+  invoice_date DATE NOT NULL DEFAULT CURRENT_DATE,
+  invoice_type TEXT NOT NULL DEFAULT 'sale' CHECK (invoice_type IN ('sale','purchase')),
+  seller_name TEXT NOT NULL,
+  seller_nif TEXT,
+  seller_nis TEXT,
+  seller_rc TEXT,
+  seller_ai TEXT,
+  seller_address TEXT,
+  buyer_name TEXT NOT NULL,
+  buyer_nif TEXT,
+  buyer_address TEXT,
+  lines JSONB NOT NULL DEFAULT '[]',
+  totals JSONB NOT NULL DEFAULT '{}',
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_tax_invoices_user ON public.tax_invoices(user_id, invoice_date DESC);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.tax_invoices TO authenticated;
+GRANT ALL ON public.tax_invoices TO service_role;
+ALTER TABLE public.tax_invoices ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "tax_invoices_own" ON public.tax_invoices FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER trg_tax_invoices_upd BEFORE UPDATE ON public.tax_invoices
+  FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+CREATE TABLE public.payroll_slips (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  period_year INT NOT NULL CHECK (period_year BETWEEN 2000 AND 2100),
+  period_month INT NOT NULL CHECK (period_month BETWEEN 1 AND 12),
+  employee_name TEXT NOT NULL,
+  matricule TEXT,
+  job_title TEXT,
+  hire_date DATE,
+  days_worked INT DEFAULT 26,
+  gross_salary NUMERIC NOT NULL DEFAULT 0,
+  cnas_employee NUMERIC NOT NULL DEFAULT 0,
+  cnas_employer NUMERIC NOT NULL DEFAULT 0,
+  irg NUMERIC NOT NULL DEFAULT 0,
+  net_salary NUMERIC NOT NULL DEFAULT 0,
+  employer_name TEXT,
+  employer_nif TEXT,
+  employer_address TEXT,
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_payroll_user ON public.payroll_slips(user_id, period_year DESC, period_month DESC);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.payroll_slips TO authenticated;
+GRANT ALL ON public.payroll_slips TO service_role;
+ALTER TABLE public.payroll_slips ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "payroll_own" ON public.payroll_slips FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER trg_payroll_upd BEFORE UPDATE ON public.payroll_slips
+  FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+CREATE TABLE public.scf_accounts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  code TEXT NOT NULL,
+  label TEXT NOT NULL,
+  class_num INT NOT NULL CHECK (class_num BETWEEN 1 AND 7),
+  is_system BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, code)
+);
+CREATE INDEX idx_scf_accounts_user ON public.scf_accounts(user_id, class_num, code);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.scf_accounts TO authenticated;
+GRANT ALL ON public.scf_accounts TO service_role;
+ALTER TABLE public.scf_accounts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "scf_accounts_own" ON public.scf_accounts FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+CREATE TABLE public.scf_journal_entries (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  entry_date DATE NOT NULL DEFAULT CURRENT_DATE,
+  reference TEXT,
+  description TEXT NOT NULL,
+  source_type TEXT,
+  source_id UUID,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_scf_journal_user ON public.scf_journal_entries(user_id, entry_date DESC);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.scf_journal_entries TO authenticated;
+GRANT ALL ON public.scf_journal_entries TO service_role;
+ALTER TABLE public.scf_journal_entries ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "scf_journal_own" ON public.scf_journal_entries FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TRIGGER trg_scf_journal_upd BEFORE UPDATE ON public.scf_journal_entries
+  FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
+
+CREATE TABLE public.scf_journal_lines (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  entry_id UUID NOT NULL REFERENCES public.scf_journal_entries(id) ON DELETE CASCADE,
+  account_code TEXT NOT NULL,
+  label TEXT,
+  debit NUMERIC NOT NULL DEFAULT 0 CHECK (debit >= 0),
+  credit NUMERIC NOT NULL DEFAULT 0 CHECK (credit >= 0),
+  position INT NOT NULL DEFAULT 0
+);
+CREATE INDEX idx_scf_lines_entry ON public.scf_journal_lines(entry_id, position);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.scf_journal_lines TO authenticated;
+GRANT ALL ON public.scf_journal_lines TO service_role;
+ALTER TABLE public.scf_journal_lines ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "scf_lines_own" ON public.scf_journal_lines FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.scf_journal_entries e WHERE e.id = entry_id AND e.user_id = auth.uid()))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.scf_journal_entries e WHERE e.id = entry_id AND e.user_id = auth.uid()));
+
+CREATE TABLE public.tax_legal_documents (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  title TEXT NOT NULL,
+  category TEXT NOT NULL,
+  year INT,
+  content TEXT NOT NULL,
+  keywords TEXT[],
+  is_published BOOLEAN NOT NULL DEFAULT true,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+GRANT SELECT ON public.tax_legal_documents TO anon, authenticated;
+GRANT ALL ON public.tax_legal_documents TO service_role;
+ALTER TABLE public.tax_legal_documents ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "tax_legal_public_read" ON public.tax_legal_documents FOR SELECT USING (is_published = true);
+CREATE POLICY "tax_legal_admin" ON public.tax_legal_documents FOR ALL TO authenticated
+  USING (public.has_role(auth.uid(), 'admin')) WITH CHECK (public.has_role(auth.uid(), 'admin'));
+
+CREATE TABLE public.opportunity_shares (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  opportunity_id UUID NOT NULL REFERENCES public.investment_opportunities(id) ON DELETE CASCADE,
+  owner_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  shared_with UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  permission TEXT NOT NULL DEFAULT 'view' CHECK (permission IN ('view','edit')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (opportunity_id, shared_with)
+);
+GRANT SELECT, INSERT, DELETE ON public.opportunity_shares TO authenticated;
+GRANT ALL ON public.opportunity_shares TO service_role;
+ALTER TABLE public.opportunity_shares ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "opp_share_owner" ON public.opportunity_shares FOR ALL TO authenticated
+  USING (auth.uid() = owner_id) WITH CHECK (auth.uid() = owner_id);
+CREATE POLICY "opp_share_recipient_read" ON public.opportunity_shares FOR SELECT TO authenticated
+  USING (auth.uid() = shared_with);
+
+INSERT INTO public.tax_legal_documents (title, category, year, content, keywords) VALUES
+  ('TVA — Loi de finances 2024', 'TVA', 2024, 'Taux normal 19%, réduit 9%, exonéré 0%. TVA nette = collectée − déductible. G50 avant le 20.', ARRAY['tva','g50','19%']),
+  ('IRG salaires — Barème 2024', 'IRG', 2024, 'CNAS salarié 9%. Abattement 40% plafonné. Barème: 0%, 20%, 30%, 35%.', ARRAY['irg','salaire','cnas']),
+  ('IBS — Taux sociétés', 'IBS', 2024, '26% taux normal, 19% production. Acomptes mensuels via G50.', ARRAY['ibs','société']),
+  ('TAP — Taxe activité professionnelle', 'TAP', 2024, '1,5% production, 2% services.', ARRAY['tap']),
+  ('CNAS — Cotisations', 'CNAS', 2024, 'Patronale 26%, salariale 9%. DAS avant 31 janvier.', ARRAY['cnas','das']),
+  ('Code de commerce — Dispositions générales', 'Juridique', NULL, 'Référence pour facturation, registre commerce, obligations comptables des commerçants.', ARRAY['commerce','rc']),
+  ('SCF — Plan comptable', 'SCF', NULL, '7 classes: capitaux, passif, actif, tiers, financiers, charges, produits.', ARRAY['scf','comptabilité'])
+;
+commit;
+
+-- ===== 20260615000002_lms_academic_flow.sql =====
+ALTER TABLE public.lms_enrollments
+  ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'pending'
+  CHECK (status IN ('pending', 'approved', 'rejected'));
+
+ALTER TABLE public.lms_quizzes
+  ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'professor'
+  CHECK (source IN ('professor', 'ai'));
+
+ALTER TABLE public.lms_quizzes
+  ADD COLUMN IF NOT EXISTS created_by UUID REFERENCES auth.users(id) ON DELETE SET NULL;
+
+UPDATE public.lms_enrollments SET status = 'approved' WHERE status IS NULL;
+
+DROP POLICY IF EXISTS "enr_select" ON public.lms_enrollments;
+CREATE POLICY "enr_select" ON public.lms_enrollments FOR SELECT TO authenticated
+  USING (
+    auth.uid() = user_id
+    OR public.has_role(auth.uid(), 'admin')
+    OR EXISTS (
+      SELECT 1 FROM public.lms_courses c
+      WHERE c.id = course_id AND c.instructor_id = auth.uid()
+    )
+  );
+
+DROP POLICY IF EXISTS "enr_update" ON public.lms_enrollments;
+CREATE POLICY "enr_update" ON public.lms_enrollments FOR UPDATE TO authenticated
+  USING (
+    auth.uid() = user_id
+    OR EXISTS (
+      SELECT 1 FROM public.lms_courses c
+      WHERE c.id = course_id AND c.instructor_id = auth.uid()
+    )
+  )
+  WITH CHECK (
+    auth.uid() = user_id
+    OR EXISTS (
+      SELECT 1 FROM public.lms_courses c
+      WHERE c.id = course_id AND c.instructor_id = auth.uid()
+    )
+  );
+
+DROP POLICY IF EXISTS "courses_instructor_own" ON public.lms_courses;
+CREATE POLICY "courses_instructor_own" ON public.lms_courses FOR ALL TO authenticated
+  USING (
+    auth.uid() = instructor_id
+    AND (
+      public.has_role(auth.uid(), 'instructor')
+      OR EXISTS (
+        SELECT 1 FROM public.profiles p
+        WHERE p.id = auth.uid() AND p.account_subtype = 'Professor'
+      )
+    )
+  )
+  WITH CHECK (
+    auth.uid() = instructor_id
+    AND (
+      public.has_role(auth.uid(), 'instructor')
+      OR EXISTS (
+        SELECT 1 FROM public.profiles p
+        WHERE p.id = auth.uid() AND p.account_subtype = 'Professor'
+      )
+    )
+  );
+
+CREATE OR REPLACE FUNCTION public.grant_instructor_role_for_professor()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF NEW.account_subtype = 'Professor' AND NEW.account_type = 'academic' THEN
+    INSERT INTO public.user_roles (user_id, role)
+    VALUES (NEW.id, 'instructor')
+    ON CONFLICT DO NOTHING;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_grant_instructor_on_profile ON public.profiles;
+CREATE TRIGGER trg_grant_instructor_on_profile
+  AFTER INSERT OR UPDATE OF account_subtype, account_type ON public.profiles
+  FOR EACH ROW EXECUTE FUNCTION public.grant_instructor_role_for_professor();
+
+INSERT INTO public.user_roles (user_id, role)
+SELECT id, 'instructor'::public.app_role
+FROM public.profiles
+WHERE account_type = 'academic' AND account_subtype = 'Professor'
+ON CONFLICT DO NOTHING;
+commit;
+
+-- ===== 20260616000001_lms_pdf_storage.sql =====
+ALTER TABLE public.lms_lessons
+  ADD COLUMN IF NOT EXISTS pdf_url TEXT;
+
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES ('lms-lessons', 'lms-lessons', true, 10485760, ARRAY['application/pdf'])
+ON CONFLICT (id) DO UPDATE SET
+  public = EXCLUDED.public,
+  file_size_limit = EXCLUDED.file_size_limit,
+  allowed_mime_types = EXCLUDED.allowed_mime_types;
+
+DROP POLICY IF EXISTS "lms_lessons_upload" ON storage.objects;
+CREATE POLICY "lms_lessons_upload" ON storage.objects
+  FOR INSERT TO authenticated
+  WITH CHECK (bucket_id = 'lms-lessons');
+
+DROP POLICY IF EXISTS "lms_lessons_update" ON storage.objects;
+CREATE POLICY "lms_lessons_update" ON storage.objects
+  FOR UPDATE TO authenticated
+  USING (bucket_id = 'lms-lessons');
+
+DROP POLICY IF EXISTS "lms_lessons_read" ON storage.objects;
+CREATE POLICY "lms_lessons_read" ON storage.objects
+  FOR SELECT TO public
+  USING (bucket_id = 'lms-lessons');
+commit;
+
+-- ===== 20260617000001_lms_quiz_assignments.sql =====
+CREATE TABLE IF NOT EXISTS public.lms_quiz_assignments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  quiz_id UUID NOT NULL REFERENCES public.lms_quizzes(id) ON DELETE CASCADE,
+  student_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  assigned_by UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  course_id UUID NOT NULL REFERENCES public.lms_courses(id) ON DELETE CASCADE,
+  assigned_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  started_at TIMESTAMPTZ,
+  expires_at TIMESTAMPTZ,
+  status TEXT NOT NULL DEFAULT 'assigned'
+    CHECK (status IN ('assigned', 'in_progress', 'completed', 'expired')),
+  UNIQUE (quiz_id, student_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_lms_quiz_assignments_student ON public.lms_quiz_assignments(student_id, status);
+CREATE INDEX IF NOT EXISTS idx_lms_quiz_assignments_course ON public.lms_quiz_assignments(course_id);
+
+GRANT SELECT, INSERT, UPDATE ON public.lms_quiz_assignments TO authenticated;
+GRANT ALL ON public.lms_quiz_assignments TO service_role;
+ALTER TABLE public.lms_quiz_assignments ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "qa_assign_select" ON public.lms_quiz_assignments;
+CREATE POLICY "qa_assign_select" ON public.lms_quiz_assignments FOR SELECT TO authenticated
+  USING (
+    auth.uid() = student_id
+    OR auth.uid() = assigned_by
+    OR public.has_role(auth.uid(), 'admin')
+    OR EXISTS (
+      SELECT 1 FROM public.lms_courses c
+      WHERE c.id = course_id AND c.instructor_id = auth.uid()
+    )
+  );
+
+DROP POLICY IF EXISTS "qa_assign_insert" ON public.lms_quiz_assignments;
+CREATE POLICY "qa_assign_insert" ON public.lms_quiz_assignments FOR INSERT TO authenticated
+  WITH CHECK (
+    auth.uid() = assigned_by
+    AND EXISTS (
+      SELECT 1 FROM public.lms_courses c
+      WHERE c.id = course_id AND c.instructor_id = auth.uid()
+    )
+  );
+
+DROP POLICY IF EXISTS "qa_assign_update" ON public.lms_quiz_assignments;
+CREATE POLICY "qa_assign_update" ON public.lms_quiz_assignments FOR UPDATE TO authenticated
+  USING (
+    auth.uid() = student_id
+    OR auth.uid() = assigned_by
+    OR EXISTS (
+      SELECT 1 FROM public.lms_courses c
+      WHERE c.id = course_id AND c.instructor_id = auth.uid()
+    )
+  );
+commit;
+
+-- ===== 20260618000001_lms_exam_request_quiz_rls.sql =====
+ALTER TABLE public.lms_enrollments
+  ADD COLUMN IF NOT EXISTS exam_requested_at TIMESTAMPTZ;
+
+DROP POLICY IF EXISTS "quizzes_manage" ON public.lms_quizzes;
+CREATE POLICY "quizzes_manage" ON public.lms_quizzes FOR ALL TO authenticated
+  USING (
+    public.has_role(auth.uid(), 'admin')
+    OR public.has_role(auth.uid(), 'instructor')
+    OR EXISTS (
+      SELECT 1 FROM public.lms_courses c
+      WHERE c.id = course_id AND c.instructor_id = auth.uid()
+    )
+    OR EXISTS (
+      SELECT 1 FROM public.profiles p
+      WHERE p.id = auth.uid() AND p.account_subtype = 'Professor'
+    )
+  )
+  WITH CHECK (
+    public.has_role(auth.uid(), 'admin')
+    OR public.has_role(auth.uid(), 'instructor')
+    OR EXISTS (
+      SELECT 1 FROM public.lms_courses c
+      WHERE c.id = course_id AND c.instructor_id = auth.uid()
+    )
+    OR EXISTS (
+      SELECT 1 FROM public.profiles p
+      WHERE p.id = auth.uid() AND p.account_subtype = 'Professor'
+    )
+  );
+
+DROP POLICY IF EXISTS "qq_manage" ON public.lms_quiz_questions;
+CREATE POLICY "qq_manage" ON public.lms_quiz_questions FOR ALL TO authenticated
+  USING (
+    public.has_role(auth.uid(), 'admin')
+    OR public.has_role(auth.uid(), 'instructor')
+    OR EXISTS (
+      SELECT 1 FROM public.lms_quizzes q
+      JOIN public.lms_courses c ON c.id = q.course_id
+      WHERE q.id = quiz_id AND c.instructor_id = auth.uid()
+    )
+    OR EXISTS (
+      SELECT 1 FROM public.profiles p
+      WHERE p.id = auth.uid() AND p.account_subtype = 'Professor'
+    )
+  )
+  WITH CHECK (
+    public.has_role(auth.uid(), 'admin')
+    OR public.has_role(auth.uid(), 'instructor')
+    OR EXISTS (
+      SELECT 1 FROM public.lms_quizzes q
+      JOIN public.lms_courses c ON c.id = q.course_id
+      WHERE q.id = quiz_id AND c.instructor_id = auth.uid()
+    )
+    OR EXISTS (
+      SELECT 1 FROM public.profiles p
+      WHERE p.id = auth.uid() AND p.account_subtype = 'Professor'
+    )
+  );
+
+DROP POLICY IF EXISTS "qc_manage" ON public.lms_quiz_choices;
+CREATE POLICY "qc_manage" ON public.lms_quiz_choices FOR ALL TO authenticated
+  USING (
+    public.has_role(auth.uid(), 'admin')
+    OR public.has_role(auth.uid(), 'instructor')
+    OR EXISTS (
+      SELECT 1 FROM public.lms_quiz_questions qq
+      JOIN public.lms_quizzes q ON q.id = qq.quiz_id
+      JOIN public.lms_courses c ON c.id = q.course_id
+      WHERE qq.id = question_id AND c.instructor_id = auth.uid()
+    )
+    OR EXISTS (
+      SELECT 1 FROM public.profiles p
+      WHERE p.id = auth.uid() AND p.account_subtype = 'Professor'
+    )
+  )
+  WITH CHECK (
+    public.has_role(auth.uid(), 'admin')
+    OR public.has_role(auth.uid(), 'instructor')
+    OR EXISTS (
+      SELECT 1 FROM public.lms_quiz_questions qq
+      JOIN public.lms_quizzes q ON q.id = qq.quiz_id
+      JOIN public.lms_courses c ON c.id = q.course_id
+      WHERE qq.id = question_id AND c.instructor_id = auth.uid()
+    )
+    OR EXISTS (
+      SELECT 1 FROM public.profiles p
+      WHERE p.id = auth.uid() AND p.account_subtype = 'Professor'
+    )
+  );
+commit;
+
+-- ===== 20260618000002_notify_user_rpc.sql =====
+CREATE OR REPLACE FUNCTION public.notify_user(
+  p_user_id UUID,
+  p_title TEXT,
+  p_body TEXT DEFAULT NULL,
+  p_link TEXT DEFAULT NULL,
+  p_type TEXT DEFAULT 'info'
+)
+RETURNS UUID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  nid UUID;
+BEGIN
+  INSERT INTO public.notifications (user_id, title, body, link, type)
+  VALUES (p_user_id, p_title, p_body, p_link, COALESCE(NULLIF(p_type, ''), 'info'))
+  RETURNING id INTO nid;
+  RETURN nid;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.notify_user(UUID, TEXT, TEXT, TEXT, TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.notify_user(UUID, TEXT, TEXT, TEXT, TEXT) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.notify_user(UUID, TEXT, TEXT, TEXT, TEXT) TO service_role;
+commit;
+
+-- ===== 20260619000001_startup_services.sql =====
+CREATE TABLE IF NOT EXISTS public.startup_assessments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('readiness', 'investor', 'label1275', 'governance')),
+  score INTEGER CHECK (score >= 0 AND score <= 100),
+  payload JSONB NOT NULL DEFAULT '{}',
+  report JSONB NOT NULL DEFAULT '{}',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_startup_assessments_user ON public.startup_assessments(user_id, kind, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS public.startup_compliance_alerts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  category TEXT NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT,
+  severity TEXT NOT NULL DEFAULT 'info' CHECK (severity IN ('info', 'warning', 'critical')),
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done', 'dismissed')),
+  due_at DATE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_startup_compliance_user ON public.startup_compliance_alerts(user_id, status);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.startup_assessments TO authenticated;
+GRANT ALL ON public.startup_assessments TO service_role;
+ALTER TABLE public.startup_assessments ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "startup_assessments_own" ON public.startup_assessments;
+CREATE POLICY "startup_assessments_own" ON public.startup_assessments FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.startup_compliance_alerts TO authenticated;
+GRANT ALL ON public.startup_compliance_alerts TO service_role;
+ALTER TABLE public.startup_compliance_alerts ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "startup_compliance_own" ON public.startup_compliance_alerts;
+CREATE POLICY "startup_compliance_own" ON public.startup_compliance_alerts FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+commit;
+
+-- ===== 20260620000001_cde_works.sql =====
+CREATE TABLE IF NOT EXISTS public.cde_works (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  module TEXT NOT NULL CHECK (module IN ('market', 'swot', 'bmc', 'technical', 'costs', 'financial')),
+  project_title TEXT NOT NULL DEFAULT '',
+  payload JSONB NOT NULL DEFAULT '{}',
+  report JSONB NOT NULL DEFAULT '{}',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, module)
+);
+
+CREATE INDEX IF NOT EXISTS idx_cde_works_user ON public.cde_works(user_id, module);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.cde_works TO authenticated;
+GRANT ALL ON public.cde_works TO service_role;
+ALTER TABLE public.cde_works ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "cde_works_own" ON public.cde_works;
+CREATE POLICY "cde_works_own" ON public.cde_works FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+commit;
+
+-- ===== 20260621000001_startup_works.sql =====
+CREATE TABLE IF NOT EXISTS public.startup_works (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  module TEXT NOT NULL CHECK (module IN ('bmc', 'financial')),
+  project_title TEXT NOT NULL DEFAULT '',
+  payload JSONB NOT NULL DEFAULT '{}',
+  report JSONB NOT NULL DEFAULT '{}',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, module)
+);
+
+CREATE INDEX IF NOT EXISTS idx_startup_works_user ON public.startup_works(user_id, module);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.startup_works TO authenticated;
+GRANT ALL ON public.startup_works TO service_role;
+ALTER TABLE public.startup_works ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "startup_works_own" ON public.startup_works;
+CREATE POLICY "startup_works_own" ON public.startup_works FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+commit;
+
+-- ===== 20260622000001_financial_plans.sql =====
+CREATE TABLE IF NOT EXISTS public.financial_plans (
+  user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  payload JSONB NOT NULL DEFAULT '{}',
+  report JSONB NOT NULL DEFAULT '{}',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.financial_plans TO authenticated;
+GRANT ALL ON public.financial_plans TO service_role;
+ALTER TABLE public.financial_plans ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "financial_plans_own" ON public.financial_plans;
+CREATE POLICY "financial_plans_own" ON public.financial_plans FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+commit;
+
+-- ===== 20260623000001_sme_services.sql =====
+CREATE TABLE IF NOT EXISTS public.sme_compliance_obligations (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'tax',
+  frequency TEXT NOT NULL DEFAULT 'monthly',
+  due_day INTEGER CHECK (due_day >= 1 AND due_day <= 31),
+  next_due_date DATE,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'done', 'overdue')),
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_sme_obligations_user ON public.sme_compliance_obligations(user_id, next_due_date);
+
+CREATE TABLE IF NOT EXISTS public.sme_control_assessments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  scores JSONB NOT NULL DEFAULT '{}',
+  report JSONB NOT NULL DEFAULT '{}',
+  total_score INTEGER CHECK (total_score >= 0 AND total_score <= 100),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_sme_control_user ON public.sme_control_assessments(user_id, created_at DESC);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.sme_compliance_obligations TO authenticated;
+GRANT ALL ON public.sme_compliance_obligations TO service_role;
+ALTER TABLE public.sme_compliance_obligations ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "sme_obligations_own" ON public.sme_compliance_obligations;
+CREATE POLICY "sme_obligations_own" ON public.sme_compliance_obligations FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.sme_control_assessments TO authenticated;
+GRANT ALL ON public.sme_control_assessments TO service_role;
+ALTER TABLE public.sme_control_assessments ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "sme_control_own" ON public.sme_control_assessments;
+CREATE POLICY "sme_control_own" ON public.sme_control_assessments FOR ALL TO authenticated
+  USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+commit;
+
+-- ===== Migration history (lets `supabase db push` know these are applied) =====
+create schema if not exists supabase_migrations;
+create table if not exists supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
+insert into supabase_migrations.schema_migrations (version, name) values
+  ('20260606173954', 'a8bdf257-4ad1-48b3-870b-bd7ad29fae0d'),
+  ('20260606174008', '164869f5-9461-4e18-9cf4-59ded02c8954'),
+  ('20260608120651', 'email_infra'),
+  ('20260608121434', 'email_infra'),
+  ('20260609223339', 'ac43bde5-d2ee-4d4a-8e7f-4244bebd0f23'),
+  ('20260610184344', '5e183d8e-991c-442c-835f-22804387b33f'),
+  ('20260610191215', '44864d9c-ea34-462e-bd07-8352476b7b2f'),
+  ('20260610194123', '98de3168-8639-4477-8a21-8dd177e90fe5'),
+  ('20260610195624', 'd691d92f-0ce8-4a23-bc93-d35751ff3e4b'),
+  ('20260610202044', 'd2a340fb-12ab-4878-bd64-c4707a5e1003'),
+  ('20260610202456', '759dfb99-f687-4358-90f7-34feaef3623c'),
+  ('20260610203310', '4c8abd1c-b4db-4e07-bc45-d7c9f2dbf989'),
+  ('20260610205356', '50e4c9f0-d50e-4634-a780-a8e1165bb0be'),
+  ('20260610225515', '70040413-19bd-4d19-b951-efce86804b2f'),
+  ('20260612210730', '91867cef-a03f-4b94-a1f9-d9914999ea81'),
+  ('20260612211314', '1ca5f097-8009-4c61-9d55-d958a271fd48'),
+  ('20260612211410', '3c5f3a1c-4fea-43ba-9817-44b305de6d7d'),
+  ('20260613013001', '8a8f650d-36e9-472b-a28c-afeab4aaae6d'),
+  ('20260615000001', 'tax_mvp'),
+  ('20260615000002', 'lms_academic_flow'),
+  ('20260616000001', 'lms_pdf_storage'),
+  ('20260617000001', 'lms_quiz_assignments'),
+  ('20260618000001', 'lms_exam_request_quiz_rls'),
+  ('20260618000002', 'notify_user_rpc'),
+  ('20260619000001', 'startup_services'),
+  ('20260620000001', 'cde_works'),
+  ('20260621000001', 'startup_works'),
+  ('20260622000001', 'financial_plans'),
+  ('20260623000001', 'sme_services')
+on conflict (version) do nothing;
