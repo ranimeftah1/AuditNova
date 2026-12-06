@@ -28,6 +28,9 @@
 
    الأمر الأخير يطبّق كل ملفات `supabase/migrations` (29 ملفاً) ويُنشئ كل الجداول.
 
+   **بدون أوامر (أسهل):** في Supabase افتح **SQL Editor > New query**، الصق محتوى الملف
+   `supabase/setup.sql` كاملاً، واضغط **Run**. يُنشئ نفس الجداول، ويُشغَّل مرة واحدة فقط على مشروع جديد فارغ.
+
 4. في **Authentication > URL Configuration**:
    - Site URL: `https://www.auditnova.workers.dev`
    - Redirect URLs: أضف `https://www.auditnova.workers.dev/**` و `http://localhost:8080/**`
