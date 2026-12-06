@@ -1301,11 +1301,15 @@ REVOKE ALL ON FUNCTION public.has_role(uuid, public.app_role) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO authenticated, service_role;
 
 -- 4) Default-deny on Realtime broadcast/presence channels
+-- realtime.messages belongs to supabase_realtime_admin. On a standard Supabase
+-- project the migration role (postgres) cannot alter it, so this only runs when
+-- it can; there RLS is already on with no policies, which already denies access.
 DO $$
 BEGIN
   IF EXISTS (
-    SELECT 1 FROM information_schema.tables
-    WHERE table_schema='realtime' AND table_name='messages'
+    SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'realtime' AND c.relname = 'messages'
+      AND pg_has_role(c.relowner, 'USAGE')
   ) THEN
     EXECUTE 'ALTER TABLE realtime.messages ENABLE ROW LEVEL SECURITY';
     EXECUTE 'DROP POLICY IF EXISTS "deny all broadcast/presence by default" ON realtime.messages';
