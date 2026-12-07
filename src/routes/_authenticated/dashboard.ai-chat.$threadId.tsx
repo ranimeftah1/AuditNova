@@ -76,11 +76,14 @@ function ChatWindow({ threadId }: { threadId: string }) {
 
   const initialMessages: UIMessage[] = useMemo(
     () =>
-      (initialQ.data ?? []).map((m) => ({
-        id: m.id,
-        role: m.role as "user" | "assistant",
-        parts: (m.parts as unknown as UIMessage["parts"]) ?? [],
-      })),
+      (initialQ.data ?? [])
+        .map((m) => ({
+          id: m.id,
+          role: m.role as "user" | "assistant",
+          parts: (m.parts as unknown as UIMessage["parts"]) ?? [],
+        }))
+        // Replies that failed were saved empty; they only showed as "…".
+        .filter((m) => m.parts.length > 0),
     [initialQ.data],
   );
 
