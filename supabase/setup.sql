@@ -1,6 +1,6 @@
 -- AuditNova: full database setup for a NEW, EMPTY Supabase project.
 -- Supabase dashboard > SQL Editor > New query > paste this whole file > Run.
--- Generated from supabase/migrations (29 files). Run it once only.
+-- Generated from supabase/migrations (30 files). Run it once only.
 
 -- ===== 20260606173954_a8bdf257-4ad1-48b3-870b-bd7ad29fae0d.sql =====
 
@@ -2289,6 +2289,17 @@ CREATE POLICY "sme_control_own" ON public.sme_control_assessments FOR ALL TO aut
   USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
 commit;
 
+-- ===== 20261207120000_restrict_notify_user.sql =====
+-- Security: signed-in users could call notify_user through the API
+-- (/rest/v1/rpc/notify_user) and send any user a notification with any title
+-- and link. Notifications are now created only by the server (service role).
+REVOKE EXECUTE ON FUNCTION public.notify_user(UUID, TEXT, TEXT, TEXT, TEXT) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.notify_user(UUID, TEXT, TEXT, TEXT, TEXT) TO service_role;
+
+-- Trigger function: it runs from its trigger, so nobody needs to call it directly.
+REVOKE EXECUTE ON FUNCTION public.grant_instructor_role_for_professor() FROM PUBLIC, anon, authenticated;
+commit;
+
 -- ===== Migration history (lets `supabase db push` know these are applied) =====
 create schema if not exists supabase_migrations;
 create table if not exists supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
@@ -2321,5 +2332,6 @@ insert into supabase_migrations.schema_migrations (version, name) values
   ('20260620000001', 'cde_works'),
   ('20260621000001', 'startup_works'),
   ('20260622000001', 'financial_plans'),
-  ('20260623000001', 'sme_services')
+  ('20260623000001', 'sme_services'),
+  ('20261207120000', 'restrict_notify_user')
 on conflict (version) do nothing;

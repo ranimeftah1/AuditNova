@@ -298,7 +298,7 @@ export const enrollInCourse = createServerFn({ method: "POST" })
     const { notifyUser } = await import("@/lib/notify.server");
     if (course?.instructor_id && course.instructor_id !== userId) {
       const student = await profileName(supabase, userId);
-      await notifyUser(supabase, {
+      await notifyUser({
         userId: course.instructor_id,
         title: "طلب انضمام جديد",
         body: `${student} يطلب الانضمام إلى دورة «${course.title}»`,
@@ -382,7 +382,7 @@ export const completeLesson = createServerFn({ method: "POST" })
       const { notifyUser } = await import("@/lib/notify.server");
       const student = await profileName(supabase, userId);
       if (pct >= 100) {
-        await notifyUser(supabase, {
+        await notifyUser({
           userId: course.instructor_id,
           title: "أكمل الطالب الدورة",
           body: `${student} أنهى جميع دروس «${course.title}». يمكنك تعيين الامتحان الآن.`,
@@ -390,7 +390,7 @@ export const completeLesson = createServerFn({ method: "POST" })
           type: "info",
         });
       } else {
-        await notifyUser(supabase, {
+        await notifyUser({
           userId: course.instructor_id,
           title: "إكمال درس",
           body: `${student} أنهى درس «${lesson?.title ?? "—"}» في دورة «${course.title}»`,
@@ -674,7 +674,7 @@ export const reviewEnrollment = createServerFn({ method: "POST" })
     if (prevStatus !== data.action && data.action !== "pending") {
       const { notifyUser } = await import("@/lib/notify.server");
       const approved = data.action === "approved";
-      await notifyUser(supabase, {
+      await notifyUser({
         userId: enr.user_id,
         title: approved ? "تم قبول طلبك" : "تم رفض طلبك",
         body: approved
@@ -735,7 +735,7 @@ export const requestProfessorExam = createServerFn({ method: "POST" })
     if (course?.instructor_id) {
       const { notifyUser } = await import("@/lib/notify.server");
       const student = await profileName(supabase, userId);
-      await notifyUser(supabase, {
+      await notifyUser({
         userId: course.instructor_id,
         title: "طلب اجتياز امتحان",
         body: `${student} أنهى دورة «${course.title}» ويطلب تعيين امتحان الشهادة.`,
@@ -825,7 +825,7 @@ export const assignQuizToStudent = createServerFn({ method: "POST" })
 
     const { notifyUser } = await import("@/lib/notify.server");
     const limit = quiz.time_limit_minutes ? ` (${quiz.time_limit_minutes} دقيقة)` : "";
-    await notifyUser(supabase, {
+    await notifyUser({
       userId: data.studentId,
       title: "امتحان مطلوب",
       body: `الأستاذ يدعوك لاجتياز «${quiz.title}» في دورة «${course.title}»${limit}`,
@@ -1252,7 +1252,7 @@ export const submitQuizAttempt = createServerFn({ method: "POST" })
         if (course?.instructor_id && course.instructor_id !== userId) {
           const { notifyUser } = await import("@/lib/notify.server");
           const student = await profileName(supabase, userId);
-          await notifyUser(supabase, {
+          await notifyUser({
             userId: course.instructor_id,
             title: passed ? "نجح الطالب في الامتحان" : "أنهى الطالب الامتحان",
             body: `${student} ${passed ? "نجح" : "أنهى"} في «${quiz.title}» (${pct}%) — دورة «${course.title}»`,
@@ -1268,7 +1268,7 @@ export const submitQuizAttempt = createServerFn({ method: "POST" })
       certificateId = await maybeIssueCertificate(supabase, userId, quiz.course_id);
       if (certificateId) {
         const { notifyUser } = await import("@/lib/notify.server");
-        await notifyUser(supabase, {
+        await notifyUser({
           userId,
           title: "تهانينا! حصلت على الشهادة",
           body: `نجحت في اختبار «${quiz.title}» وحصلت على شهادتك.`,
