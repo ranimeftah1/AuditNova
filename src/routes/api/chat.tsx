@@ -22,6 +22,28 @@ const SYSTEM_PROMPT = `أنت "مساعد AuditNova" — خبير ذكاء اص�
 - لا تخترع أرقاماً أو معايير وهمية.
 - كن مختصراً وعملياً في الإجابات البسيطة، ومفصلاً في التحليلات المعقدة.`;
 
+/** Turns a model/provider error into a short message the user can act on. */
+function describeAiError(error: unknown): string {
+  const raw = error instanceof Error ? error.message : String(error);
+  const status =
+    typeof error === "object" && error !== null && "statusCode" in error
+      ? Number((error as { statusCode?: unknown }).statusCode)
+      : undefined;
+  if (status === 400 && /api key/i.test(raw)) {
+    return "مفتاح الذكاء الاصطناعي (GEMINI_API_KEY) غير صالح. تحقق منه في إعدادات الخادم.";
+  }
+  if (status === 401 || status === 403) {
+    return "مفتاح الذكاء الاصطناعي مرفوض أو غير مفعّل. تحقق من GEMINI_API_KEY في إعدادات الخادم.";
+  }
+  if (status === 404) {
+    return "نموذج الذكاء الاصطناعي غير موجود. تحقق من GEMINI_MODEL في إعدادات الخادم.";
+  }
+  if (status === 429) {
+    return "تم تجاوز حد الاستعمال المجاني للذكاء الاصطناعي. أعد المحاولة بعد قليل.";
+  }
+  return `تعذّر الحصول على رد من الذكاء الاصطناعي: ${raw.slice(0, 200)}`;
+}
+
 export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
@@ -143,17 +165,32 @@ export const Route = createFileRoute("/api/chat")({
             }
           }
 
+          // A failed reply used to be saved with no content; such empty messages are
+          // rejected by the model API and broke every later message in the thread.
+          const usableMessages = messages.filter(
+            (m) => Array.isArray(m.parts) && m.parts.length > 0,
+          );
+
           const result = streamText({
             model,
             system: SYSTEM_PROMPT + ragContext,
-            messages: await convertToModelMessages(messages),
+            messages: await convertToModelMessages(usableMessages),
           });
 
           return result.toUIMessageStreamResponse({
-            originalMessages: messages,
+            originalMessages: usableMessages,
+            // Without this the browser only shows "An error occurred."
+            onError: (error) => {
+              console.error("[/api/chat] model error", error);
+              return describeAiError(error);
+            },
             onFinish: async ({ messages: finalMessages }) => {
               const assistantMsg = finalMessages[finalMessages.length - 1];
-              if (assistantMsg && assistantMsg.role === "assistant") {
+              if (
+                assistantMsg &&
+                assistantMsg.role === "assistant" &&
+                assistantMsg.parts.length > 0
+              ) {
                 await supabase.from("chat_messages").insert({
                   thread_id: threadId,
                   user_id: userId,

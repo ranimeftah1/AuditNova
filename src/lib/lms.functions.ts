@@ -13,11 +13,12 @@ const professorAuth = [requireSupabaseAuth, requireProfessorAccount] as const;
 function slugify(title: string) {
   const base = title
     .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
+    // Keep letters and digits of any language (Arabic titles used to become empty).
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
     .trim()
     .replace(/\s+/g, "-")
     .slice(0, 60);
-  return `${base}-${Date.now().toString(36).slice(-4)}`;
+  return `${base || "course"}-${Date.now().toString(36).slice(-4)}`;
 }
 
 type EnrollmentRow = {

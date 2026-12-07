@@ -22,6 +22,21 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { PenLine, Plus, FileUp, Sparkles } from "lucide-react";
+import { friendlyFormError, missingFields } from "@/lib/form-errors";
+
+const COURSE_LABELS: Record<string, string> = {
+  title: "عنوان الدورة",
+  subtitle: "الملخص القصير",
+  description: "وصف المحتوى",
+  category: "التخصص المقصود",
+  lessonTitle: "عنوان الدرس",
+  lessonContent: "محتوى الدرس",
+  lessonPdfUrl: "ملف PDF",
+  courseId: "الدورة",
+  questions: "الأسئلة",
+  passScore: "نسبة النجاح",
+  timeLimitMinutes: "المدة",
+};
 
 export const Route = createFileRoute("/_authenticated/dashboard/teaching")({
   beforeLoad: ensureProfessorAccount,
@@ -73,6 +88,14 @@ function TeachingPage() {
 
   const publish = useMutation({
     mutationFn: async () => {
+      const problem = missingFields([
+        { label: COURSE_LABELS.title, value: title, min: 3 },
+        { label: COURSE_LABELS.description, value: description, min: 10 },
+        { label: COURSE_LABELS.category, value: category, min: 2 },
+        { label: COURSE_LABELS.lessonTitle, value: lessonTitle, min: 2 },
+        { label: COURSE_LABELS.lessonContent, value: lessonContent, min: 10 },
+      ]);
+      if (problem) throw new Error(problem);
       const lessonPdfUrl = await uploadPdf();
       return publishFn({
         title,
@@ -98,7 +121,7 @@ function TeachingPage() {
       setLessonContent("");
       setPdfFile(null);
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(friendlyFormError(e, COURSE_LABELS)),
   });
 
   const createQuiz = useMutation({
@@ -130,7 +153,7 @@ function TeachingPage() {
       setQuizA("");
       setQuizB("");
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(friendlyFormError(e, COURSE_LABELS)),
   });
 
   return (
@@ -152,6 +175,7 @@ function TeachingPage() {
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="مثال: مقدمة في التدقيق الداخلي"
               />
+              <p className="text-xs text-muted-foreground">3 أحرف على الأقل</p>
             </div>
             <div className="space-y-2">
               <Label>ملخص قصير</Label>
@@ -169,11 +193,16 @@ function TeachingPage() {
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
             />
+            <p className="text-xs text-muted-foreground">10 أحرف على الأقل</p>
           </div>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="space-y-2">
               <Label>التخصص المقصود *</Label>
-              <Input value={category} onChange={(e) => setCategory(e.target.value)} />
+              <Input
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                placeholder="مثال: محاسبة"
+              />
             </div>
             <div className="space-y-2">
               <Label>المستوى</Label>
@@ -206,7 +235,11 @@ function TeachingPage() {
             <p className="text-sm font-medium">الدرس الأول</p>
             <div className="space-y-2">
               <Label>عنوان الدرس *</Label>
-              <Input value={lessonTitle} onChange={(e) => setLessonTitle(e.target.value)} />
+              <Input
+                value={lessonTitle}
+                onChange={(e) => setLessonTitle(e.target.value)}
+                placeholder="مثال: مفهوم التدقيق"
+              />
             </div>
             <div className="space-y-2">
               <Label>محتوى الدرس *</Label>
@@ -215,6 +248,7 @@ function TeachingPage() {
                 onChange={(e) => setLessonContent(e.target.value)}
                 rows={8}
               />
+              <p className="text-xs text-muted-foreground">10 أحرف على الأقل</p>
             </div>
             <div className="space-y-2">
               <Label>ملف PDF (اختياري)</Label>
