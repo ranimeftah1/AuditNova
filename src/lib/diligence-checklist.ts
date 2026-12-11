@@ -1,4 +1,5 @@
 import type { DocumentCategory } from "@/lib/documents.functions";
+import { trDeep } from "@/lib/tr";
 
 /**
  * Due-diligence checklist for an Algerian startup or SME. Each item names the
@@ -14,7 +15,7 @@ export type DdItemDef = {
 
 export type DdSection = { key: string; title: string; items: DdItemDef[] };
 
-export const DD_SECTIONS: DdSection[] = [
+export const DD_SECTIONS: DdSection[] = trDeep([
   {
     key: "legal",
     title: "الوضعية القانونية",
@@ -131,7 +132,7 @@ export const DD_SECTIONS: DdSection[] = [
       },
     ],
   },
-];
+]);
 
 export const DD_ITEMS: DdItemDef[] = DD_SECTIONS.flatMap((s) => s.items);
 export const DD_ITEM_BY_KEY = new Map(DD_ITEMS.map((i) => [i.key, i]));
@@ -139,11 +140,11 @@ export const DD_ITEM_BY_KEY = new Map(DD_ITEMS.map((i) => [i.key, i]));
 export const DD_STATUSES = ["todo", "requested", "received", "verified", "issue", "na"] as const;
 export type DdStatus = (typeof DD_STATUSES)[number];
 
-export const DD_STATUS_LABELS: Record<DdStatus, string> = {
+export const DD_STATUS_LABELS: Record<DdStatus, string> = trDeep({
   todo: "لم يُطلب",
   requested: "مطلوب من المؤسسة",
   received: "تم الاستلام",
   verified: "تم التحقق",
   issue: "فيه ملاحظة",
   na: "لا ينطبق",
-};
+});

@@ -2,6 +2,7 @@ import { redirect } from "@tanstack/react-router";
 import { createMiddleware } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabase } from "@/integrations/supabase/client";
+import { tr } from "@/lib/tr";
 
 export type AcademicProfile = {
   account_type: string;
@@ -56,7 +57,7 @@ export const requireAcademicAccount = createMiddleware({ type: "function" })
     if (!supabaseClient || !userId) throw new Error("Unauthorized");
     const profile = await loadProfile(supabaseClient, userId);
     if (profile?.account_type !== "academic") {
-      throw new Error("مركز التعلم متاح لحساب Academic فقط");
+      throw new Error(tr("مركز التعلم متاح لحساب Academic فقط"));
     }
     return next({ context: { academicProfile: profile } });
   });
@@ -69,7 +70,7 @@ export const requireProfessorAccount = createMiddleware({ type: "function" })
     if (!supabaseClient || !userId) throw new Error("Unauthorized");
     const profile = await loadProfile(supabaseClient, userId);
     if (profile?.account_type !== "academic" || !isProfessor(profile.account_subtype)) {
-      throw new Error("هذه الصفحة مخصصة للأساتذة فقط");
+      throw new Error(tr("هذه الصفحة مخصصة للأساتذة فقط"));
     }
     return next({ context: { academicProfile: profile } });
   });

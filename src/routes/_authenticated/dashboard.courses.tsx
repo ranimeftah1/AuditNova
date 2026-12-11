@@ -9,10 +9,13 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { GraduationCap, BookOpen, CheckCircle2 } from "lucide-react";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/courses")({
   beforeLoad: ensureAcademicAccount,
-  head: () => ({ meta: [{ title: "دوراتي — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: tr("دوراتي — AuditNova") }, { name: "robots", content: "noindex" }],
+  }),
   component: CoursesLayout,
 });
 

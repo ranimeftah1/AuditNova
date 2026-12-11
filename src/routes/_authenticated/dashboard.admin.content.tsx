@@ -46,6 +46,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin/content")({
   component: AdminContent,
@@ -53,10 +54,10 @@ export const Route = createFileRoute("/_authenticated/dashboard/admin/content")(
 
 function AdminContent() {
   return (
-    <Tabs defaultValue="legal" dir="rtl">
+    <Tabs defaultValue="legal">
       <TabsList>
-        <TabsTrigger value="legal">المكتبة القانونية</TabsTrigger>
-        <TabsTrigger value="listings">عروض الشركات</TabsTrigger>
+        <TabsTrigger value="legal">{tr("المكتبة القانونية")}</TabsTrigger>
+        <TabsTrigger value="listings">{tr("عروض الشركات")}</TabsTrigger>
       </TabsList>
       <TabsContent value="legal" className="mt-3">
         <LegalDocs />
@@ -79,43 +80,45 @@ function Listings() {
   const toggle = useMutation({
     mutationFn: (v: { id: string; published: boolean }) => publishFn(v),
     onSuccess: (_, v) => {
-      toast.success(v.published ? "تم نشر العرض" : "تم إخفاء العرض");
+      toast.success(v.published ? tr("تم نشر العرض") : tr("تم إخفاء العرض"));
       qc.invalidateQueries({ queryKey: ["admin-listings"] });
       qc.invalidateQueries({ queryKey: ["admin-stats"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
     <div className="space-y-2">
       <p className="text-sm text-muted-foreground">
-        عروض الشركات الباحثة عن استثمار. العرض المنشور يراه المستثمرون في صفحة اكتشاف الشركات.
+        {tr(
+          "عروض الشركات الباحثة عن استثمار. العرض المنشور يراه المستثمرون في صفحة اكتشاف الشركات.",
+        )}
       </p>
-      {error && <p className="text-sm text-destructive">{(error as Error).message}</p>}
+      {error && <p className="text-sm text-destructive">{tr((error as Error).message)}</p>}
       <Card>
         <CardContent className="p-0 overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-right">الشركة</TableHead>
-                <TableHead className="text-right">القطاع</TableHead>
-                <TableHead className="text-right">المرحلة</TableHead>
-                <TableHead className="text-right">التاريخ</TableHead>
-                <TableHead className="text-right">منشور</TableHead>
+                <TableHead className="text-start">{tr("الشركة")}</TableHead>
+                <TableHead className="text-start">{tr("القطاع")}</TableHead>
+                <TableHead className="text-start">{tr("المرحلة")}</TableHead>
+                <TableHead className="text-start">{tr("التاريخ")}</TableHead>
+                <TableHead className="text-start">{tr("منشور")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading && (
                 <TableRow>
                   <TableCell colSpan={5} className="text-center text-muted-foreground">
-                    جارٍ التحميل…
+                    {tr("جارٍ التحميل…")}
                   </TableCell>
                 </TableRow>
               )}
               {!isLoading && (data ?? []).length === 0 && (
                 <TableRow>
                   <TableCell colSpan={5} className="text-center text-muted-foreground">
-                    لا توجد عروض بعد
+                    {tr("لا توجد عروض بعد")}
                   </TableCell>
                 </TableRow>
               )}
@@ -161,13 +164,13 @@ const EMPTY_DOC: Doc = {
   is_published: true,
 };
 
-const DOC_LABELS = {
+const DOC_LABELS = trDeep({
   title: "العنوان",
   category: "التصنيف",
   year: "السنة",
   content: "النص",
   keywords: "الكلمات المفتاحية",
-};
+});
 
 function LegalDocs() {
   const qc = useQueryClient();
@@ -195,33 +198,35 @@ function LegalDocs() {
   const remove = useMutation({
     mutationFn: (id: string) => deleteFn({ id }),
     onSuccess: () => {
-      toast.success("تم حذف الوثيقة");
+      toast.success(tr("تم حذف الوثيقة"));
       setDeleting(null);
       refresh();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">
-          النصوص الجبائية والقانونية في صفحة المكتبة القانونية، ويستعملها المساعد الذكي في أجوبته.
+          {tr(
+            "النصوص الجبائية والقانونية في صفحة المكتبة القانونية، ويستعملها المساعد الذكي في أجوبته.",
+          )}
         </p>
         <Button size="sm" onClick={() => setEditing(EMPTY_DOC)}>
-          <Plus className="h-4 w-4 ml-1" /> وثيقة جديدة
+          <Plus className="h-4 w-4 me-1" /> {tr("وثيقة جديدة")}
         </Button>
       </div>
-      {error && <p className="text-sm text-destructive">{(error as Error).message}</p>}
+      {error && <p className="text-sm text-destructive">{tr((error as Error).message)}</p>}
       <Card>
         <CardContent className="p-0 overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-right">العنوان</TableHead>
-                <TableHead className="text-right">التصنيف</TableHead>
-                <TableHead className="text-right">السنة</TableHead>
-                <TableHead className="text-right">منشورة</TableHead>
+                <TableHead className="text-start">{tr("العنوان")}</TableHead>
+                <TableHead className="text-start">{tr("التصنيف")}</TableHead>
+                <TableHead className="text-start">{tr("السنة")}</TableHead>
+                <TableHead className="text-start">{tr("منشورة")}</TableHead>
                 <TableHead />
               </TableRow>
             </TableHeader>
@@ -229,14 +234,14 @@ function LegalDocs() {
               {isLoading && (
                 <TableRow>
                   <TableCell colSpan={5} className="text-center text-muted-foreground">
-                    جارٍ التحميل…
+                    {tr("جارٍ التحميل…")}
                   </TableCell>
                 </TableRow>
               )}
               {!isLoading && (data ?? []).length === 0 && (
                 <TableRow>
                   <TableCell colSpan={5} className="text-center text-muted-foreground">
-                    المكتبة فارغة. أضف أول وثيقة.
+                    {tr("المكتبة فارغة. أضف أول وثيقة.")}
                   </TableCell>
                 </TableRow>
               )}
@@ -259,7 +264,7 @@ function LegalDocs() {
                       size="icon"
                       variant="ghost"
                       onClick={() => setEditing(d)}
-                      aria-label="تعديل"
+                      aria-label={tr("تعديل")}
                     >
                       <Pencil className="h-4 w-4" />
                     </Button>
@@ -267,7 +272,7 @@ function LegalDocs() {
                       size="icon"
                       variant="ghost"
                       onClick={() => setDeleting({ id: d.id, title: d.title })}
-                      aria-label="حذف"
+                      aria-label={tr("حذف")}
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
@@ -291,21 +296,24 @@ function LegalDocs() {
       )}
 
       <AlertDialog open={Boolean(deleting)} onOpenChange={(o) => !o && setDeleting(null)}>
-        <AlertDialogContent dir="rtl">
+        <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-right">حذف «{deleting?.title}»؟</AlertDialogTitle>
-            <AlertDialogDescription className="text-right">
-              تُحذف الوثيقة نهائياً من المكتبة القانونية ولا يمكن استرجاعها. لإخفائها فقط، أوقف
-              «منشورة».
+            <AlertDialogTitle className="text-start">
+              {tr("حذف «{{v0}}»؟", { v0: deleting?.title })}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-start">
+              {tr(
+                "تُحذف الوثيقة نهائياً من المكتبة القانونية ولا يمكن استرجاعها. لإخفائها فقط، أوقف «منشورة».",
+              )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2">
-            <AlertDialogCancel>إلغاء</AlertDialogCancel>
+            <AlertDialogCancel>{tr("إلغاء")}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={() => deleting && remove.mutate(deleting.id)}
             >
-              حذف الوثيقة
+              {tr("حذف الوثيقة")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -340,7 +348,7 @@ function DocDialog({
   const [category, setCategory] = useState(doc.category);
   const [year, setYear] = useState(doc.year ? String(doc.year) : "");
   const [content, setContent] = useState(doc.content);
-  const [keywords, setKeywords] = useState((doc.keywords ?? []).join("، "));
+  const [keywords, setKeywords] = useState((doc.keywords ?? []).join(tr("، ")));
   const [published, setPublished] = useState(doc.is_published);
 
   const save = useMutation({
@@ -365,7 +373,7 @@ function DocDialog({
       });
     },
     onSuccess: () => {
-      toast.success("تم حفظ الوثيقة");
+      toast.success(tr("تم حفظ الوثيقة"));
       onSaved();
     },
     onError: (e: Error) => toast.error(friendlyFormError(e, DOC_LABELS)),
@@ -373,26 +381,28 @@ function DocDialog({
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" dir="rtl">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-right">{doc.id ? "تعديل وثيقة" : "وثيقة جديدة"}</DialogTitle>
+          <DialogTitle className="text-start">
+            {doc.id ? tr("تعديل وثيقة") : tr("وثيقة جديدة")}
+          </DialogTitle>
         </DialogHeader>
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <Label>العنوان *</Label>
+            <Label>{tr("العنوان *")}</Label>
             <Input value={title} onChange={(e) => setTitle(e.target.value)} />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label>التصنيف *</Label>
+              <Label>{tr("التصنيف *")}</Label>
               <Input
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                placeholder="مثال: TVA"
+                placeholder={tr("مثال: TVA")}
               />
             </div>
             <div className="space-y-1.5">
-              <Label>السنة</Label>
+              <Label>{tr("السنة")}</Label>
               <Input
                 type="number"
                 inputMode="numeric"
@@ -403,29 +413,31 @@ function DocDialog({
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label>النص *</Label>
+            <Label>{tr("النص *")}</Label>
             <Textarea value={content} onChange={(e) => setContent(e.target.value)} rows={10} />
           </div>
           <div className="space-y-1.5">
-            <Label>الكلمات المفتاحية</Label>
+            <Label>{tr("الكلمات المفتاحية")}</Label>
             <Input
               value={keywords}
               onChange={(e) => setKeywords(e.target.value)}
-              placeholder="مفصولة بفاصلة: ضريبة، فاتورة، G50"
+              placeholder={tr("مفصولة بفاصلة: ضريبة، فاتورة، G50")}
             />
-            <p className="text-xs text-muted-foreground">تساعد المساعد الذكي على إيجاد الوثيقة.</p>
+            <p className="text-xs text-muted-foreground">
+              {tr("تساعد المساعد الذكي على إيجاد الوثيقة.")}
+            </p>
           </div>
           <div className="flex items-center justify-between">
-            <Label htmlFor="doc-published">منشورة (تظهر للمستخدمين)</Label>
+            <Label htmlFor="doc-published">{tr("منشورة (تظهر للمستخدمين)")}</Label>
             <Switch id="doc-published" checked={published} onCheckedChange={setPublished} />
           </div>
         </div>
         <DialogFooter className="gap-2 sm:justify-start">
           <Button onClick={() => save.mutate()} disabled={save.isPending}>
-            حفظ الوثيقة
+            {tr("حفظ الوثيقة")}
           </Button>
           <Button variant="outline" onClick={onClose}>
-            إلغاء
+            {tr("إلغاء")}
           </Button>
         </DialogFooter>
       </DialogContent>

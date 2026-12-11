@@ -17,10 +17,11 @@ import {
 } from "@/lib/tax.functions";
 import { calcPayrollLine } from "@/lib/tax/calculations";
 import { exportPayrollPdf } from "@/lib/tax/export-payroll-pdf";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/payroll")({
   head: () => ({
-    meta: [{ title: "فiches de paie — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("فiches de paie — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: PayrollPage,
 });
@@ -72,46 +73,46 @@ function PayrollPage() {
         employer_address: coData?.company?.address ?? null,
       } as never),
     onSuccess: () => {
-      toast.success("تم حفظ fiche de paie");
+      toast.success(tr("تم حفظ fiche de paie"));
       qc.invalidateQueries({ queryKey: ["payroll-slips"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const mockMut = useMutation({
     mutationFn: () => mockFn(),
     onSuccess: (d) => {
       setForm({ ...form, ...d.mock, gross_salary: d.mock.gross_salary });
-      toast.success("بيانات تجريبية");
+      toast.success(tr("بيانات تجريبية"));
     },
   });
 
   const delMut = useMutation({
     mutationFn: (id: string) => delFn({ id }),
     onSuccess: () => {
-      toast.success("تم الحذف");
+      toast.success(tr("تم الحذف"));
       qc.invalidateQueries({ queryKey: ["payroll-slips"] });
     },
   });
 
   return (
-    <div className="p-4 md:p-6 max-w-5xl mx-auto space-y-6" dir="rtl">
+    <div className="p-4 md:p-6 max-w-5xl mx-auto space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Users className="h-7 w-7 text-primary" /> فiches de paie
+          <Users className="h-7 w-7 text-primary" /> {tr("فiches de paie")}
         </h1>
         <Button variant="outline" onClick={() => mockMut.mutate()}>
-          <Sparkles className="h-4 w-4 ml-1" /> تجريبي
+          <Sparkles className="h-4 w-4 me-1" /> {tr("تجريبي")}
         </Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>إنشاء fiche de paie</CardTitle>
+          <CardTitle>{tr("إنشاء fiche de paie")}</CardTitle>
         </CardHeader>
         <CardContent className="grid md:grid-cols-2 gap-4">
           <div>
-            <Label>الموظف</Label>
+            <Label>{tr("الموظف")}</Label>
             <Input
               value={form.employee_name}
               onChange={(e) => setForm({ ...form, employee_name: e.target.value })}
@@ -144,7 +145,7 @@ function PayrollPage() {
             />
           </div>
           <div>
-            <Label>الشهر</Label>
+            <Label>{tr("الشهر")}</Label>
             <Input
               type="number"
               min={1}
@@ -155,7 +156,7 @@ function PayrollPage() {
             />
           </div>
           <div>
-            <Label>السنة</Label>
+            <Label>{tr("السنة")}</Label>
             <Input
               type="number"
               value={form.period_year}
@@ -173,7 +174,7 @@ function PayrollPage() {
           )}
           <div className="md:col-span-2 flex gap-2">
             <Button onClick={() => saveMut.mutate()} disabled={saveMut.isPending}>
-              <Save className="h-4 w-4 ml-1" /> حفظ
+              <Save className="h-4 w-4 me-1" /> {tr("حفظ")}
             </Button>
             {preview && (
               <Button
@@ -192,7 +193,7 @@ function PayrollPage() {
                   })
                 }
               >
-                <Download className="h-4 w-4 ml-1" /> PDF
+                <Download className="h-4 w-4 me-1" /> PDF
               </Button>
             )}
           </div>
@@ -201,7 +202,7 @@ function PayrollPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>السجل</CardTitle>
+          <CardTitle>{tr("السجل")}</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -238,7 +239,7 @@ function PayrollPage() {
                 ),
               )}
               {(data?.slips ?? []).length === 0 && (
-                <p className="text-muted-foreground">لا توجد fiches.</p>
+                <p className="text-muted-foreground">{tr("لا توجد fiches.")}</p>
               )}
             </div>
           )}

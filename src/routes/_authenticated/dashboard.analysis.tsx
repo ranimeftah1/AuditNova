@@ -30,15 +30,16 @@ import {
   deleteAnalysis,
   listClients,
 } from "@/lib/professional.functions";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/analysis")({
   head: () => ({
-    meta: [{ title: "التحليلات — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("التحليلات — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: AnalysisPage,
 });
 
-const TYPES = ["مالي", "تشغيلي", "سوق", "مخاطر", "أداء", "ضريبي"];
+const TYPES = trDeep(["مالي", "تشغيلي", "سوق", "مخاطر", "أداء", "ضريبي"]);
 
 function AnalysisPage() {
   const qc = useQueryClient();
@@ -60,12 +61,12 @@ function AnalysisPage() {
         data: form.data ?? {},
       } as never),
     onSuccess: () => {
-      toast.success("تم الحفظ");
+      toast.success(tr("تم الحفظ"));
       setOpen(false);
       setForm({});
       qc.invalidateQueries({ queryKey: ["pro_analyses"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const delMut = useMutation({
     mutationFn: (id: string) => del({ id }),
@@ -77,7 +78,7 @@ function AnalysisPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <TrendingUp className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">التحليلات</h2>
+          <h2 className="text-2xl font-bold">{tr("التحليلات")}</h2>
         </div>
         <Button
           onClick={() => {
@@ -85,8 +86,8 @@ function AnalysisPage() {
             setOpen(true);
           }}
         >
-          <Plus className="h-4 w-4 ml-2" />
-          تحليل جديد
+          <Plus className="h-4 w-4 me-2" />
+          {tr("تحليل جديد")}
         </Button>
       </div>
 
@@ -97,7 +98,7 @@ function AnalysisPage() {
       ) : !data?.analyses?.length ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            لا توجد تحليلات بعد
+            {tr("لا توجد تحليلات بعد")}
           </CardContent>
         </Card>
       ) : (
@@ -113,7 +114,9 @@ function AnalysisPage() {
               <CardContent className="space-y-2">
                 {a.analysis_type && <Badge variant="outline">{a.analysis_type}</Badge>}
                 {a.pro_clients && (
-                  <p className="text-xs text-muted-foreground">العميل: {a.pro_clients.full_name}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {tr("العميل: {{v0}}", { v0: a.pro_clients.full_name })}
+                  </p>
                 )}
                 {a.summary && (
                   <p className="text-sm text-muted-foreground line-clamp-3">{a.summary}</p>
@@ -127,7 +130,7 @@ function AnalysisPage() {
                       setOpen(true);
                     }}
                   >
-                    تعديل
+                    {tr("تعديل")}
                   </Button>
                   <Button size="sm" variant="ghost" onClick={() => delMut.mutate(a.id)}>
                     <Trash2 className="h-4 w-4" />
@@ -142,7 +145,7 @@ function AnalysisPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{form.id ? "تعديل" : "إضافة"} تحليل</DialogTitle>
+            <DialogTitle>{form.id ? tr("تعديل تحليل") : tr("إضافة تحليل")}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-3"
@@ -152,7 +155,7 @@ function AnalysisPage() {
             }}
           >
             <div>
-              <Label>العنوان *</Label>
+              <Label>{tr("العنوان *")}</Label>
               <Input
                 value={form.title ?? ""}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -162,7 +165,7 @@ function AnalysisPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>النوع</Label>
+                <Label>{tr("النوع")}</Label>
                 <Select
                   value={form.analysis_type ?? ""}
                   onValueChange={(v) => setForm({ ...form, analysis_type: v })}
@@ -180,7 +183,7 @@ function AnalysisPage() {
                 </Select>
               </div>
               <div>
-                <Label>العميل</Label>
+                <Label>{tr("العميل")}</Label>
                 <Select
                   value={form.client_id ?? ""}
                   onValueChange={(v) => setForm({ ...form, client_id: v })}
@@ -198,7 +201,7 @@ function AnalysisPage() {
                 </Select>
               </div>
               <div>
-                <Label>النتيجة (0-100)</Label>
+                <Label>{tr("النتيجة (0-100)")}</Label>
                 <Input
                   type="number"
                   min={0}
@@ -210,7 +213,7 @@ function AnalysisPage() {
               </div>
             </div>
             <div>
-              <Label>الملخص</Label>
+              <Label>{tr("الملخص")}</Label>
               <Textarea
                 value={form.summary ?? ""}
                 onChange={(e) => setForm({ ...form, summary: e.target.value })}
@@ -220,7 +223,8 @@ function AnalysisPage() {
             </div>
             <DialogFooter>
               <Button type="submit" disabled={mut.isPending}>
-                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}حفظ
+                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
+                {tr("حفظ")}
               </Button>
             </DialogFooter>
           </form>

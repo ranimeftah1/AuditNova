@@ -19,16 +19,20 @@ import {
 } from "@/components/ui/dialog";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { listRounds, upsertRound, deleteRound } from "@/lib/enterprise.functions";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/investment")({
   head: () => ({
-    meta: [{ title: "الجاهزية الاستثمارية — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [
+      { title: tr("الجاهزية الاستثمارية — AuditNova") },
+      { name: "robots", content: "noindex" },
+    ],
   }),
   component: InvestmentPage,
 });
 
 const fmt = (n: number | null | undefined) =>
-  n == null ? "—" : Number(n).toLocaleString("fr-DZ") + " دج";
+  n == null ? "—" : Number(n).toLocaleString("fr-DZ") + tr(" دج");
 
 function InvestmentPage() {
   const qc = useQueryClient();
@@ -50,12 +54,12 @@ function InvestmentPage() {
         close_date: form.close_date || null,
       } as never),
     onSuccess: () => {
-      toast.success("تم الحفظ");
+      toast.success(tr("تم الحفظ"));
       setOpen(false);
       setForm({ status: "open", raised_amount_dzd: 0 });
       qc.invalidateQueries({ queryKey: ["rounds"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const delMut = useMutation({
     mutationFn: (id: string) => del({ id }),
@@ -67,7 +71,7 @@ function InvestmentPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <TrendingUp className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">جولات الاستثمار</h2>
+          <h2 className="text-2xl font-bold">{tr("جولات الاستثمار")}</h2>
         </div>
         <Button
           onClick={() => {
@@ -75,8 +79,8 @@ function InvestmentPage() {
             setOpen(true);
           }}
         >
-          <Plus className="h-4 w-4 ml-2" />
-          جولة جديدة
+          <Plus className="h-4 w-4 me-2" />
+          {tr("جولة جديدة")}
         </Button>
       </div>
 
@@ -87,7 +91,7 @@ function InvestmentPage() {
       ) : !data?.rounds?.length ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            لا توجد جولات
+            {tr("لا توجد جولات")}
           </CardContent>
         </Card>
       ) : (
@@ -111,14 +115,15 @@ function InvestmentPage() {
                 </CardHeader>
                 <CardContent className="space-y-2">
                   <div className="text-sm text-muted-foreground">
-                    الهدف: {fmt(r.target_amount_dzd)}
+                    {tr("الهدف: {{v0}}", { v0: fmt(r.target_amount_dzd) })}
                   </div>
                   <div className="text-sm">
-                    تم جمع: <span className="font-semibold">{fmt(r.raised_amount_dzd)}</span>
+                    {tr("تم جمع:")}{" "}
+                    <span className="font-semibold">{fmt(r.raised_amount_dzd)}</span>
                   </div>
                   {r.target_amount_dzd && <Progress value={pct} />}
                   <div className="text-xs text-muted-foreground">
-                    تقييم قبل: {fmt(r.pre_money_dzd)}
+                    {tr("تقييم قبل: {{v0}}", { v0: fmt(r.pre_money_dzd) })}
                   </div>
                   <div className="text-xs text-muted-foreground">
                     {r.open_date} → {r.close_date ?? "—"}
@@ -133,7 +138,7 @@ function InvestmentPage() {
                         setOpen(true);
                       }}
                     >
-                      تعديل
+                      {tr("تعديل")}
                     </Button>
                     <Button size="sm" variant="ghost" onClick={() => delMut.mutate(r.id)}>
                       <Trash2 className="h-4 w-4" />
@@ -149,7 +154,7 @@ function InvestmentPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{form.id ? "تعديل" : "إضافة"} جولة</DialogTitle>
+            <DialogTitle>{form.id ? tr("تعديل جولة") : tr("إضافة جولة")}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-3"
@@ -159,7 +164,7 @@ function InvestmentPage() {
             }}
           >
             <div>
-              <Label>اسم الجولة *</Label>
+              <Label>{tr("اسم الجولة *")}</Label>
               <Input
                 value={form.round_name ?? ""}
                 onChange={(e) => setForm({ ...form, round_name: e.target.value })}
@@ -169,7 +174,7 @@ function InvestmentPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>المبلغ المستهدف (دج)</Label>
+                <Label>{tr("المبلغ المستهدف (دج)")}</Label>
                 <Input
                   type="number"
                   value={form.target_amount_dzd ?? ""}
@@ -178,7 +183,7 @@ function InvestmentPage() {
                 />
               </div>
               <div>
-                <Label>المبلغ المُجمع (دج)</Label>
+                <Label>{tr("المبلغ المُجمع (دج)")}</Label>
                 <Input
                   type="number"
                   value={form.raised_amount_dzd ?? ""}
@@ -187,7 +192,7 @@ function InvestmentPage() {
                 />
               </div>
               <div>
-                <Label>تقييم قبل (دج)</Label>
+                <Label>{tr("تقييم قبل (دج)")}</Label>
                 <Input
                   type="number"
                   value={form.pre_money_dzd ?? ""}
@@ -196,7 +201,7 @@ function InvestmentPage() {
                 />
               </div>
               <div>
-                <Label>الحالة</Label>
+                <Label>{tr("الحالة")}</Label>
                 <Input
                   value={form.status ?? ""}
                   onChange={(e) => setForm({ ...form, status: e.target.value })}
@@ -204,7 +209,7 @@ function InvestmentPage() {
                 />
               </div>
               <div>
-                <Label>تاريخ الفتح</Label>
+                <Label>{tr("تاريخ الفتح")}</Label>
                 <Input
                   type="date"
                   value={form.open_date ?? ""}
@@ -213,7 +218,7 @@ function InvestmentPage() {
                 />
               </div>
               <div>
-                <Label>تاريخ الإغلاق</Label>
+                <Label>{tr("تاريخ الإغلاق")}</Label>
                 <Input
                   type="date"
                   value={form.close_date ?? ""}
@@ -223,7 +228,7 @@ function InvestmentPage() {
               </div>
             </div>
             <div>
-              <Label>ملاحظات</Label>
+              <Label>{tr("ملاحظات")}</Label>
               <Textarea
                 value={form.notes ?? ""}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
@@ -233,7 +238,8 @@ function InvestmentPage() {
             </div>
             <DialogFooter>
               <Button type="submit" disabled={mut.isPending}>
-                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}حفظ
+                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
+                {tr("حفظ")}
               </Button>
             </DialogFooter>
           </form>

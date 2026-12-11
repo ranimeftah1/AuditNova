@@ -19,10 +19,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/comparison")({
   head: () => ({
-    meta: [{ title: "مقارنة الفرص — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("مقارنة الفرص — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: ComparisonPage,
 });
@@ -30,20 +31,20 @@ export const Route = createFileRoute("/_authenticated/dashboard/comparison")({
 // Distinct, colour-blind-safe series colours (one per compared company).
 const SERIES = ["#2563eb", "#d97706", "#059669", "#9333ea"];
 
-const SCORES: { key: keyof OpportunityRow; label: string }[] = [
+const SCORES: { key: keyof OpportunityRow; label: string }[] = trDeep([
   { key: "score_financial", label: "مالي" },
   { key: "score_legal", label: "قانوني" },
   { key: "score_market", label: "السوق" },
   { key: "score_risk", label: "التحكم في المخاطر" },
   { key: "score_team", label: "الفريق" },
-];
+]);
 
-const REC_LABELS: Record<OpportunityRow["recommendation"], string> = {
+const REC_LABELS: Record<OpportunityRow["recommendation"], string> = trDeep({
   go: "استثمار",
   hold: "انتظار",
   no_go: "رفض",
   pending: "قيد الدراسة",
-};
+});
 
 type Row = {
   label: string;
@@ -55,7 +56,7 @@ type Row = {
 
 const num = (v: unknown) => (v == null || v === "" ? null : Number(v));
 
-const ROWS: Row[] = [
+const ROWS: Row[] = trDeep([
   { label: "المبلغ المطلوب", value: (o) => num(o.ticket_size_dzd), format: formatDzd },
   { label: "التقييم", value: (o) => num(o.valuation_dzd), format: formatDzd, best: "min" },
   { label: "رقم الأعمال", value: (o) => num(o.revenue_dzd), format: formatDzd, best: "max" },
@@ -71,18 +72,18 @@ const ROWS: Row[] = [
     best: "min",
   },
   ...SCORES.map((s) => ({
-    label: `نقطة: ${s.label}`,
+    label: tr("نقطة: {{v0}}", { v0: s.label }),
     value: (o: OpportunityRow) => num(o[s.key]),
-    format: (n: number | null) => (n == null ? "—" : `${Math.round(n)} من 100`),
+    format: (n: number | null) => (n == null ? "—" : tr("{{v0}} من 100", { v0: Math.round(n) })),
     best: "max" as const,
   })),
   {
     label: "النقطة الإجمالية",
     value: (o) => num(o.score_overall),
-    format: (n) => (n == null ? "—" : `${Math.round(n)} من 100`),
+    format: (n) => (n == null ? "—" : tr("{{v0}} من 100", { v0: Math.round(n) })),
     best: "max",
   },
-];
+]);
 
 function ComparisonPage() {
   const listFn = useTypedServerFn(listOpportunities);
@@ -105,7 +106,7 @@ function ComparisonPage() {
     setPicked((p) => {
       if (p.includes(id)) return p.filter((x) => x !== id);
       if (p.length >= 4) {
-        toast.error("يمكن مقارنة 4 فرص على الأكثر");
+        toast.error(tr("يمكن مقارنة 4 فرص على الأكثر"));
         return p;
       }
       return [...p, id];
@@ -115,34 +116,36 @@ function ComparisonPage() {
   const ai = useMutation({
     mutationFn: () => aiFn({ ids: picked }),
     onSuccess: (r) => setMemo(r.text),
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-4" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-4">
       <div className="flex items-center gap-2">
         <Scale className="h-7 w-7 text-primary" />
         <div>
-          <h1 className="text-2xl font-bold">مقارنة الفرص</h1>
+          <h1 className="text-2xl font-bold">{tr("مقارنة الفرص")}</h1>
           <p className="text-sm text-muted-foreground">
-            اختر من 2 إلى 4 فرص من قائمة متابعتك لمقارنتها جنباً إلى جنب.
+            {tr("اختر من 2 إلى 4 فرص من قائمة متابعتك لمقارنتها جنباً إلى جنب.")}
           </p>
         </div>
       </div>
 
-      {error && <p className="text-sm text-destructive">{(error as Error).message}</p>}
+      {error && <p className="text-sm text-destructive">{tr((error as Error).message)}</p>}
 
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm">فرصك ({data?.length ?? 0})</CardTitle>
+          <CardTitle className="text-sm">
+            {tr("فرصك ({{v0}})", { v0: data?.length ?? 0 })}
+          </CardTitle>
         </CardHeader>
         <CardContent>
-          {isLoading && <p className="text-sm text-muted-foreground">جارٍ التحميل…</p>}
+          {isLoading && <p className="text-sm text-muted-foreground">{tr("جارٍ التحميل…")}</p>}
           {!isLoading && (data ?? []).length === 0 && (
             <div className="text-sm text-muted-foreground space-y-2">
-              <p>لا توجد فرص في قائمة متابعتك بعد.</p>
+              <p>{tr("لا توجد فرص في قائمة متابعتك بعد.")}</p>
               <Button asChild size="sm" variant="outline">
-                <Link to="/dashboard/discovery">اكتشاف الشركات</Link>
+                <Link to="/dashboard/discovery">{tr("اكتشاف الشركات")}</Link>
               </Button>
             </div>
           )}
@@ -170,7 +173,7 @@ function ComparisonPage() {
         <>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm">النقاط حسب المعيار (من 100)</CardTitle>
+              <CardTitle className="text-sm">{tr("النقاط حسب المعيار (من 100)")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {SCORES.map((sc) => (
@@ -188,7 +191,7 @@ function ComparisonPage() {
                               title={`${o.company_name}: ${v ?? "—"}`}
                             />
                           </div>
-                          <span className="w-8 text-xs tabular-nums text-left">{v ?? "—"}</span>
+                          <span className="w-8 text-xs tabular-nums text-end">{v ?? "—"}</span>
                         </div>
                       );
                     })}
@@ -211,9 +214,9 @@ function ComparisonPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="text-right">المعيار</TableHead>
+                    <TableHead className="text-start">{tr("المعيار")}</TableHead>
                     {selected.map((o, i) => (
-                      <TableHead key={o.id} className="text-right">
+                      <TableHead key={o.id} className="text-start">
                         <span className="inline-flex items-center gap-1.5">
                           <span
                             className="h-2.5 w-2.5 rounded-full"
@@ -252,7 +255,7 @@ function ComparisonPage() {
                     );
                   })}
                   <TableRow>
-                    <TableCell className="font-medium">التوصية الحالية</TableCell>
+                    <TableCell className="font-medium">{tr("التوصية الحالية")}</TableCell>
                     {selected.map((o) => (
                       <TableCell key={o.id}>{REC_LABELS[o.recommendation]}</TableCell>
                     ))}
@@ -262,19 +265,19 @@ function ComparisonPage() {
             </CardContent>
           </Card>
           <p className="text-xs text-muted-foreground">
-            الأفضل في كل سطر بالأخضر: الأعلى للنقاط ورقم الأعمال، والأقل للتقييم ومضاعفه.
+            {tr("الأفضل في كل سطر بالأخضر: الأعلى للنقاط ورقم الأعمال، والأقل للتقييم ومضاعفه.")}
           </p>
 
           <Card>
             <CardHeader className="pb-2 flex-row items-center justify-between gap-2">
-              <CardTitle className="text-sm">رأي المساعد الذكي</CardTitle>
+              <CardTitle className="text-sm">{tr("رأي المساعد الذكي")}</CardTitle>
               <Button size="sm" onClick={() => ai.mutate()} disabled={ai.isPending}>
                 {ai.isPending ? (
-                  <Loader2 className="h-4 w-4 ml-1 animate-spin" />
+                  <Loader2 className="h-4 w-4 me-1 animate-spin" />
                 ) : (
-                  <Sparkles className="h-4 w-4 ml-1" />
+                  <Sparkles className="h-4 w-4 me-1" />
                 )}
-                {memo ? "إعادة التحليل" : "تحليل المقارنة"}
+                {memo ? tr("إعادة التحليل") : tr("تحليل المقارنة")}
               </Button>
             </CardHeader>
             <CardContent>
@@ -282,15 +285,18 @@ function ComparisonPage() {
                 <p className="text-sm whitespace-pre-wrap leading-7">{memo}</p>
               ) : (
                 <p className="text-sm text-muted-foreground">
-                  يرتّب المساعد الفرص المختارة ويقترح الخطوة التالية، اعتماداً على أرقامها ونقاطها
-                  فقط.
+                  {tr(
+                    "يرتّب المساعد الفرص المختارة ويقترح الخطوة التالية، اعتماداً على أرقامها ونقاطها فقط.",
+                  )}
                 </p>
               )}
             </CardContent>
           </Card>
         </>
       ) : (
-        <p className="text-sm text-muted-foreground">اختر فرصتين على الأقل لعرض المقارنة.</p>
+        <p className="text-sm text-muted-foreground">
+          {tr("اختر فرصتين على الأقل لعرض المقارنة.")}
+        </p>
       )}
     </div>
   );

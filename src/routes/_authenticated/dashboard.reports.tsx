@@ -24,15 +24,16 @@ import {
 } from "@/components/ui/dialog";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { listPeriods, upsertPeriod, deletePeriod } from "@/lib/enterprise.functions";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/reports")({
   head: () => ({
-    meta: [{ title: "التقارير المالية — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("التقارير المالية — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: ReportsPage,
 });
 
-const FIELDS = [
+const FIELDS = trDeep([
   { k: "period_label", label: "الفترة *", type: "text" },
   { k: "period_start", label: "تاريخ البداية *", type: "date" },
   { k: "period_end", label: "تاريخ النهاية *", type: "date" },
@@ -46,7 +47,7 @@ const FIELDS = [
   { k: "liabilities_dzd", label: "الخصوم (دج)", type: "number" },
   { k: "equity_dzd", label: "حقوق الملكية (دج)", type: "number" },
   { k: "customers_count", label: "عدد العملاء", type: "number" },
-] as const;
+] as const);
 
 const fmt = (n: number | null | undefined) => (n == null ? "—" : Number(n).toLocaleString("fr-DZ"));
 
@@ -73,18 +74,18 @@ function ReportsPage() {
       return save(payload as never);
     },
     onSuccess: () => {
-      toast.success("تم الحفظ");
+      toast.success(tr("تم الحفظ"));
       setOpen(false);
       setForm({});
       qc.invalidateQueries({ queryKey: ["periods"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const delMut = useMutation({
     mutationFn: (id: string) => del({ id }),
     onSuccess: () => {
-      toast.success("تم الحذف");
+      toast.success(tr("تم الحذف"));
       qc.invalidateQueries({ queryKey: ["periods"] });
     },
   });
@@ -114,12 +115,12 @@ function ReportsPage() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
           <FileText className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">التقارير المالية</h2>
+          <h2 className="text-2xl font-bold">{tr("التقارير المالية")}</h2>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={exportCsv} disabled={!data?.periods?.length}>
-            <Download className="h-4 w-4 ml-2" />
-            تصدير CSV
+            <Download className="h-4 w-4 me-2" />
+            {tr("تصدير CSV")}
           </Button>
           <Button
             onClick={() => {
@@ -127,15 +128,15 @@ function ReportsPage() {
               setOpen(true);
             }}
           >
-            <Plus className="h-4 w-4 ml-2" />
-            إضافة فترة
+            <Plus className="h-4 w-4 me-2" />
+            {tr("إضافة فترة")}
           </Button>
         </div>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>الفترات المالية</CardTitle>
+          <CardTitle>{tr("الفترات المالية")}</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -143,17 +144,17 @@ function ReportsPage() {
               <Loader2 className="h-6 w-6 animate-spin" />
             </div>
           ) : !data?.periods?.length ? (
-            <p className="text-center text-muted-foreground py-8">لا توجد بيانات</p>
+            <p className="text-center text-muted-foreground py-8">{tr("لا توجد بيانات")}</p>
           ) : (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>الفترة</TableHead>
-                    <TableHead>الإيرادات</TableHead>
+                    <TableHead>{tr("الفترة")}</TableHead>
+                    <TableHead>{tr("الإيرادات")}</TableHead>
                     <TableHead>EBITDA</TableHead>
-                    <TableHead>صافي الربح</TableHead>
-                    <TableHead>النقدية</TableHead>
+                    <TableHead>{tr("صافي الربح")}</TableHead>
+                    <TableHead>{tr("النقدية")}</TableHead>
                     <TableHead></TableHead>
                   </TableRow>
                 </TableHeader>
@@ -179,7 +180,7 @@ function ReportsPage() {
                               setOpen(true);
                             }}
                           >
-                            تعديل
+                            {tr("تعديل")}
                           </Button>
                           <Button size="sm" variant="ghost" onClick={() => delMut.mutate(p.id)}>
                             <Trash2 className="h-4 w-4" />
@@ -198,7 +199,7 @@ function ReportsPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{form.id ? "تعديل فترة" : "إضافة فترة"}</DialogTitle>
+            <DialogTitle>{form.id ? tr("تعديل فترة") : tr("إضافة فترة")}</DialogTitle>
           </DialogHeader>
           <form
             className="grid grid-cols-2 gap-3"
@@ -221,7 +222,8 @@ function ReportsPage() {
             ))}
             <DialogFooter className="col-span-2">
               <Button type="submit" disabled={mut.isPending}>
-                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}حفظ
+                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
+                {tr("حفظ")}
               </Button>
             </DialogFooter>
           </form>

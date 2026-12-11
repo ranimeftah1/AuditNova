@@ -4,10 +4,11 @@ import { Gauge, TrendingUp, TrendingDown } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { listPeriods } from "@/lib/enterprise.functions";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/kpi")({
   head: () => ({
-    meta: [{ title: "مؤشرات الأداء — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("مؤشرات الأداء — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: KpiPage,
 });
@@ -27,45 +28,45 @@ function KpiPage() {
   const kpis = latest
     ? [
         {
-          label: "الإيرادات",
-          value: fmt(latest.revenue_dzd) + " دج",
+          label: tr("الإيرادات"),
+          value: fmt(latest.revenue_dzd) + tr(" دج"),
           delta: prev
             ? (latest.revenue_dzd - prev.revenue_dzd) / Math.max(prev.revenue_dzd, 1)
             : null,
         },
         {
           label: "EBITDA",
-          value: fmt(latest.ebitda_dzd) + " دج",
+          value: fmt(latest.ebitda_dzd) + tr(" دج"),
           delta: prev
             ? (latest.ebitda_dzd - prev.ebitda_dzd) / Math.max(Math.abs(prev.ebitda_dzd), 1)
             : null,
         },
         {
-          label: "هامش EBITDA",
+          label: tr("هامش EBITDA"),
           value: pct(latest.ebitda_dzd / Math.max(latest.revenue_dzd, 1)),
           delta: null,
         },
         {
-          label: "صافي الربح",
-          value: fmt(latest.net_income_dzd) + " دج",
+          label: tr("صافي الربح"),
+          value: fmt(latest.net_income_dzd) + tr(" دج"),
           delta: prev
             ? (latest.net_income_dzd - prev.net_income_dzd) /
               Math.max(Math.abs(prev.net_income_dzd), 1)
             : null,
         },
         {
-          label: "هامش صافي",
+          label: tr("هامش صافي"),
           value: pct(latest.net_income_dzd / Math.max(latest.revenue_dzd, 1)),
           delta: null,
         },
-        { label: "النقدية", value: fmt(latest.cash_dzd) + " دج", delta: null },
+        { label: tr("النقدية"), value: fmt(latest.cash_dzd) + tr(" دج"), delta: null },
         {
-          label: "نسبة الديون",
+          label: tr("نسبة الديون"),
           value: pct(latest.liabilities_dzd / Math.max(latest.assets_dzd, 1)),
           delta: null,
         },
         {
-          label: "عدد العملاء",
+          label: tr("عدد العملاء"),
           value: fmt(latest.customers_count),
           delta: prev
             ? (latest.customers_count - prev.customers_count) / Math.max(prev.customers_count, 1)
@@ -78,12 +79,12 @@ function KpiPage() {
     <div className="p-6 max-w-7xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
         <Gauge className="h-6 w-6 text-primary" />
-        <h2 className="text-2xl font-bold">مؤشرات الأداء</h2>
+        <h2 className="text-2xl font-bold">{tr("مؤشرات الأداء")}</h2>
       </div>
       {!latest ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            أضف فترة مالية من صفحة "التقارير" لعرض المؤشرات
+            {tr('أضف فترة مالية من صفحة "التقارير" لعرض المؤشرات')}
           </CardContent>
         </Card>
       ) : (
@@ -112,7 +113,7 @@ function KpiPage() {
           </div>
           <Card>
             <CardHeader>
-              <CardTitle>تطور الإيرادات</CardTitle>
+              <CardTitle>{tr("تطور الإيرادات")}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-end gap-2 h-48">

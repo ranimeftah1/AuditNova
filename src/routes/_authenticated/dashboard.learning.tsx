@@ -16,11 +16,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { BookOpen, Clock, GraduationCap } from "lucide-react";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/learning")({
   beforeLoad: ensureAcademicAccount,
   head: () => ({
-    meta: [{ title: "مركز التعلم — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("مركز التعلم — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: LearningCatalog,
 });
@@ -80,7 +81,7 @@ function LearningCatalog() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{t("lms.allLanguages")}</SelectItem>
-            <SelectItem value="ar">العربية</SelectItem>
+            <SelectItem value="ar">{tr("العربية")}</SelectItem>
             <SelectItem value="fr">Français</SelectItem>
             <SelectItem value="en">English</SelectItem>
           </SelectContent>

@@ -15,6 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin/courses")({
   component: AdminCourses,
@@ -31,44 +32,44 @@ function AdminCourses() {
   const toggle = useMutation({
     mutationFn: (v: { id: string; published: boolean }) => publishFn(v),
     onSuccess: (_, v) => {
-      toast.success(v.published ? "تم نشر الدورة" : "تم إخفاء الدورة");
+      toast.success(v.published ? tr("تم نشر الدورة") : tr("تم إخفاء الدورة"));
       qc.invalidateQueries({ queryKey: ["admin-courses"] });
       qc.invalidateQueries({ queryKey: ["admin-stats"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        كل الدورات في المنصة. الدورة المخفية لا تظهر للطلبة، لكنها تبقى عند أستاذها.
+        {tr("كل الدورات في المنصة. الدورة المخفية لا تظهر للطلبة، لكنها تبقى عند أستاذها.")}
       </p>
-      {error && <p className="text-sm text-destructive">{(error as Error).message}</p>}
+      {error && <p className="text-sm text-destructive">{tr((error as Error).message)}</p>}
       <Card>
         <CardContent className="p-0 overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-right">الدورة</TableHead>
-                <TableHead className="text-right">الأستاذ</TableHead>
-                <TableHead className="text-right">التخصص</TableHead>
-                <TableHead className="text-right">المسجلون</TableHead>
-                <TableHead className="text-right">التاريخ</TableHead>
-                <TableHead className="text-right">منشورة</TableHead>
+                <TableHead className="text-start">{tr("الدورة")}</TableHead>
+                <TableHead className="text-start">{tr("الأستاذ")}</TableHead>
+                <TableHead className="text-start">{tr("التخصص")}</TableHead>
+                <TableHead className="text-start">{tr("المسجلون")}</TableHead>
+                <TableHead className="text-start">{tr("التاريخ")}</TableHead>
+                <TableHead className="text-start">{tr("منشورة")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading && (
                 <TableRow>
                   <TableCell colSpan={6} className="text-center text-muted-foreground">
-                    جارٍ التحميل…
+                    {tr("جارٍ التحميل…")}
                   </TableCell>
                 </TableRow>
               )}
               {!isLoading && (data ?? []).length === 0 && (
                 <TableRow>
                   <TableCell colSpan={6} className="text-center text-muted-foreground">
-                    لا توجد دورات بعد
+                    {tr("لا توجد دورات بعد")}
                   </TableCell>
                 </TableRow>
               )}

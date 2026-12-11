@@ -37,6 +37,7 @@ import {
   type InvoiceLineInput,
 } from "@/lib/tax/calculations";
 import { exportInvoiceExcel, exportInvoicePdf } from "@/lib/tax/export-invoice-pdf";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/invoices")({
   head: () => ({
@@ -96,10 +97,10 @@ function InvoicesPage() {
         seller_address: co?.address ?? null,
       } as never),
     onSuccess: () => {
-      toast.success("تم حفظ الفاتورة");
+      toast.success(tr("تم حفظ الفاتورة"));
       qc.invalidateQueries({ queryKey: ["tax-invoices"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const mockMut = useMutation({
@@ -114,14 +115,14 @@ function InvoicesPage() {
         buyer_address: d.mock.buyer_address,
         lines: d.mock.lines,
       });
-      toast.success("بيانات تجريبية");
+      toast.success(tr("بيانات تجريبية"));
     },
   });
 
   const delMut = useMutation({
     mutationFn: (id: string) => delFn({ id }),
     onSuccess: () => {
-      toast.success("تم الحذف");
+      toast.success(tr("تم الحذف"));
       qc.invalidateQueries({ queryKey: ["tax-invoices"] });
     },
   });
@@ -143,13 +144,13 @@ function InvoicesPage() {
     });
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold flex items-center gap-2">
           <FileText className="h-7 w-7 text-primary" /> Factures conformes
         </h1>
         <Button variant="outline" onClick={() => mockMut.mutate()}>
-          <Sparkles className="h-4 w-4 ml-1" /> تجريبي
+          <Sparkles className="h-4 w-4 me-1" /> {tr("تجريبي")}
         </Button>
       </div>
 
@@ -292,7 +293,7 @@ function InvoicesPage() {
           </div>
 
           <div className="p-3 border rounded-lg text-sm">
-            <p className="font-medium mb-2">قيد SCF مقترح:</p>
+            <p className="font-medium mb-2">{tr("قيد SCF مقترح:")}</p>
             {journal.map((j, i) => (
               <p key={i} className="text-muted-foreground">
                 {j.account} — D:{j.debit} C:{j.credit} ({j.label})
@@ -302,10 +303,10 @@ function InvoicesPage() {
 
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => saveMut.mutate()} disabled={saveMut.isPending}>
-              <Save className="h-4 w-4 ml-1" /> حفظ
+              <Save className="h-4 w-4 me-1" /> {tr("حفظ")}
             </Button>
             <Button variant="outline" onClick={exportPdf}>
-              <Download className="h-4 w-4 ml-1" /> PDF
+              <Download className="h-4 w-4 me-1" /> PDF
             </Button>
             <Button
               variant="outline"
@@ -319,7 +320,7 @@ function InvoicesPage() {
                 })
               }
             >
-              <FileSpreadsheet className="h-4 w-4 ml-1" /> Excel
+              <FileSpreadsheet className="h-4 w-4 me-1" /> Excel
             </Button>
           </div>
         </CardContent>
@@ -327,7 +328,7 @@ function InvoicesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>الفواتير المحفوظة</CardTitle>
+          <CardTitle>{tr("الفواتير المحفوظة")}</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (

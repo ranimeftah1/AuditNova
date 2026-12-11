@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { listFeedback, upsertFeedback, removeFeedback } from "@/lib/feedback.functions";
+import { tr } from "@/lib/tr";
 
 type FeedbackRow = {
   id: string;
@@ -59,7 +60,7 @@ export function MessageFeedback({ messageId, threadId }: { messageId: string; th
         await removeFn({ data: { messageId } });
         await queryClient.invalidateQueries({ queryKey: ["feedback", threadId] });
       } catch (e) {
-        toast.error(e instanceof Error ? e.message : "تعذر إزالة التقييم");
+        toast.error(e instanceof Error ? e.message : tr("تعذر إزالة التقييم"));
       } finally {
         setPendingRating(null);
       }
@@ -71,9 +72,9 @@ export function MessageFeedback({ messageId, threadId }: { messageId: string; th
         data: { messageId, rating, comment: existing?.comment ?? null },
       });
       await queryClient.invalidateQueries({ queryKey: ["feedback", threadId] });
-      toast.success(rating === 1 ? "شكراً على تقييمك الإيجابي" : "تم تسجيل ملاحظتك");
+      toast.success(rating === 1 ? tr("شكراً على تقييمك الإيجابي") : tr("تم تسجيل ملاحظتك"));
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "تعذر حفظ التقييم");
+      toast.error(e instanceof Error ? e.message : tr("تعذر حفظ التقييم"));
     } finally {
       setPendingRating(null);
     }
@@ -81,7 +82,7 @@ export function MessageFeedback({ messageId, threadId }: { messageId: string; th
 
   const saveComment = async () => {
     if (!existing && !comment.trim()) {
-      toast.error("اختر 👍 أو 👎 أولاً");
+      toast.error(tr("اختر 👍 أو 👎 أولاً"));
       return;
     }
     setSaving(true);
@@ -94,10 +95,10 @@ export function MessageFeedback({ messageId, threadId }: { messageId: string; th
         },
       });
       await queryClient.invalidateQueries({ queryKey: ["feedback", threadId] });
-      toast.success("تم حفظ التعليق");
+      toast.success(tr("تم حفظ التعليق"));
       setOpen(false);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "تعذر حفظ التعليق");
+      toast.error(e instanceof Error ? e.message : tr("تعذر حفظ التعليق"));
     } finally {
       setSaving(false);
     }
@@ -116,8 +117,8 @@ export function MessageFeedback({ messageId, threadId }: { messageId: string; th
           "p-1.5 rounded-md hover:bg-accent transition-colors",
           up && "text-primary bg-primary/10",
         )}
-        aria-label="تقييم إيجابي"
-        title="مفيد"
+        aria-label={tr("تقييم إيجابي")}
+        title={tr("مفيد")}
       >
         {pendingRating === 1 ? (
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -133,8 +134,8 @@ export function MessageFeedback({ messageId, threadId }: { messageId: string; th
           "p-1.5 rounded-md hover:bg-accent transition-colors",
           down && "text-destructive bg-destructive/10",
         )}
-        aria-label="تقييم سلبي"
-        title="غير مفيد"
+        aria-label={tr("تقييم سلبي")}
+        title={tr("غير مفيد")}
       >
         {pendingRating === -1 ? (
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -150,8 +151,8 @@ export function MessageFeedback({ messageId, threadId }: { messageId: string; th
               "p-1.5 rounded-md hover:bg-accent transition-colors inline-flex items-center gap-1 text-xs",
               existing?.comment && "text-primary",
             )}
-            aria-label="إضافة تعليق"
-            title="إضافة تعليق"
+            aria-label={tr("إضافة تعليق")}
+            title={tr("إضافة تعليق")}
           >
             <MessageSquare className="h-3.5 w-3.5" />
             {existing?.comment && <Check className="h-3 w-3" />}
@@ -159,24 +160,24 @@ export function MessageFeedback({ messageId, threadId }: { messageId: string; th
         </PopoverTrigger>
         <PopoverContent align="start" className="w-80">
           <div className="space-y-2">
-            <h4 className="text-sm font-medium">ملاحظتك على هذا الرد</h4>
+            <h4 className="text-sm font-medium">{tr("ملاحظتك على هذا الرد")}</h4>
             <p className="text-xs text-muted-foreground">
-              ساعدنا في تحسين المساعد بمشاركة ما الذي صحّ أو ما الذي يحتاج إلى تحسين.
+              {tr("ساعدنا في تحسين المساعد بمشاركة ما الذي صحّ أو ما الذي يحتاج إلى تحسين.")}
             </p>
             <Textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              placeholder="مثال: المعلومة غير دقيقة بخصوص…"
+              placeholder={tr("مثال: المعلومة غير دقيقة بخصوص…")}
               rows={4}
               maxLength={2000}
               className="resize-none"
             />
             <div className="flex justify-end gap-2">
               <Button size="sm" variant="ghost" onClick={() => setOpen(false)} disabled={saving}>
-                إلغاء
+                {tr("إلغاء")}
               </Button>
               <Button size="sm" onClick={saveComment} disabled={saving}>
-                {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "حفظ"}
+                {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : tr("حفظ")}
               </Button>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { tr } from "@/lib/tr";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -78,7 +79,7 @@ export function FinancialPlanBuilder({
       toast.success(t("financialPlan.saved"));
       qc.invalidateQueries({ queryKey: ["financial-plan"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const generate = useMutation({
@@ -92,16 +93,16 @@ export function FinancialPlanBuilder({
       toast.success(t("financialPlan.draftReady"));
       qc.invalidateQueries({ queryKey: ["financial-plan"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   if (isLoading) return <p className="p-8 text-muted-foreground">{t("common.loading")}</p>;
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6">
       <Button variant="ghost" size="sm" asChild>
         <Link to={backUrl}>
-          <ArrowLeft className="h-4 w-4 ml-2" />
+          <ArrowLeft className="h-4 w-4 me-2" />
           {t(backLabelKey)}
         </Link>
       </Button>
@@ -145,9 +146,9 @@ export function FinancialPlanBuilder({
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => save.mutate()} disabled={save.isPending}>
               {save.isPending ? (
-                <Loader2 className="h-4 w-4 ml-2 animate-spin" />
+                <Loader2 className="h-4 w-4 me-2 animate-spin" />
               ) : (
-                <Save className="h-4 w-4 ml-2" />
+                <Save className="h-4 w-4 me-2" />
               )}
               {t("financialPlan.save")}
             </Button>
@@ -161,9 +162,9 @@ export function FinancialPlanBuilder({
               }
             >
               {generate.isPending ? (
-                <Loader2 className="h-4 w-4 ml-2 animate-spin" />
+                <Loader2 className="h-4 w-4 me-2 animate-spin" />
               ) : (
-                <Sparkles className="h-4 w-4 ml-2" />
+                <Sparkles className="h-4 w-4 me-2" />
               )}
               {t("financialPlan.generateAi")}
             </Button>
@@ -263,7 +264,7 @@ export function FinancialPlanBuilder({
                   }))
                 }
               >
-                <Plus className="h-4 w-4 ml-1" />
+                <Plus className="h-4 w-4 me-1" />
                 {t("financialPlan.addRow")}
               </Button>
             </CardContent>
@@ -318,7 +319,7 @@ export function FinancialPlanBuilder({
                   }))
                 }
               >
-                <Plus className="h-4 w-4 ml-1" />
+                <Plus className="h-4 w-4 me-1" />
                 {t("financialPlan.addRow")}
               </Button>
               <div className="grid sm:grid-cols-2 gap-3 pt-3 border-t">
@@ -424,7 +425,7 @@ export function FinancialPlanBuilder({
                   }))
                 }
               >
-                <Plus className="h-4 w-4 ml-1" />
+                <Plus className="h-4 w-4 me-1" />
                 {t("financialPlan.addRow")}
               </Button>
             </CardContent>
@@ -494,7 +495,7 @@ export function FinancialPlanBuilder({
                   }))
                 }
               >
-                <Plus className="h-4 w-4 ml-1" />
+                <Plus className="h-4 w-4 me-1" />
                 {t("financialPlan.addRow")}
               </Button>
             </CardContent>
@@ -561,7 +562,7 @@ export function FinancialPlanBuilder({
                   }))
                 }
               >
-                <Plus className="h-4 w-4 ml-1" />
+                <Plus className="h-4 w-4 me-1" />
                 {t("financialPlan.addRow")}
               </Button>
             </CardContent>
@@ -619,7 +620,7 @@ export function FinancialPlanBuilder({
                   }))
                 }
               >
-                <Plus className="h-4 w-4 ml-1" />
+                <Plus className="h-4 w-4 me-1" />
                 {t("financialPlan.addRow")}
               </Button>
             </CardContent>
@@ -705,7 +706,7 @@ export function FinancialPlanBuilder({
                   }))
                 }
               >
-                <Plus className="h-4 w-4 ml-1" />
+                <Plus className="h-4 w-4 me-1" />
                 {t("financialPlan.addRow")}
               </Button>
             </CardContent>
@@ -721,9 +722,9 @@ export function FinancialPlanBuilder({
               <table className="w-full text-sm min-w-[720px]">
                 <thead>
                   <tr className="border-b text-muted-foreground">
-                    <th className="text-right py-2">{t("financialPlan.pl.line")}</th>
+                    <th className="text-start py-2">{t("financialPlan.pl.line")}</th>
                     {[1, 2, 3, 4, 5].map((y) => (
-                      <th key={y} className="text-left py-2">
+                      <th key={y} className="text-end py-2">
                         Y{y}
                       </th>
                     ))}

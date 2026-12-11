@@ -30,6 +30,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin/pages")({
   component: AdminPages,
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/admin/pages")({
 type AccountType = "enterprise" | "professional" | "academic" | "investor";
 type PageEntry = { path: string; name: string; who?: string };
 
-const GROUPS: { title: string; note?: string; pages: PageEntry[] }[] = [
+const GROUPS: { title: string; note?: string; pages: PageEntry[] }[] = trDeep([
   {
     title: "صفحات عامة (بدون تسجيل دخول)",
     pages: [
@@ -127,7 +128,7 @@ const GROUPS: { title: string; note?: string; pages: PageEntry[] }[] = [
       { path: "/dashboard/schema", name: "مخطط قاعدة البيانات" },
     ],
   },
-];
+]);
 
 function AdminPages() {
   return (
@@ -199,27 +200,28 @@ function SwitchView() {
   const apply = useMutation({
     mutationFn: () => switchFn({ account_type: type, account_subtype: subtype || null }),
     onSuccess: () => {
-      toast.success("تم تغيير العرض. جارٍ إعادة التحميل…");
+      toast.success(tr("تم تغيير العرض. جارٍ إعادة التحميل…"));
       window.location.assign("/dashboard");
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
-          <Eye className="h-4 w-4 text-primary" /> تصفح المنصة كأي نوع حساب
+          <Eye className="h-4 w-4 text-primary" /> {tr("تصفح المنصة كأي نوع حساب")}
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          يغيّر نوع حسابك أنت فقط، فتظهر لك القائمة الجانبية وصفحات ذلك النوع كما يراها المستخدم.
-          تبقى أدمين دائماً، وتجد هذه اللوحة في القائمة الجانبية. عرضك الحالي:{" "}
+          {tr(
+            "يغيّر نوع حسابك أنت فقط، فتظهر لك القائمة الجانبية وصفحات ذلك النوع كما يراها المستخدم. تبقى أدمين دائماً، وتجد هذه اللوحة في القائمة الجانبية. عرضك الحالي:",
+          )}{" "}
           <strong>{current || "…"}</strong>
         </p>
       </CardHeader>
       <CardContent className="flex flex-col sm:flex-row sm:items-end gap-3">
         <div className="space-y-1.5 sm:w-48">
-          <Label>نوع الحساب</Label>
+          <Label>{tr("نوع الحساب")}</Label>
           <Select
             value={type}
             onValueChange={(v) => {
@@ -240,7 +242,7 @@ function SwitchView() {
           </Select>
         </div>
         <div className="space-y-1.5 sm:w-56">
-          <Label>الصفة</Label>
+          <Label>{tr("الصفة")}</Label>
           <Select
             value={subtype || "none"}
             onValueChange={(v) => setSubtype(v === "none" ? "" : v)}
@@ -259,10 +261,10 @@ function SwitchView() {
           </Select>
         </div>
         <Button onClick={() => apply.mutate()} disabled={apply.isPending}>
-          تطبيق العرض
+          {tr("تطبيق العرض")}
         </Button>
         <Button variant="ghost" asChild>
-          <Link to="/dashboard">فتح لوحة التحكم</Link>
+          <Link to="/dashboard">{tr("فتح لوحة التحكم")}</Link>
         </Button>
       </CardContent>
     </Card>
@@ -286,61 +288,63 @@ function DemoAccounts() {
   };
   const seed = useMutation({
     mutationFn: () => {
-      if (password.length < 8) throw new Error("كلمة السر: 8 أحرف على الأقل");
+      if (password.length < 8) throw new Error(tr("كلمة السر: 8 أحرف على الأقل"));
       return seedFn({ password });
     },
     onSuccess: (r) => {
-      toast.success(`تم إنشاء ${r.created} حسابات تجريبية ببياناتها`);
+      toast.success(tr("تم إنشاء {{v0}} حسابات تجريبية ببياناتها", { v0: r.created }));
       refresh();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const remove = useMutation({
     mutationFn: () => deleteFn(),
     onSuccess: (r) => {
-      toast.success(`تم حذف ${r.deleted} حسابات تجريبية وكل بياناتها`);
+      toast.success(tr("تم حذف {{v0}} حسابات تجريبية وكل بياناتها", { v0: r.deleted }));
       setConfirmDelete(false);
       refresh();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
-          <Users className="h-4 w-4 text-primary" /> حسابات العرض (للفيديو ولجنة اللابل)
+          <Users className="h-4 w-4 text-primary" /> {tr("حسابات العرض (للفيديو ولجنة اللابل)")}
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          ستة حسابات وهمية، واحد لكل دور، مملوءة ببيانات جزائرية واقعية: فواتير، كشوف أجور، مستندات،
-          عرض استثمار، عملاء ومواعيد، دورة واختبار وشهادة، فرص للمقارنة، عناية واجبة ومحفظة. كلها بنفس
-          كلمة السر التي تختارها هنا، ويمكن حذفها كاملة بزر.
+          {tr(
+            "ستة حسابات وهمية، واحد لكل دور، مملوءة ببيانات جزائرية واقعية: فواتير، كشوف أجور، مستندات، عرض استثمار، عملاء ومواعيد، دورة واختبار وشهادة، فرص للمقارنة، عناية واجبة ومحفظة. كلها بنفس كلمة السر التي تختارها هنا، ويمكن حذفها كاملة بزر.",
+          )}
         </p>
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="rounded-md border divide-y text-sm">
           {(status.data ?? []).map((a) => (
             <div key={a.key} className="flex items-center justify-between gap-2 px-3 py-2">
-              <span>{a.label}</span>
+              <span>{tr(a.label)}</span>
               <span className="flex items-center gap-2">
                 <span className="text-xs text-muted-foreground" dir="ltr">
                   {a.email}
                 </span>
                 <Badge variant={a.exists ? "default" : "outline"} className="text-[10px]">
-                  {a.exists ? "موجود" : "غير موجود"}
+                  {a.exists ? tr("موجود") : tr("غير موجود")}
                 </Badge>
               </span>
             </div>
           ))}
-          {status.isLoading && <p className="px-3 py-2 text-muted-foreground">جارٍ التحميل…</p>}
+          {status.isLoading && (
+            <p className="px-3 py-2 text-muted-foreground">{tr("جارٍ التحميل…")}</p>
+          )}
           {status.error && (
-            <p className="px-3 py-2 text-destructive">{(status.error as Error).message}</p>
+            <p className="px-3 py-2 text-destructive">{tr((status.error as Error).message)}</p>
           )}
         </div>
         {!anyExists ? (
           <div className="flex flex-col sm:flex-row sm:items-end gap-3">
             <div className="space-y-1.5 sm:w-64">
-              <Label htmlFor="demo-pw">كلمة سر الحسابات التجريبية</Label>
+              <Label htmlFor="demo-pw">{tr("كلمة سر الحسابات التجريبية")}</Label>
               <Input
                 id="demo-pw"
                 type="text"
@@ -348,11 +352,11 @@ function DemoAccounts() {
                 autoComplete="off"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="8 أحرف على الأقل"
+                placeholder={tr("8 أحرف على الأقل")}
               />
             </div>
             <Button onClick={() => seed.mutate()} disabled={seed.isPending || status.isLoading}>
-              {seed.isPending ? "جارٍ الإنشاء…" : "إنشاء حسابات العرض"}
+              {seed.isPending ? tr("جارٍ الإنشاء…") : tr("إنشاء حسابات العرض")}
             </Button>
           </div>
         ) : (
@@ -361,26 +365,29 @@ function DemoAccounts() {
             onClick={() => setConfirmDelete(true)}
             disabled={remove.isPending}
           >
-            <Trash2 className="h-4 w-4 ml-1 text-destructive" /> حذف حسابات العرض
+            <Trash2 className="h-4 w-4 me-1 text-destructive" /> {tr("حذف حسابات العرض")}
           </Button>
         )}
       </CardContent>
       <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
-        <AlertDialogContent dir="rtl">
+        <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-right">حذف حسابات العرض الستة؟</AlertDialogTitle>
-            <AlertDialogDescription className="text-right">
-              تُحذف الحسابات التجريبية وكل بياناتها نهائياً (الفواتير، الدورة، الرسائل…). حسابات
-              المستخدمين الحقيقيين لا تُمس.
+            <AlertDialogTitle className="text-start">
+              {tr("حذف حسابات العرض الستة؟")}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-start">
+              {tr(
+                "تُحذف الحسابات التجريبية وكل بياناتها نهائياً (الفواتير، الدورة، الرسائل…). حسابات المستخدمين الحقيقيين لا تُمس.",
+              )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2">
-            <AlertDialogCancel>إلغاء</AlertDialogCancel>
+            <AlertDialogCancel>{tr("إلغاء")}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={() => remove.mutate()}
             >
-              حذف حسابات العرض
+              {tr("حذف حسابات العرض")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

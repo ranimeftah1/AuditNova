@@ -40,27 +40,28 @@ import {
   deleteCompliance,
   listClients,
 } from "@/lib/professional.functions";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/compliance")({
   head: () => ({
-    meta: [{ title: "الامتثال — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("الامتثال — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: CompliancePage,
 });
 
-const FRAMEWORKS = ["SCF", "IFRS", "ISO 27001", "ISO 9001", "RGPD", "AML", "ضرائب"];
-const STATUS = [
+const FRAMEWORKS = trDeep(["SCF", "IFRS", "ISO 27001", "ISO 9001", "RGPD", "AML", "ضرائب"]);
+const STATUS = trDeep([
   { v: "pending", l: "قيد المراجعة", c: "bg-yellow-500/10 text-yellow-700", I: AlertCircle },
   { v: "compliant", l: "مطابق", c: "bg-green-500/10 text-green-700", I: CheckCircle2 },
   { v: "non_compliant", l: "غير مطابق", c: "bg-red-500/10 text-red-700", I: XCircle },
   { v: "not_applicable", l: "لا ينطبق", c: "bg-gray-500/10 text-gray-700", I: MinusCircle },
-];
-const SEVERITY = [
+]);
+const SEVERITY = trDeep([
   { v: "low", l: "منخفض" },
   { v: "medium", l: "متوسط" },
   { v: "high", l: "عالٍ" },
   { v: "critical", l: "حرج" },
-];
+]);
 
 function CompliancePage() {
   const qc = useQueryClient();
@@ -89,12 +90,12 @@ function CompliancePage() {
         reviewed_at: form.status === "pending" ? null : new Date().toISOString(),
       } as never),
     onSuccess: () => {
-      toast.success("تم الحفظ");
+      toast.success(tr("تم الحفظ"));
       setOpen(false);
       setForm({ status: "pending", severity: "medium" });
       qc.invalidateQueries({ queryKey: ["pro_compliance"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const delMut = useMutation({
     mutationFn: (id: string) => del({ id }),
@@ -106,7 +107,7 @@ function CompliancePage() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
           <Scale className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">سجل الامتثال</h2>
+          <h2 className="text-2xl font-bold">{tr("سجل الامتثال")}</h2>
         </div>
         <Button
           onClick={() => {
@@ -114,15 +115,15 @@ function CompliancePage() {
             setOpen(true);
           }}
         >
-          <Plus className="h-4 w-4 ml-2" />
-          فحص جديد
+          <Plus className="h-4 w-4 me-2" />
+          {tr("فحص جديد")}
         </Button>
       </div>
 
       <Card>
         <CardContent className="pt-6 space-y-2">
           <div className="flex justify-between text-sm">
-            <span>نسبة الامتثال الإجمالية</span>
+            <span>{tr("نسبة الامتثال الإجمالية")}</span>
             <span className="font-bold">{score}%</span>
           </div>
           <Progress value={score} />
@@ -136,7 +137,7 @@ function CompliancePage() {
       ) : !data?.checks?.length ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            لا توجد فحوصات بعد
+            {tr("لا توجد فحوصات بعد")}
           </CardContent>
         </Card>
       ) : (
@@ -160,7 +161,7 @@ function CompliancePage() {
                       </div>
                       {c.pro_clients && (
                         <p className="text-xs text-muted-foreground mt-1">
-                          العميل: {c.pro_clients.full_name}
+                          {tr("العميل: {{v0}}", { v0: c.pro_clients.full_name })}
                         </p>
                       )}
                       {c.notes && <p className="text-sm text-muted-foreground mt-2">{c.notes}</p>}
@@ -175,7 +176,7 @@ function CompliancePage() {
                         setOpen(true);
                       }}
                     >
-                      تعديل
+                      {tr("تعديل")}
                     </Button>
                     <Button size="sm" variant="ghost" onClick={() => delMut.mutate(c.id)}>
                       <Trash2 className="h-4 w-4" />
@@ -191,7 +192,7 @@ function CompliancePage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{form.id ? "تعديل" : "إضافة"} فحص</DialogTitle>
+            <DialogTitle>{form.id ? tr("تعديل فحص") : tr("إضافة فحص")}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-3"
@@ -202,13 +203,13 @@ function CompliancePage() {
           >
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>المعيار *</Label>
+                <Label>{tr("المعيار *")}</Label>
                 <Select
                   value={form.framework ?? ""}
                   onValueChange={(v) => setForm({ ...form, framework: v })}
                 >
                   <SelectTrigger className="mt-1">
-                    <SelectValue placeholder="اختر" />
+                    <SelectValue placeholder={tr("اختر")} />
                   </SelectTrigger>
                   <SelectContent>
                     {FRAMEWORKS.map((f) => (
@@ -220,7 +221,7 @@ function CompliancePage() {
                 </Select>
               </div>
               <div>
-                <Label>العميل</Label>
+                <Label>{tr("العميل")}</Label>
                 <Select
                   value={form.client_id ?? ""}
                   onValueChange={(v) => setForm({ ...form, client_id: v })}
@@ -239,7 +240,7 @@ function CompliancePage() {
               </div>
             </div>
             <div>
-              <Label>البند *</Label>
+              <Label>{tr("البند *")}</Label>
               <Input
                 value={form.item ?? ""}
                 onChange={(e) => setForm({ ...form, item: e.target.value })}
@@ -249,7 +250,7 @@ function CompliancePage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>الحالة</Label>
+                <Label>{tr("الحالة")}</Label>
                 <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
                   <SelectTrigger className="mt-1">
                     <SelectValue />
@@ -264,7 +265,7 @@ function CompliancePage() {
                 </Select>
               </div>
               <div>
-                <Label>الخطورة</Label>
+                <Label>{tr("الخطورة")}</Label>
                 <Select
                   value={form.severity}
                   onValueChange={(v) => setForm({ ...form, severity: v })}
@@ -283,7 +284,7 @@ function CompliancePage() {
               </div>
             </div>
             <div>
-              <Label>ملاحظات</Label>
+              <Label>{tr("ملاحظات")}</Label>
               <Textarea
                 value={form.notes ?? ""}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
@@ -293,7 +294,8 @@ function CompliancePage() {
             </div>
             <DialogFooter>
               <Button type="submit" disabled={mut.isPending}>
-                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}حفظ
+                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
+                {tr("حفظ")}
               </Button>
             </DialogFooter>
           </form>

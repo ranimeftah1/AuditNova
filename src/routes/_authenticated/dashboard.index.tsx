@@ -34,6 +34,7 @@ import {
   Wallet,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { tr, trDeep } from "@/lib/tr";
 
 type AccountType = "enterprise" | "professional" | "academic" | "investor";
 type Profile = {
@@ -53,7 +54,7 @@ type Action = { title: string; desc: string; to: string; icon: LucideIcon };
 const CONTENT: Record<
   AccountType | "academicProfessor" | "enterpriseMicro" | "enterpriseStartup" | "enterpriseSme",
   { tagline: string; stats: Stat[]; actions: Action[]; tasks: string[] }
-> = {
+> = trDeep({
   enterpriseStartup: {
     tagline: "8 خدمات ابتكارية لرفع جاهزية مؤسستك الناشئة — من التقييم إلى جذب الاستثمار.",
     stats: [
@@ -358,7 +359,7 @@ const CONTENT: Record<
     ],
     tasks: ["حدّد قطاعاتك المفضّلة", "اضبط معايير التقييم", "أضف أول فرصة إلى قائمة المتابعة"],
   },
-};
+});
 
 function DashboardHome() {
   const { t } = useTranslation();
@@ -430,7 +431,7 @@ function DashboardHome() {
             <Button asChild variant="secondary" size="sm">
               <Link to="/dashboard/ai-chat">
                 <Bot className="h-4 w-4" />
-                ابدأ محادثة مع المساعد
+                {tr("ابدأ محادثة مع المساعد")}
               </Link>
             </Button>
             <Button
@@ -441,14 +442,14 @@ function DashboardHome() {
             >
               <a href="/dashboard/documents">
                 <FileText className="h-4 w-4" />
-                المستندات
+                {tr("المستندات")}
               </a>
             </Button>
           </div>
         </section>
 
         <section>
-          <h3 className="text-lg font-semibold mb-4">نظرة سريعة</h3>
+          <h3 className="text-lg font-semibold mb-4">{tr("نظرة سريعة")}</h3>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {stats.map((s) => (
               <Card key={s.label}>
@@ -460,7 +461,7 @@ function DashboardHome() {
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{s.value}</div>
-                  <p className="text-xs text-muted-foreground mt-1">{s.hint}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{tr(s.hint)}</p>
                 </CardContent>
               </Card>
             ))}
@@ -491,7 +492,7 @@ function DashboardHome() {
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold mb-4">قائمة الانطلاق</h3>
+            <h3 className="text-lg font-semibold mb-4">{tr("قائمة الانطلاق")}</h3>
             <Card>
               <CardContent className="p-4 space-y-3">
                 {c.tasks.map((task, i) => (
@@ -507,12 +508,13 @@ function DashboardHome() {
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-primary" />
-                  نصيحة اليوم
+                  {tr("نصيحة اليوم")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                استخدم المساعد الذكي لطرح أسئلتك حول SCF، الضرائب، أو CASNOS/CNAS — مدرّب على السياق
-                الجزائري.
+                {tr(
+                  "استخدم المساعد الذكي لطرح أسئلتك حول SCF، الضرائب، أو CASNOS/CNAS — مدرّب على السياق الجزائري.",
+                )}
               </CardContent>
             </Card>
           </div>

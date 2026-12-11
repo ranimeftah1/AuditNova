@@ -2,6 +2,7 @@ import { redirect } from "@tanstack/react-router";
 import { createMiddleware } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabase } from "@/integrations/supabase/client";
+import { tr } from "@/lib/tr";
 
 export type EnterpriseProfile = {
   account_type: string;
@@ -80,7 +81,7 @@ export const requireEnterpriseAccount = createMiddleware({ type: "function" })
     if (!supabaseClient || !userId) throw new Error("Unauthorized");
     const profile = await loadProfile(supabaseClient, userId);
     if (profile?.account_type !== "enterprise") {
-      throw new Error("هذه الصفحة مخصصة لحسابات المؤسسات فقط");
+      throw new Error(tr("هذه الصفحة مخصصة لحسابات المؤسسات فقط"));
     }
     return next({ context: { enterpriseProfile: profile } });
   });
@@ -93,7 +94,7 @@ export const requireStartupAccount = createMiddleware({ type: "function" })
     if (!supabaseClient || !userId) throw new Error("Unauthorized");
     const profile = await loadProfile(supabaseClient, userId);
     if (profile?.account_type !== "enterprise" || !isStartup(profile.account_subtype)) {
-      throw new Error("هذه الصفحة مخصصة للمؤسسات الناشئة (Startup) فقط");
+      throw new Error(tr("هذه الصفحة مخصصة للمؤسسات الناشئة (Startup) فقط"));
     }
     return next({ context: { enterpriseProfile: profile } });
   });
@@ -106,7 +107,7 @@ export const requireCdeAccount = createMiddleware({ type: "function" })
     if (!supabaseClient || !userId) throw new Error("Unauthorized");
     const profile = await loadProfile(supabaseClient, userId);
     if (!hasCdeAccess(profile?.account_type, profile?.account_subtype)) {
-      throw new Error("مذكرة CDE متاحة لحساب Micro Enterprise فقط");
+      throw new Error(tr("مذكرة CDE متاحة لحساب Micro Enterprise فقط"));
     }
     return next({ context: { enterpriseProfile: profile } });
   });
@@ -119,7 +120,7 @@ export const requireSmeAccount = createMiddleware({ type: "function" })
     if (!supabaseClient || !userId) throw new Error("Unauthorized");
     const profile = await loadProfile(supabaseClient, userId);
     if (profile?.account_type !== "enterprise" || !isSme(profile.account_subtype)) {
-      throw new Error("هذه الصفحة مخصصة لحساب SME فقط");
+      throw new Error(tr("هذه الصفحة مخصصة لحساب SME فقط"));
     }
     return next({ context: { enterpriseProfile: profile } });
   });

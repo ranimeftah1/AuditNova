@@ -5,10 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { listPeriods, getCompany } from "@/lib/enterprise.functions";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/health")({
   head: () => ({
-    meta: [{ title: "تقييم النضج — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("تقييم النضج — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: HealthPage,
 });
@@ -29,29 +30,29 @@ function scoreOf(
   const runway = opex > 0 ? cash / (opex / 12) : 0;
   const items = [
     {
-      label: "هامش EBITDA",
+      label: tr("هامش EBITDA"),
       score: Math.max(0, Math.min(100, Math.round(margin * 400))),
       note: `${(margin * 100).toFixed(1)}%`,
     },
     {
-      label: "السيولة (Runway)",
+      label: tr("السيولة (Runway)"),
       score: Math.max(0, Math.min(100, Math.round((runway / 18) * 100))),
-      note: `${runway.toFixed(1)} شهر`,
+      note: tr("{{v0}} شهر", { v0: runway.toFixed(1) }),
     },
     {
-      label: "الرفع المالي",
+      label: tr("الرفع المالي"),
       score: Math.max(0, Math.min(100, Math.round((1 - leverage) * 100))),
       note: `${(leverage * 100).toFixed(0)}%`,
     },
     {
-      label: "النمو في العملاء",
+      label: tr("النمو في العملاء"),
       score: latest.customers_count > 0 ? 80 : 30,
-      note: `${latest.customers_count} عميل`,
+      note: tr("{{v0}} عميل", { v0: latest.customers_count }),
     },
     {
-      label: "اكتمال بطاقة المؤسسة",
+      label: tr("اكتمال بطاقة المؤسسة"),
       score: hasCompany ? 100 : 20,
-      note: hasCompany ? "مكتملة" : "ناقصة",
+      note: hasCompany ? tr("مكتملة") : tr("ناقصة"),
     },
   ];
   const total = Math.round(items.reduce((s, i) => s + i.score, 0) / items.length);
@@ -73,11 +74,11 @@ function HealthPage() {
     <div className="p-6 max-w-4xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
         <Activity className="h-6 w-6 text-primary" />
-        <h2 className="text-2xl font-bold">تقييم نضج المؤسسة</h2>
+        <h2 className="text-2xl font-bold">{tr("تقييم نضج المؤسسة")}</h2>
       </div>
       <Card>
         <CardHeader>
-          <CardTitle>الدرجة الكلية</CardTitle>
+          <CardTitle>{tr("الدرجة الكلية")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-5xl font-bold text-primary">
@@ -89,11 +90,13 @@ function HealthPage() {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>تفاصيل المعايير</CardTitle>
+          <CardTitle>{tr("تفاصيل المعايير")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {!items.length ? (
-            <p className="text-muted-foreground text-center py-6">أضف فترة مالية لعرض التقييم</p>
+            <p className="text-muted-foreground text-center py-6">
+              {tr("أضف فترة مالية لعرض التقييم")}
+            </p>
           ) : (
             items.map((it) => (
               <div key={it.label}>

@@ -536,9 +536,24 @@
       "title": "CDE vs Incubator 1275?",
       "intro": "Many students confuse CDE thesis with incubator thesis. Each path has different goals.",
       "cdeTitle": "CDE thesis (Entrepreneurship Development Center)",
-      "cdeItems": ["Market study", "SWOT analysis", "Business Model Canvas", "Technical study", "Costs & revenue", "Financial aspects"],
+      "cdeItems": [
+        "Market study",
+        "SWOT analysis",
+        "Business Model Canvas",
+        "Technical study",
+        "Costs & revenue",
+        "Financial aspects"
+      ],
       "incubatorTitle": "Business incubator thesis (1275)",
-      "incubatorItems": ["Innovation & value proposition", "Startup label readiness", "Professional pitch deck", "Growth & expansion metrics", "Funding opportunities", "Business Model Canvas (BMC)", "Financial aspects of the project"],
+      "incubatorItems": [
+        "Innovation & value proposition",
+        "Startup label readiness",
+        "Professional pitch deck",
+        "Growth & expansion metrics",
+        "Funding opportunities",
+        "Business Model Canvas (BMC)",
+        "Financial aspects of the project"
+      ],
       "conclusion": "Traditional business project → CDE. Innovative/tech startup → Incubator 1275.",
       "cta": "Assess your project path now"
     }
@@ -692,12 +707,36 @@
       "generate": "Generate draft"
     },
     "modules": {
-      "market": { "title": "Market study", "desc": "Market size, competitors, target customers.", "longDesc": "Full market study for CDE thesis." },
-      "swot": { "title": "SWOT analysis", "desc": "Strengths, weaknesses, opportunities, threats.", "longDesc": "Strategic SWOT for your project." },
-      "bmc": { "title": "Business Model Canvas", "desc": "Value proposition, segments, channels, costs & revenue.", "longDesc": "Complete BMC for your project." },
-      "technical": { "title": "Technical study", "desc": "Resources, equipment, processes, schedule.", "longDesc": "Technical and operational study." },
-      "costs": { "title": "Costs & revenue", "desc": "Investment and operating cost estimates.", "longDesc": "Cost and revenue tables." },
-      "financial": { "title": "Financial aspects", "desc": "Break-even, profitability, cash flow.", "longDesc": "Financial feasibility analysis." }
+      "market": {
+        "title": "Market study",
+        "desc": "Market size, competitors, target customers.",
+        "longDesc": "Full market study for CDE thesis."
+      },
+      "swot": {
+        "title": "SWOT analysis",
+        "desc": "Strengths, weaknesses, opportunities, threats.",
+        "longDesc": "Strategic SWOT for your project."
+      },
+      "bmc": {
+        "title": "Business Model Canvas",
+        "desc": "Value proposition, segments, channels, costs & revenue.",
+        "longDesc": "Complete BMC for your project."
+      },
+      "technical": {
+        "title": "Technical study",
+        "desc": "Resources, equipment, processes, schedule.",
+        "longDesc": "Technical and operational study."
+      },
+      "costs": {
+        "title": "Costs & revenue",
+        "desc": "Investment and operating cost estimates.",
+        "longDesc": "Cost and revenue tables."
+      },
+      "financial": {
+        "title": "Financial aspects",
+        "desc": "Break-even, profitability, cash flow.",
+        "longDesc": "Financial feasibility analysis."
+      }
     }
   },
   "bmc": {

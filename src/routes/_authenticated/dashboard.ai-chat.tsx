@@ -3,9 +3,10 @@ import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef } from "react";
 import { Bot, Loader2 } from "lucide-react";
 import { createThread, listThreads } from "@/lib/chat.functions";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/ai-chat")({
-  head: () => ({ meta: [{ title: "مساعد AuditNova — محادثة ذكية" }] }),
+  head: () => ({ meta: [{ title: tr("مساعد AuditNova — محادثة ذكية") }] }),
   component: AiChatRoute,
 });
 
@@ -52,7 +53,7 @@ export function AiChatIndex() {
           <Bot className="h-10 w-10 text-primary" />
           <Loader2 className="h-4 w-4 animate-spin absolute -bottom-1 -left-1" />
         </div>
-        <p className="text-sm">جارٍ تهيئة المحادثة…</p>
+        <p className="text-sm">{tr("جارٍ تهيئة المحادثة…")}</p>
       </div>
     </div>
   );

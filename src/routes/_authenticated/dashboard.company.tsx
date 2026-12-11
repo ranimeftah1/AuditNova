@@ -10,16 +10,17 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { getCompany, upsertCompany } from "@/lib/enterprise.functions";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/company")({
   head: () => ({
-    meta: [{ title: "بطاقة المؤسسة — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("بطاقة المؤسسة — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: CompanyPage,
 });
 
 type Form = Record<string, string>;
-const FIELDS: Array<{ k: string; label: string; type?: string; full?: boolean }> = [
+const FIELDS: Array<{ k: string; label: string; type?: string; full?: boolean }> = trDeep([
   { k: "legal_name", label: "الاسم القانوني *" },
   { k: "trade_name", label: "الاسم التجاري" },
   { k: "nif", label: "NIF" },
@@ -36,7 +37,7 @@ const FIELDS: Array<{ k: string; label: string; type?: string; full?: boolean }>
   { k: "contact_phone", label: "هاتف التواصل" },
   { k: "logo_url", label: "رابط الشعار" },
   { k: "address", label: "العنوان", full: true },
-];
+]);
 
 function CompanyPage() {
   const qc = useQueryClient();
@@ -72,21 +73,21 @@ function CompanyPage() {
       return save(payload as never);
     },
     onSuccess: () => {
-      toast.success("تم الحفظ");
+      toast.success(tr("تم الحفظ"));
       qc.invalidateQueries({ queryKey: ["company"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
     <div className="p-6 max-w-4xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
         <Building2 className="h-6 w-6 text-primary" />
-        <h2 className="text-2xl font-bold">بطاقة المؤسسة</h2>
+        <h2 className="text-2xl font-bold">{tr("بطاقة المؤسسة")}</h2>
       </div>
       <Card>
         <CardHeader>
-          <CardTitle>المعلومات الأساسية</CardTitle>
+          <CardTitle>{tr("المعلومات الأساسية")}</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -114,7 +115,7 @@ function CompanyPage() {
                 </div>
               ))}
               <div className="md:col-span-2">
-                <Label>وصف الشركة</Label>
+                <Label>{tr("وصف الشركة")}</Label>
                 <Textarea
                   value={form.description ?? ""}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -125,11 +126,11 @@ function CompanyPage() {
               <div className="md:col-span-2 flex justify-end">
                 <Button type="submit" disabled={mut.isPending}>
                   {mut.isPending ? (
-                    <Loader2 className="h-4 w-4 animate-spin ml-2" />
+                    <Loader2 className="h-4 w-4 animate-spin me-2" />
                   ) : (
-                    <Save className="h-4 w-4 ml-2" />
+                    <Save className="h-4 w-4 me-2" />
                   )}
-                  حفظ
+                  {tr("حفظ")}
                 </Button>
               </div>
             </form>

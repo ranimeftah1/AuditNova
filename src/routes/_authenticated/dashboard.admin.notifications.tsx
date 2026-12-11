@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin/notifications")({
   component: AdminNotifications,
@@ -27,14 +28,14 @@ export const Route = createFileRoute("/_authenticated/dashboard/admin/notificati
 type Audience = "all" | "enterprise" | "professional" | "academic" | "investor";
 type Kind = "info" | "success" | "warning" | "error";
 
-const KIND_LABELS: Record<Kind, string> = {
+const KIND_LABELS: Record<Kind, string> = trDeep({
   info: "معلومة",
   success: "خبر سار",
   warning: "تنبيه",
   error: "مشكلة",
-};
+});
 
-const LABELS = { title: "العنوان", body: "النص", link: "الرابط" };
+const LABELS = trDeep({ title: "العنوان", body: "النص", link: "الرابط" });
 
 function AdminNotifications() {
   const qc = useQueryClient();
@@ -51,7 +52,7 @@ function AdminNotifications() {
       if (problem) throw new Error(problem);
       const cleanLink = link.trim();
       if (cleanLink && !cleanLink.startsWith("/") && !cleanLink.startsWith("https://")) {
-        throw new Error("الرابط يجب أن يبدأ بـ / (صفحة في المنصة) أو بـ https://");
+        throw new Error(tr("الرابط يجب أن يبدأ بـ / (صفحة في المنصة) أو بـ https://"));
       }
       return sendFn({
         title,
@@ -62,7 +63,7 @@ function AdminNotifications() {
       });
     },
     onSuccess: (res) => {
-      toast.success(`تم إرسال الإشعار إلى ${res.sent} مستخدم`);
+      toast.success(tr("تم إرسال الإشعار إلى {{v0}} مستخدم", { v0: res.sent }));
       setTitle("");
       setBody("");
       setLink("");
@@ -75,33 +76,34 @@ function AdminNotifications() {
     <Card className="max-w-2xl">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Megaphone className="h-5 w-5 text-primary" /> إرسال إشعار جماعي
+          <Megaphone className="h-5 w-5 text-primary" /> {tr("إرسال إشعار جماعي")}
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          يظهر الإشعار في صفحة الإشعارات عند كل مستخدم من الفئة المختارة. لإرسال إشعار لشخص واحد،
-          افتح «المستخدمون» ثم «إدارة».
+          {tr(
+            "يظهر الإشعار في صفحة الإشعارات عند كل مستخدم من الفئة المختارة. لإرسال إشعار لشخص واحد، افتح «المستخدمون» ثم «إدارة».",
+          )}
         </p>
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
-            <Label>المستلمون</Label>
+            <Label>{tr("المستلمون")}</Label>
             <Select value={audience} onValueChange={(v) => setAudience(v as Audience)}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">كل المستخدمين</SelectItem>
+                <SelectItem value="all">{tr("كل المستخدمين")}</SelectItem>
                 {Object.entries(ACCOUNT_TYPE_LABELS).map(([k, v]) => (
                   <SelectItem key={k} value={k}>
-                    حسابات {v}
+                    {tr("حسابات {{v0}}", { v0: v })}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
           <div className="space-y-1.5">
-            <Label>النوع</Label>
+            <Label>{tr("النوع")}</Label>
             <Select value={kind} onValueChange={(v) => setKind(v as Kind)}>
               <SelectTrigger>
                 <SelectValue />
@@ -117,15 +119,15 @@ function AdminNotifications() {
           </div>
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="n-title">العنوان *</Label>
+          <Label htmlFor="n-title">{tr("العنوان *")}</Label>
           <Input id="n-title" value={title} onChange={(e) => setTitle(e.target.value)} />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="n-body">النص</Label>
+          <Label htmlFor="n-body">{tr("النص")}</Label>
           <Textarea id="n-body" value={body} onChange={(e) => setBody(e.target.value)} rows={4} />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="n-link">رابط (اختياري)</Label>
+          <Label htmlFor="n-link">{tr("رابط (اختياري)")}</Label>
           <Input
             id="n-link"
             value={link}
@@ -134,11 +136,13 @@ function AdminNotifications() {
             dir="ltr"
           />
           <p className="text-xs text-muted-foreground">
-            يفتح عند الضغط على الإشعار. صفحة في المنصة تبدأ بـ / ، وموقع خارجي يبدأ بـ https://
+            {tr(
+              "يفتح عند الضغط على الإشعار. صفحة في المنصة تبدأ بـ / ، وموقع خارجي يبدأ بـ https://",
+            )}
           </p>
         </div>
         <Button onClick={() => send.mutate()} disabled={send.isPending}>
-          {send.isPending ? "جارٍ الإرسال…" : "إرسال الإشعار"}
+          {send.isPending ? tr("جارٍ الإرسال…") : tr("إرسال الإشعار")}
         </Button>
       </CardContent>
     </Card>

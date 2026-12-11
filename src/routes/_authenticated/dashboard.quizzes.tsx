@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Sparkles, GraduationCap, Bot, Clock } from "lucide-react";
+import { tr } from "@/lib/tr";
 
 const quizzesSearchSchema = z.object({ quiz: z.string().uuid().optional() });
 
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/quizzes")({
   validateSearch: quizzesSearchSchema,
   beforeLoad: ensureAcademicAccount,
   head: () => ({
-    meta: [{ title: "الاختبارات — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("الاختبارات — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: QuizzesPage,
 });
@@ -70,13 +71,15 @@ function QuizzesPage() {
       const res = await submitFn({ quizId: activeQuizId, answers });
       setResult(res);
       if (res.certificateId) {
-        toast.success("نجحت وحصلت على الشهادة!");
+        toast.success(tr("نجحت وحصلت على الشهادة!"));
         navigate({ to: "/dashboard/certificates" });
       } else {
-        toast.success(res.passed ? "نجحت في الاختبار!" : `النتيجة: ${res.score}%`);
+        toast.success(
+          res.passed ? tr("نجحت في الاختبار!") : tr("النتيجة: {{v0}}%", { v0: res.score }),
+        );
       }
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "فشل الإرسال");
+      toast.error(e instanceof Error ? e.message : tr("فشل الإرسال"));
     }
   }, [activeQuizId, answers, result, submitFn, navigate]);
 
@@ -86,7 +89,7 @@ function QuizzesPage() {
       .then((res) => {
         if (res.expiresAt) setExpiresAt(res.expiresAt);
       })
-      .catch((e) => toast.error(e instanceof Error ? e.message : "تعذّر بدء الاختبار"));
+      .catch((e) => toast.error(e instanceof Error ? e.message : tr("تعذّر بدء الاختبار")));
   }, [activeQuizId, result, startFn]);
 
   useEffect(() => {
@@ -151,8 +154,9 @@ function QuizzesPage() {
             <div className="flex gap-1 shrink-0">
               {q.time_limit_minutes ? (
                 <Badge variant="outline">
-                  <Clock className="h-3 w-3 ml-1" />
-                  {q.time_limit_minutes}د
+                  <Clock className="h-3 w-3 me-1" />
+                  {q.time_limit_minutes}
+                  {tr("د")}
                 </Badge>
               ) : null}
               <Badge variant="outline">{q.pass_score ?? 70}%</Badge>
@@ -164,17 +168,17 @@ function QuizzesPage() {
   );
 
   return (
-    <div className="p-4 md:p-6 max-w-4xl mx-auto space-y-6" dir="rtl">
+    <div className="p-4 md:p-6 max-w-4xl mx-auto space-y-6">
       <h1 className="text-2xl font-bold flex items-center gap-2">
-        <Sparkles className="h-7 w-7 text-primary" /> الاختبارات
+        <Sparkles className="h-7 w-7 text-primary" /> {tr("الاختبارات")}
       </h1>
 
       {!activeQuizId && (
         <>
-          {isLoading && <p className="text-muted-foreground">جارٍ التحميل…</p>}
+          {isLoading && <p className="text-muted-foreground">{tr("جارٍ التحميل…")}</p>}
           <section>
             <h2 className="font-semibold mb-3 flex items-center gap-2">
-              <GraduationCap className="h-5 w-5" /> اختبارات الأستاذ (معيّنة)
+              <GraduationCap className="h-5 w-5" /> {tr("اختبارات الأستاذ (معيّنة)")}
             </h2>
             <QuizList
               items={
@@ -187,12 +191,12 @@ function QuizzesPage() {
                 }>
               }
               icon={GraduationCap}
-              empty="لا توجد اختبارات معيّنة من الأستاذ."
+              empty={tr("لا توجد اختبارات معيّنة من الأستاذ.")}
             />
           </section>
           <section>
             <h2 className="font-semibold mb-3 flex items-center gap-2">
-              <Bot className="h-5 w-5" /> اختبارات الذكاء الاصطناعي
+              <Bot className="h-5 w-5" /> {tr("اختبارات الذكاء الاصطناعي")}
             </h2>
             <QuizList
               items={
@@ -204,7 +208,7 @@ function QuizzesPage() {
                 }>
               }
               icon={Bot}
-              empty="لم تُولَّد اختبارات AI بعد."
+              empty={tr("لم تُولَّد اختبارات AI بعد.")}
             />
           </section>
         </>
@@ -213,21 +217,21 @@ function QuizzesPage() {
       {activeQuizId && (
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2 flex-wrap">
-            <CardTitle>{detail?.quiz?.title ?? "اختبار"}</CardTitle>
+            <CardTitle>{detail?.quiz?.title ?? tr("اختبار")}</CardTitle>
             <div className="flex items-center gap-2">
               {remainingMs !== null && !result && (
                 <Badge variant={remainingMs < 60_000 ? "destructive" : "secondary"}>
-                  <Clock className="h-3 w-3 ml-1" />
+                  <Clock className="h-3 w-3 me-1" />
                   {formatRemaining(remainingMs)}
                 </Badge>
               )}
               <Button variant="ghost" size="sm" onClick={() => setActiveQuizId(null)}>
-                رجوع
+                {tr("رجوع")}
               </Button>
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
-            {loadingDetail && <p className="text-muted-foreground">جارٍ التحميل…</p>}
+            {loadingDetail && <p className="text-muted-foreground">{tr("جارٍ التحميل…")}</p>}
             {remainingMs !== null && !result && detail?.quiz?.time_limit_minutes && (
               <Progress
                 value={Math.max(0, (remainingMs / (detail.quiz.time_limit_minutes * 60_000)) * 100)}
@@ -241,10 +245,10 @@ function QuizzesPage() {
                 <p className="text-lg font-bold">{result.score}%</p>
                 <p>
                   {timedOut && !result.passed
-                    ? "انتهى الوقت"
+                    ? tr("انتهى الوقت")
                     : result.passed
-                      ? "نجحت"
-                      : "حاول مرة أخرى"}
+                      ? tr("نجحت")
+                      : tr("حاول مرة أخرى")}
                 </p>
               </div>
             )}
@@ -263,8 +267,8 @@ function QuizzesPage() {
                     <p className="font-medium">
                       {i + 1}. {q.question_text}
                       {q.points && q.points > 1 ? (
-                        <span className="text-xs text-muted-foreground mr-2">
-                          ({q.points} نقاط)
+                        <span className="text-xs text-muted-foreground ms-2">
+                          {tr("({{v0}} نقاط)", { v0: q.points })}
                         </span>
                       ) : null}
                     </p>
@@ -289,7 +293,7 @@ function QuizzesPage() {
               )}
             {!result && detail?.questions?.length ? (
               <Button onClick={() => submit.mutate()} disabled={submit.isPending || timedOut}>
-                إرسال الإجابات
+                {tr("إرسال الإجابات")}
               </Button>
             ) : null}
           </CardContent>

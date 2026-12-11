@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, Loader2 } from "lucide-react";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/cde/$module")({
   beforeLoad: ensureCdeAccount,
@@ -25,7 +26,7 @@ function CdeModulePage() {
   const { module } = Route.useParams();
 
   if (!cdeModuleIds.includes(module as (typeof cdeModuleIds)[number])) {
-    return <div className="p-8 text-destructive">وحدة غير موجودة</div>;
+    return <div className="p-8 text-destructive">{tr("وحدة غير موجودة")}</div>;
   }
 
   if (module === "financial") {
@@ -71,7 +72,7 @@ function CdeStandardModule({ mod }: { mod: (typeof cdeModuleIds)[number] }) {
       qc.invalidateQueries({ queryKey: ["cde-work", mod] });
       qc.invalidateQueries({ queryKey: ["cde-works"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const report = (
@@ -97,13 +98,10 @@ function CdeStandardModule({ mod }: { mod: (typeof cdeModuleIds)[number] }) {
   };
 
   return (
-    <div
-      className={`p-4 md:p-6 mx-auto space-y-6 ${mod === "bmc" ? "max-w-6xl" : "max-w-4xl"}`}
-      dir="rtl"
-    >
+    <div className={`p-4 md:p-6 mx-auto space-y-6 ${mod === "bmc" ? "max-w-6xl" : "max-w-4xl"}`}>
       <Button variant="ghost" size="sm" asChild>
         <Link to="/dashboard/cde">
-          <ArrowLeft className="h-4 w-4 ml-2" />
+          <ArrowLeft className="h-4 w-4 me-2" />
           {t("cde.hub.back")}
         </Link>
       </Button>
@@ -153,7 +151,7 @@ function CdeStandardModule({ mod }: { mod: (typeof cdeModuleIds)[number] }) {
               projectSummary.trim().length < 20
             }
           >
-            {generate.isPending && <Loader2 className="h-4 w-4 ml-2 animate-spin" />}
+            {generate.isPending && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
             {t("cde.form.generate")}
           </Button>
         </CardContent>

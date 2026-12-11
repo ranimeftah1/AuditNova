@@ -71,25 +71,26 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/portfolio")({
   head: () => ({
-    meta: [{ title: "المحفظة — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("المحفظة — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: PortfolioPage,
 });
 
-const HEALTH: Record<"green" | "amber" | "red", { label: string; cls: string }> = {
+const HEALTH: Record<"green" | "amber" | "red", { label: string; cls: string }> = trDeep({
   green: { label: "جيدة", cls: "bg-emerald-100 text-emerald-800 border-emerald-200" },
   amber: { label: "تحتاج متابعة", cls: "bg-amber-100 text-amber-800 border-amber-200" },
   red: { label: "في خطر", cls: "bg-red-100 text-red-800 border-red-200" },
-};
+});
 
-const STATUS_LABELS: Record<PortfolioInvestment["status"], string> = {
+const STATUS_LABELS: Record<PortfolioInvestment["status"], string> = trDeep({
   active: "نشط",
   exited: "تم الخروج",
   written_off: "شُطب",
-};
+});
 
 /** A follow-up older than a quarter plus a margin is overdue. */
 const OVERDUE_DAYS = 100;
@@ -141,48 +142,48 @@ function PortfolioPage() {
   const open = rows.find((r) => r.id === openId) ?? null;
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-4" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Briefcase className="h-7 w-7 text-primary" />
           <div>
-            <h1 className="text-2xl font-bold">المحفظة</h1>
+            <h1 className="text-2xl font-bold">{tr("المحفظة")}</h1>
             <p className="text-sm text-muted-foreground">
-              متابعة الشركات التي استثمرت فيها وتقييم أدائها دورياً.
+              {tr("متابعة الشركات التي استثمرت فيها وتقييم أدائها دورياً.")}
             </p>
           </div>
         </div>
         <Button onClick={() => setAdding(true)}>
-          <Plus className="h-4 w-4 ml-1" /> إضافة استثمار
+          <Plus className="h-4 w-4 me-1" /> {tr("إضافة استثمار")}
         </Button>
       </div>
 
-      {error && <p className="text-sm text-destructive">{(error as Error).message}</p>}
+      {error && <p className="text-sm text-destructive">{tr((error as Error).message)}</p>}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Kpi
           icon={Wallet}
-          label="المبلغ المستثمر"
+          label={tr("المبلغ المستثمر")}
           value={formatDzd(invested)}
-          hint={`${rows.length} استثمار`}
+          hint={tr("{{v0}} استثمار", { v0: rows.length })}
         />
         <Kpi
           icon={TrendingUp}
-          label="القيمة الحالية"
+          label={tr("القيمة الحالية")}
           value={formatDzd(value)}
-          hint="حصتك × آخر تقييم"
+          hint={tr("حصتك × آخر تقييم")}
         />
         <Kpi
           icon={Briefcase}
-          label="مضاعف رأس المال (MOIC)"
+          label={tr("مضاعف رأس المال (MOIC)")}
           value={fmtMultiple(invested ? value / invested : null)}
-          hint="القيمة الحالية ÷ المبلغ المستثمر"
+          hint={tr("القيمة الحالية ÷ المبلغ المستثمر")}
         />
         <Kpi
           icon={AlertTriangle}
-          label="تحتاج انتباهك"
+          label={tr("تحتاج انتباهك")}
           value={String(alerts.length)}
-          hint={`متابعة متأخرة (+${OVERDUE_DAYS} يوم) أو حالة حمراء`}
+          hint={tr("متابعة متأخرة (+{{v0}} يوم) أو حالة حمراء", { v0: OVERDUE_DAYS })}
         />
       </div>
 
@@ -191,29 +192,30 @@ function PortfolioPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-right">الشركة</TableHead>
-                <TableHead className="text-right">تاريخ الاستثمار</TableHead>
-                <TableHead className="text-right">المبلغ</TableHead>
-                <TableHead className="text-right">الحصة</TableHead>
-                <TableHead className="text-right">القيمة الحالية</TableHead>
-                <TableHead className="text-right">المضاعف</TableHead>
-                <TableHead className="text-right">آخر متابعة</TableHead>
-                <TableHead className="text-right">الحالة</TableHead>
+                <TableHead className="text-start">{tr("الشركة")}</TableHead>
+                <TableHead className="text-start">{tr("تاريخ الاستثمار")}</TableHead>
+                <TableHead className="text-start">{tr("المبلغ")}</TableHead>
+                <TableHead className="text-start">{tr("الحصة")}</TableHead>
+                <TableHead className="text-start">{tr("القيمة الحالية")}</TableHead>
+                <TableHead className="text-start">{tr("المضاعف")}</TableHead>
+                <TableHead className="text-start">{tr("آخر متابعة")}</TableHead>
+                <TableHead className="text-start">{tr("الحالة")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading && (
                 <TableRow>
                   <TableCell colSpan={8} className="text-center text-muted-foreground">
-                    جارٍ التحميل…
+                    {tr("جارٍ التحميل…")}
                   </TableCell>
                 </TableRow>
               )}
               {!isLoading && rows.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
-                    لا توجد استثمارات بعد. أضف أول استثمار، أو حوّل فرصة من قائمة المتابعة بعد إتمام
-                    الصفقة.
+                    {tr(
+                      "لا توجد استثمارات بعد. أضف أول استثمار، أو حوّل فرصة من قائمة المتابعة بعد إتمام الصفقة.",
+                    )}
                   </TableCell>
                 </TableRow>
               )}
@@ -235,8 +237,8 @@ function PortfolioPage() {
                     <TableCell className="tabular-nums">{formatDzd(v)}</TableCell>
                     <TableCell className="tabular-nums">{fmtMultiple(v / r.amount_dzd)}</TableCell>
                     <TableCell className="text-sm">
-                      {last ? formatDate(last.period_end) : "لا توجد"}
-                      {late && <span className="block text-xs text-amber-700">متأخرة</span>}
+                      {last ? formatDate(last.period_end) : tr("لا توجد")}
+                      {late && <span className="block text-xs text-amber-700">{tr("متأخرة")}</span>}
                     </TableCell>
                     <TableCell>
                       {r.status === "active" && last ? (
@@ -307,10 +309,10 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
   const save = useMutation({
     mutationFn: () => {
       const amt = toNum(amount);
-      if (!name.trim()) throw new Error("اكتب اسم الشركة");
-      if (!amt || amt <= 0) throw new Error("المبلغ المستثمر: رقم أكبر من صفر");
+      if (!name.trim()) throw new Error(tr("اكتب اسم الشركة"));
+      if (!amt || amt <= 0) throw new Error(tr("المبلغ المستثمر: رقم أكبر من صفر"));
       const eq = toNum(equity);
-      if (eq != null && (eq <= 0 || eq > 100)) throw new Error("الحصة: بين 0 و 100%");
+      if (eq != null && (eq <= 0 || eq > 100)) throw new Error(tr("الحصة: بين 0 و 100%"));
       return saveFn({
         id: inv?.id,
         opportunity_id: inv ? inv.opportunity_id : oppId === "none" ? null : oppId,
@@ -327,32 +329,32 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
       });
     },
     onSuccess: () => {
-      toast.success(inv ? "تم حفظ التعديلات" : "أُضيف الاستثمار إلى المحفظة");
+      toast.success(inv ? tr("تم حفظ التعديلات") : tr("أُضيف الاستثمار إلى المحفظة"));
       qc.invalidateQueries({ queryKey: ["portfolio"] });
       qc.invalidateQueries({ queryKey: ["opportunities"] });
       onClose();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent dir="rtl" className="max-w-lg max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-right">
-            {inv ? "تعديل الاستثمار" : "إضافة استثمار"}
+          <DialogTitle className="text-start">
+            {inv ? tr("تعديل الاستثمار") : tr("إضافة استثمار")}
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-3">
           {!inv && (
             <div className="space-y-1.5">
-              <Label>من قائمة المتابعة (اختياري)</Label>
+              <Label>{tr("من قائمة المتابعة (اختياري)")}</Label>
               <Select value={oppId} onValueChange={pickOpp}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="none">إدخال يدوي</SelectItem>
+                  <SelectItem value="none">{tr("إدخال يدوي")}</SelectItem>
                   {(opps.data ?? []).map((o) => (
                     <SelectItem key={o.id} value={o.id}>
                       {o.company_name}
@@ -364,15 +366,15 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
           )}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label htmlFor="pf-name">الشركة *</Label>
+              <Label htmlFor="pf-name">{tr("الشركة *")}</Label>
               <Input id="pf-name" value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="pf-sector">القطاع</Label>
+              <Label htmlFor="pf-sector">{tr("القطاع")}</Label>
               <Input id="pf-sector" value={sector} onChange={(e) => setSector(e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="pf-date">تاريخ الاستثمار *</Label>
+              <Label htmlFor="pf-date">{tr("تاريخ الاستثمار *")}</Label>
               <Input
                 id="pf-date"
                 type="date"
@@ -381,7 +383,7 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="pf-amount">المبلغ المستثمر (دج) *</Label>
+              <Label htmlFor="pf-amount">{tr("المبلغ المستثمر (دج) *")}</Label>
               <Input
                 id="pf-amount"
                 inputMode="numeric"
@@ -390,7 +392,7 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="pf-eq">الحصة (%)</Label>
+              <Label htmlFor="pf-eq">{tr("الحصة (%)")}</Label>
               <Input
                 id="pf-eq"
                 inputMode="decimal"
@@ -399,7 +401,7 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="pf-entry">التقييم عند الدخول (دج)</Label>
+              <Label htmlFor="pf-entry">{tr("التقييم عند الدخول (دج)")}</Label>
               <Input
                 id="pf-entry"
                 inputMode="numeric"
@@ -408,7 +410,7 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="pf-cur">آخر تقييم (دج)</Label>
+              <Label htmlFor="pf-cur">{tr("آخر تقييم (دج)")}</Label>
               <Input
                 id="pf-cur"
                 inputMode="numeric"
@@ -417,7 +419,7 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
               />
             </div>
             <div className="space-y-1.5">
-              <Label>الحالة</Label>
+              <Label>{tr("الحالة")}</Label>
               <Select
                 value={status}
                 onValueChange={(v) => setStatus(v as PortfolioInvestment["status"])}
@@ -436,7 +438,7 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
             </div>
             {status === "exited" && (
               <div className="space-y-1.5 col-span-2">
-                <Label htmlFor="pf-exit">مبلغ الخروج المحصّل (دج)</Label>
+                <Label htmlFor="pf-exit">{tr("مبلغ الخروج المحصّل (دج)")}</Label>
                 <Input
                   id="pf-exit"
                   inputMode="numeric"
@@ -447,7 +449,7 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
             )}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="pf-notes">ملاحظات</Label>
+            <Label htmlFor="pf-notes">{tr("ملاحظات")}</Label>
             <Textarea
               id="pf-notes"
               rows={2}
@@ -457,16 +459,16 @@ function InvestmentDialog({ inv, onClose }: { inv?: PortfolioInvestment; onClose
           </div>
           {!inv && oppId !== "none" && (
             <p className="text-xs text-muted-foreground">
-              تُغلق الفرصة في قائمة المتابعة تلقائياً بتوصية «استثمار».
+              {tr("تُغلق الفرصة في قائمة المتابعة تلقائياً بتوصية «استثمار».")}
             </p>
           )}
         </div>
         <DialogFooter className="gap-2 sm:justify-start">
           <Button onClick={() => save.mutate()} disabled={save.isPending}>
-            {inv ? "حفظ التعديلات" : "إضافة إلى المحفظة"}
+            {inv ? tr("حفظ التعديلات") : tr("إضافة إلى المحفظة")}
           </Button>
           <Button variant="outline" onClick={onClose}>
-            إلغاء
+            {tr("إلغاء")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -503,7 +505,7 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
         note: note.trim() || null,
       }),
     onSuccess: () => {
-      toast.success("سُجّلت المتابعة");
+      toast.success(tr("سُجّلت المتابعة"));
       setRevenue("");
       setEbitda("");
       setCash("");
@@ -511,29 +513,29 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
       setNote("");
       refresh();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const removeUpdate = useMutation({
     mutationFn: (id: string) => delUpdateFn({ id }),
     onSuccess: refresh,
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const remove = useMutation({
     mutationFn: () => delFn({ id: inv.id }),
     onSuccess: () => {
-      toast.success("حُذف الاستثمار من المحفظة");
+      toast.success(tr("حُذف الاستثمار من المحفظة"));
       refresh();
       onClose();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const chart = useMemo(
     () =>
       inv.updates.map((u) => ({
         period: u.period_end.slice(0, 7),
-        "رقم الأعمال": u.revenue_dzd,
-        الخزينة: u.cash_dzd,
+        revenue: u.revenue_dzd,
+        cash: u.cash_dzd,
       })),
     [inv.updates],
   );
@@ -543,36 +545,38 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent dir="rtl" className="max-w-3xl max-h-[92vh] overflow-y-auto">
+      <DialogContent className="max-w-3xl max-h-[92vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-right flex items-center gap-2">
+          <DialogTitle className="text-start flex items-center gap-2">
             <Building2 className="h-5 w-5 text-primary" /> {inv.company_name}
           </DialogTitle>
         </DialogHeader>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
           <div className="rounded-md border p-2">
-            <p className="text-xs text-muted-foreground">المستثمر</p>
+            <p className="text-xs text-muted-foreground">{tr("المستثمر")}</p>
             <p className="font-semibold tabular-nums">{formatDzd(inv.amount_dzd)}</p>
           </div>
           <div className="rounded-md border p-2">
-            <p className="text-xs text-muted-foreground">القيمة الحالية</p>
+            <p className="text-xs text-muted-foreground">{tr("القيمة الحالية")}</p>
             <p className="font-semibold tabular-nums">{formatDzd(v)}</p>
           </div>
           <div className="rounded-md border p-2">
-            <p className="text-xs text-muted-foreground">المضاعف</p>
+            <p className="text-xs text-muted-foreground">{tr("المضاعف")}</p>
             <p className="font-semibold tabular-nums">{fmtMultiple(v / inv.amount_dzd)}</p>
           </div>
           <div className="rounded-md border p-2">
-            <p className="text-xs text-muted-foreground">منذ آخر متابعة</p>
-            <p className="font-semibold tabular-nums">{daysSinceFollowUp(inv)} يوماً</p>
+            <p className="text-xs text-muted-foreground">{tr("منذ آخر متابعة")}</p>
+            <p className="font-semibold tabular-nums">
+              {tr("{{v0}} يوماً", { v0: daysSinceFollowUp(inv) })}
+            </p>
           </div>
         </div>
 
         {chart.length >= 2 ? (
           <Card>
             <CardHeader className="pb-1">
-              <CardTitle className="text-sm">تطور رقم الأعمال والخزينة (دج)</CardTitle>
+              <CardTitle className="text-sm">{tr("تطور رقم الأعمال والخزينة (دج)")}</CardTitle>
             </CardHeader>
             <CardContent className="h-56" dir="ltr">
               <ResponsiveContainer width="100%" height="100%">
@@ -588,19 +592,27 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
                   <Legend />
                   <Line
                     type="monotone"
-                    dataKey="رقم الأعمال"
+                    dataKey="revenue"
+                    name={tr("رقم الأعمال")}
                     stroke="#2563eb"
                     strokeWidth={2}
                     dot
                   />
-                  <Line type="monotone" dataKey="الخزينة" stroke="#059669" strokeWidth={2} dot />
+                  <Line
+                    type="monotone"
+                    dataKey="cash"
+                    name={tr("الخزينة")}
+                    stroke="#059669"
+                    strokeWidth={2}
+                    dot
+                  />
                 </LineChart>
               </ResponsiveContainer>
             </CardContent>
           </Card>
         ) : (
           <p className="text-sm text-muted-foreground">
-            سجّل متابعتين على الأقل لرؤية تطور رقم الأعمال والخزينة.
+            {tr("سجّل متابعتين على الأقل لرؤية تطور رقم الأعمال والخزينة.")}
           </p>
         )}
 
@@ -608,12 +620,12 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-right">الفترة</TableHead>
-                <TableHead className="text-right">رقم الأعمال</TableHead>
-                <TableHead className="text-right">EBITDA</TableHead>
-                <TableHead className="text-right">الخزينة</TableHead>
-                <TableHead className="text-right">العمال</TableHead>
-                <TableHead className="text-right">التقييم</TableHead>
+                <TableHead className="text-start">{tr("الفترة")}</TableHead>
+                <TableHead className="text-start">{tr("رقم الأعمال")}</TableHead>
+                <TableHead className="text-start">EBITDA</TableHead>
+                <TableHead className="text-start">{tr("الخزينة")}</TableHead>
+                <TableHead className="text-start">{tr("العمال")}</TableHead>
+                <TableHead className="text-start">{tr("التقييم")}</TableHead>
                 <TableHead />
               </TableRow>
             </TableHeader>
@@ -621,7 +633,7 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
               {inv.updates.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={7} className="text-center text-muted-foreground">
-                    لا توجد متابعات بعد.
+                    {tr("لا توجد متابعات بعد.")}
                   </TableCell>
                 </TableRow>
               )}
@@ -646,7 +658,7 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
                     <Button
                       size="icon"
                       variant="ghost"
-                      aria-label="حذف المتابعة"
+                      aria-label={tr("حذف المتابعة")}
                       onClick={() => removeUpdate.mutate(u.id)}
                     >
                       <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
@@ -661,12 +673,12 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
         {inv.status === "active" && (
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm">تسجيل متابعة جديدة</CardTitle>
+              <CardTitle className="text-sm">{tr("تسجيل متابعة جديدة")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor="up-period">نهاية الفترة</Label>
+                  <Label htmlFor="up-period">{tr("نهاية الفترة")}</Label>
                   <Input
                     id="up-period"
                     type="date"
@@ -675,7 +687,7 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="up-rev">رقم الأعمال (دج)</Label>
+                  <Label htmlFor="up-rev">{tr("رقم الأعمال (دج)")}</Label>
                   <Input
                     id="up-rev"
                     inputMode="numeric"
@@ -684,7 +696,7 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="up-ebitda">EBITDA (دج)</Label>
+                  <Label htmlFor="up-ebitda">{tr("EBITDA (دج)")}</Label>
                   <Input
                     id="up-ebitda"
                     inputMode="numeric"
@@ -693,7 +705,7 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="up-cash">الخزينة (دج)</Label>
+                  <Label htmlFor="up-cash">{tr("الخزينة (دج)")}</Label>
                   <Input
                     id="up-cash"
                     inputMode="numeric"
@@ -702,7 +714,7 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="up-emp">عدد العمال</Label>
+                  <Label htmlFor="up-emp">{tr("عدد العمال")}</Label>
                   <Input
                     id="up-emp"
                     inputMode="numeric"
@@ -711,7 +723,7 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label>تقييمك للوضعية</Label>
+                  <Label>{tr("تقييمك للوضعية")}</Label>
                   <Select value={health} onValueChange={(h) => setHealth(h as typeof health)}>
                     <SelectTrigger>
                       <SelectValue />
@@ -730,10 +742,10 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
                 rows={2}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="أبرز ما حدث في الفترة: زبون جديد، تأخر في التسليم، تمويل…"
+                placeholder={tr("أبرز ما حدث في الفترة: زبون جديد، تأخر في التسليم، تمويل…")}
               />
               <Button onClick={() => add.mutate()} disabled={add.isPending}>
-                تسجيل المتابعة
+                {tr("تسجيل المتابعة")}
               </Button>
             </CardContent>
           </Card>
@@ -741,31 +753,32 @@ function DetailDialog({ inv, onClose }: { inv: PortfolioInvestment; onClose: () 
 
         <DialogFooter className="gap-2 sm:justify-start">
           <Button variant="outline" onClick={() => setEditing(true)}>
-            تعديل الاستثمار والتقييم
+            {tr("تعديل الاستثمار والتقييم")}
           </Button>
           <Button variant="ghost" onClick={() => setConfirmDelete(true)}>
-            <Trash2 className="h-4 w-4 ml-1 text-destructive" /> حذف من المحفظة
+            <Trash2 className="h-4 w-4 me-1 text-destructive" /> {tr("حذف من المحفظة")}
           </Button>
         </DialogFooter>
 
         <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
-          <AlertDialogContent dir="rtl">
+          <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle className="text-right">
-                حذف «{inv.company_name}» من المحفظة؟
+              <AlertDialogTitle className="text-start">
+                {tr("حذف «{{v0}}» من المحفظة؟", { v0: inv.company_name })}
               </AlertDialogTitle>
-              <AlertDialogDescription className="text-right">
-                يُحذف الاستثمار وكل متابعاته نهائياً. لتسجيل بيع الحصة، غيّر الحالة إلى «تم الخروج»
-                بدلاً من الحذف.
+              <AlertDialogDescription className="text-start">
+                {tr(
+                  "يُحذف الاستثمار وكل متابعاته نهائياً. لتسجيل بيع الحصة، غيّر الحالة إلى «تم الخروج» بدلاً من الحذف.",
+                )}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className="gap-2">
-              <AlertDialogCancel>إلغاء</AlertDialogCancel>
+              <AlertDialogCancel>{tr("إلغاء")}</AlertDialogCancel>
               <AlertDialogAction
                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 onClick={() => remove.mutate()}
               >
-                حذف الاستثمار
+                {tr("حذف الاستثمار")}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

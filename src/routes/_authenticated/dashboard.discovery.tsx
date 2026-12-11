@@ -31,14 +31,15 @@ import {
   addListingToPipeline,
   type CompanyListing,
 } from "@/lib/discovery.functions";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/discovery")({
   head: () => ({
     meta: [
-      { title: "اكتشاف الشركات — AuditNova" },
+      { title: tr("اكتشاف الشركات — AuditNova") },
       {
         name: "description",
-        content: "تصفّح الشركات الناشئة الباحثة عن استثمار وفلترها حسب القطاع والولاية والحجم.",
+        content: tr("تصفّح الشركات الناشئة الباحثة عن استثمار وفلترها حسب القطاع والولاية والحجم."),
       },
     ],
   }),
@@ -89,41 +90,41 @@ function DiscoveryPage() {
   const addMut = useMutation({
     mutationFn: (company_id: string) => addToPipeline({ company_id }),
     onSuccess: () => {
-      toast.success("تمت إضافة الشركة إلى فرصك");
+      toast.success(tr("تمت إضافة الشركة إلى فرصك"));
       qc.invalidateQueries({ queryKey: ["inv-list"] });
       qc.invalidateQueries({ queryKey: ["inv-stats"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const rows = listQ.data ?? [];
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6">
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-bold">اكتشاف الشركات</h1>
+        <h1 className="text-2xl font-bold">{tr("اكتشاف الشركات")}</h1>
         <p className="text-muted-foreground text-sm">
-          تصفّح الشركات الباحثة عن تمويل وأضِف ما يهمّك إلى فرص استثمارك.
+          {tr("تصفّح الشركات الباحثة عن تمويل وأضِف ما يهمّك إلى فرص استثمارك.")}
         </p>
       </div>
 
       <Card>
         <CardContent className="pt-6 grid gap-3 md:grid-cols-4">
           <div className="md:col-span-2 relative">
-            <Search className="h-4 w-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Search className="h-4 w-4 absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="ابحث باسم الشركة، القطاع، الوصف…"
+              placeholder={tr("ابحث باسم الشركة، القطاع، الوصف…")}
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              className="pr-9"
+              className="ps-9"
             />
           </div>
           <Select value={sector} onValueChange={setSector}>
             <SelectTrigger>
-              <SelectValue placeholder="القطاع" />
+              <SelectValue placeholder={tr("القطاع")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ANY}>كل القطاعات</SelectItem>
+              <SelectItem value={ANY}>{tr("كل القطاعات")}</SelectItem>
               {(facetsQ.data?.sectors ?? []).map((s) => (
                 <SelectItem key={s} value={s}>
                   {s}
@@ -133,10 +134,10 @@ function DiscoveryPage() {
           </Select>
           <Select value={stage} onValueChange={setStage}>
             <SelectTrigger>
-              <SelectValue placeholder="المرحلة" />
+              <SelectValue placeholder={tr("المرحلة")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ANY}>كل المراحل</SelectItem>
+              <SelectItem value={ANY}>{tr("كل المراحل")}</SelectItem>
               {(facetsQ.data?.stages ?? []).map((s) => (
                 <SelectItem key={s} value={s}>
                   {s}
@@ -146,13 +147,13 @@ function DiscoveryPage() {
           </Select>
           <Select value={wilaya} onValueChange={setWilaya}>
             <SelectTrigger>
-              <SelectValue placeholder="الولاية" />
+              <SelectValue placeholder={tr("الولاية")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ANY}>كل الولايات</SelectItem>
+              <SelectItem value={ANY}>{tr("كل الولايات")}</SelectItem>
               {(facetsQ.data?.wilayas ?? []).map((w) => (
                 <SelectItem key={w} value={String(w)}>
-                  ولاية {w}
+                  {tr("ولاية {{v0}}", { v0: w })}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -167,11 +168,11 @@ function DiscoveryPage() {
       ) : rows.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground space-y-3">
-            <p>لا توجد شركات مطابقة حالياً.</p>
+            <p>{tr("لا توجد شركات مطابقة حالياً.")}</p>
             <p className="text-xs">
-              جرّب تعديل الفلاتر أو إزالة كلمة البحث.{" "}
+              {tr("جرّب تعديل الفلاتر أو إزالة كلمة البحث.")}{" "}
               <Link to="/dashboard/evaluation" className="underline">
-                اذهب إلى لوحة الفرص
+                {tr("اذهب إلى لوحة الفرص")}
               </Link>
             </p>
           </CardContent>
@@ -226,7 +227,7 @@ function CompanyCard({
             </div>
           </div>
           <Badge variant={c.status === "open" ? "default" : "outline"}>
-            {c.status === "open" ? "مفتوحة" : c.status}
+            {c.status === "open" ? tr("مفتوحة") : c.status}
           </Badge>
         </div>
       </CardHeader>
@@ -237,22 +238,22 @@ function CompanyCard({
         <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-1.5">
             <TrendingUp className="h-3.5 w-3.5" />
-            مطلوب: {fmt(c.ticket_size_dzd)}
+            {tr("مطلوب:")} {fmt(c.ticket_size_dzd)}
           </div>
           <div className="flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5" />
-            {c.wilaya_code ? `ولاية ${c.wilaya_code}` : "—"}
+            {c.wilaya_code ? tr("ولاية {{v0}}", { v0: c.wilaya_code }) : "—"}
           </div>
           {c.employees_count != null && (
             <div className="flex items-center gap-1.5">
               <Users className="h-3.5 w-3.5" />
-              {c.employees_count} موظف
+              {c.employees_count} {tr("موظف")}
             </div>
           )}
           {c.founded_year != null && (
             <div className="flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5" />
-              تأسست {c.founded_year}
+              {tr("تأسست")} {c.founded_year}
             </div>
           )}
         </div>
@@ -265,7 +266,7 @@ function CompanyCard({
                 rel="noreferrer"
                 className="text-primary inline-flex items-center gap-1 hover:underline"
               >
-                <Globe className="h-3.5 w-3.5" /> الموقع
+                <Globe className="h-3.5 w-3.5" /> {tr("الموقع")}
               </a>
             )}
             {/* contact_email is owner-only; reach out via direct messages instead */}
@@ -275,7 +276,7 @@ function CompanyCard({
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
-                <Plus className="h-4 w-4 ml-1" /> أضف إلى فرصي
+                <Plus className="h-4 w-4 me-1" /> {tr("أضف إلى فرصي")}
               </>
             )}
           </Button>

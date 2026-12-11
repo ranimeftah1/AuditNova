@@ -1,4 +1,5 @@
 import * as XLSX from "xlsx";
+import { tr } from "@/lib/tr";
 
 export type AttachedFile = {
   id: string;
@@ -39,9 +40,11 @@ export async function parseSpreadsheetToText(file: File): Promise<string> {
     const sheet = wb.Sheets[sheetName];
     const csv = XLSX.utils.sheet_to_csv(sheet, { blankrows: false }).trim();
     if (!csv) continue;
-    parts.push(`### ورقة: ${sheetName}\n\`\`\`csv\n${csv.slice(0, 8000)}\n\`\`\``);
+    parts.push(
+      tr("### ورقة: {{v0}}\n```csv\n{{v1}}\n```", { v0: sheetName, v1: csv.slice(0, 8000) }),
+    );
   }
-  return parts.join("\n\n") || "(الملف فارغ)";
+  return parts.join("\n\n") || tr("(الملف فارغ)");
 }
 
 export function formatBytes(n: number): string {

@@ -37,14 +37,15 @@ import {
   type CompanyListing,
   type UpsertListingInput,
 } from "@/lib/discovery.functions";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/my-listings")({
   head: () => ({
     meta: [
-      { title: "قوائمي — AuditNova" },
+      { title: tr("قوائمي — AuditNova") },
       {
         name: "description",
-        content: "إدارة قوائم شركتك المنشورة لاكتشافها من قِبل المستثمرين.",
+        content: tr("إدارة قوائم شركتك المنشورة لاكتشافها من قِبل المستثمرين."),
       },
     ],
   }),
@@ -81,27 +82,27 @@ function MyListingsPage() {
   const upsert = useMutation({
     mutationFn: (payload: FormState) => upsertFn(payload),
     onSuccess: () => {
-      toast.success("تم الحفظ بنجاح");
+      toast.success(tr("تم الحفظ بنجاح"));
       qc.invalidateQueries({ queryKey: ["my-listings"] });
       setEditing(null);
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const remove = useMutation({
     mutationFn: (id: string) => deleteFn({ id }),
     onSuccess: () => {
-      toast.success("تم الحذف");
+      toast.success(tr("تم الحذف"));
       qc.invalidateQueries({ queryKey: ["my-listings"] });
       setConfirmDelete(null);
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const togglePub = useMutation({
     mutationFn: (v: { id: string; is_published: boolean }) => toggleFn(v),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["my-listings"] }),
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
@@ -109,15 +110,15 @@ function MyListingsPage() {
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-2">
-            <Building2 className="h-7 w-7" /> قوائمي
+            <Building2 className="h-7 w-7" /> {tr("قوائمي")}
           </h1>
           <p className="text-muted-foreground mt-1">
-            أنشئ قوائم لشركتك وأدِر نشرها لاكتشافها من قِبل المستثمرين.
+            {tr("أنشئ قوائم لشركتك وأدِر نشرها لاكتشافها من قِبل المستثمرين.")}
           </p>
         </div>
         <Button onClick={() => setEditing(empty)}>
           <Plus className="h-4 w-4 me-2" />
-          قائمة جديدة
+          {tr("قائمة جديدة")}
         </Button>
       </div>
 
@@ -128,7 +129,7 @@ function MyListingsPage() {
       ) : listings.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            لا توجد قوائم بعد. ابدأ بإنشاء أول قائمة لشركتك.
+            {tr("لا توجد قوائم بعد. ابدأ بإنشاء أول قائمة لشركتك.")}
           </CardContent>
         </Card>
       ) : (
@@ -139,7 +140,7 @@ function MyListingsPage() {
                 <div className="flex items-start justify-between gap-2">
                   <CardTitle className="text-lg">{l.company_name}</CardTitle>
                   <Badge variant={l.is_published ? "default" : "secondary"}>
-                    {l.is_published ? "منشورة" : "مسودة"}
+                    {l.is_published ? tr("منشورة") : tr("مسودة")}
                   </Badge>
                 </div>
                 <div className="flex flex-wrap gap-1.5 mt-2">
@@ -163,7 +164,7 @@ function MyListingsPage() {
                       ) : (
                         <EyeOff className="h-3 w-3" />
                       )}
-                      {l.is_published ? "ظاهرة" : "مخفية"}
+                      {l.is_published ? tr("ظاهرة") : tr("مخفية")}
                     </span>
                   </div>
                   <div className="flex gap-1">
@@ -213,15 +214,17 @@ function MyListingsPage() {
       <AlertDialog open={!!confirmDelete} onOpenChange={(o) => !o && setConfirmDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>حذف القائمة</AlertDialogTitle>
+            <AlertDialogTitle>{tr("حذف القائمة")}</AlertDialogTitle>
             <AlertDialogDescription>
-              هل أنت متأكد من حذف "{confirmDelete?.company_name}"؟ لا يمكن التراجع.
+              {tr('هل أنت متأكد من حذف "{{v0}}"؟ لا يمكن التراجع.', {
+                v0: confirmDelete?.company_name,
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>إلغاء</AlertDialogCancel>
+            <AlertDialogCancel>{tr("إلغاء")}</AlertDialogCancel>
             <AlertDialogAction onClick={() => confirmDelete && remove.mutate(confirmDelete.id)}>
-              حذف
+              {tr("حذف")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -256,32 +259,32 @@ function EditDialog({
     >
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{form.id ? "تعديل القائمة" : "قائمة جديدة"}</DialogTitle>
+          <DialogTitle>{form.id ? tr("تعديل القائمة") : tr("قائمة جديدة")}</DialogTitle>
         </DialogHeader>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="md:col-span-2">
-            <Label>اسم الشركة *</Label>
+            <Label>{tr("اسم الشركة *")}</Label>
             <Input
               value={form.company_name}
               onChange={(e) => setForm({ ...form, company_name: e.target.value })}
             />
           </div>
           <div>
-            <Label>القطاع</Label>
+            <Label>{tr("القطاع")}</Label>
             <Input
               value={form.sector ?? ""}
               onChange={(e) => setForm({ ...form, sector: e.target.value })}
             />
           </div>
           <div>
-            <Label>المرحلة</Label>
+            <Label>{tr("المرحلة")}</Label>
             <Input
               value={form.stage ?? ""}
               onChange={(e) => setForm({ ...form, stage: e.target.value })}
             />
           </div>
           <div>
-            <Label>الولاية (رقم)</Label>
+            <Label>{tr("الولاية (رقم)")}</Label>
             <Input
               type="number"
               value={form.wilaya_code ?? ""}
@@ -294,7 +297,7 @@ function EditDialog({
             />
           </div>
           <div>
-            <Label>سنة التأسيس</Label>
+            <Label>{tr("سنة التأسيس")}</Label>
             <Input
               type="number"
               value={form.founded_year ?? ""}
@@ -307,7 +310,7 @@ function EditDialog({
             />
           </div>
           <div>
-            <Label>حجم التذكرة (د.ج)</Label>
+            <Label>{tr("حجم التذكرة (د.ج)")}</Label>
             <Input
               type="number"
               value={form.ticket_size_dzd ?? ""}
@@ -320,7 +323,7 @@ function EditDialog({
             />
           </div>
           <div>
-            <Label>التقييم (د.ج)</Label>
+            <Label>{tr("التقييم (د.ج)")}</Label>
             <Input
               type="number"
               value={form.valuation_dzd ?? ""}
@@ -333,7 +336,7 @@ function EditDialog({
             />
           </div>
           <div>
-            <Label>الإيرادات (د.ج)</Label>
+            <Label>{tr("الإيرادات (د.ج)")}</Label>
             <Input
               type="number"
               value={form.revenue_dzd ?? ""}
@@ -346,7 +349,7 @@ function EditDialog({
             />
           </div>
           <div>
-            <Label>عدد الموظفين</Label>
+            <Label>{tr("عدد الموظفين")}</Label>
             <Input
               type="number"
               value={form.employees_count ?? ""}
@@ -359,7 +362,7 @@ function EditDialog({
             />
           </div>
           <div>
-            <Label>الموقع الإلكتروني</Label>
+            <Label>{tr("الموقع الإلكتروني")}</Label>
             <Input
               type="url"
               placeholder="https://..."
@@ -368,7 +371,7 @@ function EditDialog({
             />
           </div>
           <div>
-            <Label>بريد التواصل</Label>
+            <Label>{tr("بريد التواصل")}</Label>
             <Input
               type="email"
               value={form.contact_email ?? ""}
@@ -376,7 +379,7 @@ function EditDialog({
             />
           </div>
           <div className="md:col-span-2">
-            <Label>الوصف</Label>
+            <Label>{tr("الوصف")}</Label>
             <Textarea
               rows={4}
               value={form.description ?? ""}
@@ -388,16 +391,16 @@ function EditDialog({
               checked={!!form.is_published}
               onCheckedChange={(v) => setForm({ ...form, is_published: v })}
             />
-            <Label>نشر القائمة للمستثمرين</Label>
+            <Label>{tr("نشر القائمة للمستثمرين")}</Label>
           </div>
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            إلغاء
+            {tr("إلغاء")}
           </Button>
           <Button onClick={() => onSave(form)} disabled={saving || !form.company_name.trim()}>
             {saving && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
-            حفظ
+            {tr("حفظ")}
           </Button>
         </DialogFooter>
       </DialogContent>

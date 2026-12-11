@@ -30,6 +30,7 @@ import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
 import { BusinessModelCanvas } from "@/components/BusinessModelCanvas";
 import { FinancialPlanBuilder } from "@/components/FinancialPlanBuilder";
 import type { BmcBlocks } from "@/lib/bmc";
+import { tr } from "@/lib/tr";
 
 const VALID = [
   "readiness",
@@ -53,18 +54,15 @@ function StartupServicePage() {
   const { service } = Route.useParams();
   const { t } = useTranslation();
   if (!VALID.includes(service as ServiceId)) {
-    return <div className="p-8 text-destructive">خدمة غير موجودة</div>;
+    return <div className="p-8 text-destructive">{tr("خدمة غير موجودة")}</div>;
   }
   const id = service as ServiceId;
 
   return (
-    <div
-      className={`p-4 md:p-6 mx-auto space-y-6 ${id === "bmc" ? "max-w-6xl" : "max-w-4xl"}`}
-      dir="rtl"
-    >
+    <div className={`p-4 md:p-6 mx-auto space-y-6 ${id === "bmc" ? "max-w-6xl" : "max-w-4xl"}`}>
       <Button variant="ghost" size="sm" asChild>
         <Link to="/dashboard/startup">
-          <ArrowLeft className="h-4 w-4 ml-2" />
+          <ArrowLeft className="h-4 w-4 me-2" />
           {t("startup.hub.back")}
         </Link>
       </Button>
@@ -114,7 +112,7 @@ function ReadinessPanel() {
       qc.invalidateQueries({ queryKey: ["startup-assessment", "readiness"] });
       qc.invalidateQueries({ queryKey: ["startup-overview"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const report = latest?.assessment?.report as Record<string, unknown> | undefined;
@@ -143,7 +141,7 @@ function ReadinessPanel() {
             <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
           </div>
           <Button onClick={() => run.mutate()} disabled={run.isPending}>
-            {run.isPending && <Loader2 className="h-4 w-4 ml-2 animate-spin" />}
+            {run.isPending && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
             {t("startup.readiness.run")}
           </Button>
         </CardContent>
@@ -191,7 +189,7 @@ function InvestorPanel() {
       toast.success(t("startup.runDone"));
       qc.invalidateQueries({ queryKey: ["startup-assessment", "investor"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const report = latest?.assessment?.report as Record<string, unknown> | undefined;
@@ -201,19 +199,19 @@ function InvestorPanel() {
       <Card>
         <CardContent className="p-4 space-y-3">
           <div>
-            <Label>Pitch Deck / الملخص</Label>
+            <Label>{tr("Pitch Deck / الملخص")}</Label>
             <Textarea value={pitchSummary} onChange={(e) => setPitch(e.target.value)} rows={4} />
           </div>
           <div>
-            <Label>نموذج العمل</Label>
+            <Label>{tr("نموذج العمل")}</Label>
             <Textarea value={businessModel} onChange={(e) => setBm(e.target.value)} rows={3} />
           </div>
           <div>
-            <Label>نموذج الإيرادات</Label>
+            <Label>{tr("نموذج الإيرادات")}</Label>
             <Textarea value={revenueModel} onChange={(e) => setRm(e.target.value)} rows={3} />
           </div>
           <div>
-            <Label>التوقعات المالية</Label>
+            <Label>{tr("التوقعات المالية")}</Label>
             <Textarea value={projections} onChange={(e) => setProj(e.target.value)} rows={3} />
           </div>
           <Button onClick={() => run.mutate()} disabled={run.isPending}>
@@ -266,7 +264,7 @@ function CompliancePanel() {
       qc.invalidateQueries({ queryKey: ["startup-compliance"] });
       qc.invalidateQueries({ queryKey: ["startup-overview"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const markDone = useMutation({
@@ -356,13 +354,16 @@ function GrowthPanel() {
   const items = [
     {
       label: "Burn Rate",
-      value: m?.burnRate != null ? `${m.burnRate.toLocaleString()} دج/شهر` : "—",
+      value: m?.burnRate != null ? tr("{{v0}} دج/شهر", { v0: m.burnRate.toLocaleString() }) : "—",
     },
-    { label: "Runway", value: m?.runwayMonths != null ? `${m.runwayMonths} شهر` : "—" },
+    {
+      label: "Runway",
+      value: m?.runwayMonths != null ? tr("{{v0}} شهر", { v0: m.runwayMonths }) : "—",
+    },
     { label: "Growth Rate", value: m?.growthRate != null ? `${m.growthRate}%` : "—" },
-    { label: "CAC", value: m?.cac != null ? `${m.cac.toLocaleString()} دج` : "—" },
-    { label: "LTV", value: m?.ltv != null ? `${m.ltv.toLocaleString()} دج` : "—" },
-    { label: "MRR", value: m?.mrr != null ? `${m.mrr.toLocaleString()} دج` : "—" },
+    { label: "CAC", value: m?.cac != null ? tr("{{v0}} دج", { v0: m.cac.toLocaleString() }) : "—" },
+    { label: "LTV", value: m?.ltv != null ? tr("{{v0}} دج", { v0: m.ltv.toLocaleString() }) : "—" },
+    { label: "MRR", value: m?.mrr != null ? tr("{{v0}} دج", { v0: m.mrr.toLocaleString() }) : "—" },
   ];
 
   return (
@@ -430,7 +431,7 @@ function StartupWorkPanel({ module }: { module: StartupWorkId }) {
       toast.success(t("startup.work.saved"));
       qc.invalidateQueries({ queryKey: ["startup-work", module] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const report = (
@@ -497,7 +498,7 @@ function StartupWorkPanel({ module }: { module: StartupWorkId }) {
               projectSummary.trim().length < 20
             }
           >
-            {generate.isPending && <Loader2 className="h-4 w-4 ml-2 animate-spin" />}
+            {generate.isPending && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
             {t("startup.work.generate")}
           </Button>
         </CardContent>
@@ -554,7 +555,7 @@ function Label1275Panel() {
       toast.success(t("startup.runDone"));
       qc.invalidateQueries({ queryKey: ["startup-assessment", "label1275"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const report = latest?.assessment?.report as Record<string, unknown> | undefined;

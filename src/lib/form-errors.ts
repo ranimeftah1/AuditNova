@@ -1,3 +1,4 @@
+import { tr } from "@/lib/tr";
 /**
  * Server-side validation (zod) errors reach the browser as a JSON array in
  * `error.message`. This turns them into one readable Arabic sentence.
@@ -24,14 +25,16 @@ export function friendlyFormError(error: unknown, labels: Record<string, string>
     const field = String(issue.path?.[0] ?? "");
     const label = labels[field] ?? field;
     if (issue.code === "too_small" && typeof issue.minimum === "number") {
-      return `${label}: ${issue.minimum} أحرف على الأقل`;
+      return tr("{{v0}}: {{v1}} أحرف على الأقل", { v0: label, v1: issue.minimum });
     }
     if (issue.code === "too_big" && typeof issue.maximum === "number") {
-      return `${label}: ${issue.maximum} حرف كحد أقصى`;
+      return tr("{{v0}}: {{v1}} حرف كحد أقصى", { v0: label, v1: issue.maximum });
     }
-    return `${label}: قيمة غير صالحة`;
+    return tr("{{v0}}: قيمة غير صالحة", { v0: label });
   });
-  return parts.length ? `يرجى تصحيح الحقول التالية — ${parts.join("، ")}` : message;
+  return parts.length
+    ? tr("يرجى تصحيح الحقول التالية — {{v0}}", { v0: parts.join("، ") })
+    : message;
 }
 
 /** Fields shorter than their minimum length, as a readable sentence (or null when all are fine). */
@@ -40,7 +43,7 @@ export function missingFields(
 ): string | null {
   const short = fields.filter((f) => f.value.trim().length < f.min);
   if (!short.length) return null;
-  return `يرجى إكمال الحقول التالية — ${short
-    .map((f) => `${f.label} (${f.min} أحرف على الأقل)`)
-    .join("، ")}`;
+  return tr("يرجى إكمال الحقول التالية — {{v0}}", {
+    v0: short.map((f) => `${f.label} (${f.min} أحرف على الأقل)`).join("، "),
+  });
 }

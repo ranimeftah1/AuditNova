@@ -18,6 +18,7 @@ import {
   ArrowLeft,
   AlertCircle,
 } from "lucide-react";
+import { tr } from "@/lib/tr";
 
 const SERVICES = [
   { id: "ai-audit", icon: Bot, color: "text-blue-600" },
@@ -31,7 +32,7 @@ const SERVICES = [
 export const Route = createFileRoute("/_authenticated/dashboard/sme")({
   beforeLoad: ensureSmeAccount,
   head: () => ({
-    meta: [{ title: "خدمات SME — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("خدمات SME — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: SmeLayout,
 });
@@ -52,7 +53,7 @@ function SmeHubPage() {
   });
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-8" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-8">
       <div className="flex items-center gap-3">
         <Briefcase className="h-8 w-8 text-primary" />
         <div>
@@ -141,7 +142,7 @@ function SmeHubPage() {
 
       <Button variant="ghost" asChild>
         <Link to="/dashboard">
-          <ArrowLeft className="h-4 w-4 ml-2" />
+          <ArrowLeft className="h-4 w-4 me-2" />
           {t("sme.hub.back")}
         </Link>
       </Button>

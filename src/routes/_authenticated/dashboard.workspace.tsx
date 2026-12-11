@@ -31,22 +31,23 @@ import {
   deleteEngagement,
   listClients,
 } from "@/lib/professional.functions";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/workspace")({
   head: () => ({
-    meta: [{ title: "مساحة العمل — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("مساحة العمل — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: WorkspacePage,
 });
 
-const STATUS = [
+const STATUS = trDeep([
   { v: "active", l: "نشط" },
   { v: "paused", l: "موقّف" },
   { v: "completed", l: "مكتمل" },
   { v: "cancelled", l: "ملغى" },
-];
+]);
 const fmt = (n: number | null | undefined) =>
-  n == null ? "—" : Number(n).toLocaleString("fr-DZ") + " دج";
+  n == null ? "—" : Number(n).toLocaleString("fr-DZ") + tr(" دج");
 
 function WorkspacePage() {
   const qc = useQueryClient();
@@ -70,12 +71,12 @@ function WorkspacePage() {
         end_date: form.end_date || null,
       } as never),
     onSuccess: () => {
-      toast.success("تم الحفظ");
+      toast.success(tr("تم الحفظ"));
       setOpen(false);
       setForm({ status: "active", progress: 0 });
       qc.invalidateQueries({ queryKey: ["pro_engagements"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const delMut = useMutation({
     mutationFn: (id: string) => del({ id }),
@@ -87,7 +88,7 @@ function WorkspacePage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Briefcase className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">مساحة العمل</h2>
+          <h2 className="text-2xl font-bold">{tr("مساحة العمل")}</h2>
         </div>
         <Button
           onClick={() => {
@@ -95,8 +96,8 @@ function WorkspacePage() {
             setOpen(true);
           }}
         >
-          <Plus className="h-4 w-4 ml-2" />
-          مهمة جديدة
+          <Plus className="h-4 w-4 me-2" />
+          {tr("مهمة جديدة")}
         </Button>
       </div>
 
@@ -107,7 +108,7 @@ function WorkspacePage() {
       ) : !data?.engagements?.length ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            لا توجد مهام بعد
+            {tr("لا توجد مهام بعد")}
           </CardContent>
         </Card>
       ) : (
@@ -123,17 +124,19 @@ function WorkspacePage() {
               <CardContent className="space-y-2">
                 {e.pro_clients && (
                   <p className="text-sm text-muted-foreground">
-                    العميل: {e.pro_clients.full_name}
-                    {e.pro_clients.company ? ` — ${e.pro_clients.company}` : ""}
+                    {tr("العميل: {{v0}} {{v1}}", {
+                      v0: e.pro_clients.full_name,
+                      v1: e.pro_clients.company ? ` — ${e.pro_clients.company}` : "",
+                    })}
                   </p>
                 )}
                 {e.engagement_type && <Badge variant="outline">{e.engagement_type}</Badge>}
                 <div className="text-sm">
-                  الأتعاب: <span className="font-semibold">{fmt(e.fee_dzd)}</span>
+                  {tr("الأتعاب:")} <span className="font-semibold">{fmt(e.fee_dzd)}</span>
                 </div>
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span>التقدم</span>
+                    <span>{tr("التقدم")}</span>
                     <span>{e.progress}%</span>
                   </div>
                   <Progress value={e.progress} />
@@ -151,7 +154,7 @@ function WorkspacePage() {
                       setOpen(true);
                     }}
                   >
-                    تعديل
+                    {tr("تعديل")}
                   </Button>
                   <Button size="sm" variant="ghost" onClick={() => delMut.mutate(e.id)}>
                     <Trash2 className="h-4 w-4" />
@@ -166,7 +169,7 @@ function WorkspacePage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{form.id ? "تعديل" : "إضافة"} مهمة</DialogTitle>
+            <DialogTitle>{form.id ? tr("تعديل مهمة") : tr("إضافة مهمة")}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-3"
@@ -176,7 +179,7 @@ function WorkspacePage() {
             }}
           >
             <div>
-              <Label>العنوان *</Label>
+              <Label>{tr("العنوان *")}</Label>
               <Input
                 value={form.title ?? ""}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -186,7 +189,7 @@ function WorkspacePage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>العميل</Label>
+                <Label>{tr("العميل")}</Label>
                 <Select
                   value={form.client_id ?? ""}
                   onValueChange={(v) => setForm({ ...form, client_id: v })}
@@ -204,16 +207,16 @@ function WorkspacePage() {
                 </Select>
               </div>
               <div>
-                <Label>النوع</Label>
+                <Label>{tr("النوع")}</Label>
                 <Input
                   value={form.engagement_type ?? ""}
                   onChange={(e) => setForm({ ...form, engagement_type: e.target.value })}
-                  placeholder="تدقيق / استشارة..."
+                  placeholder={tr("تدقيق / استشارة...")}
                   className="mt-1"
                 />
               </div>
               <div>
-                <Label>الحالة</Label>
+                <Label>{tr("الحالة")}</Label>
                 <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
                   <SelectTrigger className="mt-1">
                     <SelectValue />
@@ -228,7 +231,7 @@ function WorkspacePage() {
                 </Select>
               </div>
               <div>
-                <Label>الأتعاب (دج)</Label>
+                <Label>{tr("الأتعاب (دج)")}</Label>
                 <Input
                   type="number"
                   value={form.fee_dzd ?? ""}
@@ -237,7 +240,7 @@ function WorkspacePage() {
                 />
               </div>
               <div>
-                <Label>تاريخ البدء</Label>
+                <Label>{tr("تاريخ البدء")}</Label>
                 <Input
                   type="date"
                   value={form.start_date ?? ""}
@@ -246,7 +249,7 @@ function WorkspacePage() {
                 />
               </div>
               <div>
-                <Label>تاريخ الانتهاء</Label>
+                <Label>{tr("تاريخ الانتهاء")}</Label>
                 <Input
                   type="date"
                   value={form.end_date ?? ""}
@@ -255,7 +258,7 @@ function WorkspacePage() {
                 />
               </div>
               <div className="col-span-2">
-                <Label>التقدم: {form.progress ?? 0}%</Label>
+                <Label>{tr("التقدم: {{v0}}%", { v0: form.progress ?? 0 })}</Label>
                 <Input
                   type="range"
                   min={0}
@@ -267,7 +270,7 @@ function WorkspacePage() {
               </div>
             </div>
             <div>
-              <Label>الوصف</Label>
+              <Label>{tr("الوصف")}</Label>
               <Textarea
                 value={form.description ?? ""}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -277,7 +280,8 @@ function WorkspacePage() {
             </div>
             <DialogFooter>
               <Button type="submit" disabled={mut.isPending}>
-                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}حفظ
+                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
+                {tr("حفظ")}
               </Button>
             </DialogFooter>
           </form>

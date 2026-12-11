@@ -27,6 +27,7 @@ import {
   X,
 } from "lucide-react";
 import { getEvaluationStats, listRecentFeedback } from "@/lib/evaluation.functions";
+import { tr, dateLocale } from "@/lib/tr";
 
 type RatingFilter = "all" | "positive" | "negative" | "commented";
 
@@ -75,14 +76,14 @@ export function AssistantFeedbackEvaluation() {
         <div>
           <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
             <Gauge className="h-7 w-7 text-primary" />
-            تقييمات مساعد AuditNova
+            {tr("تقييمات مساعد AuditNova")}
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            تحليل ملاحظاتك على ردود المساعد لتحسين الجودة وضبط نقاط الضعف.
+            {tr("تحليل ملاحظاتك على ردود المساعد لتحسين الجودة وضبط نقاط الضعف.")}
           </p>
         </div>
         <Button asChild variant="outline" size="sm">
-          <Link to="/dashboard/ai-chat">فتح المساعد</Link>
+          <Link to="/dashboard/ai-chat">{tr("فتح المساعد")}</Link>
         </Button>
       </div>
 
@@ -90,36 +91,36 @@ export function AssistantFeedbackEvaluation() {
         <CardContent className="p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-4 space-y-1">
             <Label htmlFor="ev-q" className="text-xs">
-              بحث (رسالة/تعليق/محادثة)
+              {tr("بحث (رسالة/تعليق/محادثة)")}
             </Label>
             <div className="relative">
-              <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+              <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
               <Input
                 id="ev-q"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="اكتب كلمة مفتاحية…"
-                className="pr-9"
+                placeholder={tr("اكتب كلمة مفتاحية…")}
+                className="ps-9"
               />
             </div>
           </div>
           <div className="md:col-span-3 space-y-1">
-            <Label className="text-xs">نوع التقييم</Label>
+            <Label className="text-xs">{tr("نوع التقييم")}</Label>
             <Select value={rating} onValueChange={(v) => setRating(v as RatingFilter)}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">الكل</SelectItem>
-                <SelectItem value="positive">إيجابي 👍</SelectItem>
-                <SelectItem value="negative">سلبي 👎</SelectItem>
-                <SelectItem value="commented">مع تعليق</SelectItem>
+                <SelectItem value="all">{tr("الكل")}</SelectItem>
+                <SelectItem value="positive">{tr("إيجابي 👍")}</SelectItem>
+                <SelectItem value="negative">{tr("سلبي 👎")}</SelectItem>
+                <SelectItem value="commented">{tr("مع تعليق")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div className="md:col-span-2 space-y-1">
             <Label htmlFor="ev-from" className="text-xs">
-              من تاريخ
+              {tr("من تاريخ")}
             </Label>
             <Input
               id="ev-from"
@@ -130,7 +131,7 @@ export function AssistantFeedbackEvaluation() {
           </div>
           <div className="md:col-span-2 space-y-1">
             <Label htmlFor="ev-to" className="text-xs">
-              إلى تاريخ
+              {tr("إلى تاريخ")}
             </Label>
             <Input id="ev-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
           </div>
@@ -144,7 +145,7 @@ export function AssistantFeedbackEvaluation() {
               disabled={!hasFilters}
             >
               <X className="h-3.5 w-3.5" />
-              مسح
+              {tr("مسح")}
             </Button>
           </div>
         </CardContent>
@@ -157,37 +158,37 @@ export function AssistantFeedbackEvaluation() {
       ) : statsQ.isError ? (
         <Card className="border-destructive/40">
           <CardContent className="p-6 text-sm text-destructive">
-            تعذّر تحميل الإحصاءات: {(statsQ.error as Error).message}
+            {tr("تعذّر تحميل الإحصاءات: {{v0}}", { v0: (statsQ.error as Error).message })}
           </CardContent>
         </Card>
       ) : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <StatCard
-              label="نسبة الرضا"
+              label={tr("نسبة الرضا")}
               value={s?.satisfaction != null ? `${s.satisfaction}%` : "—"}
-              hint={`${s?.totalFeedback ?? 0} تقييم مسجّل`}
+              hint={tr("{{v0}} تقييم مسجّل", { v0: s?.totalFeedback ?? 0 })}
               icon={<Gauge className="h-5 w-5" />}
               accent="primary"
             />
             <StatCard
-              label="ردود إيجابية"
+              label={tr("ردود إيجابية")}
               value={String(s?.positive ?? 0)}
-              hint="إعجاب 👍"
+              hint={tr("إعجاب 👍")}
               icon={<ThumbsUp className="h-5 w-5" />}
               accent="success"
             />
             <StatCard
-              label="ردود سلبية"
+              label={tr("ردود سلبية")}
               value={String(s?.negative ?? 0)}
-              hint="عدم إعجاب 👎"
+              hint={tr("عدم إعجاب 👎")}
               icon={<ThumbsDown className="h-5 w-5" />}
               accent="destructive"
             />
             <StatCard
-              label="مع تعليقات"
+              label={tr("مع تعليقات")}
               value={String(s?.withComments ?? 0)}
-              hint={`من أصل ${s?.totalMessages ?? 0} رد مساعد`}
+              hint={tr("من أصل {{v0}} رد مساعد", { v0: s?.totalMessages ?? 0 })}
               icon={<MessageSquare className="h-5 w-5" />}
               accent="muted"
             />
@@ -196,8 +197,8 @@ export function AssistantFeedbackEvaluation() {
           {s && s.satisfaction != null && (
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="text-base">مؤشر الرضا الإجمالي</CardTitle>
-                <CardDescription>نسبة الردود الإيجابية من إجمالي تقييماتك.</CardDescription>
+                <CardTitle className="text-base">{tr("مؤشر الرضا الإجمالي")}</CardTitle>
+                <CardDescription>{tr("نسبة الردود الإيجابية من إجمالي تقييماتك.")}</CardDescription>
               </CardHeader>
               <CardContent>
                 <Progress value={s.satisfaction} className="h-3" />
@@ -208,12 +209,12 @@ export function AssistantFeedbackEvaluation() {
 
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-base">آخر 14 يوماً</CardTitle>
-              <CardDescription>توزيع التقييمات اليومية.</CardDescription>
+              <CardTitle className="text-base">{tr("آخر 14 يوماً")}</CardTitle>
+              <CardDescription>{tr("توزيع التقييمات اليومية.")}</CardDescription>
             </CardHeader>
             <CardContent>
               {(s?.byDay ?? []).every((d) => d.positive + d.negative === 0) ? (
-                <EmptyHint text="لا توجد تقييمات في هذه الفترة." />
+                <EmptyHint text={tr("لا توجد تقييمات في هذه الفترة.")} />
               ) : (
                 <div className="flex items-end gap-1.5 h-32" dir="ltr">
                   {(s?.byDay ?? []).map((d) => {
@@ -251,8 +252,8 @@ export function AssistantFeedbackEvaluation() {
 
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-base">آخر التقييمات</CardTitle>
-          <CardDescription>أحدث 50 ملاحظة سجلتها على ردود المساعد.</CardDescription>
+          <CardTitle className="text-base">{tr("آخر التقييمات")}</CardTitle>
+          <CardDescription>{tr("أحدث 50 ملاحظة سجلتها على ردود المساعد.")}</CardDescription>
         </CardHeader>
         <CardContent>
           {listQ.isLoading ? (
@@ -260,7 +261,7 @@ export function AssistantFeedbackEvaluation() {
               <Loader2 className="h-5 w-5 animate-spin" />
             </div>
           ) : rows.length === 0 ? (
-            <EmptyHint text="لم تُقيّم أي رد بعد. ابدأ بتقييم ردود المساعد لتحسين الجودة." />
+            <EmptyHint text={tr("لم تُقيّم أي رد بعد. ابدأ بتقييم ردود المساعد لتحسين الجودة.")} />
           ) : (
             <ul className="divide-y">
               {rows.map((r) => (
@@ -282,7 +283,7 @@ export function AssistantFeedbackEvaluation() {
                         {r.thread_title}
                       </Badge>
                       <span className="text-[11px] text-muted-foreground">
-                        {new Date(r.updated_at).toLocaleString("ar-DZ")}
+                        {new Date(r.updated_at).toLocaleString(dateLocale())}
                       </span>
                     </div>
                     {r.message_snippet && (
@@ -291,7 +292,7 @@ export function AssistantFeedbackEvaluation() {
                       </p>
                     )}
                     {r.comment && (
-                      <p className="text-sm border-r-2 border-primary/50 pr-3 mt-1">{r.comment}</p>
+                      <p className="text-sm border-r-2 border-primary/50 ps-3 mt-1">{r.comment}</p>
                     )}
                   </div>
                   {r.thread_id && (
@@ -300,7 +301,7 @@ export function AssistantFeedbackEvaluation() {
                       params={{ threadId: r.thread_id }}
                       className="shrink-0 self-start inline-flex items-center gap-1 text-xs text-primary hover:underline"
                     >
-                      فتح
+                      {tr("فتح")}
                       <ExternalLink className="h-3 w-3" />
                     </Link>
                   )}

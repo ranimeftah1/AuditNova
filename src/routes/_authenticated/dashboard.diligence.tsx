@@ -38,10 +38,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/diligence")({
   head: () => ({
-    meta: [{ title: "العناية الواجبة — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("العناية الواجبة — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: DiligencePage,
 });
@@ -67,27 +68,32 @@ function DiligencePage() {
   }, [opps.data, selected]);
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-4" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-4">
       <div className="flex items-center gap-2">
         <ClipboardCheck className="h-7 w-7 text-primary" />
         <div>
-          <h1 className="text-2xl font-bold">العناية الواجبة</h1>
+          <h1 className="text-2xl font-bold">{tr("العناية الواجبة")}</h1>
           <p className="text-sm text-muted-foreground">
-            قائمة فحص مكيّفة مع القانون الجزائري لكل فرصة: اطلب الوثائق من المؤسسة مباشرة، وتصلك في
-            خزنتها مشاركة معك.
+            {tr(
+              "قائمة فحص مكيّفة مع القانون الجزائري لكل فرصة: اطلب الوثائق من المؤسسة مباشرة، وتصلك في خزنتها مشاركة معك.",
+            )}
           </p>
         </div>
       </div>
 
-      {opps.error && <p className="text-sm text-destructive">{(opps.error as Error).message}</p>}
+      {opps.error && (
+        <p className="text-sm text-destructive">{tr((opps.error as Error).message)}</p>
+      )}
       {!opps.isLoading && (opps.data ?? []).length === 0 && (
         <Card>
           <CardContent className="py-8 text-center space-y-3 text-sm text-muted-foreground">
             <p>
-              لا توجد فرص في قائمة متابعتك. أضف شركة من صفحة اكتشاف الشركات لبدء العناية الواجبة.
+              {tr(
+                "لا توجد فرص في قائمة متابعتك. أضف شركة من صفحة اكتشاف الشركات لبدء العناية الواجبة.",
+              )}
             </p>
             <Button asChild size="sm" variant="outline">
-              <Link to="/dashboard/discovery">اكتشاف الشركات</Link>
+              <Link to="/dashboard/discovery">{tr("اكتشاف الشركات")}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -97,7 +103,7 @@ function DiligencePage() {
         <div className="grid lg:grid-cols-[260px_1fr] gap-4">
           <Card className="h-fit">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm">الفرص</CardTitle>
+              <CardTitle className="text-sm">{tr("الفرص")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-1 p-2">
               {(opps.data ?? []).map((o) => (
@@ -105,7 +111,7 @@ function DiligencePage() {
                   key={o.id}
                   type="button"
                   onClick={() => setSelected(o.id)}
-                  className={`w-full text-right rounded-md px-3 py-2 text-sm transition-colors ${
+                  className={`w-full text-start rounded-md px-3 py-2 text-sm transition-colors ${
                     selected === o.id ? "bg-accent text-accent-foreground" : "hover:bg-muted"
                   }`}
                 >
@@ -162,29 +168,29 @@ function Checklist({ opportunityId }: { opportunityId: string }) {
   const update = useMutation({
     mutationFn: (v: { id: string; status: DdStatus; note: string | null }) => updateFn(v),
     onSuccess: refresh,
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const request = useMutation({
     mutationFn: (id: string) => requestFn({ id }),
     onSuccess: () => {
-      toast.success("أُرسل الطلب إلى المؤسسة مع إشعار");
+      toast.success(tr("أُرسل الطلب إلى المؤسسة مع إشعار"));
       refresh();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const download = useMutation({
     mutationFn: (id: string) => linkFn({ id }),
     onSuccess: (r) => window.open(r.url, "_blank", "noopener"),
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const writeMemo = useMutation({
     mutationFn: () => memoFn({ opportunityId }),
     onSuccess: (r) => setMemo(r.memo),
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
-  if (isLoading) return <p className="text-sm text-muted-foreground">جارٍ التحميل…</p>;
-  if (error) return <p className="text-sm text-destructive">{(error as Error).message}</p>;
+  if (isLoading) return <p className="text-sm text-muted-foreground">{tr("جارٍ التحميل…")}</p>;
+  if (error) return <p className="text-sm text-destructive">{tr((error as Error).message)}</p>;
   if (!data) return null;
 
   return (
@@ -206,17 +212,22 @@ function Checklist({ opportunityId }: { opportunityId: string }) {
               disabled={writeMemo.isPending}
             >
               {writeMemo.isPending ? (
-                <Loader2 className="h-4 w-4 ml-1 animate-spin" />
+                <Loader2 className="h-4 w-4 me-1 animate-spin" />
               ) : (
-                <Sparkles className="h-4 w-4 ml-1" />
+                <Sparkles className="h-4 w-4 me-1" />
               )}
-              مذكرة المخاطر
+              {tr("مذكرة المخاطر")}
             </Button>
           </div>
           <div className="space-y-1">
             <div className="flex justify-between text-xs text-muted-foreground">
               <span>
-                {done} من {total} بنداً مكتملاً · {waiting} بانتظار المؤسسة · {issues} فيه ملاحظة
+                {tr("{{v0}} من {{v1}} بنداً مكتملاً · {{v2}} بانتظار المؤسسة · {{v3}} فيه ملاحظة", {
+                  v0: done,
+                  v1: total,
+                  v2: waiting,
+                  v3: issues,
+                })}
               </span>
               <span>{total ? Math.round((done / total) * 100) : 0}%</span>
             </div>
@@ -224,8 +235,9 @@ function Checklist({ opportunityId }: { opportunityId: string }) {
           </div>
           {!data.opportunity.canRequest && (
             <p className="text-xs text-amber-700">
-              هذه الفرصة أُضيفت يدوياً، فلا يمكن طلب الوثائق من المؤسسة عبر المنصة. الفرص المضافة من
-              «اكتشاف الشركات» تسمح بذلك.
+              {tr(
+                "هذه الفرصة أُضيفت يدوياً، فلا يمكن طلب الوثائق من المؤسسة عبر المنصة. الفرص المضافة من «اكتشاف الشركات» تسمح بذلك.",
+              )}
             </p>
           )}
           {memo && (
@@ -254,10 +266,12 @@ function Checklist({ opportunityId }: { opportunityId: string }) {
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium">{def.label}</p>
                     <p className="text-xs text-muted-foreground">{def.hint}</p>
-                    {item.note && <p className="text-xs mt-1">ملاحظة: {item.note}</p>}
+                    {item.note && (
+                      <p className="text-xs mt-1">{tr("ملاحظة: {{v0}}", { v0: item.note })}</p>
+                    )}
                     {item.status === "requested" && item.requested_at && (
                       <p className="text-xs text-blue-700 mt-1">
-                        طُلب في {formatDate(item.requested_at)}
+                        {tr("طُلب في {{v0}}", { v0: formatDate(item.requested_at) })}
                       </p>
                     )}
                   </div>
@@ -270,7 +284,7 @@ function Checklist({ opportunityId }: { opportunityId: string }) {
                         disabled={download.isPending}
                         title={item.documentTitle ?? undefined}
                       >
-                        <Download className="h-3.5 w-3.5 ml-1" /> الوثيقة
+                        <Download className="h-3.5 w-3.5 me-1" /> {tr("الوثيقة")}
                       </Button>
                     )}
                     {data.opportunity.canRequest && (status === "todo" || status === "issue") && (
@@ -280,14 +294,14 @@ function Checklist({ opportunityId }: { opportunityId: string }) {
                         onClick={() => request.mutate(item.id)}
                         disabled={request.isPending}
                       >
-                        <Send className="h-3.5 w-3.5 ml-1" /> طلب من المؤسسة
+                        <Send className="h-3.5 w-3.5 me-1" /> {tr("طلب من المؤسسة")}
                       </Button>
                     )}
                     <Button
                       size="icon"
                       variant="ghost"
-                      aria-label="ملاحظة"
-                      title="ملاحظة"
+                      aria-label={tr("ملاحظة")}
+                      title={tr("ملاحظة")}
                       onClick={() => setNoteFor(item)}
                     >
                       <MessageSquareText className="h-4 w-4" />
@@ -345,20 +359,20 @@ function NoteDialog({
   const [note, setNote] = useState(item.note ?? "");
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent dir="rtl" className="max-w-md">
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-right">ملاحظة على البند</DialogTitle>
+          <DialogTitle className="text-start">{tr("ملاحظة على البند")}</DialogTitle>
         </DialogHeader>
         <Textarea
           value={note}
           onChange={(e) => setNote(e.target.value)}
           rows={4}
-          placeholder="مثال: الميزانية لا تتطابق مع كشف البنك لشهر سبتمبر"
+          placeholder={tr("مثال: الميزانية لا تتطابق مع كشف البنك لشهر سبتمبر")}
         />
         <DialogFooter className="gap-2 sm:justify-start">
-          <Button onClick={() => onSave(note.trim() || null)}>حفظ الملاحظة</Button>
+          <Button onClick={() => onSave(note.trim() || null)}>{tr("حفظ الملاحظة")}</Button>
           <Button variant="outline" onClick={onClose}>
-            إلغاء
+            {tr("إلغاء")}
           </Button>
         </DialogFooter>
       </DialogContent>

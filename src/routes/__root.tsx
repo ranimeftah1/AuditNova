@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import logoUrl from "../assets/auditnova-logo.jpg";
 import "../lib/i18n";
+import { useTranslation } from "react-i18next";
 import { I18nBoot } from "../components/I18nBoot";
 import { supabase } from "../integrations/supabase/client";
 import { Toaster } from "../components/ui/sonner";
@@ -130,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar">
       <head>
         <HeadContent />
       </head>
@@ -144,6 +145,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Re-render every page when the language changes, so texts passed through
+  // tr() (src/lib/tr.ts) switch language too.
+  const { i18n } = useTranslation();
   const router = useRouter();
 
   useEffect(() => {
@@ -158,7 +162,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <I18nBoot />
-      <Outlet />
+      <Outlet key={i18n.resolvedLanguage ?? "ar"} />
       <Toaster />
     </QueryClientProvider>
   );

@@ -25,10 +25,11 @@ import {
 } from "@/components/ui/select";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { listAudits, upsertAudit, deleteAudit } from "@/lib/enterprise.functions";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/audit")({
   head: () => ({
-    meta: [{ title: "مساعد التدقيق — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("مساعد التدقيق — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: AuditPage,
 });
@@ -56,12 +57,12 @@ function AuditPage() {
   const mut = useMutation({
     mutationFn: () => save({ ...form, score: form.score ? Number(form.score) : null } as never),
     onSuccess: () => {
-      toast.success("تم الحفظ");
+      toast.success(tr("تم الحفظ"));
       setOpen(false);
       setForm({ findings: [], score: 70 });
       qc.invalidateQueries({ queryKey: ["audits"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const delMut = useMutation({
     mutationFn: (id: string) => del({ id }),
@@ -82,7 +83,7 @@ function AuditPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Bot className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">تقارير التدقيق</h2>
+          <h2 className="text-2xl font-bold">{tr("تقارير التدقيق")}</h2>
         </div>
         <Button
           onClick={() => {
@@ -90,8 +91,8 @@ function AuditPage() {
             setOpen(true);
           }}
         >
-          <Plus className="h-4 w-4 ml-2" />
-          تقرير جديد
+          <Plus className="h-4 w-4 me-2" />
+          {tr("تقرير جديد")}
         </Button>
       </div>
 
@@ -102,7 +103,7 @@ function AuditPage() {
       ) : !data?.audits?.length ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            لا توجد تقارير
+            {tr("لا توجد تقارير")}
           </CardContent>
         </Card>
       ) : (
@@ -118,7 +119,7 @@ function AuditPage() {
                     )}
                   </span>
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline">الدرجة: {a.score ?? "—"}</Badge>
+                    <Badge variant="outline">{tr("الدرجة: {{v0}}", { v0: a.score ?? "—" })}</Badge>
                     <Button
                       size="sm"
                       variant="ghost"
@@ -127,7 +128,7 @@ function AuditPage() {
                         setOpen(true);
                       }}
                     >
-                      تعديل
+                      {tr("تعديل")}
                     </Button>
                     <Button size="sm" variant="ghost" onClick={() => delMut.mutate(a.id)}>
                       <Trash2 className="h-4 w-4" />
@@ -154,7 +155,7 @@ function AuditPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{form.id ? "تعديل" : "إضافة"} تقرير تدقيق</DialogTitle>
+            <DialogTitle>{form.id ? tr("تعديل تقرير تدقيق") : tr("إضافة تقرير تدقيق")}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-3"
@@ -164,7 +165,7 @@ function AuditPage() {
             }}
           >
             <div>
-              <Label>العنوان *</Label>
+              <Label>{tr("العنوان *")}</Label>
               <Input
                 value={form.title ?? ""}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -174,7 +175,7 @@ function AuditPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>الفترة</Label>
+                <Label>{tr("الفترة")}</Label>
                 <Input
                   value={form.period_label ?? ""}
                   onChange={(e) => setForm({ ...form, period_label: e.target.value })}
@@ -182,7 +183,7 @@ function AuditPage() {
                 />
               </div>
               <div>
-                <Label>الدرجة (0-100)</Label>
+                <Label>{tr("الدرجة (0-100)")}</Label>
                 <Input
                   type="number"
                   min={0}
@@ -194,7 +195,7 @@ function AuditPage() {
               </div>
             </div>
             <div>
-              <Label>الملخص</Label>
+              <Label>{tr("الملخص")}</Label>
               <Textarea
                 value={form.summary ?? ""}
                 onChange={(e) => setForm({ ...form, summary: e.target.value })}
@@ -203,7 +204,7 @@ function AuditPage() {
               />
             </div>
             <div>
-              <Label>النتائج</Label>
+              <Label>{tr("النتائج")}</Label>
               <div className="flex gap-2 mt-1">
                 <Select value={newSev} onValueChange={setNewSev}>
                   <SelectTrigger className="w-32">
@@ -220,7 +221,7 @@ function AuditPage() {
                 <Input
                   value={newText}
                   onChange={(e) => setNewText(e.target.value)}
-                  placeholder="نص النتيجة"
+                  placeholder={tr("نص النتيجة")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
@@ -229,7 +230,7 @@ function AuditPage() {
                   }}
                 />
                 <Button type="button" onClick={addFinding}>
-                  إضافة
+                  {tr("إضافة")}
                 </Button>
               </div>
               <div className="mt-2 space-y-1">
@@ -256,7 +257,8 @@ function AuditPage() {
             </div>
             <DialogFooter>
               <Button type="submit" disabled={mut.isPending}>
-                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}حفظ
+                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
+                {tr("حفظ")}
               </Button>
             </DialogFooter>
           </form>

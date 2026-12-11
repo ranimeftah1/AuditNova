@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ACCOUNT_TYPES, SUBTYPES } from "@/lib/account-types";
+import { tr } from "@/lib/tr";
 
 type Mode = "signin" | "signup";
 
@@ -198,7 +199,7 @@ function SignInForm() {
           className="mt-1"
         />
       </div>
-      <div className="text-right rtl:text-left">
+      <div className="text-start rtl:text-end">
         <Link to="/reset-password" className="text-sm text-primary hover:underline">
           {t("auth.forgot")}
         </Link>
@@ -283,7 +284,7 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
           return;
         }
         if (signUpData.session) {
-          toast.success(t("auth.welcome", { defaultValue: "مرحباً بك" }));
+          toast.success(t("auth.welcome", { defaultValue: tr("مرحباً بك") }));
           navigate({ to: "/dashboard" });
         } else {
           // Fallback: try immediate sign-in (auto-confirm enabled)
