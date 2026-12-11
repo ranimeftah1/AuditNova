@@ -31,6 +31,7 @@ import { Route as AuthenticatedDashboardRiskRouteImport } from './routes/_authen
 import { Route as AuthenticatedDashboardReportsRouteImport } from './routes/_authenticated/dashboard.reports'
 import { Route as AuthenticatedDashboardQuizzesRouteImport } from './routes/_authenticated/dashboard.quizzes'
 import { Route as AuthenticatedDashboardProgressRouteImport } from './routes/_authenticated/dashboard.progress'
+import { Route as AuthenticatedDashboardPortfolioRouteImport } from './routes/_authenticated/dashboard.portfolio'
 import { Route as AuthenticatedDashboardPayrollRouteImport } from './routes/_authenticated/dashboard.payroll'
 import { Route as AuthenticatedDashboardNotificationsRouteImport } from './routes/_authenticated/dashboard.notifications'
 import { Route as AuthenticatedDashboardMyListingsRouteImport } from './routes/_authenticated/dashboard.my-listings'
@@ -44,9 +45,12 @@ import { Route as AuthenticatedDashboardHealthRouteImport } from './routes/_auth
 import { Route as AuthenticatedDashboardG50RouteImport } from './routes/_authenticated/dashboard.g50'
 import { Route as AuthenticatedDashboardEvaluationRouteImport } from './routes/_authenticated/dashboard.evaluation'
 import { Route as AuthenticatedDashboardEnrollmentsRouteImport } from './routes/_authenticated/dashboard.enrollments'
+import { Route as AuthenticatedDashboardDocumentsRouteImport } from './routes/_authenticated/dashboard.documents'
 import { Route as AuthenticatedDashboardDiscoveryRouteImport } from './routes/_authenticated/dashboard.discovery'
+import { Route as AuthenticatedDashboardDiligenceRouteImport } from './routes/_authenticated/dashboard.diligence'
 import { Route as AuthenticatedDashboardCoursesRouteImport } from './routes/_authenticated/dashboard.courses'
 import { Route as AuthenticatedDashboardComplianceRouteImport } from './routes/_authenticated/dashboard.compliance'
+import { Route as AuthenticatedDashboardComparisonRouteImport } from './routes/_authenticated/dashboard.comparison'
 import { Route as AuthenticatedDashboardCompanyRouteImport } from './routes/_authenticated/dashboard.company'
 import { Route as AuthenticatedDashboardClientsRouteImport } from './routes/_authenticated/dashboard.clients'
 import { Route as AuthenticatedDashboardCertificatesRouteImport } from './routes/_authenticated/dashboard.certificates'
@@ -191,6 +195,12 @@ const AuthenticatedDashboardProgressRoute =
     path: '/progress',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardPortfolioRoute =
+  AuthenticatedDashboardPortfolioRouteImport.update({
+    id: '/portfolio',
+    path: '/portfolio',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardPayrollRoute =
   AuthenticatedDashboardPayrollRouteImport.update({
     id: '/payroll',
@@ -269,10 +279,22 @@ const AuthenticatedDashboardEnrollmentsRoute =
     path: '/enrollments',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardDocumentsRoute =
+  AuthenticatedDashboardDocumentsRouteImport.update({
+    id: '/documents',
+    path: '/documents',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardDiscoveryRoute =
   AuthenticatedDashboardDiscoveryRouteImport.update({
     id: '/discovery',
     path: '/discovery',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardDiligenceRoute =
+  AuthenticatedDashboardDiligenceRouteImport.update({
+    id: '/diligence',
+    path: '/diligence',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardCoursesRoute =
@@ -285,6 +307,12 @@ const AuthenticatedDashboardComplianceRoute =
   AuthenticatedDashboardComplianceRouteImport.update({
     id: '/compliance',
     path: '/compliance',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardComparisonRoute =
+  AuthenticatedDashboardComparisonRouteImport.update({
+    id: '/comparison',
+    path: '/comparison',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardCompanyRoute =
@@ -447,9 +475,12 @@ export interface FileRoutesByFullPath {
   '/dashboard/certificates': typeof AuthenticatedDashboardCertificatesRoute
   '/dashboard/clients': typeof AuthenticatedDashboardClientsRoute
   '/dashboard/company': typeof AuthenticatedDashboardCompanyRoute
+  '/dashboard/comparison': typeof AuthenticatedDashboardComparisonRoute
   '/dashboard/compliance': typeof AuthenticatedDashboardComplianceRoute
   '/dashboard/courses': typeof AuthenticatedDashboardCoursesRouteWithChildren
+  '/dashboard/diligence': typeof AuthenticatedDashboardDiligenceRoute
   '/dashboard/discovery': typeof AuthenticatedDashboardDiscoveryRoute
+  '/dashboard/documents': typeof AuthenticatedDashboardDocumentsRoute
   '/dashboard/enrollments': typeof AuthenticatedDashboardEnrollmentsRoute
   '/dashboard/evaluation': typeof AuthenticatedDashboardEvaluationRoute
   '/dashboard/g50': typeof AuthenticatedDashboardG50Route
@@ -463,6 +494,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/my-listings': typeof AuthenticatedDashboardMyListingsRoute
   '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
   '/dashboard/payroll': typeof AuthenticatedDashboardPayrollRoute
+  '/dashboard/portfolio': typeof AuthenticatedDashboardPortfolioRoute
   '/dashboard/progress': typeof AuthenticatedDashboardProgressRoute
   '/dashboard/quizzes': typeof AuthenticatedDashboardQuizzesRoute
   '/dashboard/reports': typeof AuthenticatedDashboardReportsRoute
@@ -506,9 +538,12 @@ export interface FileRoutesByTo {
   '/dashboard/certificates': typeof AuthenticatedDashboardCertificatesRoute
   '/dashboard/clients': typeof AuthenticatedDashboardClientsRoute
   '/dashboard/company': typeof AuthenticatedDashboardCompanyRoute
+  '/dashboard/comparison': typeof AuthenticatedDashboardComparisonRoute
   '/dashboard/compliance': typeof AuthenticatedDashboardComplianceRoute
   '/dashboard/courses': typeof AuthenticatedDashboardCoursesRouteWithChildren
+  '/dashboard/diligence': typeof AuthenticatedDashboardDiligenceRoute
   '/dashboard/discovery': typeof AuthenticatedDashboardDiscoveryRoute
+  '/dashboard/documents': typeof AuthenticatedDashboardDocumentsRoute
   '/dashboard/enrollments': typeof AuthenticatedDashboardEnrollmentsRoute
   '/dashboard/evaluation': typeof AuthenticatedDashboardEvaluationRoute
   '/dashboard/g50': typeof AuthenticatedDashboardG50Route
@@ -522,6 +557,7 @@ export interface FileRoutesByTo {
   '/dashboard/my-listings': typeof AuthenticatedDashboardMyListingsRoute
   '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
   '/dashboard/payroll': typeof AuthenticatedDashboardPayrollRoute
+  '/dashboard/portfolio': typeof AuthenticatedDashboardPortfolioRoute
   '/dashboard/progress': typeof AuthenticatedDashboardProgressRoute
   '/dashboard/quizzes': typeof AuthenticatedDashboardQuizzesRoute
   '/dashboard/reports': typeof AuthenticatedDashboardReportsRoute
@@ -570,9 +606,12 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/certificates': typeof AuthenticatedDashboardCertificatesRoute
   '/_authenticated/dashboard/clients': typeof AuthenticatedDashboardClientsRoute
   '/_authenticated/dashboard/company': typeof AuthenticatedDashboardCompanyRoute
+  '/_authenticated/dashboard/comparison': typeof AuthenticatedDashboardComparisonRoute
   '/_authenticated/dashboard/compliance': typeof AuthenticatedDashboardComplianceRoute
   '/_authenticated/dashboard/courses': typeof AuthenticatedDashboardCoursesRouteWithChildren
+  '/_authenticated/dashboard/diligence': typeof AuthenticatedDashboardDiligenceRoute
   '/_authenticated/dashboard/discovery': typeof AuthenticatedDashboardDiscoveryRoute
+  '/_authenticated/dashboard/documents': typeof AuthenticatedDashboardDocumentsRoute
   '/_authenticated/dashboard/enrollments': typeof AuthenticatedDashboardEnrollmentsRoute
   '/_authenticated/dashboard/evaluation': typeof AuthenticatedDashboardEvaluationRoute
   '/_authenticated/dashboard/g50': typeof AuthenticatedDashboardG50Route
@@ -586,6 +625,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/my-listings': typeof AuthenticatedDashboardMyListingsRoute
   '/_authenticated/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
   '/_authenticated/dashboard/payroll': typeof AuthenticatedDashboardPayrollRoute
+  '/_authenticated/dashboard/portfolio': typeof AuthenticatedDashboardPortfolioRoute
   '/_authenticated/dashboard/progress': typeof AuthenticatedDashboardProgressRoute
   '/_authenticated/dashboard/quizzes': typeof AuthenticatedDashboardQuizzesRoute
   '/_authenticated/dashboard/reports': typeof AuthenticatedDashboardReportsRoute
@@ -634,9 +674,12 @@ export interface FileRouteTypes {
     | '/dashboard/certificates'
     | '/dashboard/clients'
     | '/dashboard/company'
+    | '/dashboard/comparison'
     | '/dashboard/compliance'
     | '/dashboard/courses'
+    | '/dashboard/diligence'
     | '/dashboard/discovery'
+    | '/dashboard/documents'
     | '/dashboard/enrollments'
     | '/dashboard/evaluation'
     | '/dashboard/g50'
@@ -650,6 +693,7 @@ export interface FileRouteTypes {
     | '/dashboard/my-listings'
     | '/dashboard/notifications'
     | '/dashboard/payroll'
+    | '/dashboard/portfolio'
     | '/dashboard/progress'
     | '/dashboard/quizzes'
     | '/dashboard/reports'
@@ -693,9 +737,12 @@ export interface FileRouteTypes {
     | '/dashboard/certificates'
     | '/dashboard/clients'
     | '/dashboard/company'
+    | '/dashboard/comparison'
     | '/dashboard/compliance'
     | '/dashboard/courses'
+    | '/dashboard/diligence'
     | '/dashboard/discovery'
+    | '/dashboard/documents'
     | '/dashboard/enrollments'
     | '/dashboard/evaluation'
     | '/dashboard/g50'
@@ -709,6 +756,7 @@ export interface FileRouteTypes {
     | '/dashboard/my-listings'
     | '/dashboard/notifications'
     | '/dashboard/payroll'
+    | '/dashboard/portfolio'
     | '/dashboard/progress'
     | '/dashboard/quizzes'
     | '/dashboard/reports'
@@ -756,9 +804,12 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/certificates'
     | '/_authenticated/dashboard/clients'
     | '/_authenticated/dashboard/company'
+    | '/_authenticated/dashboard/comparison'
     | '/_authenticated/dashboard/compliance'
     | '/_authenticated/dashboard/courses'
+    | '/_authenticated/dashboard/diligence'
     | '/_authenticated/dashboard/discovery'
+    | '/_authenticated/dashboard/documents'
     | '/_authenticated/dashboard/enrollments'
     | '/_authenticated/dashboard/evaluation'
     | '/_authenticated/dashboard/g50'
@@ -772,6 +823,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/my-listings'
     | '/_authenticated/dashboard/notifications'
     | '/_authenticated/dashboard/payroll'
+    | '/_authenticated/dashboard/portfolio'
     | '/_authenticated/dashboard/progress'
     | '/_authenticated/dashboard/quizzes'
     | '/_authenticated/dashboard/reports'
@@ -968,6 +1020,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardProgressRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/portfolio': {
+      id: '/_authenticated/dashboard/portfolio'
+      path: '/portfolio'
+      fullPath: '/dashboard/portfolio'
+      preLoaderRoute: typeof AuthenticatedDashboardPortfolioRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/payroll': {
       id: '/_authenticated/dashboard/payroll'
       path: '/payroll'
@@ -1059,11 +1118,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardEnrollmentsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/documents': {
+      id: '/_authenticated/dashboard/documents'
+      path: '/documents'
+      fullPath: '/dashboard/documents'
+      preLoaderRoute: typeof AuthenticatedDashboardDocumentsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/discovery': {
       id: '/_authenticated/dashboard/discovery'
       path: '/discovery'
       fullPath: '/dashboard/discovery'
       preLoaderRoute: typeof AuthenticatedDashboardDiscoveryRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/diligence': {
+      id: '/_authenticated/dashboard/diligence'
+      path: '/diligence'
+      fullPath: '/dashboard/diligence'
+      preLoaderRoute: typeof AuthenticatedDashboardDiligenceRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/courses': {
@@ -1078,6 +1151,13 @@ declare module '@tanstack/react-router' {
       path: '/compliance'
       fullPath: '/dashboard/compliance'
       preLoaderRoute: typeof AuthenticatedDashboardComplianceRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/comparison': {
+      id: '/_authenticated/dashboard/comparison'
+      path: '/comparison'
+      fullPath: '/dashboard/comparison'
+      preLoaderRoute: typeof AuthenticatedDashboardComparisonRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/company': {
@@ -1362,9 +1442,12 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardCertificatesRoute: typeof AuthenticatedDashboardCertificatesRoute
   AuthenticatedDashboardClientsRoute: typeof AuthenticatedDashboardClientsRoute
   AuthenticatedDashboardCompanyRoute: typeof AuthenticatedDashboardCompanyRoute
+  AuthenticatedDashboardComparisonRoute: typeof AuthenticatedDashboardComparisonRoute
   AuthenticatedDashboardComplianceRoute: typeof AuthenticatedDashboardComplianceRoute
   AuthenticatedDashboardCoursesRoute: typeof AuthenticatedDashboardCoursesRouteWithChildren
+  AuthenticatedDashboardDiligenceRoute: typeof AuthenticatedDashboardDiligenceRoute
   AuthenticatedDashboardDiscoveryRoute: typeof AuthenticatedDashboardDiscoveryRoute
+  AuthenticatedDashboardDocumentsRoute: typeof AuthenticatedDashboardDocumentsRoute
   AuthenticatedDashboardEnrollmentsRoute: typeof AuthenticatedDashboardEnrollmentsRoute
   AuthenticatedDashboardEvaluationRoute: typeof AuthenticatedDashboardEvaluationRoute
   AuthenticatedDashboardG50Route: typeof AuthenticatedDashboardG50Route
@@ -1378,6 +1461,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardMyListingsRoute: typeof AuthenticatedDashboardMyListingsRoute
   AuthenticatedDashboardNotificationsRoute: typeof AuthenticatedDashboardNotificationsRoute
   AuthenticatedDashboardPayrollRoute: typeof AuthenticatedDashboardPayrollRoute
+  AuthenticatedDashboardPortfolioRoute: typeof AuthenticatedDashboardPortfolioRoute
   AuthenticatedDashboardProgressRoute: typeof AuthenticatedDashboardProgressRoute
   AuthenticatedDashboardQuizzesRoute: typeof AuthenticatedDashboardQuizzesRoute
   AuthenticatedDashboardReportsRoute: typeof AuthenticatedDashboardReportsRoute
@@ -1407,11 +1491,15 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
       AuthenticatedDashboardCertificatesRoute,
     AuthenticatedDashboardClientsRoute: AuthenticatedDashboardClientsRoute,
     AuthenticatedDashboardCompanyRoute: AuthenticatedDashboardCompanyRoute,
+    AuthenticatedDashboardComparisonRoute:
+      AuthenticatedDashboardComparisonRoute,
     AuthenticatedDashboardComplianceRoute:
       AuthenticatedDashboardComplianceRoute,
     AuthenticatedDashboardCoursesRoute:
       AuthenticatedDashboardCoursesRouteWithChildren,
+    AuthenticatedDashboardDiligenceRoute: AuthenticatedDashboardDiligenceRoute,
     AuthenticatedDashboardDiscoveryRoute: AuthenticatedDashboardDiscoveryRoute,
+    AuthenticatedDashboardDocumentsRoute: AuthenticatedDashboardDocumentsRoute,
     AuthenticatedDashboardEnrollmentsRoute:
       AuthenticatedDashboardEnrollmentsRoute,
     AuthenticatedDashboardEvaluationRoute:
@@ -1431,6 +1519,7 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
     AuthenticatedDashboardNotificationsRoute:
       AuthenticatedDashboardNotificationsRoute,
     AuthenticatedDashboardPayrollRoute: AuthenticatedDashboardPayrollRoute,
+    AuthenticatedDashboardPortfolioRoute: AuthenticatedDashboardPortfolioRoute,
     AuthenticatedDashboardProgressRoute: AuthenticatedDashboardProgressRoute,
     AuthenticatedDashboardQuizzesRoute: AuthenticatedDashboardQuizzesRoute,
     AuthenticatedDashboardReportsRoute: AuthenticatedDashboardReportsRoute,
