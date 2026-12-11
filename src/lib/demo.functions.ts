@@ -20,7 +20,7 @@ const DEMO_ACCOUNTS = [
     last_name: "بن سالم",
     account_type: "enterprise",
     account_subtype: "Startup",
-    label: "مؤسسة ناشئة «نخلة تك»",
+    label: "مؤسسة ناشئة «نخلة تك» (فواتير، أجور، مستندات، طلب مستثمر)",
   },
   {
     key: "accountant",
@@ -65,7 +65,7 @@ const DEMO_ACCOUNTS = [
     last_name: "عيساوي",
     account_type: "investor",
     account_subtype: "Investor",
-    label: "مستثمر",
+    label: "مستثمر (3 فرص، عناية واجبة، محفظة)",
   },
 ] as const;
 
@@ -143,9 +143,11 @@ export const adminSeedDemo = createServerFn({ method: "POST" })
     }
 
     try {
-      await seedStartup(ids.startup);
+      const startup = await seedStartup(ids.startup);
       await seedAccountant(ids.accountant, ids.startup);
+      await seedStartupDocuments(ids.startup, ids.accountant, startup);
       await seedAcademic(ids.professor, ids.student, ids.student2);
+      await seedInvestor(ids.investor, ids.startup, startup);
     } catch (e) {
       // Leave nothing half-made: remove the accounts (their rows go with them).
       await removeDemo().catch(() => undefined);
@@ -164,6 +166,13 @@ async function removeDemo() {
   const users = await findDemoUsers();
   const ids = users.map((u) => u.id);
   if (!ids.length) return 0;
+  // Files in the documents bucket are not removed with the user.
+  for (const id of ids) {
+    const { data: files } = await db.storage.from("documents").list(id, { limit: 100 });
+    if (files?.length) {
+      await db.storage.from("documents").remove(files.map((f) => `${id}/${f.name}`));
+    }
+  }
   // Courses only lose their instructor when the user goes: remove them first.
   const { error: coursesErr } = await db.from("lms_courses").delete().in("instructor_id", ids);
   check(coursesErr, "حذف دورات العرض");
@@ -176,7 +185,9 @@ async function removeDemo() {
 
 // ---------------------------------------------------------------- startup
 
-async function seedStartup(userId: string) {
+type StartupSeed = { listingId: string };
+
+async function seedStartup(userId: string): Promise<StartupSeed> {
   const db = await admin();
 
   check(
@@ -362,28 +373,29 @@ async function seedStartup(userId: string) {
     "كشوف الأجور",
   );
 
-  check(
-    (
-      await db.from("company_listings").insert({
-        user_id: userId,
-        company_name: "نخلة تك — Nakhla Tech",
-        sector: "الفلاحة الذكية (AgriTech)",
-        stage: "Seed",
-        wilaya_code: BISKRA,
-        ticket_size_dzd: 15_000_000,
-        valuation_dzd: 90_000_000,
-        revenue_dzd: 4_800_000,
-        employees_count: 6,
-        founded_year: 2025,
-        description:
-          "نبحث عن 15 مليون دج لتوسيع شبكة الحساسات إلى 40 مخزن تبريد في بسكرة والوادي، وإطلاق خدمة شهادة الجودة للمصدّرين.",
-        tags: ["تمور", "IoT", "تصدير", "بسكرة"],
-        is_published: true,
-        status: "open",
-      })
-    ).error,
-    "عرض الاستثمار",
-  );
+  const { data: listing, error: listingErr } = await db
+    .from("company_listings")
+    .insert({
+      user_id: userId,
+      company_name: "نخلة تك — Nakhla Tech",
+      sector: "الفلاحة الذكية (AgriTech)",
+      stage: "Seed",
+      wilaya_code: BISKRA,
+      ticket_size_dzd: 15_000_000,
+      valuation_dzd: 90_000_000,
+      revenue_dzd: 4_800_000,
+      employees_count: 6,
+      founded_year: 2025,
+      description:
+        "نبحث عن 15 مليون دج لتوسيع شبكة الحساسات إلى 40 مخزن تبريد في بسكرة والوادي، وإطلاق خدمة شهادة الجودة للمصدّرين.",
+      tags: ["تمور", "IoT", "تصدير", "بسكرة"],
+      is_published: true,
+      status: "open",
+    })
+    .select("id")
+    .single();
+  check(listingErr, "عرض الاستثمار");
+  return { listingId: listing!.id };
 }
 
 // ------------------------------------------------------------- accountant
@@ -667,5 +679,385 @@ async function seedAcademic(professorId: string, studentId: string, student2Id: 
       })
     ).error,
     "إشعار الأستاذة",
+  );
+}
+
+// -------------------------------------------------------------- documents
+
+/** A one-page PDF with a few lines of Latin text, marked as a demo document. */
+function demoPdf(lines: string[]) {
+  const esc = (t: string) => t.replace(/[()\\]/g, "\\$&");
+  const text = [
+    "BT /F1 18 Tf 60 780 Td (AuditNova - DOCUMENT DE DEMONSTRATION) Tj ET",
+    ...lines.map((l, i) => `BT /F1 12 Tf 60 ${740 - i * 22} Td (${esc(l)}) Tj ET`),
+    "BT /F1 10 Tf 60 80 Td (Document fictif genere pour la presentation de la plateforme.) Tj ET",
+  ].join("\n");
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>",
+    `<< /Length ${text.length} >>\nstream\n${text}\nendstream`,
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+  ];
+  let pdf = "%PDF-1.4\n";
+  const offsets: number[] = [];
+  objects.forEach((o, i) => {
+    offsets.push(pdf.length);
+    pdf += `${i + 1} 0 obj\n${o}\nendobj\n`;
+  });
+  const xref = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (const off of offsets) pdf += `${String(off).padStart(10, "0")} 00000 n \n`;
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return new TextEncoder().encode(pdf);
+}
+
+type SeedDoc = {
+  key: string;
+  title: string;
+  category: "legal" | "tax" | "social" | "financial";
+  expires_on?: string;
+  lines: string[];
+};
+
+const STARTUP_DOCS: SeedDoc[] = [
+  {
+    key: "rc",
+    title: "مستخرج السجل التجاري 2026",
+    category: "legal",
+    expires_on: "2027-03-31",
+    lines: [
+      "Extrait du registre de commerce",
+      `Raison sociale: ${COMPANY.legal_name}`,
+      `RC: ${COMPANY.rc}`,
+      "Wilaya: Biskra",
+    ],
+  },
+  {
+    key: "nif",
+    title: "بطاقة التعريف الجبائي NIF",
+    category: "tax",
+    lines: [
+      "Carte d'identification fiscale",
+      `Raison sociale: ${COMPANY.legal_name}`,
+      `NIF: ${COMPANY.nif}`,
+    ],
+  },
+  {
+    key: "bilan",
+    title: "ميزانية السنة المالية 2025",
+    category: "financial",
+    lines: [
+      "Bilan exercice 2025 (SCF)",
+      "Chiffre d'affaires: 2 900 000 DA",
+      "Resultat net: -350 000 DA",
+      "Total actif: 6 100 000 DA",
+    ],
+  },
+  {
+    key: "cnas",
+    title: "شهادة أداء الاشتراكات CNAS",
+    category: "social",
+    expires_on: "2026-12-31",
+    lines: [
+      "Attestation de mise a jour CNAS",
+      `Employeur: ${COMPANY.legal_name}`,
+      "Effectif declare: 3 salaries",
+    ],
+  },
+];
+
+async function seedStartupDocuments(
+  userId: string,
+  accountantId: string,
+  _startup: StartupSeed,
+): Promise<void> {
+  const db = await admin();
+  const ids: Record<string, string> = {};
+  for (const d of STARTUP_DOCS) {
+    const path = `${userId}/demo-${d.key}.pdf`;
+    const bytes = demoPdf(d.lines);
+    const { error: upErr } = await db.storage
+      .from("documents")
+      .upload(path, bytes, { contentType: "application/pdf", upsert: true });
+    check(upErr, `رفع ${d.title}`);
+    const { data: row, error } = await db
+      .from("documents")
+      .insert({
+        owner_id: userId,
+        title: d.title,
+        category: d.category,
+        file_path: path,
+        file_name: `${d.key}.pdf`,
+        mime_type: "application/pdf",
+        size_bytes: bytes.byteLength,
+        expires_on: d.expires_on ?? null,
+      })
+      .select("id")
+      .single();
+    check(error, `تسجيل ${d.title}`);
+    ids[d.key] = row!.id;
+  }
+  // The accountant already has the balance sheet: the vault in use between two roles.
+  check(
+    (
+      await db.from("document_shares").insert({
+        document_id: ids.bilan,
+        owner_id: userId,
+        shared_with: accountantId,
+      })
+    ).error,
+    "مشاركة الميزانية",
+  );
+  DEMO_DOC_IDS.set(userId, ids);
+}
+
+/** Document ids of the startup, kept between seeding steps of one request. */
+const DEMO_DOC_IDS = new Map<string, Record<string, string>>();
+
+// --------------------------------------------------------------- investor
+
+async function seedInvestor(investorId: string, startupId: string, startup: StartupSeed) {
+  const db = await admin();
+  const docs = DEMO_DOC_IDS.get(startupId) ?? {};
+  DEMO_DOC_IDS.delete(startupId);
+
+  const { data: opps, error } = await db
+    .from("investment_opportunities")
+    .insert([
+      {
+        user_id: investorId,
+        company_name: "نخلة تك — Nakhla Tech",
+        sector: "الفلاحة الذكية (AgriTech)",
+        stage: "Seed",
+        wilaya_code: BISKRA,
+        ticket_size_dzd: 15_000_000,
+        valuation_dzd: 90_000_000,
+        revenue_dzd: 4_800_000,
+        ebitda_dzd: -600_000,
+        description: "تتبّع جودة التمور من المخزن إلى المصدّر.",
+        notes: "فريق قوي ميدانياً، رقم أعمال في نمو، الخزينة تكفي 8 أشهر.",
+        score_financial: 62,
+        score_legal: 80,
+        score_market: 85,
+        score_risk: 60,
+        score_team: 78,
+        recommendation: "pending",
+        status: "due_diligence",
+        listing_id: startup.listingId,
+        listing_owner_id: startupId,
+      },
+      {
+        user_id: investorId,
+        company_name: "رمال سولار",
+        sector: "الطاقات المتجددة",
+        stage: "Series A",
+        wilaya_code: 30,
+        ticket_size_dzd: 40_000_000,
+        valuation_dzd: 320_000_000,
+        revenue_dzd: 26_000_000,
+        ebitda_dzd: 3_500_000,
+        description: "تركيب وصيانة ألواح شمسية للمستثمرات الفلاحية في الجنوب.",
+        score_financial: 74,
+        score_legal: 70,
+        score_market: 72,
+        score_risk: 65,
+        score_team: 68,
+        recommendation: "hold",
+        status: "screening",
+      },
+      {
+        user_id: investorId,
+        company_name: "شفاء ميد",
+        sector: "الصحة الرقمية",
+        stage: "Pre-seed",
+        wilaya_code: 19,
+        ticket_size_dzd: 6_000_000,
+        valuation_dzd: 30_000_000,
+        revenue_dzd: 900_000,
+        ebitda_dzd: -1_200_000,
+        description: "حجز المواعيد الطبية وملف المريض للعيادات الخاصة.",
+        score_financial: 45,
+        score_legal: 55,
+        score_market: 80,
+        score_risk: 50,
+        score_team: 72,
+        recommendation: "pending",
+        status: "screening",
+      },
+    ])
+    .select("id,company_name");
+  check(error, "فرص المستثمر");
+  const nakhlaOpp = opps!.find((o) => o.company_name.startsWith("نخلة"))!.id;
+
+  // Due diligence on Nakhla Tech: some items done, one asked of the startup.
+  const now = new Date().toISOString();
+  check(
+    (
+      await db
+        .from("document_shares")
+        .insert(
+          ["rc", "nif"]
+            .filter((k) => docs[k])
+            .map((k) => ({ document_id: docs[k], owner_id: startupId, shared_with: investorId })),
+        )
+    ).error,
+    "مشاركة وثائق العناية الواجبة",
+  );
+  check(
+    (
+      await db.from("dd_items").insert([
+        {
+          investor_id: investorId,
+          opportunity_id: nakhlaOpp,
+          item_key: "rc",
+          status: "verified",
+          requested_from: startupId,
+          requested_at: now,
+          document_id: docs.rc ?? null,
+        },
+        {
+          investor_id: investorId,
+          opportunity_id: nakhlaOpp,
+          item_key: "nif_nis",
+          status: "received",
+          requested_from: startupId,
+          requested_at: now,
+          document_id: docs.nif ?? null,
+        },
+        {
+          investor_id: investorId,
+          opportunity_id: nakhlaOpp,
+          item_key: "bilans",
+          status: "requested",
+          requested_from: startupId,
+          requested_at: now,
+        },
+        {
+          investor_id: investorId,
+          opportunity_id: nakhlaOpp,
+          item_key: "label",
+          status: "na",
+          note: "المؤسسة لم تحصل على اللابل بعد، الملف قيد الإيداع.",
+        },
+        {
+          investor_id: investorId,
+          opportunity_id: nakhlaOpp,
+          item_key: "debts",
+          status: "issue",
+          note: "قرض ANADE بقيمة 1,2 مليون دج لم يُذكر في العرض.",
+        },
+      ])
+    ).error,
+    "بنود العناية الواجبة",
+  );
+  check(
+    (
+      await db.from("notifications").insert({
+        user_id: startupId,
+        title: "طلب وثيقة من مستثمر",
+        body: "كريم عيساوي يطلب «الميزانيات وجداول حسابات النتائج» في إطار دراسة ملفكم.",
+        type: "info",
+        link: "/dashboard/documents",
+      })
+    ).error,
+    "إشعار طلب الوثيقة",
+  );
+
+  // Portfolio: one healthy investment with a year of follow-up, one needing attention.
+  const { data: inv, error: invErr } = await db
+    .from("portfolio_investments")
+    .insert([
+      {
+        investor_id: investorId,
+        company_name: "واحة داتا",
+        sector: "البرمجيات للمؤسسات",
+        invested_on: "2025-06-15",
+        amount_dzd: 8_000_000,
+        equity_pct: 12,
+        entry_valuation_dzd: 66_000_000,
+        current_valuation_dzd: 95_000_000,
+        status: "active",
+        notes: "برنامج تسيير المخزون للموزعين في الجنوب الشرقي.",
+      },
+      {
+        investor_id: investorId,
+        company_name: "تريكو الزيبان",
+        sector: "النسيج",
+        invested_on: "2025-02-01",
+        amount_dzd: 5_000_000,
+        equity_pct: 15,
+        entry_valuation_dzd: 33_000_000,
+        current_valuation_dzd: 28_000_000,
+        status: "active",
+        notes: "ورشة خياطة ألبسة العمل، تأخر في تسليم طلبية كبيرة.",
+      },
+    ])
+    .select("id,company_name");
+  check(invErr, "استثمارات المحفظة");
+  const wahat = inv!.find((i) => i.company_name === "واحة داتا")!.id;
+  const triko = inv!.find((i) => i.company_name === "تريكو الزيبان")!.id;
+  const quarter = (
+    investment_id: string,
+    period_end: string,
+    revenue: number,
+    ebitda: number,
+    cash: number,
+    employees: number,
+    health: "green" | "amber" | "red",
+    note: string | null = null,
+  ) => ({
+    investment_id,
+    investor_id: investorId,
+    period_end,
+    revenue_dzd: revenue,
+    ebitda_dzd: ebitda,
+    cash_dzd: cash,
+    employees,
+    health,
+    note,
+  });
+  check(
+    (
+      await db
+        .from("portfolio_updates")
+        .insert([
+          quarter(wahat, "2025-09-30", 2_100_000, -300_000, 6_900_000, 7, "green"),
+          quarter(wahat, "2025-12-31", 2_800_000, -100_000, 6_100_000, 8, "green"),
+          quarter(
+            wahat,
+            "2026-03-31",
+            3_400_000,
+            200_000,
+            5_800_000,
+            9,
+            "green",
+            "أول ربح تشغيلي.",
+          ),
+          quarter(wahat, "2026-06-30", 4_100_000, 450_000, 6_300_000, 10, "green"),
+          quarter(
+            wahat,
+            "2026-09-30",
+            4_900_000,
+            700_000,
+            7_000_000,
+            11,
+            "green",
+            "عقد مع موزع في ورقلة.",
+          ),
+          quarter(triko, "2025-06-30", 3_000_000, 150_000, 2_400_000, 14, "green"),
+          quarter(
+            triko,
+            "2025-09-30",
+            2_600_000,
+            -200_000,
+            1_500_000,
+            14,
+            "amber",
+            "تأخر في تسليم طلبية الزي المهني.",
+          ),
+        ])
+    ).error,
+    "متابعات المحفظة",
   );
 }

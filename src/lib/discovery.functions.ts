@@ -118,6 +118,9 @@ export const addListingToPipeline = createServerFn({ method: "POST" })
       valuation_dzd: (listing as CompanyListing).valuation_dzd,
       revenue_dzd: (listing as CompanyListing).revenue_dzd,
       description: (listing as CompanyListing).description,
+      // Kept so due diligence can ask the startup for its documents.
+      listing_id: (listing as CompanyListing).id,
+      listing_owner_id: (listing as CompanyListing).user_id,
       recommendation: "pending" as const,
       status: "screening" as const,
     };

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ExternalLink, Eye, AlertTriangle, Users, Trash2 } from "lucide-react";
+import { ExternalLink, Eye, Users, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { adminSwitchMyView } from "@/lib/admin.functions";
@@ -58,6 +58,7 @@ const GROUPS: { title: string; note?: string; pages: PageEntry[] }[] = [
       { path: "/dashboard/ai-chat", name: "المساعد الذكي" },
       { path: "/dashboard/notifications", name: "الإشعارات" },
       { path: "/dashboard/messages", name: "الرسائل" },
+      { path: "/dashboard/documents", name: "المستندات (خزنة ومشاركة وطلبات المستثمرين)" },
     ],
   },
   {
@@ -114,6 +115,9 @@ const GROUPS: { title: string; note?: string; pages: PageEntry[] }[] = [
     pages: [
       { path: "/dashboard/discovery", name: "اكتشاف الشركات" },
       { path: "/dashboard/evaluation", name: "التقييم" },
+      { path: "/dashboard/comparison", name: "مقارنة الفرص" },
+      { path: "/dashboard/diligence", name: "العناية الواجبة" },
+      { path: "/dashboard/portfolio", name: "المحفظة" },
     ],
   },
   {
@@ -123,14 +127,6 @@ const GROUPS: { title: string; note?: string; pages: PageEntry[] }[] = [
       { path: "/dashboard/schema", name: "مخطط قاعدة البيانات" },
     ],
   },
-];
-
-/** Pages planned but not built yet; their links are hidden from the sidebar. */
-const MISSING = [
-  { path: "/dashboard/documents", name: "المستندات", where: "كل الحسابات" },
-  { path: "/dashboard/comparison", name: "المقارنة", where: "مستثمر" },
-  { path: "/dashboard/diligence", name: "العناية الواجبة", where: "مستثمر" },
-  { path: "/dashboard/portfolio", name: "المحفظة", where: "مستثمر" },
 ];
 
 function AdminPages() {
@@ -168,29 +164,6 @@ function AdminPages() {
           </Card>
         ))}
       </div>
-      <Card className="border-amber-300/60">
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-amber-600" /> صفحات لم تُبنَ بعد
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-1 text-sm">
-          <p className="text-muted-foreground mb-2">
-            هذه الروابط تظهر للمستخدمين لكن صفحاتها لم تُبنَ بعد. يمكن بناؤها أو إخفاؤها في طلب
-            تعديل قادم.
-          </p>
-          {MISSING.map((m) => (
-            <div key={m.path} className="flex justify-between px-2 py-1">
-              <span>
-                {m.name} <span className="text-muted-foreground">— {m.where}</span>
-              </span>
-              <span className="text-xs text-muted-foreground" dir="ltr">
-                {m.path}
-              </span>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
     </div>
   );
 }
@@ -339,9 +312,9 @@ function DemoAccounts() {
           <Users className="h-4 w-4 text-primary" /> حسابات العرض (للفيديو ولجنة اللابل)
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          ستة حسابات وهمية، واحد لكل دور، مملوءة ببيانات جزائرية واقعية: فواتير، كشوف أجور، عرض
-          استثمار، عملاء ومواعيد، دورة واختبار وشهادة. كلها بنفس كلمة السر التي تختارها هنا، ويمكن
-          حذفها كاملة بزر.
+          ستة حسابات وهمية، واحد لكل دور، مملوءة ببيانات جزائرية واقعية: فواتير، كشوف أجور، مستندات،
+          عرض استثمار، عملاء ومواعيد، دورة واختبار وشهادة، فرص للمقارنة، عناية واجبة ومحفظة. كلها بنفس
+          كلمة السر التي تختارها هنا، ويمكن حذفها كاملة بزر.
         </p>
       </CardHeader>
       <CardContent className="space-y-3">

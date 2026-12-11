@@ -290,6 +290,63 @@ export type Database = {
           },
         ];
       };
+      dd_items: {
+        Row: {
+          created_at: string;
+          document_id: string | null;
+          id: string;
+          investor_id: string;
+          item_key: string;
+          note: string | null;
+          opportunity_id: string;
+          requested_at: string | null;
+          requested_from: string | null;
+          status: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          document_id?: string | null;
+          id?: string;
+          investor_id: string;
+          item_key: string;
+          note?: string | null;
+          opportunity_id: string;
+          requested_at?: string | null;
+          requested_from?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          document_id?: string | null;
+          id?: string;
+          investor_id?: string;
+          item_key?: string;
+          note?: string | null;
+          opportunity_id?: string;
+          requested_at?: string | null;
+          requested_from?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "dd_items_document_id_fkey";
+            columns: ["document_id"];
+            isOneToOne: false;
+            referencedRelation: "documents";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "dd_items_opportunity_id_fkey";
+            columns: ["opportunity_id"];
+            isOneToOne: false;
+            referencedRelation: "investment_opportunities";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       direct_messages: {
         Row: {
           body: string;
@@ -314,6 +371,83 @@ export type Database = {
           read_at?: string | null;
           recipient_id?: string;
           sender_id?: string;
+        };
+        Relationships: [];
+      };
+      document_shares: {
+        Row: {
+          created_at: string;
+          document_id: string;
+          id: string;
+          owner_id: string;
+          shared_with: string;
+        };
+        Insert: {
+          created_at?: string;
+          document_id: string;
+          id?: string;
+          owner_id: string;
+          shared_with: string;
+        };
+        Update: {
+          created_at?: string;
+          document_id?: string;
+          id?: string;
+          owner_id?: string;
+          shared_with?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "document_shares_document_id_fkey";
+            columns: ["document_id"];
+            isOneToOne: false;
+            referencedRelation: "documents";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      documents: {
+        Row: {
+          category: string;
+          created_at: string;
+          expires_on: string | null;
+          file_name: string;
+          file_path: string;
+          id: string;
+          mime_type: string | null;
+          notes: string | null;
+          owner_id: string;
+          size_bytes: number | null;
+          title: string;
+          updated_at: string;
+        };
+        Insert: {
+          category?: string;
+          created_at?: string;
+          expires_on?: string | null;
+          file_name: string;
+          file_path: string;
+          id?: string;
+          mime_type?: string | null;
+          notes?: string | null;
+          owner_id: string;
+          size_bytes?: number | null;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          category?: string;
+          created_at?: string;
+          expires_on?: string | null;
+          file_name?: string;
+          file_path?: string;
+          id?: string;
+          mime_type?: string | null;
+          notes?: string | null;
+          owner_id?: string;
+          size_bytes?: number | null;
+          title?: string;
+          updated_at?: string;
         };
         Relationships: [];
       };
@@ -540,6 +674,8 @@ export type Database = {
           description: string | null;
           ebitda_dzd: number | null;
           id: string;
+          listing_id: string | null;
+          listing_owner_id: string | null;
           notes: string | null;
           recommendation: Database["public"]["Enums"]["opportunity_recommendation"];
           revenue_dzd: number | null;
@@ -564,6 +700,8 @@ export type Database = {
           description?: string | null;
           ebitda_dzd?: number | null;
           id?: string;
+          listing_id?: string | null;
+          listing_owner_id?: string | null;
           notes?: string | null;
           recommendation?: Database["public"]["Enums"]["opportunity_recommendation"];
           revenue_dzd?: number | null;
@@ -588,6 +726,8 @@ export type Database = {
           description?: string | null;
           ebitda_dzd?: number | null;
           id?: string;
+          listing_id?: string | null;
+          listing_owner_id?: string | null;
           notes?: string | null;
           recommendation?: Database["public"]["Enums"]["opportunity_recommendation"];
           revenue_dzd?: number | null;
@@ -606,7 +746,15 @@ export type Database = {
           valuation_dzd?: number | null;
           wilaya_code?: number | null;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "investment_opportunities_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: false;
+            referencedRelation: "company_listings";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       investment_rounds: {
         Row: {
@@ -1281,6 +1429,118 @@ export type Database = {
           user_id?: string;
         };
         Relationships: [];
+      };
+      portfolio_investments: {
+        Row: {
+          amount_dzd: number;
+          company_name: string;
+          created_at: string;
+          current_valuation_dzd: number | null;
+          entry_valuation_dzd: number | null;
+          equity_pct: number | null;
+          exit_amount_dzd: number | null;
+          id: string;
+          invested_on: string;
+          investor_id: string;
+          notes: string | null;
+          opportunity_id: string | null;
+          sector: string | null;
+          status: string;
+          updated_at: string;
+        };
+        Insert: {
+          amount_dzd: number;
+          company_name: string;
+          created_at?: string;
+          current_valuation_dzd?: number | null;
+          entry_valuation_dzd?: number | null;
+          equity_pct?: number | null;
+          exit_amount_dzd?: number | null;
+          id?: string;
+          invested_on: string;
+          investor_id: string;
+          notes?: string | null;
+          opportunity_id?: string | null;
+          sector?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          amount_dzd?: number;
+          company_name?: string;
+          created_at?: string;
+          current_valuation_dzd?: number | null;
+          entry_valuation_dzd?: number | null;
+          equity_pct?: number | null;
+          exit_amount_dzd?: number | null;
+          id?: string;
+          invested_on?: string;
+          investor_id?: string;
+          notes?: string | null;
+          opportunity_id?: string | null;
+          sector?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_investments_opportunity_id_fkey";
+            columns: ["opportunity_id"];
+            isOneToOne: false;
+            referencedRelation: "investment_opportunities";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      portfolio_updates: {
+        Row: {
+          cash_dzd: number | null;
+          created_at: string;
+          ebitda_dzd: number | null;
+          employees: number | null;
+          health: string;
+          id: string;
+          investment_id: string;
+          investor_id: string;
+          note: string | null;
+          period_end: string;
+          revenue_dzd: number | null;
+        };
+        Insert: {
+          cash_dzd?: number | null;
+          created_at?: string;
+          ebitda_dzd?: number | null;
+          employees?: number | null;
+          health?: string;
+          id?: string;
+          investment_id: string;
+          investor_id: string;
+          note?: string | null;
+          period_end: string;
+          revenue_dzd?: number | null;
+        };
+        Update: {
+          cash_dzd?: number | null;
+          created_at?: string;
+          ebitda_dzd?: number | null;
+          employees?: number | null;
+          health?: string;
+          id?: string;
+          investment_id?: string;
+          investor_id?: string;
+          note?: string | null;
+          period_end?: string;
+          revenue_dzd?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_updates_investment_id_fkey";
+            columns: ["investment_id"];
+            isOneToOne: false;
+            referencedRelation: "portfolio_investments";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       pro_analyses: {
         Row: {
@@ -2113,6 +2373,14 @@ export type Database = {
       };
       has_role: {
         Args: { _role: Database["public"]["Enums"]["app_role"]; _user_id: string };
+        Returns: boolean;
+      };
+      is_document_owner: {
+        Args: { _doc: string };
+        Returns: boolean;
+      };
+      is_document_shared_with_me: {
+        Args: { _doc: string };
         Returns: boolean;
       };
       move_to_dlq: {
