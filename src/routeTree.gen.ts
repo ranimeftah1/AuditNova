@@ -56,13 +56,20 @@ import { Route as AuthenticatedDashboardAppointmentsRouteImport } from './routes
 import { Route as AuthenticatedDashboardAnnualTaxRouteImport } from './routes/_authenticated/dashboard.annual-tax'
 import { Route as AuthenticatedDashboardAnalysisRouteImport } from './routes/_authenticated/dashboard.analysis'
 import { Route as AuthenticatedDashboardAiChatRouteImport } from './routes/_authenticated/dashboard.ai-chat'
+import { Route as AuthenticatedDashboardAdminRouteImport } from './routes/_authenticated/dashboard.admin'
 import { Route as AuthenticatedDashboardAiChatIndexRouteImport } from './routes/_authenticated/dashboard.ai-chat.index'
+import { Route as AuthenticatedDashboardAdminIndexRouteImport } from './routes/_authenticated/dashboard.admin.index'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as AuthenticatedDashboardStartupServiceRouteImport } from './routes/_authenticated/dashboard.startup.$service'
 import { Route as AuthenticatedDashboardSmeServiceRouteImport } from './routes/_authenticated/dashboard.sme.$service'
 import { Route as AuthenticatedDashboardCoursesSlugRouteImport } from './routes/_authenticated/dashboard.courses.$slug'
 import { Route as AuthenticatedDashboardCdeModuleRouteImport } from './routes/_authenticated/dashboard.cde.$module'
 import { Route as AuthenticatedDashboardAiChatThreadIdRouteImport } from './routes/_authenticated/dashboard.ai-chat.$threadId'
+import { Route as AuthenticatedDashboardAdminUsersRouteImport } from './routes/_authenticated/dashboard.admin.users'
+import { Route as AuthenticatedDashboardAdminPagesRouteImport } from './routes/_authenticated/dashboard.admin.pages'
+import { Route as AuthenticatedDashboardAdminNotificationsRouteImport } from './routes/_authenticated/dashboard.admin.notifications'
+import { Route as AuthenticatedDashboardAdminCoursesRouteImport } from './routes/_authenticated/dashboard.admin.courses'
+import { Route as AuthenticatedDashboardAdminContentRouteImport } from './routes/_authenticated/dashboard.admin.content'
 
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
@@ -334,11 +341,23 @@ const AuthenticatedDashboardAiChatRoute =
     path: '/ai-chat',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardAdminRoute =
+  AuthenticatedDashboardAdminRouteImport.update({
+    id: '/admin',
+    path: '/admin',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardAiChatIndexRoute =
   AuthenticatedDashboardAiChatIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => AuthenticatedDashboardAiChatRoute,
+  } as any)
+const AuthenticatedDashboardAdminIndexRoute =
+  AuthenticatedDashboardAdminIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedDashboardAdminRoute,
   } as any)
 const LovableEmailQueueProcessRoute =
   LovableEmailQueueProcessRouteImport.update({
@@ -376,6 +395,36 @@ const AuthenticatedDashboardAiChatThreadIdRoute =
     path: '/$threadId',
     getParentRoute: () => AuthenticatedDashboardAiChatRoute,
   } as any)
+const AuthenticatedDashboardAdminUsersRoute =
+  AuthenticatedDashboardAdminUsersRouteImport.update({
+    id: '/users',
+    path: '/users',
+    getParentRoute: () => AuthenticatedDashboardAdminRoute,
+  } as any)
+const AuthenticatedDashboardAdminPagesRoute =
+  AuthenticatedDashboardAdminPagesRouteImport.update({
+    id: '/pages',
+    path: '/pages',
+    getParentRoute: () => AuthenticatedDashboardAdminRoute,
+  } as any)
+const AuthenticatedDashboardAdminNotificationsRoute =
+  AuthenticatedDashboardAdminNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedDashboardAdminRoute,
+  } as any)
+const AuthenticatedDashboardAdminCoursesRoute =
+  AuthenticatedDashboardAdminCoursesRouteImport.update({
+    id: '/courses',
+    path: '/courses',
+    getParentRoute: () => AuthenticatedDashboardAdminRoute,
+  } as any)
+const AuthenticatedDashboardAdminContentRoute =
+  AuthenticatedDashboardAdminContentRouteImport.update({
+    id: '/content',
+    path: '/content',
+    getParentRoute: () => AuthenticatedDashboardAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -388,6 +437,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/api/chat': typeof ApiChatRoute
   '/verify/$code': typeof VerifyCodeRoute
+  '/dashboard/admin': typeof AuthenticatedDashboardAdminRouteWithChildren
   '/dashboard/ai-chat': typeof AuthenticatedDashboardAiChatRouteWithChildren
   '/dashboard/analysis': typeof AuthenticatedDashboardAnalysisRoute
   '/dashboard/annual-tax': typeof AuthenticatedDashboardAnnualTaxRoute
@@ -424,12 +474,18 @@ export interface FileRoutesByFullPath {
   '/dashboard/teaching': typeof AuthenticatedDashboardTeachingRoute
   '/dashboard/workspace': typeof AuthenticatedDashboardWorkspaceRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/dashboard/admin/content': typeof AuthenticatedDashboardAdminContentRoute
+  '/dashboard/admin/courses': typeof AuthenticatedDashboardAdminCoursesRoute
+  '/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
+  '/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
+  '/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
   '/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
   '/dashboard/courses/$slug': typeof AuthenticatedDashboardCoursesSlugRoute
   '/dashboard/sme/$service': typeof AuthenticatedDashboardSmeServiceRoute
   '/dashboard/startup/$service': typeof AuthenticatedDashboardStartupServiceRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
+  '/dashboard/admin/': typeof AuthenticatedDashboardAdminIndexRoute
   '/dashboard/ai-chat/': typeof AuthenticatedDashboardAiChatIndexRoute
 }
 export interface FileRoutesByTo {
@@ -477,12 +533,18 @@ export interface FileRoutesByTo {
   '/dashboard/teaching': typeof AuthenticatedDashboardTeachingRoute
   '/dashboard/workspace': typeof AuthenticatedDashboardWorkspaceRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
+  '/dashboard/admin/content': typeof AuthenticatedDashboardAdminContentRoute
+  '/dashboard/admin/courses': typeof AuthenticatedDashboardAdminCoursesRoute
+  '/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
+  '/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
+  '/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
   '/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
   '/dashboard/courses/$slug': typeof AuthenticatedDashboardCoursesSlugRoute
   '/dashboard/sme/$service': typeof AuthenticatedDashboardSmeServiceRoute
   '/dashboard/startup/$service': typeof AuthenticatedDashboardStartupServiceRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
+  '/dashboard/admin': typeof AuthenticatedDashboardAdminIndexRoute
   '/dashboard/ai-chat': typeof AuthenticatedDashboardAiChatIndexRoute
 }
 export interface FileRoutesById {
@@ -498,6 +560,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/api/chat': typeof ApiChatRoute
   '/verify/$code': typeof VerifyCodeRoute
+  '/_authenticated/dashboard/admin': typeof AuthenticatedDashboardAdminRouteWithChildren
   '/_authenticated/dashboard/ai-chat': typeof AuthenticatedDashboardAiChatRouteWithChildren
   '/_authenticated/dashboard/analysis': typeof AuthenticatedDashboardAnalysisRoute
   '/_authenticated/dashboard/annual-tax': typeof AuthenticatedDashboardAnnualTaxRoute
@@ -534,12 +597,18 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/teaching': typeof AuthenticatedDashboardTeachingRoute
   '/_authenticated/dashboard/workspace': typeof AuthenticatedDashboardWorkspaceRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/_authenticated/dashboard/admin/content': typeof AuthenticatedDashboardAdminContentRoute
+  '/_authenticated/dashboard/admin/courses': typeof AuthenticatedDashboardAdminCoursesRoute
+  '/_authenticated/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
+  '/_authenticated/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
+  '/_authenticated/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
   '/_authenticated/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/_authenticated/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
   '/_authenticated/dashboard/courses/$slug': typeof AuthenticatedDashboardCoursesSlugRoute
   '/_authenticated/dashboard/sme/$service': typeof AuthenticatedDashboardSmeServiceRoute
   '/_authenticated/dashboard/startup/$service': typeof AuthenticatedDashboardStartupServiceRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
+  '/_authenticated/dashboard/admin/': typeof AuthenticatedDashboardAdminIndexRoute
   '/_authenticated/dashboard/ai-chat/': typeof AuthenticatedDashboardAiChatIndexRoute
 }
 export interface FileRouteTypes {
@@ -555,6 +624,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/api/chat'
     | '/verify/$code'
+    | '/dashboard/admin'
     | '/dashboard/ai-chat'
     | '/dashboard/analysis'
     | '/dashboard/annual-tax'
@@ -591,12 +661,18 @@ export interface FileRouteTypes {
     | '/dashboard/teaching'
     | '/dashboard/workspace'
     | '/dashboard/'
+    | '/dashboard/admin/content'
+    | '/dashboard/admin/courses'
+    | '/dashboard/admin/notifications'
+    | '/dashboard/admin/pages'
+    | '/dashboard/admin/users'
     | '/dashboard/ai-chat/$threadId'
     | '/dashboard/cde/$module'
     | '/dashboard/courses/$slug'
     | '/dashboard/sme/$service'
     | '/dashboard/startup/$service'
     | '/lovable/email/queue/process'
+    | '/dashboard/admin/'
     | '/dashboard/ai-chat/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -644,12 +720,18 @@ export interface FileRouteTypes {
     | '/dashboard/teaching'
     | '/dashboard/workspace'
     | '/dashboard'
+    | '/dashboard/admin/content'
+    | '/dashboard/admin/courses'
+    | '/dashboard/admin/notifications'
+    | '/dashboard/admin/pages'
+    | '/dashboard/admin/users'
     | '/dashboard/ai-chat/$threadId'
     | '/dashboard/cde/$module'
     | '/dashboard/courses/$slug'
     | '/dashboard/sme/$service'
     | '/dashboard/startup/$service'
     | '/lovable/email/queue/process'
+    | '/dashboard/admin'
     | '/dashboard/ai-chat'
   id:
     | '__root__'
@@ -664,6 +746,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/api/chat'
     | '/verify/$code'
+    | '/_authenticated/dashboard/admin'
     | '/_authenticated/dashboard/ai-chat'
     | '/_authenticated/dashboard/analysis'
     | '/_authenticated/dashboard/annual-tax'
@@ -700,12 +783,18 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/teaching'
     | '/_authenticated/dashboard/workspace'
     | '/_authenticated/dashboard/'
+    | '/_authenticated/dashboard/admin/content'
+    | '/_authenticated/dashboard/admin/courses'
+    | '/_authenticated/dashboard/admin/notifications'
+    | '/_authenticated/dashboard/admin/pages'
+    | '/_authenticated/dashboard/admin/users'
     | '/_authenticated/dashboard/ai-chat/$threadId'
     | '/_authenticated/dashboard/cde/$module'
     | '/_authenticated/dashboard/courses/$slug'
     | '/_authenticated/dashboard/sme/$service'
     | '/_authenticated/dashboard/startup/$service'
     | '/lovable/email/queue/process'
+    | '/_authenticated/dashboard/admin/'
     | '/_authenticated/dashboard/ai-chat/'
   fileRoutesById: FileRoutesById
 }
@@ -1054,12 +1143,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardAiChatRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/admin': {
+      id: '/_authenticated/dashboard/admin'
+      path: '/admin'
+      fullPath: '/dashboard/admin'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/ai-chat/': {
       id: '/_authenticated/dashboard/ai-chat/'
       path: '/'
       fullPath: '/dashboard/ai-chat/'
       preLoaderRoute: typeof AuthenticatedDashboardAiChatIndexRouteImport
       parentRoute: typeof AuthenticatedDashboardAiChatRoute
+    }
+    '/_authenticated/dashboard/admin/': {
+      id: '/_authenticated/dashboard/admin/'
+      path: '/'
+      fullPath: '/dashboard/admin/'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedDashboardAdminRoute
     }
     '/lovable/email/queue/process': {
       id: '/lovable/email/queue/process'
@@ -1103,8 +1206,73 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardAiChatThreadIdRouteImport
       parentRoute: typeof AuthenticatedDashboardAiChatRoute
     }
+    '/_authenticated/dashboard/admin/users': {
+      id: '/_authenticated/dashboard/admin/users'
+      path: '/users'
+      fullPath: '/dashboard/admin/users'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminUsersRouteImport
+      parentRoute: typeof AuthenticatedDashboardAdminRoute
+    }
+    '/_authenticated/dashboard/admin/pages': {
+      id: '/_authenticated/dashboard/admin/pages'
+      path: '/pages'
+      fullPath: '/dashboard/admin/pages'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminPagesRouteImport
+      parentRoute: typeof AuthenticatedDashboardAdminRoute
+    }
+    '/_authenticated/dashboard/admin/notifications': {
+      id: '/_authenticated/dashboard/admin/notifications'
+      path: '/notifications'
+      fullPath: '/dashboard/admin/notifications'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminNotificationsRouteImport
+      parentRoute: typeof AuthenticatedDashboardAdminRoute
+    }
+    '/_authenticated/dashboard/admin/courses': {
+      id: '/_authenticated/dashboard/admin/courses'
+      path: '/courses'
+      fullPath: '/dashboard/admin/courses'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminCoursesRouteImport
+      parentRoute: typeof AuthenticatedDashboardAdminRoute
+    }
+    '/_authenticated/dashboard/admin/content': {
+      id: '/_authenticated/dashboard/admin/content'
+      path: '/content'
+      fullPath: '/dashboard/admin/content'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminContentRouteImport
+      parentRoute: typeof AuthenticatedDashboardAdminRoute
+    }
   }
 }
+
+interface AuthenticatedDashboardAdminRouteChildren {
+  AuthenticatedDashboardAdminContentRoute: typeof AuthenticatedDashboardAdminContentRoute
+  AuthenticatedDashboardAdminCoursesRoute: typeof AuthenticatedDashboardAdminCoursesRoute
+  AuthenticatedDashboardAdminNotificationsRoute: typeof AuthenticatedDashboardAdminNotificationsRoute
+  AuthenticatedDashboardAdminPagesRoute: typeof AuthenticatedDashboardAdminPagesRoute
+  AuthenticatedDashboardAdminUsersRoute: typeof AuthenticatedDashboardAdminUsersRoute
+  AuthenticatedDashboardAdminIndexRoute: typeof AuthenticatedDashboardAdminIndexRoute
+}
+
+const AuthenticatedDashboardAdminRouteChildren: AuthenticatedDashboardAdminRouteChildren =
+  {
+    AuthenticatedDashboardAdminContentRoute:
+      AuthenticatedDashboardAdminContentRoute,
+    AuthenticatedDashboardAdminCoursesRoute:
+      AuthenticatedDashboardAdminCoursesRoute,
+    AuthenticatedDashboardAdminNotificationsRoute:
+      AuthenticatedDashboardAdminNotificationsRoute,
+    AuthenticatedDashboardAdminPagesRoute:
+      AuthenticatedDashboardAdminPagesRoute,
+    AuthenticatedDashboardAdminUsersRoute:
+      AuthenticatedDashboardAdminUsersRoute,
+    AuthenticatedDashboardAdminIndexRoute:
+      AuthenticatedDashboardAdminIndexRoute,
+  }
+
+const AuthenticatedDashboardAdminRouteWithChildren =
+  AuthenticatedDashboardAdminRoute._addFileChildren(
+    AuthenticatedDashboardAdminRouteChildren,
+  )
 
 interface AuthenticatedDashboardAiChatRouteChildren {
   AuthenticatedDashboardAiChatThreadIdRoute: typeof AuthenticatedDashboardAiChatThreadIdRoute
@@ -1184,6 +1352,7 @@ const AuthenticatedDashboardStartupRouteWithChildren =
   )
 
 interface AuthenticatedDashboardRouteChildren {
+  AuthenticatedDashboardAdminRoute: typeof AuthenticatedDashboardAdminRouteWithChildren
   AuthenticatedDashboardAiChatRoute: typeof AuthenticatedDashboardAiChatRouteWithChildren
   AuthenticatedDashboardAnalysisRoute: typeof AuthenticatedDashboardAnalysisRoute
   AuthenticatedDashboardAnnualTaxRoute: typeof AuthenticatedDashboardAnnualTaxRoute
@@ -1224,6 +1393,8 @@ interface AuthenticatedDashboardRouteChildren {
 
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
+    AuthenticatedDashboardAdminRoute:
+      AuthenticatedDashboardAdminRouteWithChildren,
     AuthenticatedDashboardAiChatRoute:
       AuthenticatedDashboardAiChatRouteWithChildren,
     AuthenticatedDashboardAnalysisRoute: AuthenticatedDashboardAnalysisRoute,
