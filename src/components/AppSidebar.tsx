@@ -52,12 +52,13 @@ type AccountType = "enterprise" | "professional" | "academic" | "investor";
 
 type Item = { titleKey: string; url: string; icon: LucideIcon };
 
+// Pages not built yet (documents, investor comparison, due diligence, portfolio)
+// stay out of the menu until they exist: a link to an empty page hurts trust.
 const SHARED: Item[] = [
   { titleKey: "dashboard.welcome", url: "/dashboard", icon: LayoutDashboard },
   { titleKey: "dashboard.aiChat", url: "/dashboard/ai-chat", icon: Bot },
   { titleKey: "dashboard.notifications", url: "/dashboard/notifications", icon: Bell },
   { titleKey: "dashboard.messages", url: "/dashboard/messages", icon: MessageSquare },
-  { titleKey: "dashboard.documents", url: "/dashboard/documents", icon: FileText },
 ];
 
 const BY_TYPE: Record<AccountType, Item[]> = {
@@ -84,9 +85,6 @@ const BY_TYPE: Record<AccountType, Item[]> = {
   investor: [
     { titleKey: "sidebar.discovery", url: "/dashboard/discovery", icon: Search },
     { titleKey: "sidebar.evaluation", url: "/dashboard/evaluation", icon: Gauge },
-    { titleKey: "sidebar.comparison", url: "/dashboard/comparison", icon: TrendingUp },
-    { titleKey: "sidebar.diligence", url: "/dashboard/diligence", icon: Scale },
-    { titleKey: "sidebar.portfolio", url: "/dashboard/portfolio", icon: FolderKanban },
   ],
 };
 

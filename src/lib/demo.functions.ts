@@ -1,0 +1,671 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireAdmin } from "@/lib/admin.functions";
+import { calcInvoiceTotals, calcPayrollLine, type InvoiceLineInput } from "@/lib/tax/calculations";
+
+/**
+ * Demo accounts for presentations (the platform video, the label committee).
+ *
+ * Six fictional accounts, one per role, filled with realistic Algerian data so
+ * no screen is empty. They are created and removed only from the admin panel,
+ * all share one password the admin chooses, and their addresses use the
+ * reserved example.com domain, so they can never belong to a real person.
+ */
+
+const DEMO_ACCOUNTS = [
+  {
+    key: "startup",
+    email: "nakhla.demo@example.com",
+    first_name: "أمين",
+    last_name: "بن سالم",
+    account_type: "enterprise",
+    account_subtype: "Startup",
+    label: "مؤسسة ناشئة «نخلة تك»",
+  },
+  {
+    key: "accountant",
+    email: "comptable.demo@example.com",
+    first_name: "سمير",
+    last_name: "حدّاد",
+    account_type: "professional",
+    account_subtype: "Accountant",
+    label: "محاسب معتمد",
+  },
+  {
+    key: "professor",
+    email: "prof.demo@example.com",
+    first_name: "نادية",
+    last_name: "بوزيد",
+    account_type: "academic",
+    account_subtype: "Professor",
+    label: "أستاذة جامعية",
+  },
+  {
+    key: "student",
+    email: "etudiant.demo@example.com",
+    first_name: "يوسف",
+    last_name: "مرابط",
+    account_type: "academic",
+    account_subtype: "Student",
+    label: "طالب (تسجيل مقبول وشهادة)",
+  },
+  {
+    key: "student2",
+    email: "etudiante.demo@example.com",
+    first_name: "سارة",
+    last_name: "قاسمي",
+    account_type: "academic",
+    account_subtype: "Student",
+    label: "طالبة (طلب تسجيل في الانتظار)",
+  },
+  {
+    key: "investor",
+    email: "investisseur.demo@example.com",
+    first_name: "كريم",
+    last_name: "عيساوي",
+    account_type: "investor",
+    account_subtype: "Investor",
+    label: "مستثمر",
+  },
+] as const;
+
+type DemoKey = (typeof DEMO_ACCOUNTS)[number]["key"];
+
+const BISKRA = 7;
+const COMPANY = {
+  legal_name: "SARL Nakhla Tech",
+  trade_name: "نخلة تك",
+  nif: "002607000000000",
+  nis: "002607000000000",
+  rc: "07/00-0000000B25",
+  ai: "07000000000",
+  address: "حي 1000 مسكن، بسكرة",
+};
+
+async function admin() {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  return supabaseAdmin;
+}
+
+function check(error: { message: string } | null, step: string) {
+  if (error) throw new Error(`${step}: ${error.message}`);
+}
+
+async function findDemoUsers() {
+  const db = await admin();
+  const emails: string[] = DEMO_ACCOUNTS.map((a) => a.email);
+  const { data, error } = await db.from("profiles").select("id,email").in("email", emails);
+  check(error, "قراءة الحسابات التجريبية");
+  return data ?? [];
+}
+
+/** Which demo accounts exist right now. */
+export const adminDemoStatus = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
+  .handler(async () => {
+    const existing = await findDemoUsers();
+    const present = new Set(existing.map((p) => p.email));
+    return DEMO_ACCOUNTS.map((a) => ({
+      key: a.key,
+      email: a.email,
+      label: a.label,
+      exists: present.has(a.email),
+    }));
+  });
+
+/** Create the six demo accounts and fill them with data. */
+export const adminSeedDemo = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
+  .inputValidator((d) => z.object({ password: z.string().min(8).max(72) }).parse(d))
+  .handler(async ({ data }) => {
+    const db = await admin();
+    if ((await findDemoUsers()).length > 0) {
+      throw new Error("الحسابات التجريبية موجودة من قبل. احذفها أولاً ثم أعد إنشاءها.");
+    }
+
+    const ids = {} as Record<DemoKey, string>;
+    for (const a of DEMO_ACCOUNTS) {
+      const { data: created, error } = await db.auth.admin.createUser({
+        email: a.email,
+        password: data.password,
+        email_confirm: true,
+        user_metadata: {
+          first_name: a.first_name,
+          last_name: a.last_name,
+          account_type: a.account_type,
+          account_subtype: a.account_subtype,
+          wilaya_code: String(BISKRA),
+          locale: "ar",
+        },
+      });
+      check(error, `إنشاء الحساب ${a.email}`);
+      ids[a.key] = created.user!.id;
+    }
+
+    try {
+      await seedStartup(ids.startup);
+      await seedAccountant(ids.accountant, ids.startup);
+      await seedAcademic(ids.professor, ids.student, ids.student2);
+    } catch (e) {
+      // Leave nothing half-made: remove the accounts (their rows go with them).
+      await removeDemo().catch(() => undefined);
+      throw e;
+    }
+    return { created: DEMO_ACCOUNTS.length };
+  });
+
+/** Delete the demo accounts and everything they own. */
+export const adminDeleteDemo = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
+  .handler(async () => ({ deleted: await removeDemo() }));
+
+async function removeDemo() {
+  const db = await admin();
+  const users = await findDemoUsers();
+  const ids = users.map((u) => u.id);
+  if (!ids.length) return 0;
+  // Courses only lose their instructor when the user goes: remove them first.
+  const { error: coursesErr } = await db.from("lms_courses").delete().in("instructor_id", ids);
+  check(coursesErr, "حذف دورات العرض");
+  for (const id of ids) {
+    const { error } = await db.auth.admin.deleteUser(id);
+    check(error, "حذف حساب تجريبي");
+  }
+  return ids.length;
+}
+
+// ---------------------------------------------------------------- startup
+
+async function seedStartup(userId: string) {
+  const db = await admin();
+
+  check(
+    (
+      await db.from("companies").insert({
+        user_id: userId,
+        legal_name: COMPANY.legal_name,
+        trade_name: COMPANY.trade_name,
+        nif: COMPANY.nif,
+        nis: COMPANY.nis,
+        rc: COMPANY.rc,
+        ai: COMPANY.ai,
+        sector: "الفلاحة الذكية (AgriTech)",
+        stage: "Seed",
+        wilaya_code: BISKRA,
+        address: COMPANY.address,
+        founded_year: 2025,
+        employees_count: 6,
+        contact_email: "nakhla.demo@example.com",
+        description:
+          "حلول رقمية لتتبّع جودة التمور وتسويقها من الواحة إلى المصدّر: حساسات للمخازن، وتطبيق للفلاحين، ولوحة تتبّع للمصدّرين.",
+      })
+    ).error,
+    "بطاقة المؤسسة",
+  );
+
+  type Inv = {
+    number: string;
+    date: string;
+    type: "sale" | "purchase";
+    party: string;
+    partyNif: string;
+    lines: InvoiceLineInput[];
+  };
+  const invoices: Inv[] = [
+    {
+      number: "FV-2026-041",
+      date: "2026-11-04",
+      type: "sale",
+      party: "مؤسسة الواحات للتصدير",
+      partyNif: "000107000000001",
+      lines: [
+        {
+          description: "اشتراك سنوي في منصة تتبّع الجودة",
+          quantity: 1,
+          unitPrice: 480000,
+          tvaRateKey: "standard",
+        },
+        {
+          description: "تركيب حساسات مخزن التبريد",
+          quantity: 6,
+          unitPrice: 25000,
+          tvaRateKey: "standard",
+        },
+      ],
+    },
+    {
+      number: "FV-2026-042",
+      date: "2026-11-12",
+      type: "sale",
+      party: "تعاونية طولقة الفلاحية",
+      partyNif: "000107000000002",
+      lines: [
+        {
+          description: "تكوين الفلاحين على التطبيق (يومان)",
+          quantity: 2,
+          unitPrice: 35000,
+          tvaRateKey: "standard",
+        },
+      ],
+    },
+    {
+      number: "FV-2026-043",
+      date: "2026-11-25",
+      type: "sale",
+      party: "شركة دقلة نور للتوزيع",
+      partyNif: "000107000000003",
+      lines: [
+        {
+          description: "ترخيص لوحة التتبّع للمصدّرين (6 أشهر)",
+          quantity: 1,
+          unitPrice: 210000,
+          tvaRateKey: "standard",
+        },
+      ],
+    },
+    {
+      number: "FA-2026-118",
+      date: "2026-11-08",
+      type: "purchase",
+      party: "مورد المعدات الإلكترونية",
+      partyNif: "000116000000004",
+      lines: [
+        {
+          description: "حساسات حرارة ورطوبة",
+          quantity: 20,
+          unitPrice: 6500,
+          tvaRateKey: "standard",
+        },
+      ],
+    },
+    {
+      number: "FA-2026-119",
+      date: "2026-11-20",
+      type: "purchase",
+      party: "مزوّد الاستضافة السحابية",
+      partyNif: "000116000000005",
+      lines: [
+        {
+          description: "استضافة الخوادم لشهر نوفمبر",
+          quantity: 1,
+          unitPrice: 42000,
+          tvaRateKey: "standard",
+        },
+      ],
+    },
+  ];
+  const self = { name: COMPANY.legal_name, nif: COMPANY.nif, address: COMPANY.address };
+  check(
+    (
+      await db.from("tax_invoices").insert(
+        invoices.map((i) => {
+          const isSale = i.type === "sale";
+          return {
+            user_id: userId,
+            invoice_number: i.number,
+            invoice_date: i.date,
+            invoice_type: i.type,
+            seller_name: isSale ? self.name : i.party,
+            seller_nif: isSale ? self.nif : i.partyNif,
+            seller_nis: isSale ? COMPANY.nis : null,
+            seller_rc: isSale ? COMPANY.rc : null,
+            seller_ai: isSale ? COMPANY.ai : null,
+            seller_address: isSale ? self.address : "بسكرة",
+            buyer_name: isSale ? i.party : self.name,
+            buyer_nif: isSale ? i.partyNif : self.nif,
+            buyer_address: isSale ? "بسكرة" : self.address,
+            lines: i.lines as never,
+            totals: calcInvoiceTotals(i.lines) as never,
+          };
+        }),
+      )
+    ).error,
+    "الفواتير",
+  );
+
+  const staff = [
+    { name: "أمين بن سالم", job: "المدير العام", gross: 120000, hire: "2025-03-01" },
+    { name: "هاجر لعريبي", job: "مطوّرة تطبيقات", gross: 85000, hire: "2025-05-15" },
+    { name: "رضا شنّوف", job: "تقني تركيب", gross: 55000, hire: "2025-09-01" },
+  ];
+  check(
+    (
+      await db.from("payroll_slips").insert(
+        staff.map((s, i) => {
+          const c = calcPayrollLine({
+            employeeName: s.name,
+            matricule: `NT-00${i + 1}`,
+            grossSalary: s.gross,
+            daysWorked: 22,
+          });
+          return {
+            user_id: userId,
+            period_year: 2026,
+            period_month: 11,
+            employee_name: s.name,
+            matricule: `NT-00${i + 1}`,
+            job_title: s.job,
+            hire_date: s.hire,
+            days_worked: 22,
+            gross_salary: c.grossSalary,
+            cnas_employee: c.cnasEmployee,
+            cnas_employer: c.cnasEmployer,
+            irg: c.irg,
+            net_salary: c.netSalary,
+            employer_name: COMPANY.legal_name,
+            employer_nif: COMPANY.nif,
+            employer_address: COMPANY.address,
+          };
+        }),
+      )
+    ).error,
+    "كشوف الأجور",
+  );
+
+  check(
+    (
+      await db.from("company_listings").insert({
+        user_id: userId,
+        company_name: "نخلة تك — Nakhla Tech",
+        sector: "الفلاحة الذكية (AgriTech)",
+        stage: "Seed",
+        wilaya_code: BISKRA,
+        ticket_size_dzd: 15_000_000,
+        valuation_dzd: 90_000_000,
+        revenue_dzd: 4_800_000,
+        employees_count: 6,
+        founded_year: 2025,
+        description:
+          "نبحث عن 15 مليون دج لتوسيع شبكة الحساسات إلى 40 مخزن تبريد في بسكرة والوادي، وإطلاق خدمة شهادة الجودة للمصدّرين.",
+        tags: ["تمور", "IoT", "تصدير", "بسكرة"],
+        is_published: true,
+        status: "open",
+      })
+    ).error,
+    "عرض الاستثمار",
+  );
+}
+
+// ------------------------------------------------------------- accountant
+
+async function seedAccountant(userId: string, startupId: string) {
+  const db = await admin();
+  const { data: clients, error } = await db
+    .from("pro_clients")
+    .insert([
+      {
+        user_id: userId,
+        full_name: "أمين بن سالم",
+        company: "نخلة تك (SARL Nakhla Tech)",
+        email: "nakhla.demo@example.com",
+        sector: "الفلاحة الذكية",
+        wilaya_code: BISKRA,
+        status: "active",
+        notes: "مؤسسة ناشئة: مسك المحاسبة، التصريحات الشهرية G50، ملف لابل Startup.",
+      },
+      {
+        user_id: userId,
+        full_name: "ليلى منصوري",
+        company: "مخبزة الزيبان",
+        sector: "صناعة غذائية",
+        wilaya_code: BISKRA,
+        status: "active",
+      },
+      {
+        user_id: userId,
+        full_name: "عبد الحق زروقي",
+        company: "زروقي للنقل",
+        sector: "نقل البضائع",
+        wilaya_code: BISKRA,
+        status: "prospect",
+      },
+    ])
+    .select("id,company");
+  check(error, "عملاء المحاسب");
+  const nakhla = clients!.find((c) => c.company?.startsWith("نخلة"))!.id;
+  const bakery = clients!.find((c) => c.company === "مخبزة الزيبان")!.id;
+
+  check(
+    (
+      await db.from("pro_engagements").insert([
+        {
+          user_id: userId,
+          client_id: nakhla,
+          title: "تدقيق حسابات السنة المالية 2026",
+          engagement_type: "تدقيق",
+          status: "active",
+          start_date: "2026-11-15",
+          end_date: "2027-02-28",
+          fee_dzd: 180000,
+          progress: 60,
+          description: "مراجعة الفواتير وكشوف الأجور وتحضير القوائم المالية SCF.",
+        },
+        {
+          user_id: userId,
+          client_id: bakery,
+          title: "مسك المحاسبة الشهرية",
+          engagement_type: "محاسبة",
+          status: "active",
+          start_date: "2026-01-01",
+          fee_dzd: 25000,
+          progress: 90,
+        },
+      ])
+    ).error,
+    "مهام المحاسب",
+  );
+
+  check(
+    (
+      await db.from("pro_appointments").insert([
+        {
+          user_id: userId,
+          client_id: nakhla,
+          title: "مراجعة تصريح G50 لشهر نوفمبر",
+          scheduled_at: "2026-12-15T09:30:00+01:00",
+          duration_minutes: 45,
+          location: "مكتب بسكرة",
+          status: "scheduled",
+        },
+        {
+          user_id: userId,
+          client_id: bakery,
+          title: "إقفال حسابات السنة",
+          scheduled_at: "2026-12-18T14:00:00+01:00",
+          duration_minutes: 60,
+          location: "عن بعد",
+          status: "scheduled",
+        },
+      ])
+    ).error,
+    "مواعيد المحاسب",
+  );
+
+  check(
+    (
+      await db.from("direct_messages").insert({
+        sender_id: userId,
+        recipient_id: startupId,
+        body: "صباح الخير أمين، حضّرت مسودة تصريح G50 لشهر نوفمبر. نراجعها معاً يوم 15 ديسمبر على الساعة 9:30.",
+      })
+    ).error,
+    "رسالة المحاسب",
+  );
+  check(
+    (
+      await db.from("notifications").insert({
+        user_id: startupId,
+        title: "رسالة جديدة من محاسبك",
+        body: "سمير حدّاد: مسودة تصريح G50 لشهر نوفمبر جاهزة للمراجعة.",
+        type: "info",
+        link: "/dashboard/messages",
+      })
+    ).error,
+    "إشعار المؤسسة",
+  );
+}
+
+// --------------------------------------------------------------- academic
+
+async function seedAcademic(professorId: string, studentId: string, student2Id: string) {
+  const db = await admin();
+  const { data: course, error } = await db
+    .from("lms_courses")
+    .insert({
+      slug: "demo-jibaya-asasiyat",
+      title: "أساسيات الجباية الجزائرية للمؤسسات الناشئة",
+      subtitle: "من الفاتورة إلى تصريح G50",
+      description:
+        "دورة تطبيقية تشرح الرسم على القيمة المضافة، والضريبة على الدخل الإجمالي للأجور، والتصريح الشهري G50، بأمثلة من مؤسسة ناشئة في بسكرة.",
+      language: "ar",
+      level: "beginner",
+      category: "الجباية والمحاسبة",
+      duration_minutes: 90,
+      price_dzd: 0,
+      is_published: true,
+      instructor_id: professorId,
+    })
+    .select("id")
+    .single();
+  check(error, "الدورة");
+  const courseId = course!.id;
+
+  const { data: mod, error: modErr } = await db
+    .from("lms_modules")
+    .insert({ course_id: courseId, title: "الوحدة الأولى: الجباية اليومية للمؤسسة", position: 1 })
+    .select("id")
+    .single();
+  check(modErr, "وحدة الدورة");
+
+  const lessons = [
+    {
+      title: "الرسم على القيمة المضافة (TVA)",
+      content_md:
+        "## ما هو الرسم على القيمة المضافة؟\n\nضريبة على الاستهلاك تحصّلها المؤسسة من زبائنها وتدفعها للخزينة.\n\n- **المعدّل العادي:** 19%\n- **المعدّل المخفّض:** 9%\n\n**مثال:** فاتورة بمبلغ 100 000 دج خارج الرسم ← رسم 19 000 دج ← المجموع 119 000 دج.",
+    },
+    {
+      title: "أجور العمال: CNAS و IRG",
+      content_md:
+        "## من الأجر الخام إلى الأجر الصافي\n\n1. اقتطاع اشتراك الضمان الاجتماعي للعامل (9%).\n2. حساب الضريبة على الدخل الإجمالي (IRG) حسب الجدول الشهري.\n3. الأجر الصافي = الأجر الخام − CNAS − IRG.",
+    },
+    {
+      title: "التصريح الشهري G50",
+      content_md:
+        "## G50 خطوة بخطوة\n\nيجمع التصريح الرسم على القيمة المضافة الواجب دفعه، والضريبة المقتطعة من الأجور، والرسوم الأخرى، ويُودَع قبل اليوم 20 من الشهر الموالي.",
+    },
+  ];
+  check(
+    (
+      await db.from("lms_lessons").insert(
+        lessons.map((l, i) => ({
+          module_id: mod!.id,
+          title: l.title,
+          content_md: l.content_md,
+          duration_minutes: 30,
+          position: i + 1,
+          is_free_preview: i === 0,
+        })),
+      )
+    ).error,
+    "دروس الدورة",
+  );
+
+  const { data: quiz, error: quizErr } = await db
+    .from("lms_quizzes")
+    .insert({
+      course_id: courseId,
+      title: "اختبار نهاية الدورة",
+      description: "ثلاثة أسئلة للتأكد من فهم الأساسيات.",
+      pass_score: 60,
+      time_limit_minutes: 10,
+      source: "professor",
+      created_by: professorId,
+    })
+    .select("id")
+    .single();
+  check(quizErr, "الاختبار");
+
+  const questions = [
+    {
+      q: "ما هو المعدّل العادي للرسم على القيمة المضافة في الجزائر؟",
+      choices: ["9%", "19%", "21%"],
+      correct: 1,
+    },
+    {
+      q: "متى يُودَع تصريح G50؟",
+      choices: ["قبل اليوم 20 من الشهر الموالي", "مرة واحدة في السنة", "كل ثلاثة أشهر"],
+      correct: 0,
+    },
+    {
+      q: "الأجر الصافي يساوي:",
+      choices: ["الأجر الخام + CNAS", "الأجر الخام − CNAS − IRG", "الأجر الخام − IRG فقط"],
+      correct: 1,
+    },
+  ];
+  for (const [i, item] of questions.entries()) {
+    const { data: question, error: qErr } = await db
+      .from("lms_quiz_questions")
+      .insert({
+        quiz_id: quiz!.id,
+        question_text: item.q,
+        question_type: "single",
+        points: 1,
+        position: i + 1,
+      })
+      .select("id")
+      .single();
+    check(qErr, "أسئلة الاختبار");
+    check(
+      (
+        await db.from("lms_quiz_choices").insert(
+          item.choices.map((c, j) => ({
+            question_id: question!.id,
+            choice_text: c,
+            is_correct: j === item.correct,
+            position: j + 1,
+          })),
+        )
+      ).error,
+      "أجوبة الاختبار",
+    );
+  }
+
+  check(
+    (
+      await db.from("lms_enrollments").insert([
+        {
+          user_id: studentId,
+          course_id: courseId,
+          status: "approved",
+          progress_pct: 100,
+          completed_at: "2026-12-05T16:00:00+01:00",
+        },
+        { user_id: student2Id, course_id: courseId, status: "pending", progress_pct: 0 },
+      ])
+    ).error,
+    "التسجيلات",
+  );
+  check(
+    (
+      await db.from("lms_certificates").insert({
+        user_id: studentId,
+        course_id: courseId,
+        verification_code: `AN-DEMO-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+        issued_at: "2026-12-05T16:05:00+01:00",
+      })
+    ).error,
+    "الشهادة",
+  );
+  check(
+    (
+      await db.from("notifications").insert({
+        user_id: professorId,
+        title: "طلب تسجيل جديد",
+        body: "سارة قاسمي طلبت التسجيل في «أساسيات الجباية الجزائرية للمؤسسات الناشئة».",
+        type: "info",
+        link: "/dashboard/enrollments",
+      })
+    ).error,
+    "إشعار الأستاذة",
+  );
+}

@@ -1,16 +1,28 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ExternalLink, Eye, AlertTriangle } from "lucide-react";
+import { ExternalLink, Eye, AlertTriangle, Users, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { adminSwitchMyView } from "@/lib/admin.functions";
+import { adminDeleteDemo, adminDemoStatus, adminSeedDemo } from "@/lib/demo.functions";
 import { ACCOUNT_TYPE_LABELS, SUBTYPES } from "@/lib/admin-labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import {
   Select,
   SelectContent,
@@ -113,7 +125,7 @@ const GROUPS: { title: string; note?: string; pages: PageEntry[] }[] = [
   },
 ];
 
-/** Links in the sidebar whose page was never built (they show "Not found"). */
+/** Pages planned but not built yet; their links are hidden from the sidebar. */
 const MISSING = [
   { path: "/dashboard/documents", name: "المستندات", where: "كل الحسابات" },
   { path: "/dashboard/comparison", name: "المقارنة", where: "مستثمر" },
@@ -124,6 +136,7 @@ const MISSING = [
 function AdminPages() {
   return (
     <div className="space-y-4">
+      <DemoAccounts />
       <SwitchView />
       <div className="grid md:grid-cols-2 gap-3">
         {GROUPS.map((g) => (
@@ -158,7 +171,7 @@ function AdminPages() {
       <Card className="border-amber-300/60">
         <CardHeader className="pb-2">
           <CardTitle className="text-sm flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-amber-600" /> روابط في القائمة الجانبية بدون صفحة
+            <AlertTriangle className="h-4 w-4 text-amber-600" /> صفحات لم تُبنَ بعد
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-1 text-sm">
@@ -279,6 +292,126 @@ function SwitchView() {
           <Link to="/dashboard">فتح لوحة التحكم</Link>
         </Button>
       </CardContent>
+    </Card>
+  );
+}
+
+function DemoAccounts() {
+  const qc = useQueryClient();
+  const statusFn = useTypedServerFn(adminDemoStatus);
+  const seedFn = useTypedServerFn(adminSeedDemo);
+  const deleteFn = useTypedServerFn(adminDeleteDemo);
+  const [password, setPassword] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const status = useQuery({ queryKey: ["admin-demo"], queryFn: () => statusFn() });
+  const anyExists = (status.data ?? []).some((a) => a.exists);
+
+  const refresh = () => {
+    qc.invalidateQueries({ queryKey: ["admin-demo"] });
+    qc.invalidateQueries({ queryKey: ["admin-stats"] });
+    qc.invalidateQueries({ queryKey: ["admin-users"] });
+  };
+  const seed = useMutation({
+    mutationFn: () => {
+      if (password.length < 8) throw new Error("كلمة السر: 8 أحرف على الأقل");
+      return seedFn({ password });
+    },
+    onSuccess: (r) => {
+      toast.success(`تم إنشاء ${r.created} حسابات تجريبية ببياناتها`);
+      refresh();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const remove = useMutation({
+    mutationFn: () => deleteFn(),
+    onSuccess: (r) => {
+      toast.success(`تم حذف ${r.deleted} حسابات تجريبية وكل بياناتها`);
+      setConfirmDelete(false);
+      refresh();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <CardTitle className="text-sm flex items-center gap-2">
+          <Users className="h-4 w-4 text-primary" /> حسابات العرض (للفيديو ولجنة اللابل)
+        </CardTitle>
+        <p className="text-sm text-muted-foreground">
+          ستة حسابات وهمية، واحد لكل دور، مملوءة ببيانات جزائرية واقعية: فواتير، كشوف أجور، عرض
+          استثمار، عملاء ومواعيد، دورة واختبار وشهادة. كلها بنفس كلمة السر التي تختارها هنا، ويمكن
+          حذفها كاملة بزر.
+        </p>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <div className="rounded-md border divide-y text-sm">
+          {(status.data ?? []).map((a) => (
+            <div key={a.key} className="flex items-center justify-between gap-2 px-3 py-2">
+              <span>{a.label}</span>
+              <span className="flex items-center gap-2">
+                <span className="text-xs text-muted-foreground" dir="ltr">
+                  {a.email}
+                </span>
+                <Badge variant={a.exists ? "default" : "outline"} className="text-[10px]">
+                  {a.exists ? "موجود" : "غير موجود"}
+                </Badge>
+              </span>
+            </div>
+          ))}
+          {status.isLoading && <p className="px-3 py-2 text-muted-foreground">جارٍ التحميل…</p>}
+          {status.error && (
+            <p className="px-3 py-2 text-destructive">{(status.error as Error).message}</p>
+          )}
+        </div>
+        {!anyExists ? (
+          <div className="flex flex-col sm:flex-row sm:items-end gap-3">
+            <div className="space-y-1.5 sm:w-64">
+              <Label htmlFor="demo-pw">كلمة سر الحسابات التجريبية</Label>
+              <Input
+                id="demo-pw"
+                type="text"
+                dir="ltr"
+                autoComplete="off"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="8 أحرف على الأقل"
+              />
+            </div>
+            <Button onClick={() => seed.mutate()} disabled={seed.isPending || status.isLoading}>
+              {seed.isPending ? "جارٍ الإنشاء…" : "إنشاء حسابات العرض"}
+            </Button>
+          </div>
+        ) : (
+          <Button
+            variant="outline"
+            onClick={() => setConfirmDelete(true)}
+            disabled={remove.isPending}
+          >
+            <Trash2 className="h-4 w-4 ml-1 text-destructive" /> حذف حسابات العرض
+          </Button>
+        )}
+      </CardContent>
+      <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-right">حذف حسابات العرض الستة؟</AlertDialogTitle>
+            <AlertDialogDescription className="text-right">
+              تُحذف الحسابات التجريبية وكل بياناتها نهائياً (الفواتير، الدورة، الرسائل…). حسابات
+              المستخدمين الحقيقيين لا تُمس.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="gap-2">
+            <AlertDialogCancel>إلغاء</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => remove.mutate()}
+            >
+              حذف حسابات العرض
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }
