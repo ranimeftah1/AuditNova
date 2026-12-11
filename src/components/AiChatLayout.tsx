@@ -205,7 +205,7 @@ export function AiChatLayout({
           </div>
         </ScrollArea>
         <div className="p-3 border-t text-[10px] text-muted-foreground flex items-center gap-2">
-          <Bot className="h-3 w-3" /> مساعد AuditNova مدعوم بـ Lovable AI
+          <Bot className="h-3 w-3" /> مساعد AuditNova مدعوم بـ Gemini
         </div>
       </aside>
 

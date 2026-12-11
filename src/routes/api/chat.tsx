@@ -23,7 +23,7 @@ const SYSTEM_PROMPT = `أنت "مساعد AuditNova" — خبير ذكاء اص�
 - كن مختصراً وعملياً في الإجابات البسيطة، ومفصلاً في التحليلات المعقدة.`;
 
 /** Turns a model/provider error into a short message the user can act on. */
-function describeAiError(error: unknown): string {
+function describeAiError(error: unknown, modelId: string): string {
   const raw = error instanceof Error ? error.message : String(error);
   const status =
     typeof error === "object" && error !== null && "statusCode" in error
@@ -36,12 +36,12 @@ function describeAiError(error: unknown): string {
     return "مفتاح الذكاء الاصطناعي مرفوض أو غير مفعّل. تحقق من GEMINI_API_KEY في إعدادات الخادم.";
   }
   if (status === 404) {
-    return "نموذج الذكاء الاصطناعي غير موجود. تحقق من GEMINI_MODEL في إعدادات الخادم.";
+    return `نموذج الذكاء الاصطناعي «${modelId}» غير متاح لهذا المفتاح. تحقق من GEMINI_MODEL في إعدادات الخادم. رد Google: ${raw.slice(0, 160)}`;
   }
   if (status === 429) {
     return "تم تجاوز حد الاستعمال المجاني للذكاء الاصطناعي. أعد المحاولة بعد قليل.";
   }
-  return `تعذّر الحصول على رد من الذكاء الاصطناعي: ${raw.slice(0, 200)}`;
+  return `تعذّر الحصول على رد من الذكاء الاصطناعي (${modelId}): ${raw.slice(0, 200)}`;
 }
 
 export const Route = createFileRoute("/api/chat")({
@@ -103,7 +103,7 @@ export const Route = createFileRoute("/api/chat")({
             }
           }
 
-          const { model } = resolveChatModel();
+          const { model, modelId } = resolveChatModel();
 
           let ragContext = "";
           const lastUserText =
@@ -182,7 +182,7 @@ export const Route = createFileRoute("/api/chat")({
             // Without this the browser only shows "An error occurred."
             onError: (error) => {
               console.error("[/api/chat] model error", error);
-              return describeAiError(error);
+              return describeAiError(error, modelId);
             },
             onFinish: async ({ messages: finalMessages }) => {
               const assistantMsg = finalMessages[finalMessages.length - 1];

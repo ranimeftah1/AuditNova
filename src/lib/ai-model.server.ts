@@ -12,18 +12,29 @@ function readGoogleApiKey(): string | undefined {
   );
 }
 
-export function resolveChatModel(): { model: LanguageModel; provider: AiProviderKind } {
+/**
+ * Default Gemini model. Google no longer serves the 2.5 models to new API keys
+ * (they answer 404), so new projects must use a current model. GEMINI_MODEL overrides it.
+ */
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+
+export function resolveChatModel(): {
+  model: LanguageModel;
+  provider: AiProviderKind;
+  modelId: string;
+} {
   const lovableKey = process.env.LOVABLE_API_KEY?.trim();
   if (lovableKey) {
     const gateway = createLovableAiGatewayProvider(lovableKey);
-    return { model: gateway("google/gemini-3-flash-preview"), provider: "lovable" };
+    const modelId = "google/gemini-3-flash-preview";
+    return { model: gateway(modelId), provider: "lovable", modelId };
   }
 
   const googleKey = readGoogleApiKey();
   if (googleKey) {
     const google = createGoogleGenerativeAI({ apiKey: googleKey });
-    const modelId = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
-    return { model: google(modelId), provider: "google" };
+    const modelId = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
+    return { model: google(modelId), provider: "google", modelId };
   }
 
   throw new Error(
