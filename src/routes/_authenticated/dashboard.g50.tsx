@@ -35,10 +35,11 @@ import {
 import type { G50Input, G50Result, TvaLineInput, PayrollInput } from "@/lib/tax/calculations";
 import { sanitizeG50Lines } from "@/lib/tax/calculations";
 import { exportG50Excel, exportG50Pdf } from "@/lib/tax/export-g50-pdf";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/g50")({
   head: () => ({
-    meta: [{ title: "تصريح G50 — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("تصريح G50 — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: G50Page,
 });
@@ -99,19 +100,19 @@ function G50Page() {
     mutationFn: () => compute(buildPayload() as never),
     onSuccess: (d) => {
       setResult(d.result);
-      toast.success("تم حساب التصريح");
+      toast.success(tr("تم حساب التصريح"));
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const saveMut = useMutation({
     mutationFn: () => save(buildPayload() as never),
     onSuccess: (d) => {
       setResult(d.result);
-      toast.success("تم حفظ التصريح");
+      toast.success(tr("تم حفظ التصريح"));
       qc.invalidateQueries({ queryKey: ["g50-list"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const mockMut = useMutation({
@@ -128,39 +129,39 @@ function G50Page() {
       setIbsBase(i.ibsBase);
       setPreviousIbs(i.previousIbsAnnual ?? 0);
       setResult(d.result);
-      toast.success("تم تحميل بيانات تجريبية");
+      toast.success(tr("تم تحميل بيانات تجريبية"));
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const company = companyData?.company ?? {};
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Calculator className="h-7 w-7 text-primary" />
-            تصريح G50 الشهري
+            {tr("تصريح G50 الشهري")}
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
-            TVA + IRG + TAP + acompte IBS — حسابات برمجية دقيقة
+            {tr("TVA + IRG + TAP + acompte IBS — حسابات برمجية دقيقة")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => mockMut.mutate()} disabled={mockMut.isPending}>
-            <Sparkles className="h-4 w-4 ml-1" /> بيانات تجريبية
+            <Sparkles className="h-4 w-4 me-1" /> {tr("بيانات تجريبية")}
           </Button>
           <Button variant="outline" onClick={() => calcMut.mutate()} disabled={calcMut.isPending}>
             {calcMut.isPending ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <Calculator className="h-4 w-4 ml-1" />
+              <Calculator className="h-4 w-4 me-1" />
             )}
-            احسب
+            {tr("احسب")}
           </Button>
           <Button onClick={() => saveMut.mutate()} disabled={saveMut.isPending}>
-            <Save className="h-4 w-4 ml-1" /> حفظ
+            <Save className="h-4 w-4 me-1" /> {tr("حفظ")}
           </Button>
         </div>
       </div>
@@ -187,10 +188,10 @@ function G50Page() {
           </Card>
           <Card className="border-primary">
             <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">المجموع المستحق</p>
+              <p className="text-xs text-muted-foreground">{tr("المجموع المستحق")}</p>
               <p className="text-xl font-bold text-primary">{fmt(result.totalDue)}</p>
               <Badge variant="secondary" className="mt-1">
-                آجال: {result.deadline}
+                {tr("آجال: {{v0}}", { v0: result.deadline })}
               </Badge>
             </CardContent>
           </Card>
@@ -199,11 +200,11 @@ function G50Page() {
 
       <Card>
         <CardHeader>
-          <CardTitle>الفترة</CardTitle>
+          <CardTitle>{tr("الفترة")}</CardTitle>
         </CardHeader>
         <CardContent className="grid sm:grid-cols-2 gap-4">
           <div>
-            <Label>السنة</Label>
+            <Label>{tr("السنة")}</Label>
             <Input
               type="number"
               value={year}
@@ -212,7 +213,7 @@ function G50Page() {
             />
           </div>
           <div>
-            <Label>الشهر</Label>
+            <Label>{tr("الشهر")}</Label>
             <Input
               type="number"
               min={1}
@@ -239,13 +240,13 @@ function G50Page() {
         <CardContent className="space-y-3">
           {tvaLines.length === 0 && (
             <p className="text-sm text-muted-foreground">
-              لا توجد بنود TVA. اضغط + أو استخدم «بيانات تجريبية».
+              {tr("لا توجد بنود TVA. اضغط + أو استخدم «بيانات تجريبية».")}
             </p>
           )}
           {tvaLines.map((line, i) => (
             <div key={i} className="grid md:grid-cols-5 gap-2 items-end">
               <div className="md:col-span-2">
-                <Label>الوصف</Label>
+                <Label>{tr("الوصف")}</Label>
                 <Input
                   value={line.label}
                   onChange={(e) => {
@@ -322,7 +323,7 @@ function G50Page() {
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>الأجور (IRG + CNAS)</CardTitle>
+          <CardTitle>{tr("الأجور (IRG + CNAS)")}</CardTitle>
           <Button
             size="sm"
             variant="outline"
@@ -334,13 +335,13 @@ function G50Page() {
         <CardContent className="space-y-3">
           {payrollLines.length === 0 && (
             <p className="text-sm text-muted-foreground">
-              لا توجد أجور. اضغط + أو استخدم «بيانات تجريبية».
+              {tr("لا توجد أجور. اضغط + أو استخدم «بيانات تجريبية».")}
             </p>
           )}
           {payrollLines.map((line, i) => (
             <div key={i} className="grid md:grid-cols-4 gap-2 items-end">
               <div>
-                <Label>الاسم</Label>
+                <Label>{tr("الاسم")}</Label>
                 <Input
                   value={line.employeeName}
                   onChange={(e) => {
@@ -448,13 +449,13 @@ function G50Page() {
             variant="outline"
             onClick={() => exportG50Pdf({ company: company as Record<string, string>, result })}
           >
-            <Download className="h-4 w-4 ml-1" /> PDF
+            <Download className="h-4 w-4 me-1" /> PDF
           </Button>
           <Button
             variant="outline"
             onClick={() => exportG50Excel({ company: company as Record<string, string>, result })}
           >
-            <FileSpreadsheet className="h-4 w-4 ml-1" /> Excel
+            <FileSpreadsheet className="h-4 w-4 me-1" /> Excel
           </Button>
         </div>
       )}
@@ -462,7 +463,7 @@ function G50Page() {
       {(listData?.declarations?.length ?? 0) > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>التصاريح المحفوظة</CardTitle>
+            <CardTitle>{tr("التصاريح المحفوظة")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             {(listData?.declarations ?? []).map(

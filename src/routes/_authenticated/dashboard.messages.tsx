@@ -43,6 +43,7 @@ import {
   searchUsers,
   heartbeat,
 } from "@/lib/messages.functions";
+import { tr, dateLocale } from "@/lib/tr";
 
 const messagesSearchSchema = z.object({
   peer: z.string().uuid().optional(),
@@ -50,7 +51,7 @@ const messagesSearchSchema = z.object({
 
 export const Route = createFileRoute("/_authenticated/dashboard/messages")({
   validateSearch: messagesSearchSchema,
-  head: () => ({ meta: [{ title: "الرسائل — AuditNova" }] }),
+  head: () => ({ meta: [{ title: tr("الرسائل — AuditNova") }] }),
   component: MessagesPage,
   errorComponent: ({ error }) => (
     <div role="alert" className="p-6 text-destructive">
@@ -77,9 +78,9 @@ type Message = {
 };
 
 function displayName(p: ProfileMini | null | undefined): string {
-  if (!p) return "مستخدم";
+  if (!p) return tr("مستخدم");
   const n = `${p.first_name ?? ""} ${p.last_name ?? ""}`.trim();
-  return n || p.email || "مستخدم";
+  return n || p.email || tr("مستخدم");
 }
 function initials(p: ProfileMini | null | undefined): string {
   const n = displayName(p);
@@ -89,15 +90,15 @@ function initials(p: ProfileMini | null | undefined): string {
 function timeAgoShort(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
   const m = Math.floor(diff / 60000);
-  if (m < 1) return "الآن";
-  if (m < 60) return `${m} د`;
+  if (m < 1) return tr("الآن");
+  if (m < 60) return tr("{{v0}} د", { v0: m });
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h} س`;
-  return `${Math.floor(h / 24)} ي`;
+  if (h < 24) return tr("{{v0}} س", { v0: h });
+  return tr("{{v0}} ي", { v0: Math.floor(h / 24) });
 }
 function formatClock(iso: string): string {
   const d = new Date(iso);
-  return d.toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" });
 }
 function formatDayHeader(iso: string): string {
   const d = new Date(iso);
@@ -105,16 +106,16 @@ function formatDayHeader(iso: string): string {
   const yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);
   const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
-  if (sameDay(d, today)) return "اليوم";
-  if (sameDay(d, yesterday)) return "أمس";
-  return d.toLocaleDateString("ar", { day: "2-digit", month: "long", year: "numeric" });
+  if (sameDay(d, today)) return tr("اليوم");
+  if (sameDay(d, yesterday)) return tr("أمس");
+  return d.toLocaleDateString(dateLocale(), { day: "2-digit", month: "long", year: "numeric" });
 }
 function lastSeenLabel(iso: string | null | undefined): string {
-  if (!iso) return "غير متصل";
+  if (!iso) return tr("غير متصل");
   const diff = Date.now() - new Date(iso).getTime();
-  if (diff < 60_000) return "متصل الآن";
-  if (diff < 5 * 60_000) return `نشط منذ ${Math.floor(diff / 60_000)} د`;
-  return `آخر ظهور ${timeAgoShort(iso)}`;
+  if (diff < 60_000) return tr("متصل الآن");
+  if (diff < 5 * 60_000) return tr("نشط منذ {{v0}} د", { v0: Math.floor(diff / 60_000) });
+  return tr("آخر ظهور {{v0}}", { v0: timeAgoShort(iso) });
 }
 function isOnline(iso: string | null | undefined): boolean {
   if (!iso) return false;
@@ -285,7 +286,7 @@ function MessagesPage() {
       qc.invalidateQueries({ queryKey: ["dm-thread-inf", activePeer] });
       qc.invalidateQueries({ queryKey: ["dm-conversations"] });
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "تعذر الإرسال"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : tr("تعذر الإرسال")),
   });
 
   const delMut = useMutation({
@@ -293,7 +294,7 @@ function MessagesPage() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["dm-thread-inf", activePeer] });
       qc.invalidateQueries({ queryKey: ["dm-conversations"] });
-      toast.success("تم حذف الرسالة");
+      toast.success(tr("تم حذف الرسالة"));
     },
   });
 
@@ -321,20 +322,20 @@ function MessagesPage() {
         <Dialog open={newDlgOpen} onOpenChange={setNewDlgOpen}>
           <DialogTrigger asChild>
             <Button size="sm" className="gap-2">
-              <Plus className="h-4 w-4" /> محادثة جديدة
+              <Plus className="h-4 w-4" /> {tr("محادثة جديدة")}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle>بدء محادثة جديدة</DialogTitle>
+              <DialogTitle>{tr("بدء محادثة جديدة")}</DialogTitle>
             </DialogHeader>
             <div className="relative">
-              <Search className="h-4 w-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Search className="h-4 w-4 absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={userQ}
                 onChange={(e) => setUserQ(e.target.value)}
-                placeholder="ابحث بالاسم أو البريد…"
-                className="pr-9"
+                placeholder={tr("ابحث بالاسم أو البريد…")}
+                className="ps-9"
                 autoFocus
               />
             </div>
@@ -342,23 +343,25 @@ function MessagesPage() {
               <div className="space-y-1">
                 {searchQ.isFetching && (
                   <div className="text-xs text-muted-foreground p-3 flex items-center gap-2">
-                    <Loader2 className="h-3 w-3 animate-spin" /> جارٍ البحث…
+                    <Loader2 className="h-3 w-3 animate-spin" /> {tr("جارٍ البحث…")}
                   </div>
                 )}
                 {!searchQ.isFetching && userQ.trim().length < 2 && (
-                  <div className="text-xs text-muted-foreground p-3">اكتب حرفين على الأقل.</div>
+                  <div className="text-xs text-muted-foreground p-3">
+                    {tr("اكتب حرفين على الأقل.")}
+                  </div>
                 )}
                 {!searchQ.isFetching &&
                   userQ.trim().length >= 2 &&
                   (searchQ.data ?? []).length === 0 && (
-                    <div className="text-xs text-muted-foreground p-3">لا نتائج.</div>
+                    <div className="text-xs text-muted-foreground p-3">{tr("لا نتائج.")}</div>
                   )}
                 {(searchQ.data ?? []).map((u) => (
                   <button
                     key={u.id}
                     type="button"
                     onClick={() => startConversationWith(u.id)}
-                    className="w-full text-right flex items-center gap-3 p-2 rounded-md hover:bg-muted transition"
+                    className="w-full text-start flex items-center gap-3 p-2 rounded-md hover:bg-muted transition"
                   >
                     <Avatar className="h-8 w-8">
                       <AvatarFallback>{initials(u)}</AvatarFallback>
@@ -385,13 +388,13 @@ function MessagesPage() {
         >
           <ScrollArea className="flex-1">
             {convQ.isLoading && (
-              <div className="text-xs text-muted-foreground p-4">جارٍ التحميل…</div>
+              <div className="text-xs text-muted-foreground p-4">{tr("جارٍ التحميل…")}</div>
             )}
             {!convQ.isLoading && conversations.length === 0 && (
               <div className="text-sm text-muted-foreground p-6 text-center space-y-2">
                 <MessageSquare className="h-8 w-8 mx-auto opacity-50" />
-                <p>لا توجد محادثات بعد.</p>
-                <p className="text-xs">ابدأ محادثة جديدة من الزر أعلاه.</p>
+                <p>{tr("لا توجد محادثات بعد.")}</p>
+                <p className="text-xs">{tr("ابدأ محادثة جديدة من الزر أعلاه.")}</p>
               </div>
             )}
             <div className="p-1">
@@ -403,7 +406,7 @@ function MessagesPage() {
                     type="button"
                     onClick={() => setActivePeer(c.peer_id)}
                     className={cn(
-                      "w-full text-right flex items-center gap-3 p-3 rounded-md transition border-b last:border-b-0",
+                      "w-full text-start flex items-center gap-3 p-3 rounded-md transition border-b last:border-b-0",
                       active ? "bg-accent" : "hover:bg-muted",
                     )}
                   >
@@ -442,7 +445,7 @@ function MessagesPage() {
         >
           {!activePeer ? (
             <div className="flex-1 flex items-center justify-center text-muted-foreground text-sm">
-              اختر محادثة من القائمة لعرض الرسائل.
+              {tr("اختر محادثة من القائمة لعرض الرسائل.")}
             </div>
           ) : (
             <>
@@ -451,7 +454,7 @@ function MessagesPage() {
                   type="button"
                   onClick={() => setActivePeer(null)}
                   className="md:hidden p-1 -ms-1 text-muted-foreground hover:text-foreground"
-                  aria-label="عودة"
+                  aria-label={tr("عودة")}
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -460,7 +463,7 @@ function MessagesPage() {
                     <AvatarFallback>{initials(peerProfile)}</AvatarFallback>
                   </Avatar>
                   {isOnline(peerProfile?.last_seen_at) && (
-                    <span className="absolute bottom-0 left-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-background" />
+                    <span className="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-background" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -486,16 +489,18 @@ function MessagesPage() {
                 <div ref={topSentinelRef} className="h-1" />
                 {threadInfQ.isFetchingNextPage && (
                   <div className="text-xs text-muted-foreground text-center py-2 flex items-center justify-center gap-1.5">
-                    <Loader2 className="h-3 w-3 animate-spin" /> تحميل الرسائل الأقدم…
+                    <Loader2 className="h-3 w-3 animate-spin" /> {tr("تحميل الرسائل الأقدم…")}
                   </div>
                 )}
                 {!threadInfQ.hasNextPage && allMessages.length > 0 && (
                   <div className="text-[10px] text-muted-foreground text-center py-1 opacity-70">
-                    بداية المحادثة
+                    {tr("بداية المحادثة")}
                   </div>
                 )}
                 {threadInfQ.isLoading && (
-                  <div className="text-xs text-muted-foreground text-center">جارٍ التحميل…</div>
+                  <div className="text-xs text-muted-foreground text-center">
+                    {tr("جارٍ التحميل…")}
+                  </div>
                 )}
 
                 {allMessages.map((m, i) => {
@@ -535,20 +540,20 @@ function MessagesPage() {
                               (m.read_at ? (
                                 <CheckCheck
                                   className="h-3 w-3 text-sky-300"
-                                  aria-label="تم القراءة"
+                                  aria-label={tr("تم القراءة")}
                                 />
                               ) : (
-                                <Check className="h-3 w-3" aria-label="تم الإرسال" />
+                                <Check className="h-3 w-3" aria-label={tr("تم الإرسال")} />
                               ))}
                           </div>
                           {mine && (
                             <button
                               type="button"
                               onClick={() => {
-                                if (confirm("حذف هذه الرسالة؟")) delMut.mutate(m.id);
+                                if (confirm(tr("حذف هذه الرسالة؟"))) delMut.mutate(m.id);
                               }}
                               className="opacity-0 group-hover:opacity-100 transition absolute -top-2 -left-2 bg-background border rounded-full p-1 text-destructive shadow"
-                              aria-label="حذف"
+                              aria-label={tr("حذف")}
                             >
                               <Trash2 className="h-3 w-3" />
                             </button>
@@ -560,7 +565,7 @@ function MessagesPage() {
                 })}
                 {!threadInfQ.isLoading && allMessages.length === 0 && (
                   <div className="text-xs text-muted-foreground text-center py-8">
-                    لا رسائل بعد. كن أول من يبدأ.
+                    {tr("لا رسائل بعد. كن أول من يبدأ.")}
                   </div>
                 )}
               </div>
@@ -576,7 +581,7 @@ function MessagesPage() {
                         onSend();
                       }
                     }}
-                    placeholder="اكتب رسالتك… (Enter للإرسال، Shift+Enter لسطر جديد)"
+                    placeholder={tr("اكتب رسالتك… (Enter للإرسال، Shift+Enter لسطر جديد)")}
                     rows={2}
                     className="resize-none border-0 focus-visible:ring-0 shadow-none bg-transparent"
                     maxLength={5000}
@@ -586,7 +591,7 @@ function MessagesPage() {
                     disabled={!draft.trim() || sendMut.isPending}
                     size="icon"
                     className="rounded-full shrink-0"
-                    aria-label="إرسال"
+                    aria-label={tr("إرسال")}
                   >
                     {sendMut.isPending ? (
                       <Loader2 className="h-4 w-4 animate-spin" />

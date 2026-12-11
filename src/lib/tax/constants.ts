@@ -1,3 +1,4 @@
+import { trDeep } from "@/lib/tr";
 export const TVA_RATES = {
   standard: 0.19,
   reduced: 0.09,
@@ -35,7 +36,7 @@ export const IRG_MONTHLY_BRACKETS = [
 
 export const G50_DEADLINE_DAY = 20;
 
-export const SCF_ACCOUNT_CLASSES = [
+export const SCF_ACCOUNT_CLASSES = trDeep([
   { class: 1, labelAr: "حسابات رأس المال", labelFr: "Comptes de capitaux" },
   { class: 2, labelAr: "حسابات الالتزامات", labelFr: "Comptes de passif" },
   { class: 3, labelAr: "حسابات الأصول", labelFr: "Comptes d'actif" },
@@ -43,7 +44,7 @@ export const SCF_ACCOUNT_CLASSES = [
   { class: 5, labelAr: "حسابات المالية", labelFr: "Comptes financiers" },
   { class: 6, labelAr: "حسابات المصاريف", labelFr: "Comptes de charges" },
   { class: 7, labelAr: "حسابات الإيرادات", labelFr: "Comptes de produits" },
-] as const;
+] as const);
 
 export const SCF_DEFAULT_ACCOUNTS = [
   { code: "101", label: "Capital social", class: 1 },

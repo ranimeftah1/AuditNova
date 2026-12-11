@@ -25,19 +25,20 @@ import {
 } from "@/components/ui/select";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { listClients, upsertClient, deleteClient } from "@/lib/professional.functions";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/clients")({
   head: () => ({
-    meta: [{ title: "العملاء — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("العملاء — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: ClientsPage,
 });
 
-const STATUS = [
+const STATUS = trDeep([
   { v: "active", l: "نشط", c: "bg-green-500/10 text-green-700" },
   { v: "prospect", l: "محتمل", c: "bg-blue-500/10 text-blue-700" },
   { v: "inactive", l: "غير نشط", c: "bg-gray-500/10 text-gray-700" },
-];
+]);
 
 function ClientsPage() {
   const qc = useQueryClient();
@@ -63,17 +64,17 @@ function ClientsPage() {
     mutationFn: () =>
       save({ ...form, wilaya_code: form.wilaya_code ? Number(form.wilaya_code) : null } as never),
     onSuccess: () => {
-      toast.success("تم الحفظ");
+      toast.success(tr("تم الحفظ"));
       setOpen(false);
       setForm({ status: "active" });
       qc.invalidateQueries({ queryKey: ["pro_clients"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const delMut = useMutation({
     mutationFn: (id: string) => del({ id }),
     onSuccess: () => {
-      toast.success("تم الحذف");
+      toast.success(tr("تم الحذف"));
       qc.invalidateQueries({ queryKey: ["pro_clients"] });
     },
   });
@@ -83,7 +84,7 @@ function ClientsPage() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
           <Users className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">العملاء</h2>
+          <h2 className="text-2xl font-bold">{tr("العملاء")}</h2>
           <Badge variant="secondary">{data?.clients?.length ?? 0}</Badge>
         </div>
         <Button
@@ -92,18 +93,18 @@ function ClientsPage() {
             setOpen(true);
           }}
         >
-          <Plus className="h-4 w-4 ml-2" />
-          عميل جديد
+          <Plus className="h-4 w-4 me-2" />
+          {tr("عميل جديد")}
         </Button>
       </div>
 
       <div className="relative max-w-md">
-        <Search className="h-4 w-4 absolute right-3 top-3 text-muted-foreground" />
+        <Search className="h-4 w-4 absolute start-3 top-3 text-muted-foreground" />
         <Input
-          placeholder="بحث بالاسم، الشركة، البريد..."
+          placeholder={tr("بحث بالاسم، الشركة، البريد...")}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="pr-9"
+          className="ps-9"
         />
       </div>
 
@@ -114,7 +115,7 @@ function ClientsPage() {
       ) : !filtered.length ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            لا يوجد عملاء بعد
+            {tr("لا يوجد عملاء بعد")}
           </CardContent>
         </Card>
       ) : (
@@ -165,13 +166,13 @@ function ClientsPage() {
                         setOpen(true);
                       }}
                     >
-                      تعديل
+                      {tr("تعديل")}
                     </Button>
                     <Button
                       size="sm"
                       variant="ghost"
                       onClick={() => {
-                        if (confirm("حذف هذا العميل؟")) delMut.mutate(c.id);
+                        if (confirm(tr("حذف هذا العميل؟"))) delMut.mutate(c.id);
                       }}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -187,7 +188,7 @@ function ClientsPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{form.id ? "تعديل عميل" : "إضافة عميل"}</DialogTitle>
+            <DialogTitle>{form.id ? tr("تعديل عميل") : tr("إضافة عميل")}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-3"
@@ -197,7 +198,7 @@ function ClientsPage() {
             }}
           >
             <div>
-              <Label>الاسم الكامل *</Label>
+              <Label>{tr("الاسم الكامل *")}</Label>
               <Input
                 value={form.full_name ?? ""}
                 onChange={(e) => setForm({ ...form, full_name: e.target.value })}
@@ -207,7 +208,7 @@ function ClientsPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>الشركة</Label>
+                <Label>{tr("الشركة")}</Label>
                 <Input
                   value={form.company ?? ""}
                   onChange={(e) => setForm({ ...form, company: e.target.value })}
@@ -215,7 +216,7 @@ function ClientsPage() {
                 />
               </div>
               <div>
-                <Label>القطاع</Label>
+                <Label>{tr("القطاع")}</Label>
                 <Input
                   value={form.sector ?? ""}
                   onChange={(e) => setForm({ ...form, sector: e.target.value })}
@@ -223,7 +224,7 @@ function ClientsPage() {
                 />
               </div>
               <div>
-                <Label>البريد</Label>
+                <Label>{tr("البريد")}</Label>
                 <Input
                   type="email"
                   value={form.email ?? ""}
@@ -232,7 +233,7 @@ function ClientsPage() {
                 />
               </div>
               <div>
-                <Label>الهاتف</Label>
+                <Label>{tr("الهاتف")}</Label>
                 <Input
                   value={form.phone ?? ""}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -240,7 +241,7 @@ function ClientsPage() {
                 />
               </div>
               <div>
-                <Label>الولاية (رقم)</Label>
+                <Label>{tr("الولاية (رقم)")}</Label>
                 <Input
                   type="number"
                   value={form.wilaya_code ?? ""}
@@ -249,7 +250,7 @@ function ClientsPage() {
                 />
               </div>
               <div>
-                <Label>الحالة</Label>
+                <Label>{tr("الحالة")}</Label>
                 <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
                   <SelectTrigger className="mt-1">
                     <SelectValue />
@@ -265,7 +266,7 @@ function ClientsPage() {
               </div>
             </div>
             <div>
-              <Label>ملاحظات</Label>
+              <Label>{tr("ملاحظات")}</Label>
               <Textarea
                 value={form.notes ?? ""}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
@@ -275,7 +276,8 @@ function ClientsPage() {
             </div>
             <DialogFooter>
               <Button type="submit" disabled={mut.isPending}>
-                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}حفظ
+                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
+                {tr("حفظ")}
               </Button>
             </DialogFooter>
           </form>

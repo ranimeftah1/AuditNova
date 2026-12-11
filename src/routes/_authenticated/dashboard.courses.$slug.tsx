@@ -30,6 +30,7 @@ import {
   MessageSquare,
   FileText,
 } from "lucide-react";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/courses/$slug")({
   beforeLoad: ensureAcademicAccount,
@@ -75,7 +76,7 @@ function CourseDetail() {
       toast.success(t("lms.enrollPending"));
       refetchEnr();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const aiQuiz = useMutation({
@@ -84,7 +85,7 @@ function CourseDetail() {
       toast.success(t("lms.aiQuizReady"));
       navigate({ to: "/dashboard/quizzes" });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const complete = useMutation({
@@ -98,7 +99,7 @@ function CourseDetail() {
         toast.success(t("lms.lessonDone"));
       }
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const requestExam = useMutation({
@@ -107,7 +108,7 @@ function CourseDetail() {
       toast.success(t("lms.examRequestSent"));
       refetchEnr();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   if (isLoading) return <div className="p-8 text-muted-foreground">{t("common.loading")}</div>;
@@ -232,7 +233,7 @@ function CourseDetail() {
               </Button>
             ) : isInstructor ? (
               <Badge className="mt-5" variant="secondary">
-                دورتك — لا يمكنك التسجيل
+                {tr("دورتك — لا يمكنك التسجيل")}
               </Badge>
             ) : null}
           </CardContent>

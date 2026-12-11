@@ -47,6 +47,7 @@ import { Logo } from "./Logo";
 import type { LucideIcon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { isStartup, isMicroEnterprise, isSme } from "@/lib/enterprise-access";
+import { tr, trDeep } from "@/lib/tr";
 
 type AccountType = "enterprise" | "professional" | "academic" | "investor";
 
@@ -148,10 +149,10 @@ function enterpriseItems(subtype: string | null | undefined): Item[] {
   return BY_TYPE.enterprise;
 }
 
-const ADMIN_ITEMS: { label: string; url: string; icon: LucideIcon }[] = [
+const ADMIN_ITEMS: { label: string; url: string; icon: LucideIcon }[] = trDeep([
   { label: "لوحة الأدمين", url: "/dashboard/admin", icon: ShieldCheck },
   { label: "مخطط قاعدة البيانات", url: "/dashboard/schema", icon: Database },
-];
+]);
 
 export function AppSidebar({
   accountType,
@@ -187,7 +188,7 @@ export function AppSidebar({
       <SidebarContent>
         {isAdmin && (
           <SidebarGroup>
-            <SidebarGroupLabel>الإدارة</SidebarGroupLabel>
+            <SidebarGroupLabel>{tr("الإدارة")}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {ADMIN_ITEMS.map((i) => (

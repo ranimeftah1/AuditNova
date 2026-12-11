@@ -57,24 +57,25 @@ import {
   type OpportunityRow,
   type UpsertOpportunityInput,
 } from "@/lib/opportunities.functions";
+import { tr, trDeep } from "@/lib/tr";
 
 type Recommendation = "go" | "hold" | "no_go" | "pending";
 type Status = "screening" | "due_diligence" | "negotiation" | "closed" | "passed";
 
-const RECO_LABEL: Record<Recommendation, string> = {
+const RECO_LABEL: Record<Recommendation, string> = trDeep({
   go: "موافقة",
   hold: "تعليق",
   no_go: "رفض",
   pending: "قيد المراجعة",
-};
+});
 
-const STATUS_LABEL: Record<Status, string> = {
+const STATUS_LABEL: Record<Status, string> = trDeep({
   screening: "فرز أولي",
   due_diligence: "فحص نافي",
   negotiation: "تفاوض",
   closed: "مغلقة",
   passed: "مرفوضة",
-};
+});
 
 const STAGES = ["Seed", "Series A", "Series B", "Growth", "Mature"];
 
@@ -111,23 +112,23 @@ export function InvestorEvaluation() {
   const upsertM = useMutation({
     mutationFn: (payload: UpsertOpportunityInput) => upsertFn(payload),
     onSuccess: () => {
-      toast.success("تم حفظ الفرصة");
+      toast.success(tr("تم حفظ الفرصة"));
       qc.invalidateQueries({ queryKey: ["inv-list"] });
       qc.invalidateQueries({ queryKey: ["inv-stats"] });
       setOpen(false);
       setEditing(null);
     },
-    onError: (e: Error) => toast.error(e.message || "تعذّر الحفظ"),
+    onError: (e: Error) => toast.error(e.message || tr("تعذّر الحفظ")),
   });
 
   const deleteM = useMutation({
     mutationFn: (id: string) => deleteFn({ id }),
     onSuccess: () => {
-      toast.success("تم الحذف");
+      toast.success(tr("تم الحذف"));
       qc.invalidateQueries({ queryKey: ["inv-list"] });
       qc.invalidateQueries({ queryKey: ["inv-stats"] });
     },
-    onError: (e: Error) => toast.error(e.message || "تعذّر الحذف"),
+    onError: (e: Error) => toast.error(e.message || tr("تعذّر الحذف")),
   });
 
   const s = statsQ.data;
@@ -140,10 +141,10 @@ export function InvestorEvaluation() {
         <div>
           <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
             <Briefcase className="h-7 w-7 text-primary" />
-            تقييم فرص الاستثمار
+            {tr("تقييم فرص الاستثمار")}
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            أدر محفظتك من الفرص: درجات الجاهزية، التوصيات، وحجم الصفقات.
+            {tr("أدر محفظتك من الفرص: درجات الجاهزية، التوصيات، وحجم الصفقات.")}
           </p>
         </div>
         <Dialog
@@ -156,7 +157,7 @@ export function InvestorEvaluation() {
           <DialogTrigger asChild>
             <Button size="sm" className="gap-1" onClick={() => setEditing(null)}>
               <Plus className="h-4 w-4" />
-              فرصة جديدة
+              {tr("فرصة جديدة")}
             </Button>
           </DialogTrigger>
           <OpportunityDialog
@@ -169,30 +170,30 @@ export function InvestorEvaluation() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <StatCard
-          label="عدد الفرص"
+          label={tr("عدد الفرص")}
           value={String(s?.total ?? 0)}
-          hint="إجمالي محفظتك"
+          hint={tr("إجمالي محفظتك")}
           icon={<Briefcase className="h-5 w-5" />}
           accent="primary"
         />
         <StatCard
-          label="توصيات إيجابية"
+          label={tr("توصيات إيجابية")}
           value={String(s?.go ?? 0)}
           hint="Go ✅"
           icon={<CheckCircle2 className="h-5 w-5" />}
           accent="success"
         />
         <StatCard
-          label="متوسط الجاهزية"
+          label={tr("متوسط الجاهزية")}
           value={s?.avgScore != null ? `${s.avgScore}/100` : "—"}
-          hint="عبر كل الفرص"
+          hint={tr("عبر كل الفرص")}
           icon={<Gauge className="h-5 w-5" />}
           accent="muted"
         />
         <StatCard
-          label="حجم الصفقات"
+          label={tr("حجم الصفقات")}
           value={s ? dzd.format(s.totalTicket) : "—"}
-          hint="مجموع تذاكر الاستثمار"
+          hint={tr("مجموع تذاكر الاستثمار")}
           icon={<Wallet className="h-5 w-5" />}
           accent="primary"
         />
@@ -202,27 +203,27 @@ export function InvestorEvaluation() {
         <CardContent className="p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-5 space-y-1">
             <Label htmlFor="iv-q" className="text-xs">
-              بحث (شركة / قطاع / وصف)
+              {tr("بحث (شركة / قطاع / وصف)")}
             </Label>
             <div className="relative">
-              <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+              <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
               <Input
                 id="iv-q"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="اكتب كلمة مفتاحية…"
-                className="pr-9"
+                placeholder={tr("اكتب كلمة مفتاحية…")}
+                className="ps-9"
               />
             </div>
           </div>
           <div className="md:col-span-3 space-y-1">
-            <Label className="text-xs">الحالة</Label>
+            <Label className="text-xs">{tr("الحالة")}</Label>
             <Select value={status} onValueChange={(v) => setStatus(v as Status | "all")}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">الكل</SelectItem>
+                <SelectItem value="all">{tr("الكل")}</SelectItem>
                 {(Object.keys(STATUS_LABEL) as Status[]).map((k) => (
                   <SelectItem key={k} value={k}>
                     {STATUS_LABEL[k]}
@@ -232,13 +233,13 @@ export function InvestorEvaluation() {
             </Select>
           </div>
           <div className="md:col-span-3 space-y-1">
-            <Label className="text-xs">التوصية</Label>
+            <Label className="text-xs">{tr("التوصية")}</Label>
             <Select value={reco} onValueChange={(v) => setReco(v as Recommendation | "all")}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">الكل</SelectItem>
+                <SelectItem value="all">{tr("الكل")}</SelectItem>
                 {(Object.keys(RECO_LABEL) as Recommendation[]).map((k) => (
                   <SelectItem key={k} value={k}>
                     {RECO_LABEL[k]}
@@ -261,7 +262,7 @@ export function InvestorEvaluation() {
               disabled={!hasFilters}
             >
               <X className="h-3.5 w-3.5" />
-              مسح
+              {tr("مسح")}
             </Button>
           </div>
         </CardContent>
@@ -276,7 +277,7 @@ export function InvestorEvaluation() {
           <CardContent className="py-10">
             <div className="flex flex-col items-center justify-center text-muted-foreground text-sm gap-3">
               <Inbox className="h-8 w-8 opacity-60" />
-              <span>لا توجد فرص حالياً. أضف أوّل فرصة لبدء التقييم.</span>
+              <span>{tr("لا توجد فرص حالياً. أضف أوّل فرصة لبدء التقييم.")}</span>
               <Button
                 size="sm"
                 onClick={() => {
@@ -285,7 +286,7 @@ export function InvestorEvaluation() {
                 }}
                 className="gap-1"
               >
-                <Plus className="h-4 w-4" /> أضف فرصة
+                <Plus className="h-4 w-4" /> {tr("أضف فرصة")}
               </Button>
             </div>
           </CardContent>
@@ -301,7 +302,8 @@ export function InvestorEvaluation() {
                 setOpen(true);
               }}
               onDelete={() => {
-                if (confirm(`حذف فرصة "${r.company_name}" نهائياً؟`)) deleteM.mutate(r.id);
+                if (confirm(tr('حذف فرصة "{{v0}}" نهائياً؟', { v0: r.company_name })))
+                  deleteM.mutate(r.id);
               }}
             />
           ))}
@@ -309,8 +311,8 @@ export function InvestorEvaluation() {
       )}
 
       <div className="text-[11px] text-muted-foreground text-center">
-        <TrendingUp className="inline h-3 w-3 mr-1" />
-        استخدم «حلّل بالـ AI» أو «PDF» أو «مشاركة» من كل بطاقة فرصة.
+        <TrendingUp className="inline h-3 w-3 ms-1" />
+        {tr("استخدم «حلّل بالـ AI» أو «PDF» أو «مشاركة» من كل بطاقة فرصة.")}
       </div>
     </div>
   );
@@ -332,29 +334,29 @@ function OpportunityCard({
   const analyzeM = useMutation({
     mutationFn: () => analyzeFn({ id: row.id }),
     onSuccess: (d) => {
-      toast.success("تم فتح محادثة تحليل");
+      toast.success(tr("تم فتح محادثة تحليل"));
       window.location.href = `/dashboard/ai-chat/${d.threadId}`;
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const pdfM = useMutation({
     mutationFn: () => exportFn({ id: row.id }),
     onSuccess: (d) => {
       exportOpportunityPdf(d.opportunity as Parameters<typeof exportOpportunityPdf>[0]);
-      toast.success("تم تصدير PDF");
+      toast.success(tr("تم تصدير PDF"));
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const shareM = useMutation({
     mutationFn: (peerId: string) => shareFn({ opportunityId: row.id, sharedWith: peerId }),
-    onSuccess: () => toast.success("تمت المشاركة"),
-    onError: (e: Error) => toast.error(e.message),
+    onSuccess: () => toast.success(tr("تمت المشاركة")),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const handleShare = () => {
-    const peerId = prompt("UUID المستخدم للمشاركة معه:");
+    const peerId = prompt(tr("UUID المستخدم للمشاركة معه:"));
     if (peerId?.trim()) shareM.mutate(peerId.trim());
   };
   const reco = row.recommendation;
@@ -386,20 +388,20 @@ function OpportunityCard({
       </CardHeader>
       <CardContent className="flex-1 space-y-3">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-muted-foreground">درجة الجاهزية</span>
+          <span className="text-muted-foreground">{tr("درجة الجاهزية")}</span>
           <span className="font-semibold">{score != null ? `${score}/100` : "—"}</span>
         </div>
         <Progress value={score ?? 0} className="h-2" />
 
         <div className="grid grid-cols-2 gap-2 text-xs pt-1">
           <div>
-            <div className="text-muted-foreground">تذكرة الاستثمار</div>
+            <div className="text-muted-foreground">{tr("تذكرة الاستثمار")}</div>
             <div className="font-medium">
               {row.ticket_size_dzd != null ? dzd.format(Number(row.ticket_size_dzd)) : "—"}
             </div>
           </div>
           <div>
-            <div className="text-muted-foreground">التقييم</div>
+            <div className="text-muted-foreground">{tr("التقييم")}</div>
             <div className="font-medium">
               {row.valuation_dzd != null ? dzd.format(Number(row.valuation_dzd)) : "—"}
             </div>
@@ -415,7 +417,7 @@ function OpportunityCard({
               size="sm"
               variant="ghost"
               className="h-7 px-2"
-              title="حلّل بالـ AI"
+              title={tr("حلّل بالـ AI")}
               onClick={() => analyzeM.mutate()}
               disabled={analyzeM.isPending}
             >
@@ -435,7 +437,7 @@ function OpportunityCard({
               size="sm"
               variant="ghost"
               className="h-7 px-2"
-              title="مشاركة"
+              title={tr("مشاركة")}
               onClick={handleShare}
             >
               <Share2 className="h-3.5 w-3.5" />
@@ -504,7 +506,7 @@ function OpportunityDialog({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!companyName.trim()) {
-      toast.error("اسم الشركة مطلوب");
+      toast.error(tr("اسم الشركة مطلوب"));
       return;
     }
     onSubmit({
@@ -530,14 +532,16 @@ function OpportunityDialog({
   };
 
   return (
-    <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" dir="rtl">
+    <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
       <DialogHeader>
-        <DialogTitle>{initial ? "تعديل الفرصة" : "فرصة استثمار جديدة"}</DialogTitle>
-        <DialogDescription>سجّل بيانات الشركة وقيّم درجة جاهزيتها للاستثمار.</DialogDescription>
+        <DialogTitle>{initial ? tr("تعديل الفرصة") : tr("فرصة استثمار جديدة")}</DialogTitle>
+        <DialogDescription>
+          {tr("سجّل بيانات الشركة وقيّم درجة جاهزيتها للاستثمار.")}
+        </DialogDescription>
       </DialogHeader>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <Field label="اسم الشركة *">
+          <Field label={tr("اسم الشركة *")}>
             <Input
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
@@ -545,18 +549,18 @@ function OpportunityDialog({
               required
             />
           </Field>
-          <Field label="القطاع">
+          <Field label={tr("القطاع")}>
             <Input
               value={sector}
               onChange={(e) => setSector(e.target.value)}
               maxLength={120}
-              placeholder="تقنية، صناعة، خدمات…"
+              placeholder={tr("تقنية، صناعة، خدمات…")}
             />
           </Field>
-          <Field label="المرحلة">
+          <Field label={tr("المرحلة")}>
             <Select value={stage || undefined} onValueChange={setStage}>
               <SelectTrigger>
-                <SelectValue placeholder="اختر…" />
+                <SelectValue placeholder={tr("اختر…")} />
               </SelectTrigger>
               <SelectContent>
                 {STAGES.map((s) => (
@@ -567,7 +571,7 @@ function OpportunityDialog({
               </SelectContent>
             </Select>
           </Field>
-          <Field label="رمز الولاية (1-58)">
+          <Field label={tr("رمز الولاية (1-58)")}>
             <Input
               type="number"
               min={1}
@@ -576,7 +580,7 @@ function OpportunityDialog({
               onChange={(e) => setWilayaCode(e.target.value)}
             />
           </Field>
-          <Field label="تذكرة الاستثمار (DZD)">
+          <Field label={tr("تذكرة الاستثمار (DZD)")}>
             <Input
               type="number"
               min={0}
@@ -584,7 +588,7 @@ function OpportunityDialog({
               onChange={(e) => setTicket(e.target.value)}
             />
           </Field>
-          <Field label="تقييم الشركة (DZD)">
+          <Field label={tr("تقييم الشركة (DZD)")}>
             <Input
               type="number"
               min={0}
@@ -592,7 +596,7 @@ function OpportunityDialog({
               onChange={(e) => setValuation(e.target.value)}
             />
           </Field>
-          <Field label="الإيراد السنوي (DZD)">
+          <Field label={tr("الإيراد السنوي (DZD)")}>
             <Input type="number" value={revenue} onChange={(e) => setRevenue(e.target.value)} />
           </Field>
           <Field label="EBITDA (DZD)">
@@ -600,7 +604,7 @@ function OpportunityDialog({
           </Field>
         </div>
 
-        <Field label="وصف الفرصة">
+        <Field label={tr("وصف الفرصة")}>
           <Textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -610,16 +614,16 @@ function OpportunityDialog({
         </Field>
 
         <div className="rounded-lg border p-3 space-y-3 bg-muted/30">
-          <div className="text-sm font-semibold">درجات الجاهزية (0-100)</div>
-          <ScoreRow label="مالي" value={sFin} onChange={setSFin} />
-          <ScoreRow label="قانوني" value={sLeg} onChange={setSLeg} />
-          <ScoreRow label="سوق" value={sMkt} onChange={setSMkt} />
-          <ScoreRow label="مخاطر" value={sRsk} onChange={setSRsk} />
-          <ScoreRow label="فريق" value={sTm} onChange={setSTm} />
+          <div className="text-sm font-semibold">{tr("درجات الجاهزية (0-100)")}</div>
+          <ScoreRow label={tr("مالي")} value={sFin} onChange={setSFin} />
+          <ScoreRow label={tr("قانوني")} value={sLeg} onChange={setSLeg} />
+          <ScoreRow label={tr("سوق")} value={sMkt} onChange={setSMkt} />
+          <ScoreRow label={tr("مخاطر")} value={sRsk} onChange={setSRsk} />
+          <ScoreRow label={tr("فريق")} value={sTm} onChange={setSTm} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <Field label="التوصية">
+          <Field label={tr("التوصية")}>
             <Select value={reco} onValueChange={(v) => setReco(v as Recommendation)}>
               <SelectTrigger>
                 <SelectValue />
@@ -633,7 +637,7 @@ function OpportunityDialog({
               </SelectContent>
             </Select>
           </Field>
-          <Field label="الحالة">
+          <Field label={tr("الحالة")}>
             <Select value={status} onValueChange={(v) => setStatus(v as Status)}>
               <SelectTrigger>
                 <SelectValue />
@@ -649,7 +653,7 @@ function OpportunityDialog({
           </Field>
         </div>
 
-        <Field label="ملاحظات خاصة">
+        <Field label={tr("ملاحظات خاصة")}>
           <Textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
@@ -661,7 +665,7 @@ function OpportunityDialog({
         <DialogFooter>
           <Button type="submit" disabled={submitting} className="gap-1">
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-            حفظ
+            {tr("حفظ")}
           </Button>
         </DialogFooter>
       </form>

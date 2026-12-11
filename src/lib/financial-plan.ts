@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { tr } from "@/lib/tr";
 
 export const PLAN_YEARS = 5;
 export const PAYROLL_LOAD_FACTOR = 1.26;
@@ -209,7 +210,7 @@ export function computeFinancialPlan(plan: FinancialPlanInput): FinancialPlanRep
 
 export function formatDzd(n: number) {
   if (!Number.isFinite(n)) return "—";
-  return `${Math.round(n).toLocaleString("fr-DZ")} دج`;
+  return tr("{{v0}} دج", { v0: Math.round(n).toLocaleString("fr-DZ") });
 }
 
 export function pct(n: number) {

@@ -15,15 +15,16 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { listThreads, createThread, deleteThread } from "@/lib/chat.functions";
+import { tr, trDeep } from "@/lib/tr";
 
 type DateFilter = "all" | "today" | "week" | "month";
 
-const DATE_LABELS: Record<DateFilter, string> = {
+const DATE_LABELS: Record<DateFilter, string> = trDeep({
   all: "كل الفترات",
   today: "اليوم",
   week: "آخر 7 أيام",
   month: "آخر 30 يوماً",
-};
+});
 
 function withinRange(updatedAt: string, range: DateFilter): boolean {
   if (range === "all") return true;
@@ -79,7 +80,7 @@ export function AiChatLayout({
       if (id === activeThreadId) navigate({ to: "/dashboard/ai-chat" });
       router.invalidate();
     },
-    onError: (e: Error) => toast.error(`تعذّر حذف المحادثة: ${e.message}`),
+    onError: (e: Error) => toast.error(tr("تعذّر حذف المحادثة: {{v0}}", { v0: e.message })),
   });
 
   const allThreads = useMemo(() => threadsQ.data ?? [], [threadsQ.data]);
@@ -110,22 +111,22 @@ export function AiChatLayout({
             ) : (
               <Plus className="h-4 w-4" />
             )}
-            محادثة جديدة
+            {tr("محادثة جديدة")}
           </Button>
           <div className="relative">
-            <Search className="h-3.5 w-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+            <Search className="h-3.5 w-3.5 absolute start-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="ابحث في المحادثات…"
-              className="h-8 pr-8 pl-7 text-sm"
+              placeholder={tr("ابحث في المحادثات…")}
+              className="h-8 ps-8 pe-7 text-sm"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute left-1.5 top-1/2 -translate-y-1/2 p-0.5 text-muted-foreground hover:text-foreground"
-                aria-label="مسح البحث"
+                className="absolute end-1.5 top-1/2 -translate-y-1/2 p-0.5 text-muted-foreground hover:text-foreground"
+                aria-label={tr("مسح البحث")}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -133,7 +134,7 @@ export function AiChatLayout({
           </div>
           <Select value={dateFilter} onValueChange={(v) => setDateFilter(v as DateFilter)}>
             <SelectTrigger className="h-8 text-xs">
-              <SelectValue placeholder="التاريخ" />
+              <SelectValue placeholder={tr("التاريخ")} />
             </SelectTrigger>
             <SelectContent>
               {(Object.keys(DATE_LABELS) as DateFilter[]).map((k) => (
@@ -149,16 +150,16 @@ export function AiChatLayout({
         <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
           <div className="p-2 space-y-1">
             {threadsQ.isLoading && (
-              <div className="text-xs text-muted-foreground p-3">جارٍ التحميل…</div>
+              <div className="text-xs text-muted-foreground p-3">{tr("جارٍ التحميل…")}</div>
             )}
             {!threadsQ.isLoading && allThreads.length === 0 && (
               <div className="text-xs text-muted-foreground p-3 text-center">
-                لا توجد محادثات. ابدأ واحدة جديدة.
+                {tr("لا توجد محادثات. ابدأ واحدة جديدة.")}
               </div>
             )}
             {!threadsQ.isLoading && allThreads.length > 0 && filteredThreads.length === 0 && (
               <div className="text-xs text-muted-foreground p-3 text-center space-y-2">
-                <div>لا نتائج مطابقة.</div>
+                <div>{tr("لا نتائج مطابقة.")}</div>
                 {hasFilters && (
                   <button
                     type="button"
@@ -168,7 +169,7 @@ export function AiChatLayout({
                     }}
                     className="text-primary hover:underline"
                   >
-                    مسح المرشحات
+                    {tr("مسح المرشحات")}
                   </button>
                 )}
               </div>
@@ -189,17 +190,17 @@ export function AiChatLayout({
                     className="flex-1 min-w-0 flex items-center gap-2"
                   >
                     <MessageSquare className="h-4 w-4 shrink-0 opacity-70" />
-                    <span className="truncate">{t.title}</span>
+                    <span className="truncate">{tr(t.title)}</span>
                   </Link>
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (confirm("حذف هذه المحادثة؟")) deleteMut.mutate(t.id);
+                      if (confirm(tr("حذف هذه المحادثة؟"))) deleteMut.mutate(t.id);
                     }}
                     className="shrink-0 opacity-60 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1"
-                    aria-label="حذف المحادثة"
-                    title="حذف المحادثة"
+                    aria-label={tr("حذف المحادثة")}
+                    title={tr("حذف المحادثة")}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -209,7 +210,7 @@ export function AiChatLayout({
           </div>
         </div>
         <div className="p-3 border-t text-[10px] text-muted-foreground flex items-center gap-2">
-          <Bot className="h-3 w-3" /> مساعد AuditNova الذكي
+          <Bot className="h-3 w-3" /> {tr("مساعد AuditNova الذكي")}
         </div>
       </aside>
 

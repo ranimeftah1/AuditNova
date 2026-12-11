@@ -25,25 +25,26 @@ import {
 } from "@/components/ui/select";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { listRisks, upsertRisk, deleteRisk } from "@/lib/enterprise.functions";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/risk")({
   head: () => ({
-    meta: [{ title: "إدارة المخاطر — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("إدارة المخاطر — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: RiskPage,
 });
 
-const LEVELS = [
+const LEVELS = trDeep([
   { v: "low", l: "منخفض" },
   { v: "medium", l: "متوسط" },
   { v: "high", l: "عالٍ" },
   { v: "critical", l: "حرج" },
-];
-const STATUS = [
+]);
+const STATUS = trDeep([
   { v: "open", l: "مفتوح" },
   { v: "mitigating", l: "تحت المعالجة" },
   { v: "closed", l: "مغلق" },
-];
+]);
 const COLOR: Record<string, string> = {
   low: "bg-green-500/10 text-green-700",
   medium: "bg-yellow-500/10 text-yellow-700",
@@ -63,12 +64,12 @@ function RiskPage() {
   const mut = useMutation({
     mutationFn: () => save({ ...form, due_date: form.due_date || null } as never),
     onSuccess: () => {
-      toast.success("تم الحفظ");
+      toast.success(tr("تم الحفظ"));
       setOpen(false);
       setForm({ likelihood: "medium", impact: "medium", status: "open" });
       qc.invalidateQueries({ queryKey: ["risks"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const delMut = useMutation({
     mutationFn: (id: string) => del({ id }),
@@ -80,7 +81,7 @@ function RiskPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <ShieldAlert className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">سجل المخاطر</h2>
+          <h2 className="text-2xl font-bold">{tr("سجل المخاطر")}</h2>
         </div>
         <Button
           onClick={() => {
@@ -88,8 +89,8 @@ function RiskPage() {
             setOpen(true);
           }}
         >
-          <Plus className="h-4 w-4 ml-2" />
-          مخاطرة جديدة
+          <Plus className="h-4 w-4 me-2" />
+          {tr("مخاطرة جديدة")}
         </Button>
       </div>
       {isLoading ? (
@@ -99,7 +100,7 @@ function RiskPage() {
       ) : !data?.risks?.length ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            لا توجد مخاطر مسجلة
+            {tr("لا توجد مخاطر مسجلة")}
           </CardContent>
         </Card>
       ) : (
@@ -112,10 +113,10 @@ function RiskPage() {
                     <h3 className="font-semibold">{r.title}</h3>
                     {r.category && <Badge variant="outline">{r.category}</Badge>}
                     <Badge className={COLOR[r.likelihood]}>
-                      احتمال: {LEVELS.find((l) => l.v === r.likelihood)?.l}
+                      {tr("احتمال: {{v0}}", { v0: LEVELS.find((l) => l.v === r.likelihood)?.l })}
                     </Badge>
                     <Badge className={COLOR[r.impact]}>
-                      أثر: {LEVELS.find((l) => l.v === r.impact)?.l}
+                      {tr("أثر: {{v0}}", { v0: LEVELS.find((l) => l.v === r.impact)?.l })}
                     </Badge>
                     <Badge variant="secondary">{STATUS.find((s) => s.v === r.status)?.l}</Badge>
                   </div>
@@ -123,7 +124,8 @@ function RiskPage() {
                     <p className="text-sm text-muted-foreground mt-2">{r.mitigation}</p>
                   )}
                   <div className="text-xs text-muted-foreground mt-1">
-                    {r.owner && `المسؤول: ${r.owner}`} {r.due_date && ` • تاريخ: ${r.due_date}`}
+                    {r.owner && tr("المسؤول: {{v0}}", { v0: r.owner })}{" "}
+                    {r.due_date && tr(" • تاريخ: {{v0}}", { v0: r.due_date })}
                   </div>
                 </div>
                 <div className="flex gap-1">
@@ -135,7 +137,7 @@ function RiskPage() {
                       setOpen(true);
                     }}
                   >
-                    تعديل
+                    {tr("تعديل")}
                   </Button>
                   <Button size="sm" variant="ghost" onClick={() => delMut.mutate(r.id)}>
                     <Trash2 className="h-4 w-4" />
@@ -150,7 +152,7 @@ function RiskPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{form.id ? "تعديل" : "إضافة"} مخاطرة</DialogTitle>
+            <DialogTitle>{form.id ? tr("تعديل مخاطرة") : tr("إضافة مخاطرة")}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-3"
@@ -160,7 +162,7 @@ function RiskPage() {
             }}
           >
             <div>
-              <Label>العنوان *</Label>
+              <Label>{tr("العنوان *")}</Label>
               <Input
                 value={form.title ?? ""}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -169,7 +171,7 @@ function RiskPage() {
               />
             </div>
             <div>
-              <Label>الفئة</Label>
+              <Label>{tr("الفئة")}</Label>
               <Input
                 value={form.category ?? ""}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -178,7 +180,7 @@ function RiskPage() {
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <Label>الاحتمال</Label>
+                <Label>{tr("الاحتمال")}</Label>
                 <Select
                   value={form.likelihood}
                   onValueChange={(v) => setForm({ ...form, likelihood: v })}
@@ -196,7 +198,7 @@ function RiskPage() {
                 </Select>
               </div>
               <div>
-                <Label>الأثر</Label>
+                <Label>{tr("الأثر")}</Label>
                 <Select value={form.impact} onValueChange={(v) => setForm({ ...form, impact: v })}>
                   <SelectTrigger className="mt-1">
                     <SelectValue />
@@ -211,7 +213,7 @@ function RiskPage() {
                 </Select>
               </div>
               <div>
-                <Label>الحالة</Label>
+                <Label>{tr("الحالة")}</Label>
                 <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
                   <SelectTrigger className="mt-1">
                     <SelectValue />
@@ -227,7 +229,7 @@ function RiskPage() {
               </div>
             </div>
             <div>
-              <Label>خطة المعالجة</Label>
+              <Label>{tr("خطة المعالجة")}</Label>
               <Textarea
                 value={form.mitigation ?? ""}
                 onChange={(e) => setForm({ ...form, mitigation: e.target.value })}
@@ -237,7 +239,7 @@ function RiskPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>المسؤول</Label>
+                <Label>{tr("المسؤول")}</Label>
                 <Input
                   value={form.owner ?? ""}
                   onChange={(e) => setForm({ ...form, owner: e.target.value })}
@@ -245,7 +247,7 @@ function RiskPage() {
                 />
               </div>
               <div>
-                <Label>تاريخ الاستحقاق</Label>
+                <Label>{tr("تاريخ الاستحقاق")}</Label>
                 <Input
                   type="date"
                   value={form.due_date ?? ""}
@@ -256,7 +258,8 @@ function RiskPage() {
             </div>
             <DialogFooter>
               <Button type="submit" disabled={mut.isPending}>
-                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}حفظ
+                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
+                {tr("حفظ")}
               </Button>
             </DialogFooter>
           </form>

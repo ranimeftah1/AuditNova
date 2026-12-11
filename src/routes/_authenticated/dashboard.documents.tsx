@@ -61,10 +61,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/documents")({
   head: () => ({
-    meta: [{ title: "المستندات — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("المستندات — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: DocumentsPage,
 });
@@ -75,14 +76,18 @@ const MAX_BYTES = 10 * 1024 * 1024;
 function ExpiryBadge({ date }: { date: string | null }) {
   if (!date) return null;
   const days = Math.floor((new Date(date).getTime() - Date.now()) / 86_400_000);
-  if (days < 0) return <Badge variant="destructive">منتهية الصلاحية</Badge>;
+  if (days < 0) return <Badge variant="destructive">{tr("منتهية الصلاحية")}</Badge>;
   if (days <= 30)
     return (
       <Badge variant="outline" className="border-amber-400 text-amber-700">
-        تنتهي خلال {days} يوماً
+        {tr("تنتهي خلال {{v0}} يوماً", { v0: days })}
       </Badge>
     );
-  return <span className="text-xs text-muted-foreground">صالحة حتى {formatDate(date)}</span>;
+  return (
+    <span className="text-xs text-muted-foreground">
+      {tr("صالحة حتى {{v0}}", { v0: formatDate(date) })}
+    </span>
+  );
 }
 
 function useDownload() {
@@ -90,7 +95,7 @@ function useDownload() {
   return useMutation({
     mutationFn: (id: string) => linkFn({ id }),
     onSuccess: (r) => window.open(r.url, "_blank", "noopener"),
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 }
 
@@ -100,23 +105,23 @@ function DocumentsPage() {
   const open = (requests.data ?? []).filter((r) => !r.answered).length;
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-4" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-4">
       <div className="flex items-center gap-2">
         <FolderLock className="h-7 w-7 text-primary" />
         <div>
-          <h1 className="text-2xl font-bold">المستندات</h1>
+          <h1 className="text-2xl font-bold">{tr("المستندات")}</h1>
           <p className="text-sm text-muted-foreground">
-            خزنة خاصة لوثائقك. أنت من يقرر مع من تشاركها، ويمكنك سحب المشاركة في أي وقت.
+            {tr("خزنة خاصة لوثائقك. أنت من يقرر مع من تشاركها، ويمكنك سحب المشاركة في أي وقت.")}
           </p>
         </div>
       </div>
-      <Tabs defaultValue={open > 0 ? "requests" : "mine"} dir="rtl" key={open > 0 ? "r" : "m"}>
+      <Tabs defaultValue={open > 0 ? "requests" : "mine"} key={open > 0 ? "r" : "m"}>
         <TabsList>
-          <TabsTrigger value="mine">مستنداتي</TabsTrigger>
-          <TabsTrigger value="shared">مشاركة معي</TabsTrigger>
+          <TabsTrigger value="mine">{tr("مستنداتي")}</TabsTrigger>
+          <TabsTrigger value="shared">{tr("مشاركة معي")}</TabsTrigger>
           <TabsTrigger value="requests">
-            طلبات المستثمرين
-            {open > 0 && <Badge className="mr-1.5 h-5 px-1.5">{open}</Badge>}
+            {tr("طلبات المستثمرين")}
+            {open > 0 && <Badge className="ms-1.5 h-5 px-1.5">{open}</Badge>}
           </TabsTrigger>
         </TabsList>
         <TabsContent value="mine" className="mt-3">
@@ -150,11 +155,11 @@ function MyDocuments() {
   const remove = useMutation({
     mutationFn: (id: string) => deleteFn({ id }),
     onSuccess: () => {
-      toast.success("تم حذف المستند");
+      toast.success(tr("تم حذف المستند"));
       setDeleting(null);
       qc.invalidateQueries({ queryKey: ["my-documents"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const rows = (data ?? []).filter((d) => filter === "all" || d.category === filter);
@@ -168,7 +173,7 @@ function MyDocuments() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">كل الأصناف</SelectItem>
+            <SelectItem value="all">{tr("كل الأصناف")}</SelectItem>
             {DOCUMENT_CATEGORIES.map((c) => (
               <SelectItem key={c} value={c}>
                 {CATEGORY_LABELS[c]}
@@ -177,22 +182,23 @@ function MyDocuments() {
           </SelectContent>
         </Select>
         <Button onClick={() => setUploading(true)}>
-          <Upload className="h-4 w-4 ml-1" /> رفع مستند
+          <Upload className="h-4 w-4 me-1" /> {tr("رفع مستند")}
         </Button>
       </div>
-      {error && <p className="text-sm text-destructive">{(error as Error).message}</p>}
-      {isLoading && <p className="text-sm text-muted-foreground">جارٍ التحميل…</p>}
+      {error && <p className="text-sm text-destructive">{tr((error as Error).message)}</p>}
+      {isLoading && <p className="text-sm text-muted-foreground">{tr("جارٍ التحميل…")}</p>}
       {!isLoading && (data ?? []).length === 0 && (
         <Card>
           <CardContent className="py-10 text-center space-y-3">
             <FileText className="h-10 w-10 mx-auto text-muted-foreground" />
-            <p className="font-medium">لا توجد مستندات بعد</p>
+            <p className="font-medium">{tr("لا توجد مستندات بعد")}</p>
             <p className="text-sm text-muted-foreground max-w-md mx-auto">
-              ارفع السجل التجاري، بطاقة NIF، الميزانيات، شهادات CNAS… لتكون جاهزة عند طلب محاسبك أو
-              مستثمر.
+              {tr(
+                "ارفع السجل التجاري، بطاقة NIF، الميزانيات، شهادات CNAS… لتكون جاهزة عند طلب محاسبك أو مستثمر.",
+              )}
             </p>
             <Button onClick={() => setUploading(true)}>
-              <Upload className="h-4 w-4 ml-1" /> رفع أول مستند
+              <Upload className="h-4 w-4 me-1" /> {tr("رفع أول مستند")}
             </Button>
           </CardContent>
         </Card>
@@ -213,7 +219,7 @@ function MyDocuments() {
                 </p>
                 {d.shares.length > 0 && (
                   <p className="text-xs text-muted-foreground">
-                    مشارك مع: {d.shares.map((s) => s.name).join("، ")}
+                    {tr("مشارك مع: {{v0}}", { v0: d.shares.map((s) => s.name).join(tr("، ")) })}
                   </p>
                 )}
               </div>
@@ -224,15 +230,15 @@ function MyDocuments() {
                   onClick={() => download.mutate(d.id)}
                   disabled={download.isPending}
                 >
-                  <Download className="h-4 w-4 ml-1" /> تحميل
+                  <Download className="h-4 w-4 me-1" /> {tr("تحميل")}
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => setSharing(d.id)}>
-                  <Share2 className="h-4 w-4 ml-1" /> مشاركة
+                  <Share2 className="h-4 w-4 me-1" /> {tr("مشاركة")}
                 </Button>
                 <Button
                   size="icon"
                   variant="ghost"
-                  aria-label="حذف المستند"
+                  aria-label={tr("حذف المستند")}
                   onClick={() => setDeleting({ id: d.id, title: d.title })}
                 >
                   <Trash2 className="h-4 w-4 text-destructive" />
@@ -255,20 +261,22 @@ function MyDocuments() {
       {sharingDoc && <ShareDialog doc={sharingDoc} onClose={() => setSharing(null)} />}
 
       <AlertDialog open={Boolean(deleting)} onOpenChange={(o) => !o && setDeleting(null)}>
-        <AlertDialogContent dir="rtl">
+        <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-right">حذف «{deleting?.title}»؟</AlertDialogTitle>
-            <AlertDialogDescription className="text-right">
-              يُحذف الملف نهائياً، ولن يتمكن من شاركته معهم من فتحه بعد الآن.
+            <AlertDialogTitle className="text-start">
+              {tr("حذف «{{v0}}»؟", { v0: deleting?.title })}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-start">
+              {tr("يُحذف الملف نهائياً، ولن يتمكن من شاركته معهم من فتحه بعد الآن.")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2">
-            <AlertDialogCancel>إلغاء</AlertDialogCancel>
+            <AlertDialogCancel>{tr("إلغاء")}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={() => deleting && remove.mutate(deleting.id)}
             >
-              حذف المستند
+              {tr("حذف المستند")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -297,11 +305,11 @@ function UploadDialog({
 
   const upload = useMutation({
     mutationFn: async () => {
-      if (!file) throw new Error("اختر ملفاً أولاً");
-      if (file.size > MAX_BYTES) throw new Error("حجم الملف يتجاوز 10 ميغابايت");
-      if (title.trim().length < 1) throw new Error("اكتب عنوان المستند");
+      if (!file) throw new Error(tr("اختر ملفاً أولاً"));
+      if (file.size > MAX_BYTES) throw new Error(tr("حجم الملف يتجاوز 10 ميغابايت"));
+      if (title.trim().length < 1) throw new Error(tr("اكتب عنوان المستند"));
       const { data: auth } = await supabase.auth.getUser();
-      if (!auth.user) throw new Error("انتهت الجلسة، أعد تسجيل الدخول");
+      if (!auth.user) throw new Error(tr("انتهت الجلسة، أعد تسجيل الدخول"));
       const safe = file.name.replace(/[^\w.-]+/g, "_").slice(-80) || "file";
       const path = `${auth.user.id}/${crypto.randomUUID()}-${safe}`;
       const { error } = await supabase.storage
@@ -320,21 +328,21 @@ function UploadDialog({
       return row.id;
     },
     onSuccess: (id) => {
-      toast.success("تم رفع المستند");
+      toast.success(tr("تم رفع المستند"));
       onDone(id);
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent dir="rtl" className="max-w-md">
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-right">رفع مستند</DialogTitle>
+          <DialogTitle className="text-start">{tr("رفع مستند")}</DialogTitle>
         </DialogHeader>
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <Label>الملف *</Label>
+            <Label>{tr("الملف *")}</Label>
             <input
               ref={inputRef}
               type="file"
@@ -351,24 +359,24 @@ function UploadDialog({
               className="w-full justify-start"
               onClick={() => inputRef.current?.click()}
             >
-              <Upload className="h-4 w-4 ml-2" />
+              <Upload className="h-4 w-4 me-2" />
               {file
                 ? `${file.name} (${formatBytes(file.size)})`
-                : "اختيار ملف (PDF، صورة، Word، Excel حتى 10 م.ب)"}
+                : tr("اختيار ملف (PDF، صورة، Word، Excel حتى 10 م.ب)")}
             </Button>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="doc-title">العنوان *</Label>
+            <Label htmlFor="doc-title">{tr("العنوان *")}</Label>
             <Input
               id="doc-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="مثال: مستخرج السجل التجاري 2026"
+              placeholder={tr("مثال: مستخرج السجل التجاري 2026")}
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label>الصنف</Label>
+              <Label>{tr("الصنف")}</Label>
               <Select value={category} onValueChange={(v) => setCategory(v as DocumentCategory)}>
                 <SelectTrigger>
                   <SelectValue />
@@ -383,7 +391,7 @@ function UploadDialog({
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="doc-exp">تاريخ انتهاء الصلاحية</Label>
+              <Label htmlFor="doc-exp">{tr("تاريخ انتهاء الصلاحية")}</Label>
               <Input
                 id="doc-exp"
                 type="date"
@@ -393,16 +401,16 @@ function UploadDialog({
             </div>
           </div>
           <p className="text-xs text-muted-foreground">
-            تاريخ الصلاحية اختياري: نذكّرك قبل انتهاء شهادة CNAS أو الوضعية الجبائية مثلاً.
+            {tr("تاريخ الصلاحية اختياري: نذكّرك قبل انتهاء شهادة CNAS أو الوضعية الجبائية مثلاً.")}
           </p>
         </div>
         <DialogFooter className="gap-2 sm:justify-start">
           <Button onClick={() => upload.mutate()} disabled={upload.isPending}>
-            {upload.isPending && <Loader2 className="h-4 w-4 ml-1 animate-spin" />}
-            رفع المستند
+            {upload.isPending && <Loader2 className="h-4 w-4 me-1 animate-spin" />}
+            {tr("رفع المستند")}
           </Button>
           <Button variant="outline" onClick={onClose}>
-            إلغاء
+            {tr("إلغاء")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -427,50 +435,54 @@ function ShareDialog({ doc, onClose }: { doc: ShareableDoc; onClose: () => void 
   const share = useMutation({
     mutationFn: (userId: string) => shareFn({ documentId: doc.id, userId }),
     onSuccess: () => {
-      toast.success("تمت المشاركة، ووصل إشعار للمستلم");
+      toast.success(tr("تمت المشاركة، ووصل إشعار للمستلم"));
       setQ("");
       refresh();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const unshare = useMutation({
     mutationFn: (shareId: string) => unshareFn({ shareId }),
     onSuccess: () => {
-      toast.success("تم سحب المشاركة");
+      toast.success(tr("تم سحب المشاركة"));
       refresh();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent dir="rtl" className="max-w-md">
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-right">مشاركة «{doc.title}»</DialogTitle>
+          <DialogTitle className="text-start">
+            {tr("مشاركة «{{v0}}»", { v0: doc.title })}
+          </DialogTitle>
         </DialogHeader>
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <Label htmlFor="share-q">ابحث عن مستخدم بالاسم</Label>
+            <Label htmlFor="share-q">{tr("ابحث عن مستخدم بالاسم")}</Label>
             <Input
               id="share-q"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="اسم المحاسب أو المستثمر"
+              placeholder={tr("اسم المحاسب أو المستثمر")}
             />
           </div>
           {q.trim().length >= 2 && (
             <div className="rounded-md border divide-y max-h-48 overflow-y-auto">
               {results.isLoading && (
-                <p className="p-2 text-sm text-muted-foreground">جارٍ البحث…</p>
+                <p className="p-2 text-sm text-muted-foreground">{tr("جارٍ البحث…")}</p>
               )}
               {!results.isLoading && (results.data ?? []).length === 0 && (
-                <p className="p-2 text-sm text-muted-foreground">لا يوجد مستخدم بهذا الاسم</p>
+                <p className="p-2 text-sm text-muted-foreground">
+                  {tr("لا يوجد مستخدم بهذا الاسم")}
+                </p>
               )}
               {(results.data ?? []).map((u) => (
                 <button
                   key={u.id}
                   type="button"
-                  className="w-full flex items-center justify-between gap-2 p-2 text-sm hover:bg-muted text-right"
+                  className="w-full flex items-center justify-between gap-2 p-2 text-sm hover:bg-muted text-start"
                   onClick={() => share.mutate(u.id)}
                   disabled={share.isPending}
                 >
@@ -481,15 +493,15 @@ function ShareDialog({ doc, onClose }: { doc: ShareableDoc; onClose: () => void 
                       {u.account_subtype ? ` · ${u.account_subtype}` : ""}
                     </span>
                   </span>
-                  <span className="text-primary text-xs">مشاركة</span>
+                  <span className="text-primary text-xs">{tr("مشاركة")}</span>
                 </button>
               ))}
             </div>
           )}
           <div className="space-y-1.5">
-            <Label>مشارك حالياً مع</Label>
+            <Label>{tr("مشارك حالياً مع")}</Label>
             {doc.shares.length === 0 && (
-              <p className="text-sm text-muted-foreground">لا أحد بعد.</p>
+              <p className="text-sm text-muted-foreground">{tr("لا أحد بعد.")}</p>
             )}
             {doc.shares.map((s) => (
               <div
@@ -503,7 +515,7 @@ function ShareDialog({ doc, onClose }: { doc: ShareableDoc; onClose: () => void 
                   onClick={() => unshare.mutate(s.id)}
                   disabled={unshare.isPending}
                 >
-                  <X className="h-3.5 w-3.5 ml-1" /> سحب المشاركة
+                  <X className="h-3.5 w-3.5 me-1" /> {tr("سحب المشاركة")}
                 </Button>
               </div>
             ))}
@@ -523,12 +535,12 @@ function SharedWithMe() {
   const download = useDownload();
   return (
     <div className="space-y-2">
-      {error && <p className="text-sm text-destructive">{(error as Error).message}</p>}
-      {isLoading && <p className="text-sm text-muted-foreground">جارٍ التحميل…</p>}
+      {error && <p className="text-sm text-destructive">{tr((error as Error).message)}</p>}
+      {isLoading && <p className="text-sm text-muted-foreground">{tr("جارٍ التحميل…")}</p>}
       {!isLoading && (data ?? []).length === 0 && (
         <Card>
           <CardContent className="py-8 text-center text-sm text-muted-foreground">
-            لم يشارك معك أحد مستنداً بعد. حين يشارك معك زبون أو مؤسسة وثيقة، تظهر هنا.
+            {tr("لم يشارك معك أحد مستنداً بعد. حين يشارك معك زبون أو مؤسسة وثيقة، تظهر هنا.")}
           </CardContent>
         </Card>
       )}
@@ -542,7 +554,7 @@ function SharedWithMe() {
                 <ExpiryBadge date={d.expires_on} />
               </div>
               <p className="text-xs text-muted-foreground">
-                من {d.ownerName} · {formatDate(d.sharedAt)}
+                {tr("من {{v0}} · {{v1}}", { v0: d.ownerName, v1: formatDate(d.sharedAt) })}
               </p>
             </div>
             <Button
@@ -551,7 +563,7 @@ function SharedWithMe() {
               onClick={() => download.mutate(d.id)}
               disabled={download.isPending}
             >
-              <Download className="h-4 w-4 ml-1" /> تحميل
+              <Download className="h-4 w-4 me-1" /> {tr("تحميل")}
             </Button>
           </CardContent>
         </Card>
@@ -576,13 +588,15 @@ function Requests({ rows, loading }: { rows: RequestRow[]; loading: boolean }) {
   const [answering, setAnswering] = useState<RequestRow | null>(null);
   return (
     <div className="space-y-2">
-      {loading && <p className="text-sm text-muted-foreground">جارٍ التحميل…</p>}
+      {loading && <p className="text-sm text-muted-foreground">{tr("جارٍ التحميل…")}</p>}
       {!loading && rows.length === 0 && (
         <Card>
           <CardContent className="py-8 text-center space-y-2">
             <Inbox className="h-8 w-8 mx-auto text-muted-foreground" />
             <p className="text-sm text-muted-foreground">
-              لا توجد طلبات. حين يدرس مستثمر ملفك ويطلب وثيقة، يظهر الطلب هنا وتردّ عليه بضغطة.
+              {tr(
+                "لا توجد طلبات. حين يدرس مستثمر ملفك ويطلب وثيقة، يظهر الطلب هنا وتردّ عليه بضغطة.",
+              )}
             </p>
           </CardContent>
         </Card>
@@ -592,13 +606,13 @@ function Requests({ rows, loading }: { rows: RequestRow[]; loading: boolean }) {
           <CardContent className="p-3 flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="flex-1 min-w-0 space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-medium">{r.label}</span>
+                <span className="font-medium">{tr(r.label)}</span>
                 <Badge variant={r.answered ? "secondary" : "default"}>
-                  {r.answered ? "تم الرد" : "بانتظار ردك"}
+                  {r.answered ? tr("تم الرد") : tr("بانتظار ردك")}
                 </Badge>
               </div>
               <p className="text-xs text-muted-foreground">
-                {r.investorName} · {formatDate(r.requestedAt)} · {r.hint}
+                {tr(r.investorName)} · {formatDate(r.requestedAt)} · {tr(r.hint)}
               </p>
             </div>
             <Button
@@ -606,7 +620,7 @@ function Requests({ rows, loading }: { rows: RequestRow[]; loading: boolean }) {
               variant={r.answered ? "outline" : "default"}
               onClick={() => setAnswering(r)}
             >
-              {r.answered ? "إرسال وثيقة أخرى" : "الرد بوثيقة"}
+              {r.answered ? tr("إرسال وثيقة أخرى") : tr("الرد بوثيقة")}
             </Button>
           </CardContent>
         </Card>
@@ -634,19 +648,19 @@ function AnswerDialog({ request, onClose }: { request: RequestRow; onClose: () =
   const answer = useMutation({
     mutationFn: (documentId: string) => answerFn({ itemId: request.id, documentId }),
     onSuccess: () => {
-      toast.success("أُرسلت الوثيقة إلى المستثمر");
+      toast.success(tr("أُرسلت الوثيقة إلى المستثمر"));
       qc.invalidateQueries({ queryKey: ["dd-requests-me"] });
       qc.invalidateQueries({ queryKey: ["my-documents"] });
       onClose();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   if (uploading) {
     return (
       <UploadDialog
         defaultCategory={request.docCategory}
-        defaultTitle={request.label}
+        defaultTitle={tr(request.label)}
         onClose={() => setUploading(false)}
         onDone={(id) => answer.mutate(id)}
       />
@@ -655,19 +669,24 @@ function AnswerDialog({ request, onClose }: { request: RequestRow; onClose: () =
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent dir="rtl" className="max-w-md">
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-right">الرد على طلب «{request.label}»</DialogTitle>
+          <DialogTitle className="text-start">
+            {tr("الرد على طلب «{{v0}}»", { v0: tr(request.label) })}
+          </DialogTitle>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">
-          تُشارَك الوثيقة المختارة مع {request.investorName} فقط، ويمكنك سحب المشاركة لاحقاً من
-          «مستنداتي».
+          {tr("تُشارَك الوثيقة المختارة مع {{v0}} فقط، ويمكنك سحب المشاركة لاحقاً من «مستنداتي».", {
+            v0: request.investorName,
+          })}
         </p>
         <div className="space-y-1.5">
-          <Label>اختر من مستنداتك</Label>
+          <Label>{tr("اختر من مستنداتك")}</Label>
           <Select value={picked} onValueChange={setPicked}>
             <SelectTrigger>
-              <SelectValue placeholder={docs.isLoading ? "جارٍ التحميل…" : "اختر مستنداً"} />
+              <SelectValue
+                placeholder={docs.isLoading ? tr("جارٍ التحميل…") : tr("اختر مستنداً")}
+              />
             </SelectTrigger>
             <SelectContent>
               {sorted.map((d) => (
@@ -683,10 +702,10 @@ function AnswerDialog({ request, onClose }: { request: RequestRow; onClose: () =
             onClick={() => picked && answer.mutate(picked)}
             disabled={!picked || answer.isPending}
           >
-            إرسال الوثيقة
+            {tr("إرسال الوثيقة")}
           </Button>
           <Button variant="outline" onClick={() => setUploading(true)}>
-            <Upload className="h-4 w-4 ml-1" /> رفع وثيقة جديدة
+            <Upload className="h-4 w-4 me-1" /> {tr("رفع وثيقة جديدة")}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -17,6 +17,7 @@ import {
   ArrowLeft,
   CheckCircle2,
 } from "lucide-react";
+import { tr } from "@/lib/tr";
 
 const MODULES = [
   { id: "market", icon: BarChart3, color: "text-blue-600" },
@@ -30,7 +31,7 @@ const MODULES = [
 export const Route = createFileRoute("/_authenticated/dashboard/cde")({
   beforeLoad: ensureCdeAccount,
   head: () => ({
-    meta: [{ title: "مذكرة CDE — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("مذكرة CDE — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: CdeLayout,
 });
@@ -48,7 +49,7 @@ function CdeHubPage() {
   const done = new Set((data?.works ?? []).map((w: { module: string }) => w.module));
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-8" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-8">
       <div>
         <h1 className="text-2xl font-bold">{t("cde.hub.title")}</h1>
         <p className="text-muted-foreground text-sm mt-1">{t("cde.hub.subtitle")}</p>
@@ -85,7 +86,7 @@ function CdeHubPage() {
 
       <Button variant="ghost" asChild>
         <Link to="/dashboard">
-          <ArrowLeft className="h-4 w-4 ml-2" />
+          <ArrowLeft className="h-4 w-4 me-2" />
           {t("cde.hub.back")}
         </Link>
       </Button>

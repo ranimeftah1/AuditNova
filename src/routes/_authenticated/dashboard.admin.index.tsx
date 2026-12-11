@@ -22,6 +22,7 @@ import {
 } from "@/lib/admin-labels";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin/")({
   component: AdminOverview,
@@ -75,7 +76,7 @@ function Breakdown({
       </CardHeader>
       <CardContent className="space-y-2">
         {entries.length === 0 && (
-          <p className="text-sm text-muted-foreground">لا توجد بيانات بعد</p>
+          <p className="text-sm text-muted-foreground">{tr("لا توجد بيانات بعد")}</p>
         )}
         {entries.map(([k, n]) => (
           <div key={k} className="space-y-1">
@@ -112,7 +113,7 @@ function AdminOverview() {
       </div>
     );
   }
-  if (error) return <p className="text-sm text-destructive">{(error as Error).message}</p>;
+  if (error) return <p className="text-sm text-destructive">{tr((error as Error).message)}</p>;
   if (!data) return null;
 
   const activeSubs = data.subscriptions.byStatus.active ?? 0;
@@ -123,70 +124,74 @@ function AdminOverview() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Stat
           icon={Users}
-          title="المستخدمون"
+          title={tr("المستخدمون")}
           value={data.users.total}
           to="/dashboard/admin/users"
         />
-        <Stat icon={UserPlus} title="جدد هذا الأسبوع" value={data.users.newThisWeek} />
+        <Stat icon={UserPlus} title={tr("جدد هذا الأسبوع")} value={data.users.newThisWeek} />
         <Stat
           icon={CreditCard}
-          title="اشتراكات نشطة"
+          title={tr("اشتراكات نشطة")}
           value={activeSubs}
-          hint={`${trialSubs} في الفترة التجريبية`}
+          hint={tr("{{v0}} في الفترة التجريبية", { v0: trialSubs })}
           to="/dashboard/admin/users"
         />
         <Stat
           icon={GraduationCap}
-          title="الدورات"
+          title={tr("الدورات")}
           value={data.courses.total}
-          hint={`${data.courses.published} منشورة`}
+          hint={tr("{{v0}} منشورة", { v0: data.courses.published })}
           to="/dashboard/admin/courses"
         />
         <Stat
           icon={FolderKanban}
-          title="عروض الشركات"
+          title={tr("عروض الشركات")}
           value={data.listings.total}
-          hint={`${data.listings.published} منشورة`}
+          hint={tr("{{v0}} منشورة", { v0: data.listings.published })}
           to="/dashboard/admin/content"
         />
         <Stat
           icon={BookMarked}
-          title="المكتبة القانونية"
+          title={tr("المكتبة القانونية")}
           value={data.legalDocs.total}
-          hint={`${data.legalDocs.published} منشورة`}
+          hint={tr("{{v0}} منشورة", { v0: data.legalDocs.published })}
           to="/dashboard/admin/content"
         />
         <Stat
           icon={Bot}
-          title="محادثات الذكاء الاصطناعي"
+          title={tr("محادثات الذكاء الاصطناعي")}
           value={data.chat.threads}
-          hint={`${data.chat.messages} رسالة`}
+          hint={tr("{{v0}} رسالة", { v0: data.chat.messages })}
         />
         <Stat
           icon={Bell}
-          title="الإشعارات"
+          title={tr("الإشعارات")}
           value={data.notifications.total}
-          hint={`${data.notifications.unread} غير مقروءة`}
+          hint={tr("{{v0}} غير مقروءة", { v0: data.notifications.unread })}
           to="/dashboard/admin/notifications"
         />
       </div>
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
         <Breakdown
-          title="المستخدمون حسب نوع الحساب"
+          title={tr("المستخدمون حسب نوع الحساب")}
           data={data.users.byType}
           labels={ACCOUNT_TYPE_LABELS}
         />
         <Breakdown
-          title="الاشتراكات حسب الحالة"
+          title={tr("الاشتراكات حسب الحالة")}
           data={data.subscriptions.byStatus}
           labels={STATUS_LABELS}
         />
         <Breakdown
-          title="الاشتراكات حسب الخطة"
+          title={tr("الاشتراكات حسب الخطة")}
           data={data.subscriptions.byPlan}
           labels={PLAN_LABELS}
         />
-        <Breakdown title="التسجيل في الدورات" data={data.enrollments} labels={ENROLLMENT_LABELS} />
+        <Breakdown
+          title={tr("التسجيل في الدورات")}
+          data={data.enrollments}
+          labels={ENROLLMENT_LABELS}
+        />
       </div>
     </div>
   );

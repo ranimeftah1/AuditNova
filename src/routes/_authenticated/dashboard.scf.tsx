@@ -15,6 +15,7 @@ import {
   listScfAccounts,
   upsertJournalEntry,
 } from "@/lib/tax.functions";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/scf")({
   head: () => ({ meta: [{ title: "SCF — AuditNova" }, { name: "robots", content: "noindex" }] }),
@@ -35,7 +36,7 @@ function ScfPage() {
     mutationFn: () => initFn(),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["scf-accounts"] });
-      toast.success("تم تهيئة plan comptable");
+      toast.success(tr("تم تهيئة plan comptable"));
     },
   });
   const { data: accData, isLoading: accLoading } = useQuery({
@@ -68,17 +69,17 @@ function ScfPage() {
   const saveMut = useMutation({
     mutationFn: () => saveEntryFn(entry as never),
     onSuccess: () => {
-      toast.success("تم تسجيل القيد");
+      toast.success(tr("تم تسجيل القيد"));
       qc.invalidateQueries({ queryKey: ["scf-entries"] });
       qc.invalidateQueries({ queryKey: ["scf-balance"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6">
       <h1 className="text-2xl font-bold flex items-center gap-2">
-        <BookOpen className="h-7 w-7 text-primary" /> المحاسبة SCF
+        <BookOpen className="h-7 w-7 text-primary" /> {tr("المحاسبة SCF")}
       </h1>
 
       <Card>
@@ -101,7 +102,7 @@ function ScfPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>قيد يومية جديد</CardTitle>
+          <CardTitle>{tr("قيد يومية جديد")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid md:grid-cols-3 gap-4">
@@ -187,7 +188,7 @@ function ScfPage() {
               <Plus className="h-4 w-4" />
             </Button>
             <Button onClick={() => saveMut.mutate()} disabled={saveMut.isPending}>
-              <Save className="h-4 w-4 ml-1" /> Enregistrer
+              <Save className="h-4 w-4 me-1" /> Enregistrer
             </Button>
           </div>
         </CardContent>
@@ -199,7 +200,7 @@ function ScfPage() {
         </CardHeader>
         <CardContent className="text-sm space-y-1">
           {(balanceData?.balance ?? []).length === 0 ? (
-            <p className="text-muted-foreground">لا توجد قيود بعد.</p>
+            <p className="text-muted-foreground">{tr("لا توجد قيود بعد.")}</p>
           ) : (
             balanceData?.balance.map(
               (b: { account_code: string; debit: number; credit: number; balance: number }) => (

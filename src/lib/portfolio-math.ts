@@ -1,4 +1,5 @@
 import type { PortfolioInvestment } from "@/lib/portfolio.functions";
+import { tr } from "@/lib/tr";
 
 type Stake = Pick<
   PortfolioInvestment,
@@ -23,5 +24,5 @@ export function daysSinceFollowUp(i: Pick<PortfolioInvestment, "invested_on" | "
 
 export function formatDzd(n: number | null | undefined) {
   if (n == null || !Number.isFinite(n)) return "—";
-  return `${Math.round(n).toLocaleString("fr-DZ")} دج`;
+  return tr("{{v0}} دج", { v0: Math.round(n).toLocaleString("fr-DZ") });
 }

@@ -7,10 +7,13 @@ import { myCourses, myCertificates } from "@/lib/lms.functions";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { TrendingUp, BookOpen, Award, CheckCircle2 } from "lucide-react";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/progress")({
   beforeLoad: ensureAcademicAccount,
-  head: () => ({ meta: [{ title: "تقدمي — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: tr("تقدمي — AuditNova") }, { name: "robots", content: "noindex" }],
+  }),
   component: ProgressPage,
 });
 

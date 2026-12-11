@@ -49,6 +49,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin/users")({
   component: AdminUsers,
@@ -58,13 +59,13 @@ type AccountType = AdminUser["account_type"];
 type Plan = NonNullable<AdminUser["subscription"]>["plan"];
 type Status = NonNullable<AdminUser["subscription"]>["status"];
 
-const LABELS = {
+const LABELS = trDeep({
   account_type: "نوع الحساب",
   account_subtype: "الصفة",
   title: "عنوان الإشعار",
   body: "نص الإشعار",
   link: "الرابط",
-};
+});
 
 function fullName(u: AdminUser) {
   return `${u.first_name ?? ""} ${u.last_name ?? ""}`.trim() || "—";
@@ -103,12 +104,12 @@ function AdminUsers() {
     <div className="space-y-3">
       <div className="flex flex-col sm:flex-row gap-2">
         <div className="relative flex-1">
-          <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="بحث بالاسم أو البريد أو الهاتف"
-            className="pr-9"
+            placeholder={tr("بحث بالاسم أو البريد أو الهاتف")}
+            className="ps-9"
           />
         </div>
         <Select value={type} onValueChange={setType}>
@@ -116,7 +117,7 @@ function AdminUsers() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">كل أنواع الحسابات</SelectItem>
+            <SelectItem value="all">{tr("كل أنواع الحسابات")}</SelectItem>
             {Object.entries(ACCOUNT_TYPE_LABELS).map(([k, v]) => (
               <SelectItem key={k} value={k}>
                 {v}
@@ -126,19 +127,19 @@ function AdminUsers() {
         </Select>
       </div>
 
-      {error && <p className="text-sm text-destructive">{(error as Error).message}</p>}
+      {error && <p className="text-sm text-destructive">{tr((error as Error).message)}</p>}
 
       <Card>
         <CardContent className="p-0 overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-right">المستخدم</TableHead>
-                <TableHead className="text-right">نوع الحساب</TableHead>
-                <TableHead className="text-right">الأدوار</TableHead>
-                <TableHead className="text-right">الاشتراك</TableHead>
-                <TableHead className="text-right">التسجيل</TableHead>
-                <TableHead className="text-right">آخر دخول</TableHead>
+                <TableHead className="text-start">{tr("المستخدم")}</TableHead>
+                <TableHead className="text-start">{tr("نوع الحساب")}</TableHead>
+                <TableHead className="text-start">{tr("الأدوار")}</TableHead>
+                <TableHead className="text-start">{tr("الاشتراك")}</TableHead>
+                <TableHead className="text-start">{tr("التسجيل")}</TableHead>
+                <TableHead className="text-start">{tr("آخر دخول")}</TableHead>
                 <TableHead />
               </TableRow>
             </TableHeader>
@@ -146,14 +147,14 @@ function AdminUsers() {
               {isLoading && (
                 <TableRow>
                   <TableCell colSpan={7} className="text-center text-muted-foreground">
-                    جارٍ التحميل…
+                    {tr("جارٍ التحميل…")}
                   </TableCell>
                 </TableRow>
               )}
               {!isLoading && rows.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={7} className="text-center text-muted-foreground">
-                    لا يوجد مستخدمون مطابقون
+                    {tr("لا يوجد مستخدمون مطابقون")}
                   </TableCell>
                 </TableRow>
               )}
@@ -166,7 +167,7 @@ function AdminUsers() {
                     </div>
                     {!u.email_confirmed && (
                       <Badge variant="outline" className="mt-1 text-[10px]">
-                        البريد غير مؤكد
+                        {tr("البريد غير مؤكد")}
                       </Badge>
                     )}
                   </TableCell>
@@ -198,7 +199,7 @@ function AdminUsers() {
                   <TableCell className="text-sm">{formatDate(u.last_sign_in_at)}</TableCell>
                   <TableCell>
                     <Button size="sm" variant="outline" onClick={() => setEditing(u)}>
-                      <Pencil className="h-3.5 w-3.5 ml-1" /> إدارة
+                      <Pencil className="h-3.5 w-3.5 me-1" /> {tr("إدارة")}
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -207,7 +208,7 @@ function AdminUsers() {
           </Table>
         </CardContent>
       </Card>
-      <p className="text-xs text-muted-foreground">{rows.length} مستخدم</p>
+      <p className="text-xs text-muted-foreground">{tr("{{v0}} مستخدم", { v0: rows.length })}</p>
 
       {editing && <UserDialog user={editing} onClose={() => setEditing(null)} />}
     </div>
@@ -247,7 +248,7 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
         },
       }),
     onSuccess: () => {
-      toast.success("تم حفظ التعديلات");
+      toast.success(tr("تم حفظ التعديلات"));
       qc.invalidateQueries({ queryKey: ["admin-users"] });
       qc.invalidateQueries({ queryKey: ["admin-stats"] });
       onClose();
@@ -264,7 +265,7 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
         audience: { userId: user.id },
       }),
     onSuccess: () => {
-      toast.success("تم إرسال الإشعار");
+      toast.success(tr("تم إرسال الإشعار"));
       setNoteTitle("");
       setNoteBody("");
     },
@@ -273,9 +274,9 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto" dir="rtl">
+      <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-right">
+          <DialogTitle className="text-start">
             {fullName(user)}
             <span className="block text-xs font-normal text-muted-foreground mt-1" dir="ltr">
               {user.email}
@@ -284,10 +285,10 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
         </DialogHeader>
 
         <section className="space-y-3">
-          <h3 className="text-sm font-semibold">الحساب</h3>
+          <h3 className="text-sm font-semibold">{tr("الحساب")}</h3>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label>نوع الحساب</Label>
+              <Label>{tr("نوع الحساب")}</Label>
               <Select
                 value={accountType}
                 onValueChange={(v) => {
@@ -308,7 +309,7 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label>الصفة</Label>
+              <Label>{tr("الصفة")}</Label>
               <Select
                 value={subtype || "none"}
                 onValueChange={(v) => setSubtype(v === "none" ? "" : v)}
@@ -330,22 +331,22 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
         </section>
 
         <section className="space-y-3 border-t pt-3">
-          <h3 className="text-sm font-semibold">الأدوار</h3>
+          <h3 className="text-sm font-semibold">{tr("الأدوار")}</h3>
           <div className="flex items-center justify-between">
-            <Label htmlFor="role-admin">أدمين (يرى لوحة الأدمين ويتحكم في المنصة)</Label>
+            <Label htmlFor="role-admin">{tr("أدمين (يرى لوحة الأدمين ويتحكم في المنصة)")}</Label>
             <Switch id="role-admin" checked={isAdmin} onCheckedChange={setIsAdmin} />
           </div>
           <div className="flex items-center justify-between">
-            <Label htmlFor="role-instructor">أستاذ (ينشر الدورات)</Label>
+            <Label htmlFor="role-instructor">{tr("أستاذ (ينشر الدورات)")}</Label>
             <Switch id="role-instructor" checked={isInstructor} onCheckedChange={setIsInstructor} />
           </div>
         </section>
 
         <section className="space-y-3 border-t pt-3">
-          <h3 className="text-sm font-semibold">الاشتراك</h3>
+          <h3 className="text-sm font-semibold">{tr("الاشتراك")}</h3>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label>الخطة</Label>
+              <Label>{tr("الخطة")}</Label>
               <Select value={plan} onValueChange={(v) => setPlan(v as Plan)}>
                 <SelectTrigger>
                   <SelectValue />
@@ -360,7 +361,7 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label>الحالة</Label>
+              <Label>{tr("الحالة")}</Label>
               <Select value={status} onValueChange={(v) => setStatus(v as Status)}>
                 <SelectTrigger>
                   <SelectValue />
@@ -375,11 +376,11 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label>نهاية الفترة التجريبية</Label>
+              <Label>{tr("نهاية الفترة التجريبية")}</Label>
               <Input type="date" value={trialEnd} onChange={(e) => setTrialEnd(e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label>نهاية الاشتراك المدفوع</Label>
+              <Label>{tr("نهاية الاشتراك المدفوع")}</Label>
               <Input type="date" value={periodEnd} onChange={(e) => setPeriodEnd(e.target.value)} />
             </div>
           </div>
@@ -387,24 +388,24 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
 
         <DialogFooter className="gap-2 sm:justify-start">
           <Button onClick={() => save.mutate()} disabled={save.isPending}>
-            حفظ التعديلات
+            {tr("حفظ التعديلات")}
           </Button>
           <Button variant="outline" onClick={onClose}>
-            إلغاء
+            {tr("إلغاء")}
           </Button>
         </DialogFooter>
 
         <section className="space-y-2 border-t pt-3">
-          <h3 className="text-sm font-semibold">إرسال إشعار لهذا المستخدم</h3>
+          <h3 className="text-sm font-semibold">{tr("إرسال إشعار لهذا المستخدم")}</h3>
           <Input
             value={noteTitle}
             onChange={(e) => setNoteTitle(e.target.value)}
-            placeholder="العنوان"
+            placeholder={tr("العنوان")}
           />
           <Textarea
             value={noteBody}
             onChange={(e) => setNoteBody(e.target.value)}
-            placeholder="النص (اختياري)"
+            placeholder={tr("النص (اختياري)")}
             rows={2}
           />
           <Button
@@ -413,7 +414,7 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
             onClick={() => notify.mutate()}
             disabled={notify.isPending || noteTitle.trim().length < 3}
           >
-            <Send className="h-3.5 w-3.5 ml-1" /> إرسال
+            <Send className="h-3.5 w-3.5 me-1" /> {tr("إرسال")}
           </Button>
         </section>
       </DialogContent>

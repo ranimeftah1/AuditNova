@@ -9,11 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Award, Download, ShieldCheck } from "lucide-react";
 import { exportCertificatePdf } from "@/lib/export-certificate-pdf";
 import { toast } from "sonner";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/certificates")({
   beforeLoad: ensureAcademicAccount,
   head: () => ({
-    meta: [{ title: "شهاداتي — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("شهاداتي — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: CertificatesPage,
 });

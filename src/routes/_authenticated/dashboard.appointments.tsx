@@ -30,23 +30,24 @@ import {
   deleteAppointment,
   listClients,
 } from "@/lib/professional.functions";
+import { tr, trDeep, dateLocale } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/appointments")({
   head: () => ({
-    meta: [{ title: "المواعيد — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("المواعيد — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: AppointmentsPage,
 });
 
-const STATUS = [
+const STATUS = trDeep([
   { v: "scheduled", l: "مجدول", c: "bg-blue-500/10 text-blue-700" },
   { v: "completed", l: "تم", c: "bg-green-500/10 text-green-700" },
   { v: "cancelled", l: "ملغى", c: "bg-red-500/10 text-red-700" },
   { v: "no_show", l: "لم يحضر", c: "bg-gray-500/10 text-gray-700" },
-];
+]);
 
 const fmt = (s: string) =>
-  new Date(s).toLocaleString("ar-DZ", { dateStyle: "medium", timeStyle: "short" });
+  new Date(s).toLocaleString(dateLocale(), { dateStyle: "medium", timeStyle: "short" });
 
 function AppointmentsPage() {
   const qc = useQueryClient();
@@ -81,12 +82,12 @@ function AppointmentsPage() {
         scheduled_at: new Date(form.scheduled_at).toISOString(),
       } as never),
     onSuccess: () => {
-      toast.success("تم الحفظ");
+      toast.success(tr("تم الحفظ"));
       setOpen(false);
       setForm({ status: "scheduled", duration_minutes: 60 });
       qc.invalidateQueries({ queryKey: ["pro_appointments"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
   const delMut = useMutation({
     mutationFn: (id: string) => del({ id }),
@@ -105,8 +106,10 @@ function AppointmentsPage() {
             </div>
             {a.pro_clients && (
               <p className="text-sm text-muted-foreground mt-1">
-                العميل: {a.pro_clients.full_name}
-                {a.pro_clients.company ? ` — ${a.pro_clients.company}` : ""}
+                {tr("العميل: {{v0}} {{v1}}", {
+                  v0: a.pro_clients.full_name,
+                  v1: a.pro_clients.company ? ` — ${a.pro_clients.company}` : "",
+                })}
               </p>
             )}
             <div className="flex items-center gap-3 text-xs text-muted-foreground mt-2 flex-wrap">
@@ -116,7 +119,7 @@ function AppointmentsPage() {
               </span>
               <span className="flex items-center gap-1">
                 <Clock className="h-3 w-3" />
-                {a.duration_minutes} د
+                {a.duration_minutes} {tr("د")}
               </span>
               {a.location && (
                 <span className="flex items-center gap-1">
@@ -136,7 +139,7 @@ function AppointmentsPage() {
                 setOpen(true);
               }}
             >
-              تعديل
+              {tr("تعديل")}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => delMut.mutate(a.id)}>
               <Trash2 className="h-4 w-4" />
@@ -152,7 +155,7 @@ function AppointmentsPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <CalIcon className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">المواعيد</h2>
+          <h2 className="text-2xl font-bold">{tr("المواعيد")}</h2>
         </div>
         <Button
           onClick={() => {
@@ -160,8 +163,8 @@ function AppointmentsPage() {
             setOpen(true);
           }}
         >
-          <Plus className="h-4 w-4 ml-2" />
-          موعد جديد
+          <Plus className="h-4 w-4 me-2" />
+          {tr("موعد جديد")}
         </Button>
       </div>
 
@@ -172,7 +175,7 @@ function AppointmentsPage() {
       ) : !groups.upcoming.length && !groups.past.length ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            لا توجد مواعيد
+            {tr("لا توجد مواعيد")}
           </CardContent>
         </Card>
       ) : (
@@ -180,7 +183,7 @@ function AppointmentsPage() {
           {groups.upcoming.length > 0 && (
             <div className="space-y-2">
               <h3 className="font-semibold text-sm text-muted-foreground">
-                القادمة ({groups.upcoming.length})
+                {tr("القادمة ({{v0}})", { v0: groups.upcoming.length })}
               </h3>
               <div className="grid gap-3">{groups.upcoming.map(renderCard)}</div>
             </div>
@@ -188,7 +191,7 @@ function AppointmentsPage() {
           {groups.past.length > 0 && (
             <div className="space-y-2">
               <h3 className="font-semibold text-sm text-muted-foreground">
-                السابقة ({groups.past.length})
+                {tr("السابقة ({{v0}})", { v0: groups.past.length })}
               </h3>
               <div className="grid gap-3 opacity-75">{groups.past.map(renderCard)}</div>
             </div>
@@ -199,7 +202,7 @@ function AppointmentsPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{form.id ? "تعديل" : "إضافة"} موعد</DialogTitle>
+            <DialogTitle>{form.id ? tr("تعديل موعد") : tr("إضافة موعد")}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-3"
@@ -209,7 +212,7 @@ function AppointmentsPage() {
             }}
           >
             <div>
-              <Label>العنوان *</Label>
+              <Label>{tr("العنوان *")}</Label>
               <Input
                 value={form.title ?? ""}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -219,7 +222,7 @@ function AppointmentsPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>التاريخ والوقت *</Label>
+                <Label>{tr("التاريخ والوقت *")}</Label>
                 <Input
                   type="datetime-local"
                   value={form.scheduled_at ?? ""}
@@ -229,7 +232,7 @@ function AppointmentsPage() {
                 />
               </div>
               <div>
-                <Label>المدة (دقيقة)</Label>
+                <Label>{tr("المدة (دقيقة)")}</Label>
                 <Input
                   type="number"
                   min={5}
@@ -239,7 +242,7 @@ function AppointmentsPage() {
                 />
               </div>
               <div>
-                <Label>العميل</Label>
+                <Label>{tr("العميل")}</Label>
                 <Select
                   value={form.client_id ?? ""}
                   onValueChange={(v) => setForm({ ...form, client_id: v })}
@@ -257,7 +260,7 @@ function AppointmentsPage() {
                 </Select>
               </div>
               <div>
-                <Label>الحالة</Label>
+                <Label>{tr("الحالة")}</Label>
                 <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
                   <SelectTrigger className="mt-1">
                     <SelectValue />
@@ -273,16 +276,16 @@ function AppointmentsPage() {
               </div>
             </div>
             <div>
-              <Label>الموقع</Label>
+              <Label>{tr("الموقع")}</Label>
               <Input
                 value={form.location ?? ""}
                 onChange={(e) => setForm({ ...form, location: e.target.value })}
-                placeholder="مكتب / Zoom / Meet..."
+                placeholder={tr("مكتب / Zoom / Meet...")}
                 className="mt-1"
               />
             </div>
             <div>
-              <Label>ملاحظات</Label>
+              <Label>{tr("ملاحظات")}</Label>
               <Textarea
                 value={form.notes ?? ""}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
@@ -292,7 +295,8 @@ function AppointmentsPage() {
             </div>
             <DialogFooter>
               <Button type="submit" disabled={mut.isPending}>
-                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}حفظ
+                {mut.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
+                {tr("حفظ")}
               </Button>
             </DialogFooter>
           </form>

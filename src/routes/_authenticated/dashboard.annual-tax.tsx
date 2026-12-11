@@ -44,7 +44,7 @@ function AnnualTaxPage() {
   });
 
   return (
-    <div className="p-4 md:p-6 max-w-3xl mx-auto space-y-6" dir="rtl">
+    <div className="p-4 md:p-6 max-w-3xl mx-auto space-y-6">
       <h1 className="text-2xl font-bold flex items-center gap-2">
         <Scale className="h-7 w-7 text-primary" /> Bilan fiscal annuel (G4 / IBS / TAP)
       </h1>
@@ -102,7 +102,7 @@ function AnnualTaxPage() {
             </div>
           </div>
           <Button onClick={() => mut.mutate()}>
-            <Calculator className="h-4 w-4 ml-1" /> Calculer
+            <Calculator className="h-4 w-4 me-1" /> Calculer
           </Button>
         </CardContent>
       </Card>

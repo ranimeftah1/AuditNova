@@ -21,6 +21,7 @@ import {
   BookOpen,
   Wallet,
 } from "lucide-react";
+import { tr } from "@/lib/tr";
 
 const SERVICES = [
   { id: "readiness", icon: ClipboardCheck, color: "text-blue-600" },
@@ -36,7 +37,7 @@ const SERVICES = [
 export const Route = createFileRoute("/_authenticated/dashboard/startup")({
   beforeLoad: ensureStartupAccount,
   head: () => ({
-    meta: [{ title: "خدمات Startup — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("خدمات Startup — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: StartupLayout,
 });
@@ -57,7 +58,7 @@ function StartupHubPage() {
   });
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-8" dir="rtl">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-8">
       <div className="flex items-center gap-3">
         <Rocket className="h-8 w-8 text-primary" />
         <div>
@@ -102,7 +103,7 @@ function StartupHubPage() {
             <p className="text-3xl font-bold">
               {data?.growth?.runwayMonths != null ? `${data.growth.runwayMonths}` : "—"}
               {data?.growth?.runwayMonths != null && (
-                <span className="text-sm text-muted-foreground"> شهر</span>
+                <span className="text-sm text-muted-foreground"> {tr("شهر")}</span>
               )}
             </p>
           </CardContent>
@@ -193,7 +194,7 @@ function StartupHubPage() {
 
       <Button variant="ghost" asChild>
         <Link to="/dashboard">
-          <ArrowLeft className="h-4 w-4 ml-2" />
+          <ArrowLeft className="h-4 w-4 me-2" />
           {t("startup.hub.back")}
         </Link>
       </Button>

@@ -36,17 +36,18 @@ import {
   type AttachedFile,
 } from "@/lib/chat-attachments";
 import { toast } from "sonner";
+import { tr, trDeep, dateLocale } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/ai-chat/$threadId")({
   component: ThreadPage,
 });
 
-const SUGGESTIONS = [
+const SUGGESTIONS = trDeep([
   "اشرح لي معايير IFRS 15 للاعتراف بالإيرادات",
   "ما هي الإجراءات الجبائية لمؤسسة SARL جزائرية جديدة؟",
   "كيف أقيّم المخاطر التشغيلية وفق إطار COSO؟",
   "ما الفرق بين CASNOS و CNAS من حيث الاشتراكات؟",
-];
+]);
 
 function ThreadPage() {
   const { threadId } = Route.useParams();
@@ -146,12 +147,14 @@ function ChatInner({
     const newOnes: AttachedFile[] = [];
     for (const f of Array.from(fileList)) {
       if (f.size > MAX_FILE_SIZE) {
-        toast.error(`${f.name}: حجم الملف يتجاوز ${formatBytes(MAX_FILE_SIZE)}`);
+        toast.error(
+          tr("{{v0}}: حجم الملف يتجاوز {{v1}}", { v0: f.name, v1: formatBytes(MAX_FILE_SIZE) }),
+        );
         continue;
       }
       const kind = classifyFile(f);
       if (!kind) {
-        toast.error(`${f.name}: نوع غير مدعوم (PDF، صور، Excel، CSV)`);
+        toast.error(tr("{{v0}}: نوع غير مدعوم (PDF، صور، Excel، CSV)", { v0: f.name }));
         continue;
       }
       newOnes.push({ id: `${f.name}-${f.size}-${Math.random()}`, file: f, kind });
@@ -175,17 +178,17 @@ function ChatInner({
         if (a.kind === "spreadsheet") {
           try {
             const txt = await parseSpreadsheetToText(a.file);
-            sheetTextParts.push(`\n\n📊 **ملف: ${a.file.name}**\n${txt}`);
+            sheetTextParts.push(tr("\n\n📊 **ملف: {{v0}}**\n{{v1}}", { v0: a.file.name, v1: txt }));
           } catch (e) {
             console.error(e);
-            toast.error(`فشل قراءة ${a.file.name}`);
+            toast.error(tr("فشل قراءة {{v0}}", { v0: a.file.name }));
           }
         } else {
           fileAttachments.push(a.file);
         }
       }
       const finalText =
-        (t || "حلّل الملفات المرفقة من منظور التدقيق والامتثال.") + sheetTextParts.join("");
+        (t || tr("حلّل الملفات المرفقة من منظور التدقيق والامتثال.")) + sheetTextParts.join("");
       setInput("");
       setAttachments([]);
       // Convert File[] to FileList for AI SDK
@@ -207,7 +210,7 @@ function ChatInner({
     <div className="flex-1 flex flex-col min-h-0">
       <div className="border-b bg-background/80 backdrop-blur px-4 py-2 flex items-center justify-between gap-2">
         <div className="text-xs text-muted-foreground truncate">
-          {messages.length > 0 ? `${messages.length} رسالة` : "محادثة جديدة"}
+          {messages.length > 0 ? tr("{{v0}} رسالة", { v0: messages.length }) : tr("محادثة جديدة")}
         </div>
         <Button
           variant="outline"
@@ -215,14 +218,16 @@ function ChatInner({
           disabled={messages.length === 0}
           onClick={() =>
             exportChatToPdf({
-              title: `محادثة AuditNova — ${new Date().toLocaleDateString("ar-DZ")}`,
+              title: tr("محادثة AuditNova — {{v0}}", {
+                v0: new Date().toLocaleDateString(dateLocale()),
+              }),
               messages,
             })
           }
           className="gap-2"
         >
           <FileDown className="h-3.5 w-3.5" />
-          تصدير PDF
+          {tr("تصدير PDF")}
         </Button>
       </div>
       <div ref={scrollRef} className="flex-1 overflow-y-auto">
@@ -232,10 +237,11 @@ function ChatInner({
               <div className="inline-flex h-14 w-14 rounded-2xl bg-gradient-to-br from-primary to-primary-glow items-center justify-center mb-4 shadow-elegant">
                 <Sparkles className="h-7 w-7 text-primary-foreground" />
               </div>
-              <h2 className="text-xl font-bold mb-2">مرحباً بك في مساعد AuditNova</h2>
+              <h2 className="text-xl font-bold mb-2">{tr("مرحباً بك في مساعد AuditNova")}</h2>
               <p className="text-sm text-muted-foreground max-w-md mx-auto mb-6">
-                خبيرك الذكي في التدقيق المحاسبي، الامتثال الجبائي الجزائري، وإدارة المخاطر. اسألني
-                أي شيء.
+                {tr(
+                  "خبيرك الذكي في التدقيق المحاسبي، الامتثال الجبائي الجزائري، وإدارة المخاطر. اسألني أي شيء.",
+                )}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-2xl mx-auto">
                 {SUGGESTIONS.map((s) => (
@@ -243,7 +249,7 @@ function ChatInner({
                     key={s}
                     type="button"
                     onClick={() => handleSend(s)}
-                    className="text-right text-sm p-3 rounded-xl border bg-card hover:bg-accent hover:border-primary/40 transition-colors"
+                    className="text-start text-sm p-3 rounded-xl border bg-card hover:bg-accent hover:border-primary/40 transition-colors"
                   >
                     {s}
                   </button>
@@ -266,7 +272,7 @@ function ChatInner({
               <Avatar role="assistant" />
               <div className="flex items-center gap-2 text-sm text-muted-foreground py-2">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                <span>جارٍ التفكير…</span>
+                <span>{tr("جارٍ التفكير…")}</span>
               </div>
             </div>
           )}
@@ -278,7 +284,7 @@ function ChatInner({
               className="text-sm rounded-lg p-3 border"
               style={{ color: "#b91c1c", backgroundColor: "#fef2f2", borderColor: "#fecaca" }}
             >
-              حدث خطأ: {error.message}
+              {tr("حدث خطأ: {{v0}}", { v0: error.message })}
             </div>
           )}
         </div>
@@ -314,8 +320,8 @@ function ChatInner({
               variant="outline"
               onClick={() => fileInputRef.current?.click()}
               disabled={isBusy || processing}
-              aria-label="إرفاق ملف"
-              title="إرفاق PDF / صورة / Excel"
+              aria-label={tr("إرفاق ملف")}
+              title={tr("إرفاق PDF / صورة / Excel")}
             >
               <Paperclip className="h-4 w-4" />
             </Button>
@@ -329,7 +335,7 @@ function ChatInner({
                   handleSend(input);
                 }
               }}
-              placeholder="اسأل عن التدقيق، أو أرفق ملفاً لتحليله…"
+              placeholder={tr("اسأل عن التدقيق، أو أرفق ملفاً لتحليله…")}
               rows={1}
               className="resize-none min-h-[44px] max-h-40 flex-1"
               disabled={isBusy && status === "submitted"}
@@ -340,7 +346,7 @@ function ChatInner({
                 size="icon"
                 variant="secondary"
                 onClick={() => stop()}
-                aria-label="إيقاف"
+                aria-label={tr("إيقاف")}
               >
                 <Square className="h-4 w-4" />
               </Button>
@@ -349,7 +355,7 @@ function ChatInner({
                 type="submit"
                 size="icon"
                 disabled={(!input.trim() && attachments.length === 0) || processing}
-                aria-label="إرسال"
+                aria-label={tr("إرسال")}
               >
                 {processing ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -389,7 +395,7 @@ function AttachmentChip({
         type="button"
         onClick={onRemove}
         className="text-muted-foreground hover:text-destructive p-0.5"
-        aria-label="إزالة"
+        aria-label={tr("إزالة")}
       >
         <X className="h-3.5 w-3.5" />
       </button>
@@ -431,10 +437,7 @@ function MessageBubble({
     <div className={cn("flex gap-3", role === "user" && "flex-row-reverse")}>
       <Avatar role={role} />
       <div
-        className={cn(
-          "max-w-[85%] min-w-0 space-y-2",
-          role === "user" ? "text-right" : "text-left",
-        )}
+        className={cn("max-w-[85%] min-w-0 space-y-2", role === "user" ? "text-start" : "text-end")}
       >
         {fileParts.length > 0 && (
           <div className={cn("flex flex-wrap gap-2", role === "user" && "justify-end")}>
@@ -445,7 +448,7 @@ function MessageBubble({
                   <img
                     key={i}
                     src={fp.url}
-                    alt={fp.filename ?? "صورة مرفقة"}
+                    alt={fp.filename ?? tr("صورة مرفقة")}
                     className="max-h-48 rounded-lg border"
                   />
                 );
@@ -459,7 +462,7 @@ function MessageBubble({
                   className="inline-flex items-center gap-2 bg-muted border rounded-lg px-3 py-2 text-xs hover:bg-accent"
                 >
                   <FileText className="h-4 w-4 text-primary" />
-                  <span className="truncate max-w-[200px]">{fp.filename ?? "ملف مرفق"}</span>
+                  <span className="truncate max-w-[200px]">{fp.filename ?? tr("ملف مرفق")}</span>
                 </a>
               );
             })}

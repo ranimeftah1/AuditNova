@@ -16,6 +16,7 @@ import {
   deleteNotification,
   type Notification,
 } from "@/lib/notifications.functions";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/notifications")({
   component: NotificationsPage,
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/notifications")(
 function timeAgo(iso: string, locale: string) {
   const diff = Date.now() - new Date(iso).getTime();
   const m = Math.floor(diff / 60000);
-  if (m < 1) return locale === "ar" ? "الآن" : locale === "fr" ? "à l'instant" : "just now";
+  if (m < 1) return locale === "ar" ? tr("الآن") : locale === "fr" ? "à l'instant" : "just now";
   if (m < 60) return `${m}m`;
   const h = Math.floor(m / 60);
   if (h < 24) return `${h}h`;

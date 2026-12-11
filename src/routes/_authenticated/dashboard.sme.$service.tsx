@@ -27,6 +27,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
+import { tr } from "@/lib/tr";
 
 type ServiceId = (typeof smeServiceIds)[number];
 
@@ -39,15 +40,15 @@ function SmeServicePage() {
   const { service } = Route.useParams();
   const { t } = useTranslation();
   if (!smeServiceIds.includes(service as ServiceId)) {
-    return <div className="p-8 text-destructive">خدمة غير موجودة</div>;
+    return <div className="p-8 text-destructive">{tr("خدمة غير موجودة")}</div>;
   }
   const id = service as ServiceId;
 
   return (
-    <div className="p-4 md:p-6 max-w-5xl mx-auto space-y-6" dir="rtl">
+    <div className="p-4 md:p-6 max-w-5xl mx-auto space-y-6">
       <Button variant="ghost" size="sm" asChild>
         <Link to="/dashboard/sme">
-          <ArrowLeft className="h-4 w-4 ml-2" />
+          <ArrowLeft className="h-4 w-4 me-2" />
           {t("sme.hub.back")}
         </Link>
       </Button>
@@ -86,7 +87,7 @@ function AiAuditPanel() {
       qc.invalidateQueries({ queryKey: ["sme-audits"] });
       qc.invalidateQueries({ queryKey: ["sme-overview"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
@@ -114,7 +115,7 @@ function AiAuditPanel() {
             />
           </div>
           <Button onClick={() => run.mutate()} disabled={run.isPending || content.length < 20}>
-            {run.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}
+            {run.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
             {t("sme.audit.run")}
           </Button>
         </CardContent>
@@ -263,16 +264,22 @@ function KpiPanel() {
               label: t("sme.kpi.netMargin"),
               value: m.profitability?.netMargin != null ? `${m.profitability.netMargin}%` : "—",
             },
-            { label: t("sme.kpi.netIncome"), value: `${fmt(m.profitability?.netIncome)} دج` },
+            {
+              label: t("sme.kpi.netIncome"),
+              value: tr("{{v0}} دج", { v0: fmt(m.profitability?.netIncome) }),
+            },
           ],
         },
         {
           title: t("sme.kpi.liquidity"),
           items: [
-            { label: t("sme.kpi.cash"), value: `${fmt(m.liquidity?.cash)} دج` },
+            { label: t("sme.kpi.cash"), value: tr("{{v0}} دج", { v0: fmt(m.liquidity?.cash) }) },
             {
               label: t("sme.kpi.runway"),
-              value: m.liquidity?.runwayMonths != null ? `${m.liquidity.runwayMonths} شهر` : "—",
+              value:
+                m.liquidity?.runwayMonths != null
+                  ? tr("{{v0}} شهر", { v0: m.liquidity.runwayMonths })
+                  : "—",
             },
             {
               label: t("sme.kpi.cashRatio"),
@@ -291,7 +298,10 @@ function KpiPanel() {
               label: t("sme.kpi.equityRatio"),
               value: m.debt?.equityRatio != null ? `${m.debt.equityRatio}%` : "—",
             },
-            { label: t("sme.kpi.liabilities"), value: `${fmt(m.debt?.liabilities)} دج` },
+            {
+              label: t("sme.kpi.liabilities"),
+              value: tr("{{v0}} دج", { v0: fmt(m.debt?.liabilities) }),
+            },
           ],
         },
         {
@@ -301,14 +311,14 @@ function KpiPanel() {
               label: t("sme.kpi.revPerEmployee"),
               value:
                 m.productivity?.revenuePerEmployee != null
-                  ? `${fmt(m.productivity.revenuePerEmployee)} دج`
+                  ? tr("{{v0}} دج", { v0: fmt(m.productivity.revenuePerEmployee) })
                   : "—",
             },
             {
               label: t("sme.kpi.revPerCustomer"),
               value:
                 m.productivity?.revenuePerCustomer != null
-                  ? `${fmt(m.productivity.revenuePerCustomer)} دج`
+                  ? tr("{{v0}} دج", { v0: fmt(m.productivity.revenuePerCustomer) })
                   : "—",
             },
             { label: t("sme.kpi.customers"), value: fmt(m.productivity?.customers) },
@@ -393,7 +403,7 @@ function InternalControlPanel() {
       qc.invalidateQueries({ queryKey: ["sme-control"] });
       qc.invalidateQueries({ queryKey: ["sme-overview"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const assessment = data?.assessment as {
@@ -438,7 +448,7 @@ function InternalControlPanel() {
             <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
           </div>
           <Button onClick={() => run.mutate()} disabled={run.isPending}>
-            {run.isPending && <Loader2 className="h-4 w-4 animate-spin ml-2" />}
+            {run.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
             {t("sme.control.run")}
           </Button>
         </CardContent>
@@ -508,7 +518,7 @@ function LegalCompliancePanel() {
       qc.invalidateQueries({ queryKey: ["sme-obligations"] });
       qc.invalidateQueries({ queryKey: ["sme-overview"] });
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const markDone = useMutation({
@@ -582,7 +592,7 @@ function AssistantPanel() {
       ]);
       setQuestion("");
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
@@ -595,7 +605,7 @@ function AssistantPanel() {
           {messages.map((msg, i) => (
             <div
               key={i}
-              className={`text-sm p-3 rounded-lg ${msg.role === "user" ? "bg-muted ml-8" : "bg-primary/5 mr-8"}`}
+              className={`text-sm p-3 rounded-lg ${msg.role === "user" ? "bg-muted me-8" : "bg-primary/5 ms-8"}`}
             >
               {msg.text}
             </div>

@@ -536,9 +536,24 @@
       "title": "CDE ou incubateur 1275 ?",
       "intro": "Beaucoup d'étudiants confondent mémoire CDE et mémoire incubateur. Chaque parcours a des objectifs différents.",
       "cdeTitle": "Mémoire CDE",
-      "cdeItems": ["Étude de marché", "SWOT", "Business Model Canvas", "Étude technique", "Coûts et revenus", "Aspects financiers"],
+      "cdeItems": [
+        "Étude de marché",
+        "SWOT",
+        "Business Model Canvas",
+        "Étude technique",
+        "Coûts et revenus",
+        "Aspects financiers"
+      ],
       "incubatorTitle": "Mémoire incubateur (1275)",
-      "incubatorItems": ["Innovation et valeur ajoutée", "Readiness label startup", "Pitch deck pro", "Métriques de croissance", "Financement", "Business Model Canvas (BMC)", "Aspects financiers du projet"],
+      "incubatorItems": [
+        "Innovation et valeur ajoutée",
+        "Readiness label startup",
+        "Pitch deck pro",
+        "Métriques de croissance",
+        "Financement",
+        "Business Model Canvas (BMC)",
+        "Aspects financiers du projet"
+      ],
       "conclusion": "Projet traditionnel → CDE. Projet innovant/tech → Incubateur 1275.",
       "cta": "Évaluez votre parcours maintenant"
     }
@@ -692,12 +707,36 @@
       "generate": "Générer le brouillon"
     },
     "modules": {
-      "market": { "title": "Étude de marché", "desc": "Taille du marché, concurrents, clients cibles.", "longDesc": "Étude de marché complète pour mémoire CDE." },
-      "swot": { "title": "Analyse SWOT", "desc": "Forces, faiblesses, opportunités, menaces.", "longDesc": "SWOT stratégique pour votre projet." },
-      "bmc": { "title": "Business Model Canvas", "desc": "Proposition de valeur, segments, canaux, coûts et revenus.", "longDesc": "BMC complet pour votre projet." },
-      "technical": { "title": "Étude technique", "desc": "Ressources, équipements, processus, planning.", "longDesc": "Étude technique et opérationnelle." },
-      "costs": { "title": "Coûts et revenus", "desc": "Estimation des investissements et charges d'exploitation.", "longDesc": "Tableaux de coûts et revenus." },
-      "financial": { "title": "Aspects financiers", "desc": "Seuil de rentabilité, rentabilité, trésorerie.", "longDesc": "Analyse de faisabilité financière." }
+      "market": {
+        "title": "Étude de marché",
+        "desc": "Taille du marché, concurrents, clients cibles.",
+        "longDesc": "Étude de marché complète pour mémoire CDE."
+      },
+      "swot": {
+        "title": "Analyse SWOT",
+        "desc": "Forces, faiblesses, opportunités, menaces.",
+        "longDesc": "SWOT stratégique pour votre projet."
+      },
+      "bmc": {
+        "title": "Business Model Canvas",
+        "desc": "Proposition de valeur, segments, canaux, coûts et revenus.",
+        "longDesc": "BMC complet pour votre projet."
+      },
+      "technical": {
+        "title": "Étude technique",
+        "desc": "Ressources, équipements, processus, planning.",
+        "longDesc": "Étude technique et opérationnelle."
+      },
+      "costs": {
+        "title": "Coûts et revenus",
+        "desc": "Estimation des investissements et charges d'exploitation.",
+        "longDesc": "Tableaux de coûts et revenus."
+      },
+      "financial": {
+        "title": "Aspects financiers",
+        "desc": "Seuil de rentabilité, rentabilité, trésorerie.",
+        "longDesc": "Analyse de faisabilité financière."
+      }
     }
   },
   "bmc": {

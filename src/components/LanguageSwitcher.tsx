@@ -8,8 +8,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { SUPPORTED_LOCALES } from "@/lib/i18n";
+import { trDeep } from "@/lib/tr";
 
-const LABELS: Record<string, string> = { ar: "العربية", fr: "Français", en: "English" };
+const LABELS: Record<string, string> = trDeep({ ar: "العربية", fr: "Français", en: "English" });
 
 export function LanguageSwitcher() {
   const { i18n } = useTranslation();

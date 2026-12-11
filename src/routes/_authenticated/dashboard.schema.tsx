@@ -7,11 +7,15 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { buildPrintHtml, openPrintDocument } from "@/lib/export-html-pdf";
 import { ensureAdmin } from "@/lib/admin-access";
+import { tr, trDeep, dateLocale } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/schema")({
   beforeLoad: ensureAdmin,
   head: () => ({
-    meta: [{ title: "مخطط قاعدة البيانات — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [
+      { title: tr("مخطط قاعدة البيانات — AuditNova") },
+      { name: "robots", content: "noindex" },
+    ],
   }),
   component: SchemaPage,
 });
@@ -86,7 +90,7 @@ const ERD = `erDiagram
   pro_appointments { uuid id PK uuid client_id FK text title timestamptz scheduled_at }
 `;
 
-const GROUPS = [
+const GROUPS = trDeep([
   {
     label: "الهوية",
     color: "bg-blue-500/10 text-blue-700",
@@ -124,7 +128,7 @@ const GROUPS = [
       "pro_appointments",
     ],
   },
-];
+]);
 
 function SchemaPage() {
   const ref = useRef<HTMLDivElement>(null);
@@ -167,7 +171,7 @@ function SchemaPage() {
 
   const exportPdf = () => {
     if (!svg) return;
-    const date = new Date().toLocaleString("ar-DZ");
+    const date = new Date().toLocaleString(dateLocale());
     const groupsHtml = GROUPS.map(
       (g) =>
         `<div class="group"><span class="badge">${g.label}</span> ${g.tables.map((t) => `<code>${t}</code>`).join(" ")}</div>`,
@@ -183,15 +187,13 @@ function SchemaPage() {
       .diagram svg { max-width: 100%; height: auto; }
       footer { margin-top: 20px; text-align: center; font-size: 10px; color: #9ca3af; border-top: 1px solid #e5e7eb; padding-top: 6px; }
     `;
-    const body = `
-      <header><h1>مخطط قاعدة البيانات (ERD) — AuditNova</h1><div class="meta">تم التصدير في ${date}</div></header>
-      <h2>مجموعات الجداول</h2>${groupsHtml}
-      <h2>المخطط البياني للعلاقات</h2>
-      <div class="diagram" dir="ltr">${svg}</div>
-      <footer>© ${new Date().getFullYear()} AuditNova</footer>`;
+    const body = tr(
+      '\n      <header><h1>مخطط قاعدة البيانات (ERD) — AuditNova</h1><div class="meta">تم التصدير في {{v0}}</div></header>\n      <h2>مجموعات الجداول</h2>{{v1}}\n      <h2>المخطط البياني للعلاقات</h2>\n      <div class="diagram" dir="ltr">{{v2}}</div>\n      <footer>© {{v3}} AuditNova</footer>',
+      { v0: date, v1: groupsHtml, v2: svg, v3: new Date().getFullYear() },
+    );
     openPrintDocument(
       buildPrintHtml({
-        title: "مخطط قاعدة البيانات — AuditNova",
+        title: tr("مخطط قاعدة البيانات — AuditNova"),
         body,
         extraStyles: SCHEMA_STYLES,
         pageSize: "A3 landscape",
@@ -205,7 +207,7 @@ function SchemaPage() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
           <Database className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">مخطط قاعدة البيانات (ERD)</h2>
+          <h2 className="text-2xl font-bold">{tr("مخطط قاعدة البيانات (ERD)")}</h2>
         </div>
         <div className="flex gap-2">
           <Button
@@ -226,19 +228,19 @@ function SchemaPage() {
             <ZoomIn className="h-4 w-4" />
           </Button>
           <Button variant="outline" onClick={download} disabled={!svg}>
-            <Download className="h-4 w-4 ml-2" />
+            <Download className="h-4 w-4 me-2" />
             SVG
           </Button>
           <Button onClick={exportPdf} disabled={!svg}>
-            <FileText className="h-4 w-4 ml-2" />
-            تصدير PDF
+            <FileText className="h-4 w-4 me-2" />
+            {tr("تصدير PDF")}
           </Button>
         </div>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">مجموعات الجداول</CardTitle>
+          <CardTitle className="text-base">{tr("مجموعات الجداول")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           {GROUPS.map((g) => (
@@ -257,9 +259,13 @@ function SchemaPage() {
       <Card>
         <CardContent className="p-4">
           {err ? (
-            <p className="text-destructive text-sm">تعذّر عرض المخطط: {err}</p>
+            <p className="text-destructive text-sm">
+              {tr("تعذّر عرض المخطط: {{v0}}", { v0: err })}
+            </p>
           ) : !svg ? (
-            <p className="text-muted-foreground text-sm text-center py-8">جارٍ توليد المخطط...</p>
+            <p className="text-muted-foreground text-sm text-center py-8">
+              {tr("جارٍ توليد المخطط...")}
+            </p>
           ) : (
             <div
               className="overflow-auto border rounded-lg bg-background"

@@ -6,6 +6,7 @@ import { AppSidebar } from "@/components/AppSidebar";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { supabase } from "@/integrations/supabase/client";
+import { tr } from "@/lib/tr";
 
 type Profile = {
   first_name: string | null;
@@ -17,7 +18,7 @@ type Subscription = { plan: string; status: string; trial_ends_at: string | null
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
-    meta: [{ title: "لوحة التحكم — AuditNova" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("لوحة التحكم — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: DashboardLayout,
 });
