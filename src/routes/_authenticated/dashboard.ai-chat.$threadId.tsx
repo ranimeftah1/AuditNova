@@ -359,9 +359,6 @@ function ChatInner({
               </Button>
             )}
           </form>
-          <p className="text-[10px] text-muted-foreground text-center mt-2">
-            قد يخطئ المساعد. تحقق من المعلومات الجوهرية مع مختص.
-          </p>
         </div>
       </div>
     </div>

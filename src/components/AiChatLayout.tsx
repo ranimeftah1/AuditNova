@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -5,7 +6,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bot, Plus, Trash2, MessageSquare, Loader2, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -79,6 +79,7 @@ export function AiChatLayout({
       if (id === activeThreadId) navigate({ to: "/dashboard/ai-chat" });
       router.invalidate();
     },
+    onError: (e: Error) => toast.error(`تعذّر حذف المحادثة: ${e.message}`),
   });
 
   const allThreads = useMemo(() => threadsQ.data ?? [], [threadsQ.data]);
@@ -143,7 +144,9 @@ export function AiChatLayout({
             </SelectContent>
           </Select>
         </div>
-        <ScrollArea className="flex-1">
+        {/* A plain scroller: Radix ScrollArea lays its content out as a table, so long
+            titles widened every row and pushed the delete button out of view. */}
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
           <div className="p-2 space-y-1">
             {threadsQ.isLoading && (
               <div className="text-xs text-muted-foreground p-3">جارٍ التحميل…</div>
@@ -194,8 +197,9 @@ export function AiChatLayout({
                       e.stopPropagation();
                       if (confirm("حذف هذه المحادثة؟")) deleteMut.mutate(t.id);
                     }}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1"
-                    aria-label="حذف"
+                    className="shrink-0 opacity-60 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1"
+                    aria-label="حذف المحادثة"
+                    title="حذف المحادثة"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -203,9 +207,9 @@ export function AiChatLayout({
               );
             })}
           </div>
-        </ScrollArea>
+        </div>
         <div className="p-3 border-t text-[10px] text-muted-foreground flex items-center gap-2">
-          <Bot className="h-3 w-3" /> مساعد AuditNova مدعوم بـ Gemini
+          <Bot className="h-3 w-3" /> مساعد AuditNova الذكي
         </div>
       </aside>
 
