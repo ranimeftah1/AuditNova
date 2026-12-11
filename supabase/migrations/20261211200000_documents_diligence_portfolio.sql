@@ -231,9 +231,11 @@ DROP TRIGGER IF EXISTS portfolio_investments_updated_at ON public.portfolio_inve
 CREATE TRIGGER portfolio_investments_updated_at BEFORE UPDATE ON public.portfolio_investments
   FOR EACH ROW EXECUTE FUNCTION public.tg_set_updated_at();
 
--- Supabase grants these by default; spelled out so the access is explicit.
--- Row-level security above decides which rows each user reaches.
+-- This project does not grant new tables automatically, so access is spelled out.
+-- Row-level security above decides which rows each signed-in user reaches; the
+-- server's service role (admin panel, document links, demo accounts) needs
+-- table rights too.
 GRANT SELECT, INSERT, UPDATE, DELETE ON
   public.documents, public.document_shares, public.dd_items,
   public.portfolio_investments, public.portfolio_updates
-TO authenticated;
+TO authenticated, service_role;
