@@ -272,7 +272,12 @@ function ChatInner({
           )}
 
           {error && (
-            <div className="text-sm text-destructive border border-destructive/30 bg-destructive/5 rounded-lg p-3">
+            // Plain colours: older browsers (Chrome on Windows 7) cannot mix the theme
+            // colours and showed red text on a solid red box.
+            <div
+              className="text-sm rounded-lg p-3 border"
+              style={{ color: "#b91c1c", backgroundColor: "#fef2f2", borderColor: "#fecaca" }}
+            >
               حدث خطأ: {error.message}
             </div>
           )}
