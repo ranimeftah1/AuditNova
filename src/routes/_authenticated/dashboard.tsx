@@ -26,12 +26,13 @@ function DashboardLayout() {
   const { t } = useTranslation();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [sub, setSub] = useState<Subscription | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     (async () => {
       const { data: user } = await supabase.auth.getUser();
       if (!user.user) return;
-      const [{ data: p }, { data: s }] = await Promise.all([
+      const [{ data: p }, { data: s }, { data: adminRole }] = await Promise.all([
         supabase
           .from("profiles")
           .select("first_name,last_name,account_type,account_subtype")
@@ -42,9 +43,16 @@ function DashboardLayout() {
           .select("plan,status,trial_ends_at")
           .eq("user_id", user.user.id)
           .maybeSingle(),
+        supabase
+          .from("user_roles")
+          .select("role")
+          .eq("user_id", user.user.id)
+          .eq("role", "admin")
+          .maybeSingle(),
       ]);
       setProfile(p as Profile | null);
       setSub(s as Subscription | null);
+      setIsAdmin(Boolean(adminRole));
     })();
   }, []);
 
@@ -54,7 +62,11 @@ function DashboardLayout() {
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-muted/30">
-        <AppSidebar accountType={accountType} accountSubtype={profile?.account_subtype} />
+        <AppSidebar
+          accountType={accountType}
+          accountSubtype={profile?.account_subtype}
+          isAdmin={isAdmin}
+        />
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-14 flex items-center justify-between border-b bg-background px-4 sticky top-0 z-30">
             <div className="flex items-center gap-2">

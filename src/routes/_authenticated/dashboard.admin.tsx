@@ -1,0 +1,67 @@
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import {
+  LayoutDashboard,
+  Users,
+  GraduationCap,
+  FolderKanban,
+  Megaphone,
+  Map,
+  ShieldCheck,
+} from "lucide-react";
+import { ensureAdmin } from "@/lib/admin-access";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/_authenticated/dashboard/admin")({
+  beforeLoad: ensureAdmin,
+  head: () => ({
+    meta: [{ title: "لوحة الأدمين — AuditNova" }, { name: "robots", content: "noindex" }],
+  }),
+  component: AdminLayout,
+});
+
+const TABS = [
+  { to: "/dashboard/admin", label: "نظرة عامة", icon: LayoutDashboard },
+  { to: "/dashboard/admin/users", label: "المستخدمون والاشتراكات", icon: Users },
+  { to: "/dashboard/admin/courses", label: "الدورات", icon: GraduationCap },
+  { to: "/dashboard/admin/content", label: "المحتوى", icon: FolderKanban },
+  { to: "/dashboard/admin/notifications", label: "الإشعارات", icon: Megaphone },
+  { to: "/dashboard/admin/pages", label: "صفحات المنصة", icon: Map },
+] as const;
+
+function AdminLayout() {
+  const path = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") });
+  return (
+    <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-4" dir="rtl">
+      <div className="flex items-center gap-2">
+        <ShieldCheck className="h-7 w-7 text-primary" />
+        <div>
+          <h1 className="text-2xl font-bold">لوحة الأدمين</h1>
+          <p className="text-sm text-muted-foreground">
+            التحكم العام في المنصة: المستخدمون، المحتوى، الإشعارات والصفحات
+          </p>
+        </div>
+      </div>
+      <nav className="flex gap-1 overflow-x-auto border-b pb-px">
+        {TABS.map((t) => {
+          const active = path === t.to;
+          return (
+            <Link
+              key={t.to}
+              to={t.to}
+              className={cn(
+                "flex items-center gap-1.5 whitespace-nowrap px-3 py-2 text-sm border-b-2 -mb-px transition-colors",
+                active
+                  ? "border-primary text-primary font-medium"
+                  : "border-transparent text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <t.icon className="h-4 w-4" />
+              {t.label}
+            </Link>
+          );
+        })}
+      </nav>
+      <Outlet />
+    </div>
+  );
+}

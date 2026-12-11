@@ -6,8 +6,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { buildPrintHtml, openPrintDocument } from "@/lib/export-html-pdf";
+import { ensureAdmin } from "@/lib/admin-access";
 
 export const Route = createFileRoute("/_authenticated/dashboard/schema")({
+  beforeLoad: ensureAdmin,
   head: () => ({
     meta: [{ title: "مخطط قاعدة البيانات — AuditNova" }, { name: "robots", content: "noindex" }],
   }),

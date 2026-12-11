@@ -1,4 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Sidebar,
@@ -39,6 +40,8 @@ import {
   UserCheck,
   PenLine,
   Sparkles,
+  ShieldCheck,
+  Database,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import type { LucideIcon } from "lucide-react";
@@ -145,15 +148,28 @@ function enterpriseItems(subtype: string | null | undefined): Item[] {
   return BY_TYPE.enterprise;
 }
 
+const ADMIN_ITEMS: { label: string; url: string; icon: LucideIcon }[] = [
+  { label: "لوحة الأدمين", url: "/dashboard/admin", icon: ShieldCheck },
+  { label: "مخطط قاعدة البيانات", url: "/dashboard/schema", icon: Database },
+];
+
 export function AppSidebar({
   accountType,
   accountSubtype,
+  isAdmin = false,
 }: {
   accountType: AccountType;
   accountSubtype?: string | null;
+  isAdmin?: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const path = useRouterState({ select: (s) => s.location.pathname });
+  // The sidebar must sit on the side where the page starts: right in Arabic, left in French/English.
+  // Otherwise its fixed panel covers the start of every page. Set after mount, as the server renders Arabic.
+  const [side, setSide] = useState<"left" | "right">("right");
+  useEffect(() => {
+    setSide(i18n.language?.startsWith("ar") ? "right" : "left");
+  }, [i18n.language]);
   const items =
     accountType === "academic"
       ? academicItems(accountSubtype)
@@ -162,13 +178,33 @@ export function AppSidebar({
         : (BY_TYPE[accountType] ?? BY_TYPE.enterprise);
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" side={side}>
       <SidebarHeader>
         <div className="px-2 py-2">
           <Logo size={28} />
         </div>
       </SidebarHeader>
       <SidebarContent>
+        {isAdmin && (
+          <SidebarGroup>
+            <SidebarGroupLabel>الإدارة</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {ADMIN_ITEMS.map((i) => (
+                  <SidebarMenuItem key={i.url}>
+                    <SidebarMenuButton asChild isActive={path.startsWith(i.url)}>
+                      <Link to={i.url}>
+                        <i.icon className="h-4 w-4" />
+                        <span>{i.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
+
         <SidebarGroup>
           <SidebarGroupLabel>{t("sidebar.overview")}</SidebarGroupLabel>
           <SidebarGroupContent>
