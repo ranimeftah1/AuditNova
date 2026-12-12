@@ -36,7 +36,7 @@ function ScfPage() {
     mutationFn: () => initFn(),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["scf-accounts"] });
-      toast.success(tr("تم تهيئة plan comptable"));
+      toast.success(tr("تم تهيئة المخطط المحاسبي"));
     },
   });
   const { data: accData, isLoading: accLoading } = useQuery({
@@ -84,7 +84,9 @@ function ScfPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Plan comptable ({accData?.accounts?.length ?? 0} comptes)</CardTitle>
+          <CardTitle>
+            {tr("المخطط المحاسبي ({{v0}} حساب)", { v0: accData?.accounts?.length ?? 0 })}
+          </CardTitle>
         </CardHeader>
         <CardContent className="max-h-48 overflow-auto text-sm space-y-1">
           {(accData?.accounts ?? []).map(
@@ -93,7 +95,9 @@ function ScfPage() {
                 <span>
                   {a.code} — {a.label}
                 </span>
-                <span className="text-muted-foreground">Classe {a.class_num}</span>
+                <span className="text-muted-foreground">
+                  {tr("الصنف")} {a.class_num}
+                </span>
               </div>
             ),
           )}
@@ -107,7 +111,7 @@ function ScfPage() {
         <CardContent className="space-y-4">
           <div className="grid md:grid-cols-3 gap-4">
             <div>
-              <Label>Date</Label>
+              <Label>{tr("التاريخ")}</Label>
               <Input
                 type="date"
                 value={entry.entry_date}
@@ -116,7 +120,7 @@ function ScfPage() {
               />
             </div>
             <div>
-              <Label>Référence</Label>
+              <Label>{tr("المرجع")}</Label>
               <Input
                 value={entry.reference}
                 onChange={(e) => setEntry({ ...entry, reference: e.target.value })}
@@ -124,7 +128,7 @@ function ScfPage() {
               />
             </div>
             <div>
-              <Label>Description</Label>
+              <Label>{tr("الوصف")}</Label>
               <Input
                 value={entry.description}
                 onChange={(e) => setEntry({ ...entry, description: e.target.value })}
@@ -135,7 +139,7 @@ function ScfPage() {
           {entry.lines.map((l, i) => (
             <div key={i} className="grid grid-cols-4 gap-2">
               <Input
-                placeholder="Compte"
+                placeholder={tr("الحساب")}
                 value={l.account_code}
                 onChange={(e) => {
                   const n = [...entry.lines];
@@ -144,7 +148,7 @@ function ScfPage() {
                 }}
               />
               <Input
-                placeholder="Libellé"
+                placeholder={tr("البيان")}
                 value={l.label ?? ""}
                 onChange={(e) => {
                   const n = [...entry.lines];
@@ -154,7 +158,7 @@ function ScfPage() {
               />
               <Input
                 type="number"
-                placeholder="Débit"
+                placeholder={tr("مدين")}
                 value={l.debit || ""}
                 onChange={(e) => {
                   const n = [...entry.lines];
@@ -164,7 +168,7 @@ function ScfPage() {
               />
               <Input
                 type="number"
-                placeholder="Crédit"
+                placeholder={tr("دائن")}
                 value={l.credit || ""}
                 onChange={(e) => {
                   const n = [...entry.lines];
@@ -188,7 +192,7 @@ function ScfPage() {
               <Plus className="h-4 w-4" />
             </Button>
             <Button onClick={() => saveMut.mutate()} disabled={saveMut.isPending}>
-              <Save className="h-4 w-4 me-1" /> Enregistrer
+              <Save className="h-4 w-4 me-1" /> {tr("حفظ")}
             </Button>
           </div>
         </CardContent>
@@ -196,7 +200,7 @@ function ScfPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Balance</CardTitle>
+          <CardTitle>{tr("ميزان المراجعة")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm space-y-1">
           {(balanceData?.balance ?? []).length === 0 ? (
@@ -207,7 +211,8 @@ function ScfPage() {
                 <div key={b.account_code} className="flex justify-between border-b py-1">
                   <span>{b.account_code}</span>
                   <span>
-                    D:{fmt(b.debit)} C:{fmt(b.credit)} Solde:{fmt(b.balance)}
+                    D:{fmt(b.debit)} C:{fmt(b.credit)} {tr("الرصيد:")}
+                    {fmt(b.balance)}
                   </span>
                 </div>
               ),
@@ -218,7 +223,7 @@ function ScfPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Journal</CardTitle>
+          <CardTitle>{tr("اليومية")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {(entriesData?.entries ?? []).map(
@@ -232,7 +237,11 @@ function ScfPage() {
                 <p className="font-medium">
                   {e.entry_date} — {e.description}
                 </p>
-                {e.reference && <p className="text-muted-foreground">Ref: {e.reference}</p>}
+                {e.reference && (
+                  <p className="text-muted-foreground">
+                    {tr("المرجع:")} {e.reference}
+                  </p>
+                )}
               </div>
             ),
           )}

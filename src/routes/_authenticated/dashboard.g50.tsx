@@ -145,7 +145,7 @@ function G50Page() {
             {tr("تصريح G50 الشهري")}
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
-            {tr("TVA + IRG + TAP + acompte IBS — حسابات برمجية دقيقة")}
+            {tr("TVA + IRG + TAP + تسبيق IBS — حسابات آلية دقيقة")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -170,13 +170,13 @@ function G50Page() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <Card>
             <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">TVA nette</p>
+              <p className="text-xs text-muted-foreground">{tr("TVA الصافية")}</p>
               <p className="text-xl font-bold">{fmt(Math.max(0, result.tva.net))}</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">IRG salaires</p>
+              <p className="text-xs text-muted-foreground">{tr("IRG على الأجور")}</p>
               <p className="text-xl font-bold">{fmt(result.payroll.totalIrg)}</p>
             </CardContent>
           </Card>
@@ -258,7 +258,7 @@ function G50Page() {
                 />
               </div>
               <div>
-                <Label>Base HT</Label>
+                <Label>{tr("الأساس خارج الرسم")}</Label>
                 <Input
                   type="number"
                   value={line.baseHt || ""}
@@ -271,7 +271,7 @@ function G50Page() {
                 />
               </div>
               <div>
-                <Label>Taux</Label>
+                <Label>{tr("النسبة")}</Label>
                 <Select
                   value={line.rateKey}
                   onValueChange={(v) => {
@@ -303,8 +303,8 @@ function G50Page() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="collectee">Collectée</SelectItem>
-                    <SelectItem value="deductible">Déductible</SelectItem>
+                    <SelectItem value="collectee">{tr("محصّلة")}</SelectItem>
+                    <SelectItem value="deductible">{tr("قابلة للخصم")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <Button
@@ -353,7 +353,7 @@ function G50Page() {
                 />
               </div>
               <div>
-                <Label>Matricule</Label>
+                <Label>{tr("رقم التسجيل")}</Label>
                 <Input
                   value={line.matricule ?? ""}
                   onChange={(e) => {
@@ -365,7 +365,7 @@ function G50Page() {
                 />
               </div>
               <div>
-                <Label>Salaire brut</Label>
+                <Label>{tr("الأجر الخام")}</Label>
                 <Input
                   type="number"
                   value={line.grossSalary || ""}
@@ -391,11 +391,11 @@ function G50Page() {
 
       <Card>
         <CardHeader>
-          <CardTitle>TAP & IBS</CardTitle>
+          <CardTitle>{tr("TAP و IBS")}</CardTitle>
         </CardHeader>
         <CardContent className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <Label>Activité TAP</Label>
+            <Label>{tr("نشاط TAP")}</Label>
             <Select
               value={tapActivity}
               onValueChange={(v) => setTapActivity(v as typeof tapActivity)}
@@ -404,13 +404,13 @@ function G50Page() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="production">Production (1.5%)</SelectItem>
-                <SelectItem value="services">Services (2%)</SelectItem>
+                <SelectItem value="production">{tr("إنتاج (1.5%)")}</SelectItem>
+                <SelectItem value="services">{tr("خدمات (2%)")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div>
-            <Label>Base TAP (CA HT)</Label>
+            <Label>{tr("أساس TAP (رقم الأعمال خارج الرسم)")}</Label>
             <Input
               type="number"
               value={tapBase || ""}
@@ -419,7 +419,7 @@ function G50Page() {
             />
           </div>
           <div>
-            <Label>Régime IBS</Label>
+            <Label>{tr("نظام IBS")}</Label>
             <Select value={ibsRegime} onValueChange={(v) => setIbsRegime(v as typeof ibsRegime)}>
               <SelectTrigger className="mt-1">
                 <SelectValue />
@@ -431,13 +431,13 @@ function G50Page() {
             </Select>
           </div>
           <div>
-            <Label>IBS annuel précédent</Label>
+            <Label>{tr("IBS للسنة السابقة")}</Label>
             <Input
               type="number"
               value={previousIbs || ""}
               onChange={(e) => setPreviousIbs(Number(e.target.value))}
               className="mt-1"
-              placeholder="pour acompte 1/12"
+              placeholder={tr("لحساب التسبيق 1/12")}
             />
           </div>
         </CardContent>

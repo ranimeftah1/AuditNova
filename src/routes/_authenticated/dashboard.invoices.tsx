@@ -147,7 +147,7 @@ function InvoicesPage() {
     <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <FileText className="h-7 w-7 text-primary" /> Factures conformes
+          <FileText className="h-7 w-7 text-primary" /> {tr("فواتير مطابقة للقانون")}
         </h1>
         <Button variant="outline" onClick={() => mockMut.mutate()}>
           <Sparkles className="h-4 w-4 me-1" /> {tr("تجريبي")}
@@ -156,12 +156,12 @@ function InvoicesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Facture</CardTitle>
+          <CardTitle>{tr("فاتورة")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid md:grid-cols-3 gap-4">
             <div>
-              <Label>N° Facture</Label>
+              <Label>{tr("رقم الفاتورة")}</Label>
               <Input
                 value={form.invoice_number}
                 onChange={(e) => setForm({ ...form, invoice_number: e.target.value })}
@@ -169,7 +169,7 @@ function InvoicesPage() {
               />
             </div>
             <div>
-              <Label>Date</Label>
+              <Label>{tr("التاريخ")}</Label>
               <Input
                 type="date"
                 value={form.invoice_date}
@@ -180,7 +180,7 @@ function InvoicesPage() {
           </div>
           <div className="grid md:grid-cols-2 gap-4">
             <div>
-              <Label>Acheteur</Label>
+              <Label>{tr("المشتري")}</Label>
               <Input
                 value={form.buyer_name}
                 onChange={(e) => setForm({ ...form, buyer_name: e.target.value })}
@@ -188,7 +188,7 @@ function InvoicesPage() {
               />
             </div>
             <div>
-              <Label>NIF Acheteur</Label>
+              <Label>{tr("NIF المشتري")}</Label>
               <Input
                 value={form.buyer_nif}
                 onChange={(e) => setForm({ ...form, buyer_nif: e.target.value })}
@@ -196,7 +196,7 @@ function InvoicesPage() {
               />
             </div>
             <div className="md:col-span-2">
-              <Label>Adresse</Label>
+              <Label>{tr("العنوان")}</Label>
               <Input
                 value={form.buyer_address}
                 onChange={(e) => setForm({ ...form, buyer_address: e.target.value })}
@@ -207,7 +207,7 @@ function InvoicesPage() {
 
           <div className="space-y-2">
             <div className="flex justify-between items-center">
-              <Label>Lignes</Label>
+              <Label>{tr("البنود")}</Label>
               <Button
                 size="sm"
                 variant="outline"
@@ -219,7 +219,7 @@ function InvoicesPage() {
             {form.lines.map((line, i) => (
               <div key={i} className="grid md:grid-cols-5 gap-2">
                 <Input
-                  placeholder="Description"
+                  placeholder={tr("الوصف")}
                   value={line.description}
                   className="md:col-span-2"
                   onChange={(e) => {
@@ -230,7 +230,7 @@ function InvoicesPage() {
                 />
                 <Input
                   type="number"
-                  placeholder="Qté"
+                  placeholder={tr("الكمية")}
                   value={line.quantity || ""}
                   onChange={(e) => {
                     const n = [...form.lines];
@@ -288,7 +288,7 @@ function InvoicesPage() {
               TVA: <strong>{fmt(totals.totalTva)}</strong>
             </div>
             <div>
-              TTC: <strong>{fmt(totals.totalTtc)}</strong>
+              {tr("المجموع مع الرسم:")} <strong>{fmt(totals.totalTtc)}</strong>
             </div>
           </div>
 

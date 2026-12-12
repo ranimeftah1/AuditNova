@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { tr } from "@/lib/tr";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { Calculator, Scale } from "lucide-react";
@@ -46,16 +47,16 @@ function AnnualTaxPage() {
   return (
     <div className="p-4 md:p-6 max-w-3xl mx-auto space-y-6">
       <h1 className="text-2xl font-bold flex items-center gap-2">
-        <Scale className="h-7 w-7 text-primary" /> Bilan fiscal annuel (G4 / IBS / TAP)
+        <Scale className="h-7 w-7 text-primary" /> {tr("الحصيلة الجبائية السنوية (G4 / IBS / TAP)")}
       </h1>
 
       <Card>
         <CardHeader>
-          <CardTitle>Données annuelles</CardTitle>
+          <CardTitle>{tr("المعطيات السنوية")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <Label>Chiffre d'affaires HT</Label>
+            <Label>{tr("رقم الأعمال خارج الرسم")}</Label>
             <Input
               type="number"
               value={revenue || ""}
@@ -64,7 +65,7 @@ function AnnualTaxPage() {
             />
           </div>
           <div>
-            <Label>Charges déductibles</Label>
+            <Label>{tr("الأعباء القابلة للخصم")}</Label>
             <Input
               type="number"
               value={expenses || ""}
@@ -74,7 +75,7 @@ function AnnualTaxPage() {
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <Label>Régime IBS</Label>
+              <Label>{tr("نظام IBS")}</Label>
               <Select value={ibsRegime} onValueChange={(v) => setIbsRegime(v as typeof ibsRegime)}>
                 <SelectTrigger className="mt-1">
                   <SelectValue />
@@ -86,7 +87,7 @@ function AnnualTaxPage() {
               </Select>
             </div>
             <div>
-              <Label>Activité TAP</Label>
+              <Label>{tr("نشاط TAP")}</Label>
               <Select
                 value={tapActivity}
                 onValueChange={(v) => setTapActivity(v as typeof tapActivity)}
@@ -102,7 +103,7 @@ function AnnualTaxPage() {
             </div>
           </div>
           <Button onClick={() => mut.mutate()}>
-            <Calculator className="h-4 w-4 me-1" /> Calculer
+            <Calculator className="h-4 w-4 me-1" /> {tr("احسب")}
           </Button>
         </CardContent>
       </Card>
@@ -111,15 +112,15 @@ function AnnualTaxPage() {
         <Card>
           <CardContent className="pt-6 grid sm:grid-cols-3 gap-4">
             <div>
-              <p className="text-sm text-muted-foreground">Résultat imposable</p>
+              <p className="text-sm text-muted-foreground">{tr("النتيجة الخاضعة للضريبة")}</p>
               <p className="text-xl font-bold">{fmt(result.profit)}</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">IBS annuel</p>
+              <p className="text-sm text-muted-foreground">{tr("IBS السنوي")}</p>
               <p className="text-xl font-bold">{fmt(result.ibs)}</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">TAP annuel</p>
+              <p className="text-sm text-muted-foreground">{tr("TAP السنوي")}</p>
               <p className="text-xl font-bold">{fmt(result.tap)}</p>
             </div>
           </CardContent>
