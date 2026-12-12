@@ -1,6 +1,6 @@
 -- AuditNova: full database setup for a NEW, EMPTY Supabase project.
 -- Supabase dashboard > SQL Editor > New query > paste this whole file > Run.
--- Generated from supabase/migrations (32 files). Run it once only.
+-- Generated from supabase/migrations (33 files). Run it once only.
 
 -- ===== 20260606173954_a8bdf257-4ad1-48b3-870b-bd7ad29fae0d.sql =====
 
@@ -2557,6 +2557,23 @@ SET title = 'TAP supprimée — Taxe locale de solidarité',
 WHERE category = 'TAP';
 commit;
 
+-- ===== 20261212110000_irg_bareme_ibs_rates.sql =====
+-- Legal library: current IRG salary barème (CIDTA art. 104, in force since
+-- January 2022, unchanged by LF 2026) and the three IBS rates (CIDTA art. 150).
+UPDATE public.tax_legal_documents
+SET title = 'IRG salaires — Barème (art. 104 CIDTA)',
+    year = 2026,
+    content = 'Revenu imposable = brut − CNAS salarié 9%. Barème annuel : 0% jusqu''à 240 000 DA, 23% jusqu''à 480 000, 27% jusqu''à 960 000, 30% jusqu''à 1 920 000, 33% jusqu''à 3 840 000, 35% au-delà (mensuel : ÷ 12). Abattement 40% sur l''IRG, entre 1 000 et 1 500 DA/mois. Exonération jusqu''à 30 000 DA imposables/mois ; de 30 001 à 35 000 DA : IRG × 137/51 − 27 925/8.',
+    keywords = ARRAY['irg','salaire','cnas','barème','abattement']
+WHERE category = 'IRG';
+
+UPDATE public.tax_legal_documents
+SET year = 2026,
+    content = '19% production de biens ; 23% BTPH (bâtiment, travaux publics, hydraulique), tourisme et thermalisme (hors agences de voyages) ; 26% autres activités. Acomptes mensuels via G50.',
+    keywords = ARRAY['ibs','société','19%','23%','26%']
+WHERE category = 'IBS';
+commit;
+
 -- ===== Migration history (lets `supabase db push` know these are applied) =====
 create schema if not exists supabase_migrations;
 create table if not exists supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
@@ -2592,5 +2609,6 @@ insert into supabase_migrations.schema_migrations (version, name) values
   ('20260623000001', 'sme_services'),
   ('20261207120000', 'restrict_notify_user'),
   ('20261211200000', 'documents_diligence_portfolio'),
-  ('20261212090000', 'tap_abolished_tls')
+  ('20261212090000', 'tap_abolished_tls'),
+  ('20261212110000', 'irg_bareme_ibs_rates')
 on conflict (version) do nothing;

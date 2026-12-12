@@ -4,8 +4,11 @@ import {
   G50_DEADLINE_DAY,
   IBS_RATES,
   IRG_ABATTEMENT_MONTHLY_CAP,
+  IRG_ABATTEMENT_MONTHLY_MIN,
   IRG_ABATTEMENT_RATE,
+  IRG_EXEMPTION_THRESHOLD,
   IRG_MONTHLY_BRACKETS,
+  IRG_SECOND_ABATTEMENT_CEILING,
   TLS_RATES,
   TVA_RATES,
   type IbsRegime,
@@ -113,21 +116,35 @@ export function calcTvaSummary(lines: TvaLineInput[]) {
   return { lines: computed, collectee, deductible, net: roundDzd(collectee - deductible) };
 }
 
+/** IRG from the monthly barème, before any abatement. */
+export function irgFromBareme(taxableIncome: number): number {
+  let irg = 0;
+  for (const bracket of IRG_MONTHLY_BRACKETS) {
+    if (taxableIncome <= bracket.min) break;
+    irg += (Math.min(taxableIncome, bracket.max) - bracket.min) * bracket.rate;
+  }
+  return irg;
+}
+
+/** Monthly IRG withheld on a salary, from its taxable income (gross − CNAS employee share). */
+export function calcIrgFromTaxable(taxableIncome: number): number {
+  if (taxableIncome <= IRG_EXEMPTION_THRESHOLD) return 0;
+  const gross = irgFromBareme(taxableIncome);
+  const abattement = Math.min(
+    Math.max(gross * IRG_ABATTEMENT_RATE, IRG_ABATTEMENT_MONTHLY_MIN),
+    IRG_ABATTEMENT_MONTHLY_CAP,
+  );
+  let irg = Math.max(0, gross - abattement);
+  if (taxableIncome <= IRG_SECOND_ABATTEMENT_CEILING) {
+    irg = (irg * 137) / 51 - 27925 / 8;
+  }
+  return roundDzd(Math.max(0, irg));
+}
+
 export function calcIrgMonthly(grossSalary: number): number {
   if (grossSalary <= 0) return 0;
   const cnasEmployee = roundDzd(grossSalary * CNAS_EMPLOYEE_RATE);
-  let base = grossSalary - cnasEmployee;
-  const abattement = Math.min(roundDzd(base * IRG_ABATTEMENT_RATE), IRG_ABATTEMENT_MONTHLY_CAP);
-  base = Math.max(0, base - abattement);
-
-  let irg = 0;
-  for (const bracket of IRG_MONTHLY_BRACKETS) {
-    if (base <= bracket.min) continue;
-    const upper = bracket.max === Infinity ? base : Math.min(base, bracket.max);
-    const taxable = upper - bracket.min;
-    if (taxable > 0) irg += taxable * bracket.rate;
-  }
-  return roundDzd(Math.max(0, irg));
+  return calcIrgFromTaxable(roundDzd(grossSalary - cnasEmployee));
 }
 
 export function calcPayrollLine(input: PayrollInput): PayrollResult {

@@ -93,15 +93,15 @@ export const TAX_KNOWLEDGE_SNIPPETS = [
   },
   {
     id: "irg-2024",
-    title: "IRG sur salaires — Barème mensuel",
+    title: "IRG sur salaires — Barème (art. 104 CIDTA)",
     content:
-      "Cotisation salarié CNAS 9%. Abattement forfaitaire 40% (plafonné). Barème progressif: 0% jusqu'à 30 000 DZD, 20% de 30 001 à 120 000, 30% de 120 001 à 480 000, 35% au-delà.",
+      "Revenu imposable = brut − cotisation salarié CNAS 9%. Barème annuel (appliqué au mois en divisant par 12) : 0% jusqu'à 240 000 DA, 23% de 240 001 à 480 000, 27% de 480 001 à 960 000, 30% de 960 001 à 1 920 000, 33% de 1 920 001 à 3 840 000, 35% au-delà. Abattement de 40% sur le montant de l'IRG, entre 1 000 et 1 500 DA par mois. Exonération totale jusqu'à 30 000 DA imposables par mois ; de 30 001 à 35 000 DA, second abattement : IRG = IRG après abattement × 137/51 − 27 925/8. Barème en vigueur depuis janvier 2022, inchangé par la LF 2026.",
   },
   {
     id: "ibs-2024",
     title: "IBS — Impôt sur les bénéfices des sociétés",
     content:
-      "Taux normal 26%. Taux réduit 19% pour activités de production. Acomptes provisionnels mensuels via G50 (1/12 de l'IBS de l'exercice précédent ou base estimée).",
+      "19% pour les activités de production de biens ; 23% pour le bâtiment, les travaux publics et l'hydraulique, ainsi que les activités touristiques et thermales (hors agences de voyages) ; 26% pour les autres activités. Acomptes provisionnels mensuels via G50 (1/12 de l'IBS de l'exercice précédent ou base estimée).",
   },
   {
     id: "tap-tls-2024",

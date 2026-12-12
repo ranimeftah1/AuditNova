@@ -11,7 +11,7 @@ import {
   type G50Result,
 } from "@/lib/tax/calculations";
 import { MOCK_G50_INPUT, MOCK_INVOICE, MOCK_PAYROLL } from "@/lib/tax/mock-data";
-import { SCF_DEFAULT_ACCOUNTS } from "@/lib/tax/constants";
+import { IBS_RATES, SCF_DEFAULT_ACCOUNTS } from "@/lib/tax/constants";
 
 const TvaLineSchema = z.object({
   label: z.string().max(200),
@@ -34,7 +34,7 @@ const G50InputSchema = z.object({
   payrollLines: z.array(PayrollLineSchema).max(200),
   tlsActivity: z.enum(["none", "mining", "pipeline"]).default("none"),
   tlsBase: z.number().min(0).default(0),
-  ibsRegime: z.enum(["standard", "production"]),
+  ibsRegime: z.enum(["standard", "production", "construction"]),
   ibsBase: z.number().min(0),
   previousIbsAnnual: z.number().min(0).optional(),
   notes: z.string().max(2000).optional(),
@@ -604,14 +604,14 @@ export const calcAnnualTax = createServerFn({ method: "POST" })
       .object({
         revenue: z.number().min(0),
         expenses: z.number().min(0),
-        ibsRegime: z.enum(["standard", "production"]),
+        ibsRegime: z.enum(["standard", "production", "construction"]),
         tlsActivity: z.enum(["none", "mining", "pipeline"]).default("none"),
       })
       .parse(d),
   )
   .handler(async ({ data }) => {
     const profit = Math.max(0, data.revenue - data.expenses);
-    const ibsRate = data.ibsRegime === "production" ? 0.19 : 0.26;
+    const ibsRate = IBS_RATES[data.ibsRegime];
     // TAP was abolished by LF 2024 (art. 14); only the taxe locale de solidarité
     // remains, for mining (1.5%) and pipeline transport of hydrocarbons (3%).
     const tls = calcTls(data.revenue, data.tlsActivity);

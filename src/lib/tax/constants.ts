@@ -24,22 +24,40 @@ export const TLS_RATES = {
 
 export type TlsActivity = keyof typeof TLS_RATES;
 
+/** IBS rates (CIDTA art. 150): 19% production of goods; 23% building, public works,
+ * hydraulics, tourism and thermal activities (excluding travel agencies); 26% all other. */
 export const IBS_RATES = {
   standard: 0.26,
   production: 0.19,
+  construction: 0.23,
 } as const;
 
 export type IbsRegime = keyof typeof IBS_RATES;
 
+/**
+ * IRG on salaries (CIDTA art. 104, barème in force since January 2022, unchanged by
+ * LF 2026). Annual brackets 240 000 / 480 000 / 960 000 / 1 920 000 / 3 840 000 DA,
+ * applied monthly (divided by 12) to the taxable income (gross − CNAS employee share).
+ */
+export const IRG_MONTHLY_BRACKETS = [
+  { min: 0, max: 20_000, rate: 0 },
+  { min: 20_000, max: 40_000, rate: 0.23 },
+  { min: 40_000, max: 80_000, rate: 0.27 },
+  { min: 80_000, max: 160_000, rate: 0.3 },
+  { min: 160_000, max: 320_000, rate: 0.33 },
+  { min: 320_000, max: Infinity, rate: 0.35 },
+] as const;
+
+/** First abatement: 40% of the IRG itself, between 1 000 and 1 500 DA per month. */
 export const IRG_ABATTEMENT_RATE = 0.4;
+export const IRG_ABATTEMENT_MONTHLY_MIN = 1000;
 export const IRG_ABATTEMENT_MONTHLY_CAP = 1500;
 
-export const IRG_MONTHLY_BRACKETS = [
-  { min: 0, max: 30_000, rate: 0 },
-  { min: 30_001, max: 120_000, rate: 0.2 },
-  { min: 120_001, max: 480_000, rate: 0.3 },
-  { min: 480_001, max: Infinity, rate: 0.35 },
-] as const;
+/** Taxable monthly income up to this amount is fully exempt. */
+export const IRG_EXEMPTION_THRESHOLD = 30_000;
+/** Second abatement for taxable income above the exemption and up to this amount:
+ * IRG = IRG after the first abatement × 137/51 − 27 925/8. */
+export const IRG_SECOND_ABATTEMENT_CEILING = 35_000;
 
 export const G50_DEADLINE_DAY = 20;
 
