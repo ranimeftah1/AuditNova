@@ -36,18 +36,18 @@ function AnnualTaxPage() {
   const [revenue, setRevenue] = useState(0);
   const [expenses, setExpenses] = useState(0);
   const [ibsRegime, setIbsRegime] = useState<"standard" | "production">("standard");
-  const [tapActivity, setTapActivity] = useState<"production" | "services">("services");
-  const [result, setResult] = useState<{ profit: number; ibs: number; tap: number } | null>(null);
+  const [tlsActivity, setTlsActivity] = useState<"none" | "mining" | "pipeline">("none");
+  const [result, setResult] = useState<{ profit: number; ibs: number; tls: number } | null>(null);
 
   const mut = useMutation({
-    mutationFn: () => calcFn({ revenue, expenses, ibsRegime, tapActivity }),
+    mutationFn: () => calcFn({ revenue, expenses, ibsRegime, tlsActivity }),
     onSuccess: (d) => setResult(d),
   });
 
   return (
     <div className="p-4 md:p-6 max-w-3xl mx-auto space-y-6">
       <h1 className="text-2xl font-bold flex items-center gap-2">
-        <Scale className="h-7 w-7 text-primary" /> {tr("الحصيلة الجبائية السنوية (G4 / IBS / TAP)")}
+        <Scale className="h-7 w-7 text-primary" /> {tr("الحصيلة الجبائية السنوية (G4 / IBS)")}
       </h1>
 
       <Card>
@@ -87,17 +87,18 @@ function AnnualTaxPage() {
               </Select>
             </div>
             <div>
-              <Label>{tr("نشاط TAP")}</Label>
+              <Label>{tr("الرسم المحلي للتضامن")}</Label>
               <Select
-                value={tapActivity}
-                onValueChange={(v) => setTapActivity(v as typeof tapActivity)}
+                value={tlsActivity}
+                onValueChange={(v) => setTlsActivity(v as typeof tlsActivity)}
               >
                 <SelectTrigger className="mt-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="production">1.5%</SelectItem>
-                  <SelectItem value="services">2%</SelectItem>
+                  <SelectItem value="none">{tr("غير معني (أغلب الأنشطة)")}</SelectItem>
+                  <SelectItem value="mining">{tr("الأنشطة المنجمية (1.5%)")}</SelectItem>
+                  <SelectItem value="pipeline">{tr("نقل المحروقات بالأنابيب (3%)")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -110,7 +111,9 @@ function AnnualTaxPage() {
 
       {result && (
         <Card>
-          <CardContent className="pt-6 grid sm:grid-cols-3 gap-4">
+          <CardContent
+            className={`pt-6 grid gap-4 ${result.tls > 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
+          >
             <div>
               <p className="text-sm text-muted-foreground">{tr("النتيجة الخاضعة للضريبة")}</p>
               <p className="text-xl font-bold">{fmt(result.profit)}</p>
@@ -119,10 +122,12 @@ function AnnualTaxPage() {
               <p className="text-sm text-muted-foreground">{tr("IBS السنوي")}</p>
               <p className="text-xl font-bold">{fmt(result.ibs)}</p>
             </div>
-            <div>
-              <p className="text-sm text-muted-foreground">{tr("TAP السنوي")}</p>
-              <p className="text-xl font-bold">{fmt(result.tap)}</p>
-            </div>
+            {result.tls > 0 && (
+              <div>
+                <p className="text-sm text-muted-foreground">{tr("الرسم المحلي للتضامن السنوي")}</p>
+                <p className="text-xl font-bold">{fmt(result.tls)}</p>
+              </div>
+            )}
           </CardContent>
         </Card>
       )}

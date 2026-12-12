@@ -6,10 +6,10 @@ import {
   IRG_ABATTEMENT_MONTHLY_CAP,
   IRG_ABATTEMENT_RATE,
   IRG_MONTHLY_BRACKETS,
-  TAP_RATES,
+  TLS_RATES,
   TVA_RATES,
   type IbsRegime,
-  type TapActivity,
+  type TlsActivity,
   type TvaRateKey,
 } from "./constants";
 
@@ -45,8 +45,9 @@ export type G50Input = {
   month: number;
   tvaLines: TvaLineInput[];
   payrollLines: PayrollInput[];
-  tapActivity: TapActivity;
-  tapBase: number;
+  /** "none" for every activity except mining and pipeline transport of hydrocarbons. */
+  tlsActivity: TlsActivity;
+  tlsBase: number;
   ibsRegime: IbsRegime;
   ibsBase: number;
   previousIbsAnnual?: number;
@@ -69,7 +70,7 @@ export type G50Result = {
     totalNet: number;
     lines: PayrollResult[];
   };
-  tap: { base: number; rate: number; amount: number };
+  tls: { activity: TlsActivity; base: number; rate: number; amount: number };
   ibs: { base: number; rate: number; acompte: number; regime: IbsRegime };
   totalDue: number;
 };
@@ -147,9 +148,10 @@ export function calcPayrollLine(input: PayrollInput): PayrollResult {
   };
 }
 
-export function calcTap(base: number, activity: TapActivity) {
-  const rate = TAP_RATES[activity];
-  return { base: roundDzd(base), rate, amount: roundDzd(base * rate) };
+export function calcTls(base: number, activity: TlsActivity) {
+  const rate = TLS_RATES[activity] ?? 0;
+  const applied = rate > 0 ? roundDzd(base) : 0;
+  return { activity, base: applied, rate, amount: roundDzd(applied * rate) };
 }
 
 export function calcIbsAcompte(base: number, regime: IbsRegime, previousIbsAnnual?: number) {
@@ -188,16 +190,16 @@ export function calcG50(input: G50Input): G50Result {
     totalIrg: roundDzd(payrollLines.reduce((s, l) => s + l.irg, 0)),
     totalNet: roundDzd(payrollLines.reduce((s, l) => s + l.netSalary, 0)),
   };
-  const tap = calcTap(input.tapBase, input.tapActivity);
+  const tls = calcTls(input.tlsBase ?? 0, input.tlsActivity ?? "none");
   const ibs = calcIbsAcompte(input.ibsBase, input.ibsRegime, input.previousIbsAnnual);
-  const totalDue = roundDzd(Math.max(0, tva.net) + payroll.totalIrg + tap.amount + ibs.acompte);
+  const totalDue = roundDzd(Math.max(0, tva.net) + payroll.totalIrg + tls.amount + ibs.acompte);
   const monthLabel = `${input.year}-${String(input.month).padStart(2, "0")}`;
   return {
     period: { year: input.year, month: input.month, label: monthLabel },
     deadline: g50Deadline(input.year, input.month),
     tva,
     payroll,
-    tap,
+    tls,
     ibs,
     totalDue,
   };

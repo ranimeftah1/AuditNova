@@ -7,12 +7,18 @@ import {
   openPrintDocument,
 } from "@/lib/export-html-pdf";
 
+/** The taxe locale de solidarité, when this declaration is subject to it (older saved results have none). */
+function applicableTls(result: G50Result) {
+  return result.tls && result.tls.amount > 0 ? result.tls : null;
+}
+
 export function exportG50Pdf(opts: {
   company: Record<string, string | number | null | undefined>;
   result: G50Result;
 }) {
   const { company, result } = opts;
   const date = new Date().toLocaleString("ar-DZ");
+  const tls = applicableTls(result);
 
   const tvaRows = result.tva.lines
     .map(
@@ -105,16 +111,20 @@ export function exportG50Pdf(opts: {
     <div class="summary-box"><strong>CNAS صاحب العمل</strong>${fmtDzdAr(result.payroll.totalCnasEmployer)}</div>
   </div>
 
-  <h3>III. TAP — IV. Acompte IBS</h3>
+  <h3>III. Acompte IBS${tls ? " — IV. Taxe locale de solidarité" : ""}</h3>
   <div class="summary-grid">
-    <div class="summary-box">
-      <strong>TAP (${(result.tap.rate * 100).toFixed(1)}%)</strong>
-      Base: ${fmtDzd(result.tap.base)} DZD — Montant: ${fmtDzdAr(result.tap.amount)}
-    </div>
     <div class="summary-box">
       <strong>IBS acompte (${(result.ibs.rate * 100).toFixed(0)}% — ${result.ibs.regime})</strong>
       ${fmtDzdAr(result.ibs.acompte)}
-    </div>
+    </div>${
+      tls
+        ? `
+    <div class="summary-box">
+      <strong>Taxe locale de solidarité (${(tls.rate * 100).toFixed(1)}% — ${tls.activity === "pipeline" ? "Transport par canalisation" : "Activités minières"})</strong>
+      Base: ${fmtDzd(tls.base)} DZD — Montant: ${fmtDzdAr(tls.amount)}
+    </div>`
+        : ""
+    }
   </div>
 
   <div class="total">المجموع المستحق للإيداع: ${fmtDzdAr(result.totalDue)}</div>
@@ -148,8 +158,8 @@ export function exportG50Excel(opts: {
       ["IRG salaires", result.payroll.totalIrg],
       ["CNAS salarié", result.payroll.totalCnasEmployee],
       ["CNAS employeur", result.payroll.totalCnasEmployer],
-      ["TAP", result.tap.amount],
       ["Acompte IBS", result.ibs.acompte],
+      ...(applicableTls(result) ? [["Taxe locale de solidarité", result.tls.amount]] : []),
       ["TOTAL", result.totalDue],
     ];
     const ws = XLSX.utils.aoa_to_sheet(rows);
