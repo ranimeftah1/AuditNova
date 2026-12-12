@@ -37,8 +37,8 @@ export const MOCK_G50_INPUT = (): G50Input => {
       { employeeName: "كريم حمداني", matricule: "EMP-003", grossSalary: 95_000 },
       { employeeName: "سارة بوزيان", matricule: "EMP-004", grossSalary: 68_000 },
     ],
-    tapActivity: "services",
-    tapBase: 3_300_000,
+    tlsActivity: "none",
+    tlsBase: 0,
     ibsRegime: "standard",
     ibsBase: 3_300_000,
     previousIbsAnnual: 858_000,
@@ -104,10 +104,10 @@ export const TAX_KNOWLEDGE_SNIPPETS = [
       "Taux normal 26%. Taux réduit 19% pour activités de production. Acomptes provisionnels mensuels via G50 (1/12 de l'IBS de l'exercice précédent ou base estimée).",
   },
   {
-    id: "tap-2024",
-    title: "TAP — Taxe sur l'activité professionnelle",
+    id: "tap-tls-2024",
+    title: "TAP supprimée — Taxe locale de solidarité (TLS)",
     content:
-      "1,5% pour production de biens, 2% pour prestations de services et autres activités. Base: chiffre d'affaires HT.",
+      "La TAP (taxe sur l'activité professionnelle) est supprimée pour l'ensemble des contribuables à compter du 1er janvier 2024 (LF 2024, art. 14, abrogeant les art. 217 à 231 du CID) : elle ne figure plus sur le G50. Elle est remplacée, uniquement pour le transport par canalisation des hydrocarbures et les activités minières, par la taxe locale de solidarité (LF 2024, art. 15 — art. 231 bis et suivants du CID) : 3% pour le transport par canalisation, 1,5% pour les activités minières, sur le chiffre d'affaires HT (base du transport par canalisation précisée par la LF 2025).",
   },
   {
     id: "cnas-2024",
@@ -119,7 +119,7 @@ export const TAX_KNOWLEDGE_SNIPPETS = [
     id: "g50-deadline",
     title: "Échéance G50",
     content:
-      "Le formulaire G50 (TVA, IRG salaires, TAP, acomptes IBS) doit être déposé et payé au plus tard le 20 de chaque mois pour l'activité du mois précédent.",
+      "Le formulaire G50 (TVA, IRG salaires, acomptes IBS — et taxe locale de solidarité pour les seules activités minières et de transport par canalisation des hydrocarbures) doit être déposé et payé au plus tard le 20 de chaque mois pour l'activité du mois précédent.",
   },
 ] as const;
 
@@ -147,11 +147,12 @@ export const LEGAL_DOCUMENTS_MOCK = [
     content: "26% taux normal, 19% production. Acomptes mensuels via G50.",
   },
   {
-    id: "legal-tap",
-    title: "TAP — Taxe activité professionnelle",
-    category: "TAP",
+    id: "legal-tls",
+    title: "TAP supprimée — Taxe locale de solidarité",
+    category: "TLS",
     year: 2024,
-    content: "1,5% production, 2% services.",
+    content:
+      "TAP supprimée pour tous les contribuables depuis le 1er janvier 2024 (LF 2024, art. 14). Taxe locale de solidarité (LF 2024, art. 15) : 3% transport par canalisation des hydrocarbures, 1,5% activités minières, sur le CA HT.",
   },
   {
     id: "legal-cnas",

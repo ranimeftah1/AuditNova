@@ -10,12 +10,19 @@ export type TvaRateKey = keyof typeof TVA_RATES;
 export const CNAS_EMPLOYER_RATE = 0.26;
 export const CNAS_EMPLOYEE_RATE = 0.09;
 
-export const TAP_RATES = {
-  production: 0.015,
-  services: 0.02,
+/**
+ * TAP (taxe sur l'activité professionnelle) was abolished for all taxpayers by
+ * Loi de finances 2024, art. 14 (from 1 January 2024). Only the "taxe locale de
+ * solidarité" (LF 2024, art. 15 — CID art. 231 bis and following) remains, and
+ * only for mining activities and pipeline transport of hydrocarbons.
+ */
+export const TLS_RATES = {
+  none: 0,
+  mining: 0.015,
+  pipeline: 0.03,
 } as const;
 
-export type TapActivity = keyof typeof TAP_RATES;
+export type TlsActivity = keyof typeof TLS_RATES;
 
 export const IBS_RATES = {
   standard: 0.26,

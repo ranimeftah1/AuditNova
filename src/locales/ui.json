@@ -83,18 +83,6 @@
   "fr": "Pitch deck / résumé",
   "en": "Pitch deck / summary"
  },
- "TAP السنوي": {
-  "fr": "TAP annuel",
-  "en": "Annual TAP"
- },
- "TAP و IBS": {
-  "fr": "TAP & IBS",
-  "en": "TAP & IBS"
- },
- "TVA + IRG + TAP + تسبيق IBS — حسابات آلية دقيقة": {
-  "fr": "TVA + IRG + TAP + acompte IBS — calculs précis et automatisés",
-  "en": "VAT + IRG + TAP + IBS instalment — precise automated calculations"
- },
  "TVA الصافية": {
   "fr": "TVA nette",
   "en": "Net VAT"
@@ -342,10 +330,6 @@
  "أدِر التدقيق الداخلي، الامتثال الجبائي، ومؤشرات نضج مؤسستك من مكان واحد.": {
   "fr": "Gérez l'audit interne, la conformité fiscale et la maturité de votre entreprise en un seul endroit.",
   "en": "Manage internal audit, tax compliance and your company's maturity in one place."
- },
- "أساس TAP (رقم الأعمال خارج الرسم)": {
-  "fr": "Base TAP (CA HT)",
-  "en": "TAP base (revenue excl. VAT)"
  },
  "أستاذ": {
   "fr": "Enseignant",
@@ -630,10 +614,6 @@
  "إن وُجد، مع تاريخ الصلاحية": {
   "fr": "Le cas échéant, avec la date de validité",
   "en": "If any, with its expiry date"
- },
- "إنتاج (1.5%)": {
-  "fr": "Production (1.5%)",
-  "en": "Production (1.5%)"
  },
  "إنشاء حسابات العرض": {
   "fr": "Créer les comptes de démonstration",
@@ -1310,10 +1290,6 @@
  "الحصة: بين 0 و 100%": {
   "fr": "Participation : entre 0 et 100 %",
   "en": "Stake: between 0 and 100%"
- },
- "الحصيلة الجبائية السنوية (G4 / IBS / TAP)": {
-  "fr": "Bilan fiscal annuel (G4 / IBS / TAP)",
-  "en": "Annual tax return (G4 / IBS / TAP)"
  },
  "الخام:": {
   "fr": "Brut:",
@@ -3003,10 +2979,6 @@
   "fr": "Votre expert IA en audit comptable, conformité fiscale algérienne et gestion des risques. Posez-moi n'importe quelle question.",
   "en": "Your AI expert in accounting audit, Algerian tax compliance and risk management. Ask me anything."
  },
- "خدمات (2%)": {
-  "fr": "Services (2%)",
-  "en": "Services (2%)"
- },
  "خدمات SME — AuditNova": {
   "fr": "Services PME — AuditNova",
   "en": "SME services — AuditNova"
@@ -4639,10 +4611,6 @@
   "fr": "Taux de réussite %",
   "en": "Pass rate %"
  },
- "نشاط TAP": {
-  "fr": "Activité TAP",
-  "en": "TAP activity"
- },
  "نشر الدروس": {
   "fr": "Publier des leçons",
   "en": "Publish lessons"
@@ -4870,5 +4838,45 @@
  "← الصافي:": {
   "fr": "→ Net:",
   "en": "→ Net:"
+ },
+ "TVA + IRG + تسبيق IBS — حسابات آلية دقيقة": {
+  "fr": "TVA + IRG + acompte IBS — calculs précis et automatisés",
+  "en": "VAT + IRG + IBS instalment — precise automated calculations"
+ },
+ "IBS والرسم المحلي للتضامن": {
+  "fr": "IBS et taxe locale de solidarité",
+  "en": "IBS and local solidarity tax"
+ },
+ "الرسم المحلي للتضامن": {
+  "fr": "Taxe locale de solidarité",
+  "en": "Local solidarity tax"
+ },
+ "الرسم المحلي للتضامن السنوي": {
+  "fr": "Taxe locale de solidarité annuelle",
+  "en": "Annual local solidarity tax"
+ },
+ "غير معني (أغلب الأنشطة)": {
+  "fr": "Non concerné (cas général)",
+  "en": "Not subject (most cases)"
+ },
+ "الأنشطة المنجمية (1.5%)": {
+  "fr": "Activités minières (1,5 %)",
+  "en": "Mining activities (1.5%)"
+ },
+ "نقل المحروقات بالأنابيب (3%)": {
+  "fr": "Transport d'hydrocarbures par canalisation (3 %)",
+  "en": "Pipeline transport of hydrocarbons (3%)"
+ },
+ "أساس الرسم المحلي للتضامن (رقم الأعمال خارج الرسم)": {
+  "fr": "Base de la taxe locale de solidarité (CA HT)",
+  "en": "Local solidarity tax base (revenue excl. VAT)"
+ },
+ "الحصيلة الجبائية السنوية (G4 / IBS)": {
+  "fr": "Bilan fiscal annuel (G4 / IBS)",
+  "en": "Annual tax return (G4 / IBS)"
+ },
+ "تسبيق IBS": {
+  "fr": "Acompte IBS",
+  "en": "IBS instalment"
  }
 }

@@ -75,8 +75,8 @@ function G50Page() {
   const [month, setMonth] = useState(now.getMonth() + 1);
   const [tvaLines, setTvaLines] = useState<TvaLineInput[]>([]);
   const [payrollLines, setPayrollLines] = useState<PayrollInput[]>([]);
-  const [tapActivity, setTapActivity] = useState<"production" | "services">("services");
-  const [tapBase, setTapBase] = useState(0);
+  const [tlsActivity, setTlsActivity] = useState<"none" | "mining" | "pipeline">("none");
+  const [tlsBase, setTlsBase] = useState(0);
   const [ibsRegime, setIbsRegime] = useState<"standard" | "production">("standard");
   const [ibsBase, setIbsBase] = useState(0);
   const [previousIbs, setPreviousIbs] = useState(0);
@@ -88,8 +88,8 @@ function G50Page() {
       year,
       month,
       ...cleaned,
-      tapActivity,
-      tapBase,
+      tlsActivity,
+      tlsBase: tlsActivity === "none" ? 0 : tlsBase,
       ibsRegime,
       ibsBase,
       previousIbsAnnual: previousIbs || undefined,
@@ -123,8 +123,8 @@ function G50Page() {
       setMonth(i.month);
       setTvaLines(i.tvaLines);
       setPayrollLines(i.payrollLines);
-      setTapActivity(i.tapActivity);
-      setTapBase(i.tapBase);
+      setTlsActivity(i.tlsActivity ?? "none");
+      setTlsBase(i.tlsBase ?? 0);
       setIbsRegime(i.ibsRegime);
       setIbsBase(i.ibsBase);
       setPreviousIbs(i.previousIbsAnnual ?? 0);
@@ -145,7 +145,7 @@ function G50Page() {
             {tr("تصريح G50 الشهري")}
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
-            {tr("TVA + IRG + TAP + تسبيق IBS — حسابات آلية دقيقة")}
+            {tr("TVA + IRG + تسبيق IBS — حسابات آلية دقيقة")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -167,7 +167,9 @@ function G50Page() {
       </div>
 
       {result && (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div
+          className={`grid sm:grid-cols-2 gap-3 ${result.tls?.amount ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}
+        >
           <Card>
             <CardContent className="pt-4">
               <p className="text-xs text-muted-foreground">{tr("TVA الصافية")}</p>
@@ -182,10 +184,18 @@ function G50Page() {
           </Card>
           <Card>
             <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">TAP</p>
-              <p className="text-xl font-bold">{fmt(result.tap.amount)}</p>
+              <p className="text-xs text-muted-foreground">{tr("تسبيق IBS")}</p>
+              <p className="text-xl font-bold">{fmt(result.ibs.acompte)}</p>
             </CardContent>
           </Card>
+          {result.tls?.amount ? (
+            <Card>
+              <CardContent className="pt-4">
+                <p className="text-xs text-muted-foreground">{tr("الرسم المحلي للتضامن")}</p>
+                <p className="text-xl font-bold">{fmt(result.tls.amount)}</p>
+              </CardContent>
+            </Card>
+          ) : null}
           <Card className="border-primary">
             <CardContent className="pt-4">
               <p className="text-xs text-muted-foreground">{tr("المجموع المستحق")}</p>
@@ -391,30 +401,32 @@ function G50Page() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{tr("TAP و IBS")}</CardTitle>
+          <CardTitle>{tr("IBS والرسم المحلي للتضامن")}</CardTitle>
         </CardHeader>
         <CardContent className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <Label>{tr("نشاط TAP")}</Label>
+            <Label>{tr("الرسم المحلي للتضامن")}</Label>
             <Select
-              value={tapActivity}
-              onValueChange={(v) => setTapActivity(v as typeof tapActivity)}
+              value={tlsActivity}
+              onValueChange={(v) => setTlsActivity(v as typeof tlsActivity)}
             >
               <SelectTrigger className="mt-1">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="production">{tr("إنتاج (1.5%)")}</SelectItem>
-                <SelectItem value="services">{tr("خدمات (2%)")}</SelectItem>
+                <SelectItem value="none">{tr("غير معني (أغلب الأنشطة)")}</SelectItem>
+                <SelectItem value="mining">{tr("الأنشطة المنجمية (1.5%)")}</SelectItem>
+                <SelectItem value="pipeline">{tr("نقل المحروقات بالأنابيب (3%)")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div>
-            <Label>{tr("أساس TAP (رقم الأعمال خارج الرسم)")}</Label>
+            <Label>{tr("أساس الرسم المحلي للتضامن (رقم الأعمال خارج الرسم)")}</Label>
             <Input
               type="number"
-              value={tapBase || ""}
-              onChange={(e) => setTapBase(Number(e.target.value))}
+              value={tlsActivity === "none" ? "" : tlsBase || ""}
+              onChange={(e) => setTlsBase(Number(e.target.value))}
+              disabled={tlsActivity === "none"}
               className="mt-1"
             />
           </div>

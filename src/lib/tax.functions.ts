@@ -3,6 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import {
   calcG50,
+  calcTls,
   calcInvoiceTotals,
   calcPayrollLine,
   sanitizeG50Lines,
@@ -31,8 +32,8 @@ const G50InputSchema = z.object({
   month: z.number().int().min(1).max(12),
   tvaLines: z.array(TvaLineSchema).max(50),
   payrollLines: z.array(PayrollLineSchema).max(200),
-  tapActivity: z.enum(["production", "services"]),
-  tapBase: z.number().min(0),
+  tlsActivity: z.enum(["none", "mining", "pipeline"]).default("none"),
+  tlsBase: z.number().min(0).default(0),
   ibsRegime: z.enum(["standard", "production"]),
   ibsBase: z.number().min(0),
   previousIbsAnnual: z.number().min(0).optional(),
@@ -111,8 +112,8 @@ export const computeG50 = createServerFn({ method: "POST" })
       month: data.month,
       tvaLines: data.tvaLines,
       payrollLines: data.payrollLines,
-      tapActivity: data.tapActivity,
-      tapBase: data.tapBase,
+      tlsActivity: data.tlsActivity,
+      tlsBase: data.tlsBase,
       ibsRegime: data.ibsRegime,
       ibsBase: data.ibsBase,
       previousIbsAnnual: data.previousIbsAnnual,
@@ -167,8 +168,8 @@ export const saveG50Declaration = createServerFn({ method: "POST" })
       month: data.month,
       tvaLines: data.tvaLines,
       payrollLines: data.payrollLines,
-      tapActivity: data.tapActivity,
-      tapBase: data.tapBase,
+      tlsActivity: data.tlsActivity,
+      tlsBase: data.tlsBase,
       ibsRegime: data.ibsRegime,
       ibsBase: data.ibsBase,
       previousIbsAnnual: data.previousIbsAnnual,
@@ -604,19 +605,21 @@ export const calcAnnualTax = createServerFn({ method: "POST" })
         revenue: z.number().min(0),
         expenses: z.number().min(0),
         ibsRegime: z.enum(["standard", "production"]),
-        tapActivity: z.enum(["production", "services"]),
+        tlsActivity: z.enum(["none", "mining", "pipeline"]).default("none"),
       })
       .parse(d),
   )
   .handler(async ({ data }) => {
     const profit = Math.max(0, data.revenue - data.expenses);
     const ibsRate = data.ibsRegime === "production" ? 0.19 : 0.26;
-    const tapRate = data.tapActivity === "production" ? 0.015 : 0.02;
+    // TAP was abolished by LF 2024 (art. 14); only the taxe locale de solidarité
+    // remains, for mining (1.5%) and pipeline transport of hydrocarbons (3%).
+    const tls = calcTls(data.revenue, data.tlsActivity);
     return {
       profit,
       ibs: Math.round(profit * ibsRate * 100) / 100,
-      tap: Math.round(data.revenue * tapRate * 100) / 100,
+      tls: tls.amount,
       ibsRate,
-      tapRate,
+      tlsRate: tls.rate,
     };
   });
