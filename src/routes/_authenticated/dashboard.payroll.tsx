@@ -21,7 +21,7 @@ import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/payroll")({
   head: () => ({
-    meta: [{ title: tr("فiches de paie — AuditNova") }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("كشوف الأجور — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: PayrollPage,
 });
@@ -73,7 +73,7 @@ function PayrollPage() {
         employer_address: coData?.company?.address ?? null,
       } as never),
     onSuccess: () => {
-      toast.success(tr("تم حفظ fiche de paie"));
+      toast.success(tr("تم حفظ كشف الأجر"));
       qc.invalidateQueries({ queryKey: ["payroll-slips"] });
     },
     onError: (e: Error) => toast.error(tr(e.message)),
@@ -99,7 +99,7 @@ function PayrollPage() {
     <div className="p-4 md:p-6 max-w-5xl mx-auto space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Users className="h-7 w-7 text-primary" /> {tr("فiches de paie")}
+          <Users className="h-7 w-7 text-primary" /> {tr("كشوف الأجور")}
         </h1>
         <Button variant="outline" onClick={() => mockMut.mutate()}>
           <Sparkles className="h-4 w-4 me-1" /> {tr("تجريبي")}
@@ -108,7 +108,7 @@ function PayrollPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{tr("إنشاء fiche de paie")}</CardTitle>
+          <CardTitle>{tr("إنشاء كشف أجر")}</CardTitle>
         </CardHeader>
         <CardContent className="grid md:grid-cols-2 gap-4">
           <div>
@@ -120,7 +120,7 @@ function PayrollPage() {
             />
           </div>
           <div>
-            <Label>Matricule</Label>
+            <Label>{tr("رقم التسجيل")}</Label>
             <Input
               value={form.matricule}
               onChange={(e) => setForm({ ...form, matricule: e.target.value })}
@@ -128,7 +128,7 @@ function PayrollPage() {
             />
           </div>
           <div>
-            <Label>Poste</Label>
+            <Label>{tr("المنصب")}</Label>
             <Input
               value={form.job_title}
               onChange={(e) => setForm({ ...form, job_title: e.target.value })}
@@ -136,7 +136,7 @@ function PayrollPage() {
             />
           </div>
           <div>
-            <Label>Salaire brut</Label>
+            <Label>{tr("الأجر الخام")}</Label>
             <Input
               type="number"
               value={form.gross_salary || ""}
@@ -166,10 +166,16 @@ function PayrollPage() {
           </div>
           {preview && (
             <div className="md:col-span-2 grid sm:grid-cols-4 gap-2 p-3 bg-muted rounded-lg text-sm">
-              <div>CNAS sal.: {fmt(preview.cnasEmployee)}</div>
-              <div>CNAS emp.: {fmt(preview.cnasEmployer)}</div>
+              <div>
+                {tr("CNAS العامل:")} {fmt(preview.cnasEmployee)}
+              </div>
+              <div>
+                {tr("CNAS المستخدِم:")} {fmt(preview.cnasEmployer)}
+              </div>
               <div>IRG: {fmt(preview.irg)}</div>
-              <div className="font-bold">Net: {fmt(preview.netSalary)}</div>
+              <div className="font-bold">
+                {tr("الصافي:")} {fmt(preview.netSalary)}
+              </div>
             </div>
           )}
           <div className="md:col-span-2 flex gap-2">
@@ -230,7 +236,8 @@ function PayrollPage() {
                       </p>
                     </div>
                     <div className="text-sm">
-                      Brut: {fmt(Number(s.gross_salary))} → Net: {fmt(Number(s.net_salary))}
+                      {tr("الخام:")} {fmt(Number(s.gross_salary))} {tr("← الصافي:")}{" "}
+                      {fmt(Number(s.net_salary))}
                     </div>
                     <Button size="icon" variant="ghost" onClick={() => delMut.mutate(s.id)}>
                       <Trash2 className="h-4 w-4" />
@@ -239,7 +246,7 @@ function PayrollPage() {
                 ),
               )}
               {(data?.slips ?? []).length === 0 && (
-                <p className="text-muted-foreground">{tr("لا توجد fiches.")}</p>
+                <p className="text-muted-foreground">{tr("لا توجد كشوف أجور.")}</p>
               )}
             </div>
           )}

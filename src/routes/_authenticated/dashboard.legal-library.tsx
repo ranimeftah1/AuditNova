@@ -37,7 +37,7 @@ function LegalLibraryPage() {
   return (
     <div className="p-4 md:p-6 max-w-4xl mx-auto space-y-6">
       <h1 className="text-2xl font-bold flex items-center gap-2">
-        <BookMarked className="h-7 w-7 text-primary" /> Bibliothèque juridique & Veille
+        <BookMarked className="h-7 w-7 text-primary" /> {tr("المكتبة القانونية والرصد")}
       </h1>
       <div className="relative">
         <Search className="absolute start-3 top-3 h-4 w-4 text-muted-foreground" />
