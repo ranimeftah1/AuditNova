@@ -1,6 +1,6 @@
 -- AuditNova: full database setup for a NEW, EMPTY Supabase project.
 -- Supabase dashboard > SQL Editor > New query > paste this whole file > Run.
--- Generated from supabase/migrations (33 files). Run it once only.
+-- Generated from supabase/migrations (34 files). Run it once only.
 
 -- ===== 20260606173954_a8bdf257-4ad1-48b3-870b-bd7ad29fae0d.sql =====
 
@@ -2574,6 +2574,37 @@ SET year = 2026,
 WHERE category = 'IBS';
 commit;
 
+-- ===== 20261212190000_lms_lessons_own_folder.sql =====
+-- lms-lessons: a signed-in user could upload into, or overwrite, any path of the
+-- bucket (including other teachers' lesson PDFs). Restrict writes to the user's
+-- own folder "<auth.uid()>/…" — the path the teaching page already uses — and let
+-- teachers delete their own files. Public read is unchanged (lessons are public).
+ALTER POLICY "lms_lessons_upload" ON storage.objects
+  TO authenticated
+  WITH CHECK (
+    bucket_id = 'lms-lessons'
+    AND (storage.foldername(name))[1] = (auth.uid())::text
+  );
+
+ALTER POLICY "lms_lessons_update" ON storage.objects
+  TO authenticated
+  USING (
+    bucket_id = 'lms-lessons'
+    AND (storage.foldername(name))[1] = (auth.uid())::text
+  )
+  WITH CHECK (
+    bucket_id = 'lms-lessons'
+    AND (storage.foldername(name))[1] = (auth.uid())::text
+  );
+
+CREATE POLICY "lms_lessons_delete_own" ON storage.objects
+  FOR DELETE TO authenticated
+  USING (
+    bucket_id = 'lms-lessons'
+    AND (storage.foldername(name))[1] = (auth.uid())::text
+  );
+commit;
+
 -- ===== Migration history (lets `supabase db push` know these are applied) =====
 create schema if not exists supabase_migrations;
 create table if not exists supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
@@ -2610,5 +2641,6 @@ insert into supabase_migrations.schema_migrations (version, name) values
   ('20261207120000', 'restrict_notify_user'),
   ('20261211200000', 'documents_diligence_portfolio'),
   ('20261212090000', 'tap_abolished_tls'),
-  ('20261212110000', 'irg_bareme_ibs_rates')
+  ('20261212110000', 'irg_bareme_ibs_rates'),
+  ('20261212190000', 'lms_lessons_own_folder')
 on conflict (version) do nothing;
