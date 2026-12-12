@@ -77,7 +77,9 @@ function G50Page() {
   const [payrollLines, setPayrollLines] = useState<PayrollInput[]>([]);
   const [tlsActivity, setTlsActivity] = useState<"none" | "mining" | "pipeline">("none");
   const [tlsBase, setTlsBase] = useState(0);
-  const [ibsRegime, setIbsRegime] = useState<"standard" | "production">("standard");
+  const [ibsRegime, setIbsRegime] = useState<"standard" | "production" | "construction">(
+    "standard",
+  );
   const [ibsBase, setIbsBase] = useState(0);
   const [previousIbs, setPreviousIbs] = useState(0);
   const [result, setResult] = useState<G50Result | null>(null);
@@ -437,8 +439,11 @@ function G50Page() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="standard">26%</SelectItem>
-                <SelectItem value="production">19%</SelectItem>
+                <SelectItem value="production">{tr("19% — إنتاج السلع")}</SelectItem>
+                <SelectItem value="construction">
+                  {tr("23% — البناء والأشغال العمومية والري والسياحة")}
+                </SelectItem>
+                <SelectItem value="standard">{tr("26% — الأنشطة الأخرى")}</SelectItem>
               </SelectContent>
             </Select>
           </div>

@@ -4878,5 +4878,17 @@
  "تسبيق IBS": {
   "fr": "Acompte IBS",
   "en": "IBS instalment"
+ },
+ "19% — إنتاج السلع": {
+  "fr": "19 % — Production de biens",
+  "en": "19% — Production of goods"
+ },
+ "23% — البناء والأشغال العمومية والري والسياحة": {
+  "fr": "23 % — BTPH, tourisme et thermalisme",
+  "en": "23% — Construction, public works, hydraulics, tourism"
+ },
+ "26% — الأنشطة الأخرى": {
+  "fr": "26 % — Autres activités",
+  "en": "26% — Other activities"
  }
 }

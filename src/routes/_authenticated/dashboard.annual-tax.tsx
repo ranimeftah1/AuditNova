@@ -35,7 +35,9 @@ function AnnualTaxPage() {
   const calcFn = useTypedServerFn(calcAnnualTax);
   const [revenue, setRevenue] = useState(0);
   const [expenses, setExpenses] = useState(0);
-  const [ibsRegime, setIbsRegime] = useState<"standard" | "production">("standard");
+  const [ibsRegime, setIbsRegime] = useState<"standard" | "production" | "construction">(
+    "standard",
+  );
   const [tlsActivity, setTlsActivity] = useState<"none" | "mining" | "pipeline">("none");
   const [result, setResult] = useState<{ profit: number; ibs: number; tls: number } | null>(null);
 
@@ -81,8 +83,11 @@ function AnnualTaxPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="standard">26%</SelectItem>
-                  <SelectItem value="production">19%</SelectItem>
+                  <SelectItem value="production">{tr("19% — إنتاج السلع")}</SelectItem>
+                  <SelectItem value="construction">
+                    {tr("23% — البناء والأشغال العمومية والري والسياحة")}
+                  </SelectItem>
+                  <SelectItem value="standard">{tr("26% — الأنشطة الأخرى")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
