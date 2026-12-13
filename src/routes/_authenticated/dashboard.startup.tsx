@@ -37,7 +37,10 @@ const SERVICES = [
 export const Route = createFileRoute("/_authenticated/dashboard/startup")({
   beforeLoad: ensureStartupAccount,
   head: () => ({
-    meta: [{ title: tr("خدمات Startup — AuditNova") }, { name: "robots", content: "noindex" }],
+    meta: [
+      { title: tr("خدمات المؤسسات الناشئة — AuditNova") },
+      { name: "robots", content: "noindex" },
+    ],
   }),
   component: StartupLayout,
 });

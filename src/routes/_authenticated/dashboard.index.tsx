@@ -59,13 +59,13 @@ const CONTENT: Record<
     tagline: "8 خدمات ابتكارية لرفع جاهزية مؤسستك الناشئة — من التقييم إلى جذب الاستثمار.",
     stats: [
       { label: "درجة الجاهزية", value: "—", hint: "أجرِ التقييم الذاتي", icon: Gauge },
-      { label: "Runway", value: "—", hint: "أضف بيانات KPI", icon: TrendingUp },
+      { label: "مدة السيولة المتبقية", value: "—", hint: "أضف بيانات KPI", icon: TrendingUp },
       { label: "تنبيهات المخاطر", value: "0", hint: "تحليل AI", icon: ShieldAlert },
       { label: "امتثال مفتوح", value: "0", hint: "Smart Compliance", icon: Scale },
     ],
     actions: [
       {
-        title: "مركز Startup",
+        title: "مركز المؤسسات الناشئة",
         desc: "الوصول إلى الـ 8 خدمات الابتكارية.",
         to: "/dashboard/startup",
         icon: Rocket,
@@ -91,7 +91,7 @@ const CONTENT: Record<
     ],
     tasks: [
       "أكمل بطاقة المؤسسة",
-      "أجرِ Startup Readiness Assessment",
+      "أجرِ تقييم جاهزية المؤسسة الناشئة",
       "حدّث تنبيهات الامتثال الذكية",
     ],
   },

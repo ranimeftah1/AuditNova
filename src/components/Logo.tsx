@@ -1,4 +1,5 @@
 import logoUrl from "@/assets/auditnova-logo.jpg";
+import markUrl from "@/assets/auditnova-mark.png";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
@@ -43,12 +44,14 @@ export function Logo({
         </span>
       )}
       <img
-        src={logoUrl}
+        src={stacked ? logoUrl : markUrl}
         alt={t("brand.name")}
         width={size}
         height={size}
         className={[
-          stacked ? "rounded-full object-cover" : "rounded-md object-contain",
+          stacked
+            ? "rounded-full object-cover"
+            : "object-contain dark:rounded-md dark:bg-white dark:p-0.5",
           imageClassName ?? "",
         ]
           .join(" ")
@@ -58,7 +61,7 @@ export function Logo({
       {withWordmark && !stacked && (
         <span
           className={[
-            "font-display font-bold text-lg tracking-tight text-secondary group-hover:text-primary transition-colors",
+            "font-display font-bold text-lg tracking-tight text-secondary dark:text-foreground group-hover:text-primary transition-colors",
             wordmarkClassName ?? "",
           ]
             .join(" ")
