@@ -114,7 +114,9 @@ export async function syncAllEntries(db: Db, owner: string) {
   const [inv, slips, g50] = await Promise.all([
     db
       .from("tax_invoices")
-      .select("id, invoice_number, invoice_date, invoice_type, nature, seller_name, buyer_name, totals")
+      .select(
+        "id, invoice_number, invoice_date, invoice_type, nature, seller_name, buyer_name, totals",
+      )
       .eq("user_id", owner)
       .limit(2000),
     db.from("payroll_slips").select("period_year, period_month").eq("user_id", owner).limit(5000),

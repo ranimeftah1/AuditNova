@@ -91,8 +91,20 @@ describe("invoice entries", () => {
 describe("payroll month entry", () => {
   it("sums the slips of a month into one balanced entry", () => {
     const e = buildPayrollMonthEntry(2026, 11, [
-      { gross_salary: 60_000, cnas_employee: 5_400, cnas_employer: 15_600, irg: 4_000, net_salary: 50_600 },
-      { gross_salary: 40_000, cnas_employee: 3_600, cnas_employer: 10_400, irg: 1_000, net_salary: 35_400 },
+      {
+        gross_salary: 60_000,
+        cnas_employee: 5_400,
+        cnas_employer: 15_600,
+        irg: 4_000,
+        net_salary: 50_600,
+      },
+      {
+        gross_salary: 40_000,
+        cnas_employee: 3_600,
+        cnas_employer: 10_400,
+        irg: 1_000,
+        net_salary: 35_400,
+      },
     ])!;
     expect(e.entry_date).toBe("2026-11-30");
     expect(e.reference).toBe("PAIE-2026-11");
@@ -224,13 +236,37 @@ describe("G50 lines from the month's data", () => {
       [{ employee_name: "Amine", matricule: "M1", gross_salary: 60_000, days_worked: 26 }],
     );
     expect(s.tvaLines).toEqual([
-      { label: "مبيعات الشهر — 19%", baseHt: 150_000, rateKey: "standard", type: "collectee", source: "invoices" },
-      { label: "مبيعات الشهر — 9%", baseHt: 20_000, rateKey: "reduced", type: "collectee", source: "invoices" },
-      { label: "مشتريات الشهر — 19%", baseHt: 30_000, rateKey: "standard", type: "deductible", source: "invoices" },
+      {
+        label: "مبيعات الشهر — 19%",
+        baseHt: 150_000,
+        rateKey: "standard",
+        type: "collectee",
+        source: "invoices",
+      },
+      {
+        label: "مبيعات الشهر — 9%",
+        baseHt: 20_000,
+        rateKey: "reduced",
+        type: "collectee",
+        source: "invoices",
+      },
+      {
+        label: "مشتريات الشهر — 19%",
+        baseHt: 30_000,
+        rateKey: "standard",
+        type: "deductible",
+        source: "invoices",
+      },
     ]);
     expect(s.invoiceTva).toEqual({ collectee: 30_300, deductible: 5_700 });
     expect(s.payrollLines).toEqual([
-      { employeeName: "Amine", matricule: "M1", grossSalary: 60_000, daysWorked: 26, source: "payroll" },
+      {
+        employeeName: "Amine",
+        matricule: "M1",
+        grossSalary: 60_000,
+        daysWorked: 26,
+        source: "payroll",
+      },
     ]);
   });
 });

@@ -574,7 +574,11 @@ export const getG50Month = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { year: number; month: number; ownerId?: string }) =>
     z
-      .object({ year: z.number().int().min(2000).max(2100), month: z.number().int().min(1).max(12), ...OWNER })
+      .object({
+        year: z.number().int().min(2000).max(2100),
+        month: z.number().int().min(1).max(12),
+        ...OWNER,
+      })
       .parse(d),
   )
   .handler(async ({ data, context }) => {

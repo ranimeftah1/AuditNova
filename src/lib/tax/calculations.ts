@@ -258,4 +258,3 @@ export function calcInvoiceTotals(lines: InvoiceLineInput[]): InvoiceTotals {
     totalTtc: roundDzd(computed.reduce((s, l) => s + l.ttc, 0)),
   };
 }
-

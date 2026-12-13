@@ -23,9 +23,7 @@ export function EntryLines({ lines, labels }: { lines: Line[]; labels?: Map<stri
             <td className="py-1 font-mono" dir="ltr">
               {l.account_code}
             </td>
-            <td className="py-1 text-muted-foreground">
-              {labels?.get(l.account_code) || l.label}
-            </td>
+            <td className="py-1 text-muted-foreground">{labels?.get(l.account_code) || l.label}</td>
             <td className="py-1 text-end">{num(Number(l.debit))}</td>
             <td className="py-1 text-end">{num(Number(l.credit))}</td>
           </tr>

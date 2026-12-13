@@ -109,7 +109,11 @@ export function buildPayrollMonthEntry(
       debit("631", "Salaires bruts", sum("gross_salary")),
       debit("635", "CNAS part patronale", sum("cnas_employer")),
       credit("421", "Salaires nets à payer", sum("net_salary")),
-      credit("431", "CNAS (parts salariale et patronale)", sum("cnas_employee") + sum("cnas_employer")),
+      credit(
+        "431",
+        "CNAS (parts salariale et patronale)",
+        sum("cnas_employee") + sum("cnas_employer"),
+      ),
       credit("442", "IRG retenu à la source", sum("irg")),
     ]),
   };

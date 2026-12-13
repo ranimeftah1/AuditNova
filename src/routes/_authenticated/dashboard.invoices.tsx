@@ -256,7 +256,11 @@ function InvoicesPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center justify-between gap-2">
-            <span>{form.id ? tr("تعديل الفاتورة {{v0}}", { v0: form.invoice_number }) : tr("فاتورة جديدة")}</span>
+            <span>
+              {form.id
+                ? tr("تعديل الفاتورة {{v0}}", { v0: form.invoice_number })
+                : tr("فاتورة جديدة")}
+            </span>
             {form.id && (
               <Button size="sm" variant="ghost" onClick={() => setForm(blankForm())}>
                 <Plus className="h-4 w-4 me-1" /> {tr("فاتورة جديدة")}
@@ -277,7 +281,9 @@ function InvoicesPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="sale">{tr("فاتورة بيع (TVA محصّلة)")}</SelectItem>
-                  <SelectItem value="purchase">{tr("فاتورة شراء (TVA قابلة للاسترجاع)")}</SelectItem>
+                  <SelectItem value="purchase">
+                    {tr("فاتورة شراء (TVA قابلة للاسترجاع)")}
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -478,7 +484,9 @@ function InvoicesPage() {
             <div className="space-y-2">
               {(data?.invoices ?? []).length === 0 && (
                 <p className="text-sm text-muted-foreground">
-                  {tr("لا توجد فواتير بعد. كل فاتورة تحفظها تُسجَّل في المحاسبة وتظهر في G50 شهرها.")}
+                  {tr(
+                    "لا توجد فواتير بعد. كل فاتورة تحفظها تُسجَّل في المحاسبة وتظهر في G50 شهرها.",
+                  )}
                 </p>
               )}
               {(data?.invoices ?? []).map((inv: SavedInvoice) => {
