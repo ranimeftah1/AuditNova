@@ -491,7 +491,7 @@ function G50Page() {
                 </Label>
                 <Input
                   readOnly={fromData(line)}
-                  value={line.label}
+                  value={fromData(line) ? tr(line.label) : line.label}
                   onChange={(e) => {
                     const n = [...tvaLines];
                     n[i] = { ...line, label: e.target.value };
