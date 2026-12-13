@@ -8,6 +8,9 @@ import {
   type InvoiceLineInput,
 } from "@/lib/tax/calculations";
 import { MOCK_G50_INPUT } from "@/lib/tax/mock-data";
+import { SCF_DEFAULT_ACCOUNTS } from "@/lib/tax/constants";
+import { deriveG50Sources } from "@/lib/tax/journal";
+import { syncAllEntries } from "@/lib/journal-sync";
 
 /**
  * Demo accounts for presentations (the platform video, the label committee).
@@ -322,6 +325,8 @@ async function seedStartup(userId: string): Promise<StartupSeed> {
             invoice_number: i.number,
             invoice_date: i.date,
             invoice_type: i.type,
+            // Subscriptions, training and hosting are services; the sensors are goods.
+            nature: isSale || i.number === "FA-2026-119" ? "services" : "goods",
             seller_name: isSale ? self.name : i.party,
             seller_nif: isSale ? self.nif : i.partyNif,
             seller_nis: isSale ? COMPANY.nis : null,
@@ -378,6 +383,23 @@ async function seedStartup(userId: string): Promise<StartupSeed> {
     ).error,
     "كشوف الأجور",
   );
+
+  // Chart of accounts and the entries written from the invoices and payslips above.
+  check(
+    (
+      await db.from("scf_accounts").insert(
+        SCF_DEFAULT_ACCOUNTS.map((a) => ({
+          user_id: userId,
+          code: a.code,
+          label: a.label,
+          class_num: a.class,
+          is_system: true,
+        })),
+      )
+    ).error,
+    "المخطط المحاسبي",
+  );
+  await syncAllEntries(db, userId);
 
   const { data: listing, error: listingErr } = await db
     .from("company_listings")
@@ -546,7 +568,29 @@ async function seedDelegation(accountantId: string, startupId: string) {
     "صلاحية المحاسب",
   );
 
-  const input = { ...MOCK_G50_INPUT(), year: 2026, month: 11 };
+  // The accountant's draft is built from the company's November invoices and payslips.
+  const [{ data: invoices }, { data: slips }] = await Promise.all([
+    db
+      .from("tax_invoices")
+      .select("invoice_type, totals")
+      .eq("user_id", startupId)
+      .gte("invoice_date", "2026-11-01")
+      .lte("invoice_date", "2026-11-30"),
+    db
+      .from("payroll_slips")
+      .select("employee_name, matricule, gross_salary, days_worked")
+      .eq("user_id", startupId)
+      .eq("period_year", 2026)
+      .eq("period_month", 11),
+  ]);
+  const sources = deriveG50Sources(invoices ?? [], slips ?? []);
+  const input = {
+    ...MOCK_G50_INPUT(),
+    year: 2026,
+    month: 11,
+    tvaLines: sources.tvaLines,
+    payrollLines: sources.payrollLines,
+  };
   const result = calcG50(input);
   const { data: g50, error } = await db
     .from("g50_declarations")

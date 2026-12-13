@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { resolveOwner } from "@/lib/tax.functions";
+import { syncG50Entry } from "@/lib/journal-sync";
 
 /**
  * Accountant delegation.
@@ -201,9 +202,11 @@ export const decideG50Approval = createServerFn({ method: "POST" })
       )
       .eq("id", data.id)
       .eq("user_id", userId)
-      .select("period_year,period_month,prepared_by")
+      .select("id,period_year,period_month,prepared_by,status,computed_data")
       .single();
     if (error) throw new Error(error.message);
+    // Approval validates the declaration: its TVA settlement entry goes into the books.
+    await syncG50Entry(supabase, userId, row);
     if (row.prepared_by && row.prepared_by !== userId) {
       const period = `${row.period_year}-${String(row.period_month).padStart(2, "0")}`;
       await notify(
