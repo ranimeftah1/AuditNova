@@ -7,6 +7,7 @@ import {
   FileSpreadsheet,
   FileText,
   Loader2,
+  Pencil,
   Plus,
   Save,
   Sparkles,
@@ -16,6 +17,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { EntryLines } from "@/components/EntryLines";
 import {
   Select,
   SelectContent,
@@ -31,11 +34,9 @@ import {
   listInvoices,
   upsertInvoice,
 } from "@/lib/tax.functions";
-import {
-  calcInvoiceTotals,
-  suggestJournalEntry,
-  type InvoiceLineInput,
-} from "@/lib/tax/calculations";
+import { calcInvoiceTotals, type InvoiceLineInput } from "@/lib/tax/calculations";
+import { buildInvoiceEntry } from "@/lib/tax/journal";
+import type { InvoiceNature } from "@/lib/tax/constants";
 import { exportInvoiceExcel, exportInvoicePdf } from "@/lib/tax/export-invoice-pdf";
 import { useOwnerArg } from "@/lib/acting-client";
 import { tr } from "@/lib/tr";
@@ -53,6 +54,38 @@ const fmt = (n: number) =>
     currency: "DZD",
     maximumFractionDigits: 0,
   }).format(n);
+
+type InvoiceType = "sale" | "purchase";
+
+/** Nature choices by direction, with the SCF account each one writes to. */
+const NATURES: Record<InvoiceType, { value: InvoiceNature; label: string }[]> = {
+  sale: [
+    { value: "goods", label: "بيع بضائع (700)" },
+    { value: "products", label: "بيع منتجات تامة (701)" },
+    { value: "services", label: "تقديم خدمات (706)" },
+  ],
+  purchase: [
+    { value: "goods", label: "شراء بضائع (380)" },
+    { value: "products", label: "شراء مواد أولية (381)" },
+    { value: "services", label: "شراء خدمات (604)" },
+  ],
+};
+
+type SavedInvoice = {
+  id: string;
+  invoice_number: string;
+  invoice_date: string;
+  invoice_type: string;
+  nature?: string | null;
+  seller_name: string;
+  seller_nif: string | null;
+  seller_address: string | null;
+  buyer_name: string;
+  buyer_nif: string | null;
+  buyer_address: string | null;
+  lines: unknown;
+  totals: unknown;
+};
 
 const emptyLine = (): InvoiceLineInput => ({
   description: "",
@@ -80,43 +113,94 @@ function InvoicesPage() {
   });
 
   const co = coData?.company;
-  const [form, setForm] = useState({
+  const blankForm = () => ({
+    id: undefined as string | undefined,
+    invoice_type: "sale" as InvoiceType,
+    nature: "goods" as InvoiceNature,
     invoice_number: `FAC-${Date.now().toString().slice(-6)}`,
     invoice_date: new Date().toISOString().slice(0, 10),
+    // The other party: the client of a sale, the supplier of a purchase.
     buyer_name: "",
     buyer_nif: "",
     buyer_address: "",
     lines: [emptyLine()] as InvoiceLineInput[],
   });
+  const [form, setForm] = useState(blankForm);
+  const isSale = form.invoice_type === "sale";
 
   const totals = calcInvoiceTotals(form.lines.filter((l) => l.description));
-  const journal = suggestJournalEntry(totals, true);
+  const entry = buildInvoiceEntry({
+    invoice_number: form.invoice_number,
+    invoice_date: form.invoice_date,
+    invoice_type: form.invoice_type,
+    nature: form.nature,
+    counterparty: form.buyer_name || "—",
+    totals,
+  });
+
+  const refreshDerived = () => {
+    qc.invalidateQueries({ queryKey: ["tax-invoices"] });
+    qc.invalidateQueries({ queryKey: ["g50-month"] });
+    qc.invalidateQueries({ queryKey: ["scf-entries"] });
+    qc.invalidateQueries({ queryKey: ["scf-balance"] });
+  };
 
   const saveMut = useMutation({
-    mutationFn: () =>
-      saveFn({
-        ...form,
-        invoice_type: "sale",
-        seller_name: co?.legal_name ?? "—",
-        seller_nif: co?.nif ?? null,
-        seller_nis: co?.nis ?? null,
-        seller_rc: co?.rc ?? null,
-        seller_ai: (co as { ai?: string })?.ai ?? null,
-        seller_address: co?.address ?? null,
+    mutationFn: () => {
+      const { buyer_name, buyer_nif, buyer_address, ...rest } = form;
+      const self = {
+        name: co?.legal_name ?? "—",
+        nif: co?.nif ?? null,
+        address: co?.address ?? null,
+      };
+      const party = { name: buyer_name, nif: buyer_nif || null, address: buyer_address || null };
+      const seller = isSale ? self : party;
+      const buyer = isSale ? party : self;
+      return saveFn({
+        ...rest,
+        seller_name: seller.name,
+        seller_nif: seller.nif,
+        seller_nis: isSale ? (co?.nis ?? null) : null,
+        seller_rc: isSale ? (co?.rc ?? null) : null,
+        seller_ai: isSale ? ((co as { ai?: string })?.ai ?? null) : null,
+        seller_address: seller.address,
+        buyer_name: buyer.name,
+        buyer_nif: buyer.nif,
+        buyer_address: buyer.address,
         ...ownerArg,
-      } as never),
+      } as never);
+    },
     onSuccess: () => {
-      toast.success(tr("تم حفظ الفاتورة"));
-      qc.invalidateQueries({ queryKey: ["tax-invoices"] });
+      toast.success(
+        tr(form.id ? "عُدّلت الفاتورة وقيدها المحاسبي" : "حُفظت الفاتورة وسُجّل قيدها المحاسبي"),
+      );
+      setForm(blankForm());
+      refreshDerived();
     },
     onError: (e: Error) => toast.error(tr(e.message)),
   });
+
+  const editInvoice = (inv: SavedInvoice) => {
+    const sale = inv.invoice_type !== "purchase";
+    setForm({
+      id: inv.id,
+      invoice_type: sale ? "sale" : "purchase",
+      nature: (inv.nature ?? "goods") as InvoiceNature,
+      invoice_number: inv.invoice_number,
+      invoice_date: inv.invoice_date,
+      buyer_name: sale ? inv.buyer_name : inv.seller_name,
+      buyer_nif: (sale ? inv.buyer_nif : inv.seller_nif) ?? "",
+      buyer_address: (sale ? inv.buyer_address : inv.seller_address) ?? "",
+      lines: (inv.lines as InvoiceLineInput[]) ?? [emptyLine()],
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const mockMut = useMutation({
     mutationFn: () => mockFn(),
     onSuccess: (d) => {
       setForm({
-        ...form,
+        ...blankForm(),
         invoice_number: d.mock.invoice_number,
         invoice_date: d.mock.invoice_date,
         buyer_name: d.mock.buyer_name,
@@ -130,25 +214,31 @@ function InvoicesPage() {
 
   const delMut = useMutation({
     mutationFn: (id: string) => delFn({ id, ...ownerArg }),
-    onSuccess: () => {
-      toast.success(tr("تم الحذف"));
-      qc.invalidateQueries({ queryKey: ["tax-invoices"] });
+    onSuccess: (_d, id) => {
+      toast.success(tr("حُذفت الفاتورة وقيدها المحاسبي"));
+      if (form.id === id) setForm(blankForm());
+      refreshDerived();
     },
+    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const exportPdf = () =>
     exportInvoicePdf({
       invoiceNumber: form.invoice_number,
       invoiceDate: form.invoice_date,
-      seller: {
-        name: co?.legal_name,
-        nif: co?.nif ?? undefined,
-        nis: co?.nis ?? undefined,
-        rc: co?.rc ?? undefined,
-        ai: (co as { ai?: string })?.ai,
-        address: co?.address ?? undefined,
-      },
-      buyer: { name: form.buyer_name, nif: form.buyer_nif, address: form.buyer_address },
+      seller: isSale
+        ? {
+            name: co?.legal_name,
+            nif: co?.nif ?? undefined,
+            nis: co?.nis ?? undefined,
+            rc: co?.rc ?? undefined,
+            ai: (co as { ai?: string })?.ai,
+            address: co?.address ?? undefined,
+          }
+        : { name: form.buyer_name, nif: form.buyer_nif, address: form.buyer_address },
+      buyer: isSale
+        ? { name: form.buyer_name, nif: form.buyer_nif, address: form.buyer_address }
+        : { name: co?.legal_name, nif: co?.nif ?? undefined, address: co?.address ?? undefined },
       totals,
     });
 
@@ -165,9 +255,51 @@ function InvoicesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{tr("فاتورة")}</CardTitle>
+          <CardTitle className="flex items-center justify-between gap-2">
+            <span>{form.id ? tr("تعديل الفاتورة {{v0}}", { v0: form.invoice_number }) : tr("فاتورة جديدة")}</span>
+            {form.id && (
+              <Button size="sm" variant="ghost" onClick={() => setForm(blankForm())}>
+                <Plus className="h-4 w-4 me-1" /> {tr("فاتورة جديدة")}
+              </Button>
+            )}
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          <div className="grid md:grid-cols-2 gap-4">
+            <div>
+              <Label>{tr("نوع الفاتورة")}</Label>
+              <Select
+                value={form.invoice_type}
+                onValueChange={(v) => setForm({ ...form, invoice_type: v as InvoiceType })}
+              >
+                <SelectTrigger className="mt-1" aria-label={tr("نوع الفاتورة")}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="sale">{tr("فاتورة بيع (TVA محصّلة)")}</SelectItem>
+                  <SelectItem value="purchase">{tr("فاتورة شراء (TVA قابلة للاسترجاع)")}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>{tr("طبيعة العملية")}</Label>
+              <Select
+                value={form.nature}
+                onValueChange={(v) => setForm({ ...form, nature: v as InvoiceNature })}
+              >
+                <SelectTrigger className="mt-1" aria-label={tr("طبيعة العملية")}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {NATURES[form.invoice_type].map((n) => (
+                    <SelectItem key={n.value} value={n.value}>
+                      {tr(n.label)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
           <div className="grid md:grid-cols-3 gap-4">
             <div>
               <Label>{tr("رقم الفاتورة")}</Label>
@@ -189,7 +321,7 @@ function InvoicesPage() {
           </div>
           <div className="grid md:grid-cols-2 gap-4">
             <div>
-              <Label>{tr("المشتري")}</Label>
+              <Label>{isSale ? tr("الزبون") : tr("المورّد")}</Label>
               <Input
                 value={form.buyer_name}
                 onChange={(e) => setForm({ ...form, buyer_name: e.target.value })}
@@ -197,7 +329,7 @@ function InvoicesPage() {
               />
             </div>
             <div>
-              <Label>{tr("NIF المشتري")}</Label>
+              <Label>{isSale ? tr("NIF الزبون") : tr("NIF المورّد")}</Label>
               <Input
                 value={form.buyer_nif}
                 onChange={(e) => setForm({ ...form, buyer_nif: e.target.value })}
@@ -301,18 +433,18 @@ function InvoicesPage() {
             </div>
           </div>
 
-          <div className="p-3 border rounded-lg text-sm">
-            <p className="font-medium mb-2">{tr("قيد SCF مقترح:")}</p>
-            {journal.map((j, i) => (
-              <p key={i} className="text-muted-foreground">
-                {j.account} — D:{j.debit} C:{j.credit} ({j.label})
+          {totals.totalTtc > 0 && (
+            <div className="p-3 border rounded-lg">
+              <p className="font-medium text-sm mb-2">
+                {tr("القيد الذي يُسجَّل في المحاسبة عند الحفظ")}
               </p>
-            ))}
-          </div>
+              <EntryLines lines={entry.lines} />
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => saveMut.mutate()} disabled={saveMut.isPending}>
-              <Save className="h-4 w-4 me-1" /> {tr("حفظ")}
+              <Save className="h-4 w-4 me-1" /> {form.id ? tr("حفظ التعديل") : tr("حفظ")}
             </Button>
             <Button variant="outline" onClick={exportPdf}>
               <Download className="h-4 w-4 me-1" /> PDF
@@ -344,35 +476,53 @@ function InvoicesPage() {
             <Loader2 className="animate-spin" />
           ) : (
             <div className="space-y-2">
-              {(data?.invoices ?? []).map(
-                (inv: {
-                  id: string;
-                  invoice_number: string;
-                  buyer_name: string;
-                  invoice_date: string;
-                  totals: unknown;
-                }) => (
+              {(data?.invoices ?? []).length === 0 && (
+                <p className="text-sm text-muted-foreground">
+                  {tr("لا توجد فواتير بعد. كل فاتورة تحفظها تُسجَّل في المحاسبة وتظهر في G50 شهرها.")}
+                </p>
+              )}
+              {(data?.invoices ?? []).map((inv: SavedInvoice) => {
+                const sale = inv.invoice_type !== "purchase";
+                return (
                   <div
                     key={inv.id}
-                    className="flex justify-between items-center border rounded-lg p-3"
+                    className={`flex justify-between items-center border rounded-lg p-3 ${form.id === inv.id ? "border-primary" : ""}`}
                   >
                     <div>
-                      <p className="font-medium">{inv.invoice_number}</p>
+                      <p className="font-medium flex items-center gap-2">
+                        {inv.invoice_number}
+                        <Badge variant={sale ? "secondary" : "outline"}>
+                          {sale ? tr("بيع") : tr("شراء")}
+                        </Badge>
+                      </p>
                       <p className="text-xs">
-                        {inv.buyer_name} — {inv.invoice_date}
+                        {sale ? inv.buyer_name : inv.seller_name} — {inv.invoice_date}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span>
+                    <div className="flex items-center gap-1">
+                      <span className="me-2">
                         {fmt(Number((inv.totals as { totalTtc?: number })?.totalTtc ?? 0))}
                       </span>
-                      <Button size="icon" variant="ghost" onClick={() => delMut.mutate(inv.id)}>
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        aria-label={tr("تعديل")}
+                        onClick={() => editInvoice(inv)}
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        aria-label={tr("حذف")}
+                        onClick={() => delMut.mutate(inv.id)}
+                      >
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
                   </div>
-                ),
-              )}
+                );
+              })}
             </div>
           )}
         </CardContent>
