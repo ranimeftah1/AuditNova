@@ -316,8 +316,8 @@ function ScfPage() {
               <tbody>
                 {balanceData?.balance.map((b) => (
                   <tr key={b.account_code} className="border-b">
-                    <td className="py-1.5 font-mono" dir="ltr">
-                      {b.account_code}
+                    <td className="py-1.5 font-mono">
+                      <bdi>{b.account_code}</bdi>
                     </td>
                     <td className="py-1.5 text-muted-foreground">{b.label}</td>
                     <td className="py-1.5 text-end">{fmt(b.debit)}</td>
