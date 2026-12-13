@@ -495,7 +495,9 @@
       "notes": "Notes",
       "run": "Générer le rapport"
     },
-    "investor": { "run": "Analyser la readiness investisseur" },
+    "investor": {
+      "run": "Analyser la readiness investisseur"
+    },
     "compliance": {
       "refresh": "Actualiser les alertes",
       "refreshed": "Alertes mises à jour",
@@ -806,5 +808,131 @@
     "synthesis.investment": "Investissement total",
     "synthesis.payroll": "Masse salariale — An 1",
     "synthesis.external": "Charges externes — An 1"
+  },
+  "home": {
+    "hero": {
+      "title": "Votre entreprise, votre comptable, vos investisseurs et l'université sur une seule plateforme",
+      "subtitle": "AuditNova calcule vos déclarations fiscales selon la loi de finances en vigueur, prépare votre dossier pour les investisseurs et vous relie à l'accompagnement universitaire, dans une plateforme conforme au SCF.",
+      "cta": "Créer un compte gratuit",
+      "secondary": "Découvrir les fonctionnalités",
+      "free": "Offre gratuite pour commencer",
+      "languages": "En arabe, français et anglais"
+    },
+    "hub": {
+      "enterprise": {
+        "name": "Entreprise",
+        "flow": "G50 prêt"
+      },
+      "professional": {
+        "name": "Comptable et auditeur",
+        "flow": "Revue des comptes"
+      },
+      "investor": {
+        "name": "Investisseur",
+        "flow": "Dossier de due diligence"
+      },
+      "academic": {
+        "name": "Université et incubateur",
+        "flow": "Cours et certificats"
+      }
+    },
+    "compliance": {
+      "title": "Calculs fiscaux algériens à jour pour 2026",
+      "g50": "Déclaration G50 mensuelle et date limite de paiement",
+      "irg": "IRG sur salaires selon le barème et les abattements en vigueur",
+      "ibs": "Acomptes IBS aux taux de 19 %, 23 % et 26 %",
+      "payroll": "Fiches de paie et cotisations CNAS",
+      "scf": "Écritures comptables selon le plan SCF",
+      "invoices": "Factures conformes avec TVA à 19 % et 9 %"
+    },
+    "product": {
+      "title": "Votre G50 prêt en quelques minutes",
+      "desc": "Saisissez vos ventes, vos achats et les salaires : la plateforme calcule la TVA, l'IRG et l'acompte IBS, puis le montant dû et la date limite de paiement.",
+      "rules": "Calcul automatique selon les règles en vigueur",
+      "export": "Export PDF et Excel prêt à imprimer",
+      "history": "Toutes vos déclarations au même endroit",
+      "cardTitle": "G50 — décembre 2026",
+      "sample": "Exemple issu des données de démonstration",
+      "tva": "TVA nette",
+      "irg": "IRG sur salaires",
+      "ibs": "Acompte IBS",
+      "total": "Total dû",
+      "deadline": "Date limite : 20 janvier 2027",
+      "pdf": "PDF prêt pour le dépôt",
+      "currency": "DA"
+    },
+    "roles": {
+      "title": "Quatre acteurs, un seul dossier",
+      "desc": "Chaque acteur dispose d'un compte adapté à son rôle et travaille sur les mêmes données, au lieu d'échanger des fichiers par e-mail.",
+      "enterprise": {
+        "title": "Entreprise",
+        "who": "Startups, PME et micro-entreprises",
+        "f1": "G50, fiches de paie et factures",
+        "f2": "Santé financière, indicateurs et risques",
+        "f3": "Préparation à l'investissement et opportunités publiées",
+        "cta": "Compte entreprise"
+      },
+      "professional": {
+        "title": "Comptable et auditeur",
+        "who": "Comptables, auditeurs et conseillers financiers",
+        "f1": "Dossiers clients dans un espace de travail unique",
+        "f2": "Analyse financière, risques et conformité",
+        "f3": "Rapports et rendez-vous avec les clients",
+        "cta": "Compte professionnel"
+      },
+      "investor": {
+        "title": "Investisseur",
+        "who": "Investisseurs et financeurs",
+        "f1": "Découverte d'entreprises et d'opportunités",
+        "f2": "Comparaison de projets et due diligence",
+        "f3": "Suivi et évaluation du portefeuille",
+        "cta": "Compte investisseur"
+      },
+      "academic": {
+        "title": "Université et incubateur",
+        "who": "Enseignants, étudiants et chercheurs",
+        "f1": "Création et publication de cours et de quiz",
+        "f2": "Suivi des inscriptions et de la progression",
+        "f3": "Certificats numériques vérifiables",
+        "cta": "Compte académique"
+      }
+    },
+    "steps": {
+      "title": "Comment démarrer",
+      "s1": {
+        "title": "Créez votre compte selon votre rôle",
+        "desc": "Entreprise, comptable, investisseur ou universitaire : le tableau de bord s'adapte à vos besoins."
+      },
+      "s2": {
+        "title": "Saisissez vos données une seule fois",
+        "desc": "Factures, salaires et états financiers : calculs fiscaux et indicateurs se mettent à jour automatiquement."
+      },
+      "s3": {
+        "title": "Partagez avec qui vous choisissez",
+        "desc": "Ouvrez vos documents à votre comptable ou à un investisseur et échangez avec eux dans la plateforme."
+      }
+    },
+    "trust": {
+      "privacy": {
+        "title": "Vos fichiers restent à vous",
+        "desc": "Chaque document est rangé dans un dossier propre à votre compte, visible seulement par ceux avec qui vous le partagez."
+      },
+      "ai": {
+        "title": "Un assistant qui connaît le contexte algérien",
+        "desc": "Il répond aux questions sur la fiscalité, le SCF, la CNAS et la CASNOS et vous aide à lire vos chiffres."
+      },
+      "languages": {
+        "title": "Trois langues",
+        "desc": "Toute la plateforme en arabe, français et anglais, avec le bon sens d'écriture."
+      }
+    },
+    "cta": {
+      "title": "Essayez AuditNova avec les données de votre entreprise",
+      "desc": "Créez votre compte en une minute et commencez avec l'offre gratuite."
+    },
+    "footer": {
+      "about": "Plateforme algérienne qui réunit audit, conformité fiscale, accompagnement et investissement.",
+      "nav": "Liens du site"
+    }
   }
 }

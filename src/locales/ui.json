@@ -4890,5 +4890,21 @@
  "26% — الأنشطة الأخرى": {
   "fr": "26 % — Autres activités",
   "en": "26% — Other activities"
+ },
+ "مدة السيولة المتبقية": {
+  "fr": "Runway (trésorerie restante)",
+  "en": "Runway"
+ },
+ "مركز المؤسسات الناشئة": {
+  "fr": "Centre startups",
+  "en": "Startup hub"
+ },
+ "أجرِ تقييم جاهزية المؤسسة الناشئة": {
+  "fr": "Faire le Startup Readiness Assessment",
+  "en": "Take the Startup Readiness Assessment"
+ },
+ "خدمات المؤسسات الناشئة — AuditNova": {
+  "fr": "Services startups — AuditNova",
+  "en": "Startup services — AuditNova"
  }
 }

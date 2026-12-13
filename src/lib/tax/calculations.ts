@@ -182,8 +182,11 @@ export function calcIbsAcompte(base: number, regime: IbsRegime, previousIbsAnnua
 export function g50Deadline(year: number, month: number): string {
   const nextMonth = month === 12 ? 1 : month + 1;
   const nextYear = month === 12 ? year + 1 : year;
-  const d = new Date(nextYear, nextMonth - 1, G50_DEADLINE_DAY);
-  return d.toISOString().slice(0, 10);
+  // Build the date string directly: toISOString() would shift it to the previous
+  // day in time zones east of UTC (Algeria is UTC+1), showing the 19th, not the 20th.
+  const mm = String(nextMonth).padStart(2, "0");
+  const dd = String(G50_DEADLINE_DAY).padStart(2, "0");
+  return `${nextYear}-${mm}-${dd}`;
 }
 
 export function sanitizeG50Lines(input: Pick<G50Input, "tvaLines" | "payrollLines">) {

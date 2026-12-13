@@ -495,7 +495,9 @@
       "notes": "Additional notes",
       "run": "Generate report"
     },
-    "investor": { "run": "Analyze investor readiness" },
+    "investor": {
+      "run": "Analyze investor readiness"
+    },
     "compliance": {
       "refresh": "Refresh alerts",
       "refreshed": "Compliance alerts updated",
@@ -806,5 +808,131 @@
     "synthesis.investment": "Total investment",
     "synthesis.payroll": "Payroll — Year 1",
     "synthesis.external": "External — Year 1"
+  },
+  "home": {
+    "hero": {
+      "title": "Your company, your accountant, your investors and the university on one platform",
+      "subtitle": "AuditNova computes your tax returns under the current finance law, prepares your file for investors and connects you with university support, on a platform aligned with Algeria's SCF.",
+      "cta": "Create a free account",
+      "secondary": "Explore features",
+      "free": "Free plan to get started",
+      "languages": "In Arabic, French and English"
+    },
+    "hub": {
+      "enterprise": {
+        "name": "Company",
+        "flow": "G50 ready"
+      },
+      "professional": {
+        "name": "Accountant & auditor",
+        "flow": "Account review"
+      },
+      "investor": {
+        "name": "Investor",
+        "flow": "Due diligence file"
+      },
+      "academic": {
+        "name": "University & incubator",
+        "flow": "Courses & certificates"
+      }
+    },
+    "compliance": {
+      "title": "Algerian tax calculations, up to date for 2026",
+      "g50": "Monthly G50 return and payment deadline",
+      "irg": "Salary IRG with the current brackets and abatements",
+      "ibs": "IBS instalments at 19%, 23% and 26%",
+      "payroll": "Payslips and CNAS contributions",
+      "scf": "Journal entries under the SCF chart of accounts",
+      "invoices": "Compliant invoices with VAT at 19% and 9%"
+    },
+    "product": {
+      "title": "Your G50 ready in minutes",
+      "desc": "Enter your sales, purchases and salaries: the platform computes VAT, IRG and the IBS instalment, then the amount due and the payment deadline.",
+      "rules": "Automatic calculation under the rules in force",
+      "export": "PDF and Excel export, ready to print",
+      "history": "All your returns in one place",
+      "cardTitle": "G50 — December 2026",
+      "sample": "Example from the demo data",
+      "tva": "Net VAT",
+      "irg": "Salary IRG",
+      "ibs": "IBS instalment",
+      "total": "Total due",
+      "deadline": "Deadline: 20 January 2027",
+      "pdf": "PDF ready to file",
+      "currency": "DZD"
+    },
+    "roles": {
+      "title": "Four parties, one file",
+      "desc": "Each party signs in with an account made for its role and works on the same data, instead of emailing files back and forth.",
+      "enterprise": {
+        "title": "Company",
+        "who": "Startups, SMEs and micro-enterprises",
+        "f1": "G50, payslips and invoices",
+        "f2": "Financial health, KPIs and risks",
+        "f3": "Investment readiness and published opportunities",
+        "cta": "Company account"
+      },
+      "professional": {
+        "title": "Accountant & auditor",
+        "who": "Accountants, auditors and financial advisers",
+        "f1": "Client files in one workspace",
+        "f2": "Financial analysis, risk and compliance",
+        "f3": "Reports and appointments with clients",
+        "cta": "Professional account"
+      },
+      "investor": {
+        "title": "Investor",
+        "who": "Investors and funders",
+        "f1": "Discover companies and opportunities",
+        "f2": "Compare projects and run due diligence",
+        "f3": "Track and value your portfolio",
+        "cta": "Investor account"
+      },
+      "academic": {
+        "title": "University & incubator",
+        "who": "Professors, students and researchers",
+        "f1": "Create and publish courses and quizzes",
+        "f2": "Follow enrolments and student progress",
+        "f3": "Verifiable digital certificates",
+        "cta": "Academic account"
+      }
+    },
+    "steps": {
+      "title": "How to get started",
+      "s1": {
+        "title": "Create an account for your role",
+        "desc": "Company, accountant, investor or academic: the dashboard adapts to what you need."
+      },
+      "s2": {
+        "title": "Enter your data once",
+        "desc": "Invoices, salaries and financial statements: tax calculations and indicators update automatically."
+      },
+      "s3": {
+        "title": "Share with whom you choose",
+        "desc": "Open your documents to your accountant or an investor, and message them inside the platform."
+      }
+    },
+    "trust": {
+      "privacy": {
+        "title": "Your files stay yours",
+        "desc": "Each document sits in a folder of its own for your account, seen only by people you share it with."
+      },
+      "ai": {
+        "title": "An assistant that knows the Algerian context",
+        "desc": "It answers questions on tax, SCF, CNAS and CASNOS, and helps you read your numbers."
+      },
+      "languages": {
+        "title": "Three languages",
+        "desc": "The whole platform in Arabic, French and English, with the right writing direction."
+      }
+    },
+    "cta": {
+      "title": "Try AuditNova with your company's data",
+      "desc": "Create your account in a minute and start on the free plan."
+    },
+    "footer": {
+      "about": "An Algerian platform that brings audit, tax compliance, support and investment together.",
+      "nav": "Site links"
+    }
   }
 }
