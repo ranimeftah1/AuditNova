@@ -29,7 +29,7 @@ import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/audit")({
   head: () => ({
-    meta: [{ title: tr("مساعد التدقيق — AuditNova") }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("سجل التدقيق — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: AuditPage,
 });

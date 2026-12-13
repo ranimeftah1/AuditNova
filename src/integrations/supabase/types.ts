@@ -1803,6 +1803,8 @@ export type Database = {
           last_seen_at: string | null;
           locale: string;
           phone: string | null;
+          terms_accepted_at: string | null;
+          terms_version: string | null;
           updated_at: string;
           wilaya_code: number | null;
         };
@@ -1818,6 +1820,8 @@ export type Database = {
           last_seen_at?: string | null;
           locale?: string;
           phone?: string | null;
+          terms_accepted_at?: string | null;
+          terms_version?: string | null;
           updated_at?: string;
           wilaya_code?: number | null;
         };
@@ -1833,6 +1837,8 @@ export type Database = {
           last_seen_at?: string | null;
           locale?: string;
           phone?: string | null;
+          terms_accepted_at?: string | null;
+          terms_version?: string | null;
           updated_at?: string;
           wilaya_code?: number | null;
         };

@@ -7,6 +7,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { supabase } from "@/integrations/supabase/client";
 import { tr } from "@/lib/tr";
+import { ConsentGate } from "@/components/ConsentGate";
 
 type Profile = {
   first_name: string | null;
@@ -101,6 +102,7 @@ function DashboardLayout() {
           <main className="flex-1 min-h-0">
             <Outlet />
           </main>
+          <ConsentGate />
         </div>
       </div>
     </SidebarProvider>

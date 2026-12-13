@@ -141,9 +141,10 @@ const CONTENT: Record<
     ],
   },
   enterpriseSme: {
-    tagline: "6 أدوات ذكية لإدارة SME — من التدقيق الذكي إلى الامتثال الجبائي والمساعد الذكي.",
+    tagline:
+      "6 أدوات لإدارة المؤسسة الصغيرة والمتوسطة: من سجل التدقيق إلى الامتثال الجبائي والمساعد الذكي.",
     stats: [
-      { label: "تقارير التدقيق", value: "0", hint: "شغّل AI Audit", icon: Bot },
+      { label: "تقارير التدقيق", value: "0", hint: "سجّل أول مهمة تدقيق", icon: Bot },
       { label: "تنبيهات المخاطر", value: "0", hint: "لوحة المخاطر", icon: ShieldAlert },
       { label: "درجة الرقابة", value: "—", hint: "قيّم الرقابة الداخلية", icon: Gauge },
       { label: "التزامات مستحقة", value: "0", hint: "رزنامة الامتثال", icon: Scale },
@@ -192,7 +193,7 @@ const CONTENT: Record<
         icon: Building2,
       },
       {
-        title: "مساعد التدقيق الذكي",
+        title: "المساعد الذكي",
         desc: "اطرح أسئلة محاسبية أو امتثالية الآن.",
         to: "/dashboard/ai-chat",
         icon: Bot,
@@ -213,7 +214,7 @@ const CONTENT: Record<
     tasks: [
       "أكمل ملف المؤسسة (السجل التجاري، NIF/NIS)",
       "ارفع آخر ميزانية وحساب النتائج",
-      "ابدأ أول جلسة مع مساعد التدقيق",
+      "اطرح أول سؤال على المساعد الذكي",
     ],
   },
   professional: {
@@ -239,7 +240,7 @@ const CONTENT: Record<
         icon: Scale,
       },
       {
-        title: "مساعد التدقيق الذكي",
+        title: "المساعد الذكي",
         desc: "احصل على رأي ثانٍ خبير.",
         to: "/dashboard/ai-chat",
         icon: Bot,
@@ -275,7 +276,7 @@ const CONTENT: Record<
         icon: Sparkles,
       },
       {
-        title: "مساعد التدقيق الذكي",
+        title: "المساعد الذكي",
         desc: "اسأل عن أي مفهوم محاسبي.",
         to: "/dashboard/ai-chat",
         icon: Bot,
@@ -315,7 +316,7 @@ const CONTENT: Record<
         icon: BookOpen,
       },
       {
-        title: "مساعد التدقيق الذكي",
+        title: "المساعد الذكي",
         desc: "ساعد في إعداد المحتوى.",
         to: "/dashboard/ai-chat",
         icon: Bot,

@@ -42,12 +42,12 @@
   },
   "features": {
     "ai": {
-      "title": "Assistant d'audit IA",
-      "desc": "Revues financières et opérationnelles automatisées."
+      "title": "Assistant IA",
+      "desc": "Il répond aux questions de comptabilité, de fiscalité et de SCF, et vous aide à lire vos chiffres."
     },
     "risk": {
-      "title": "Détection IA des risques",
-      "desc": "Alertes anticipées et classification intelligente."
+      "title": "Gestion des risques",
+      "desc": "Registre des risques classés par probabilité et impact, avec un plan de traitement pour chacun."
     },
     "score": {
       "title": "Score de maturité startup",
@@ -272,7 +272,18 @@
     "passwordMismatch": "Les mots de passe ne correspondent pas",
     "checkEmail": "Vérifiez votre e-mail pour confirmer votre compte.",
     "or": "ou",
-    "back": "Retour"
+    "back": "Retour",
+    "consentBefore": "J'ai lu et j'accepte les",
+    "consentAnd": "et la",
+    "consentRequired": "Acceptez les conditions d'utilisation et la politique de confidentialité pour créer le compte",
+    "googleConsent": "En continuant avec Google, vous acceptez les",
+    "err": {
+      "name": "Saisissez le prénom et le nom",
+      "email": "Saisissez un e-mail valide",
+      "phone": "Saisissez un numéro de téléphone valide",
+      "wilaya": "Choisissez la wilaya",
+      "password": "Le mot de passe doit faire au moins 6 caractères"
+    }
   },
   "reset": {
     "title": "Réinitialiser le mot de passe",
@@ -308,7 +319,7 @@
     "overview": "Vue d'ensemble",
     "schema": "Schéma de base",
     "company": "Profil entreprise",
-    "audit": "Assistant d'audit",
+    "audit": "Registre d'audit",
     "health": "Score de maturité",
     "investment": "Préparation à l'investissement",
     "kpi": "KPI",
@@ -932,7 +943,9 @@
     },
     "footer": {
       "about": "Plateforme algérienne qui réunit audit, conformité fiscale, accompagnement et investissement.",
-      "nav": "Liens du site"
+      "nav": "Liens du site",
+      "privacy": "Politique de confidentialité",
+      "terms": "Conditions d'utilisation"
     }
   }
 }

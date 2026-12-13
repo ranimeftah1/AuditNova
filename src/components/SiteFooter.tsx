@@ -9,6 +9,8 @@ export function SiteFooter() {
     { to: "/pricing", label: t("nav.pricing") },
     { to: "/about", label: t("nav.about") },
     { to: "/contact", label: t("nav.contact") },
+    { to: "/privacy", label: t("home.footer.privacy") },
+    { to: "/terms", label: t("home.footer.terms") },
   ] as const;
   return (
     <footer className="mt-16 border-t border-border/60">
