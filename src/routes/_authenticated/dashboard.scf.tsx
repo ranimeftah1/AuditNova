@@ -15,6 +15,7 @@ import {
   listScfAccounts,
   upsertJournalEntry,
 } from "@/lib/tax.functions";
+import { useOwnerArg } from "@/lib/acting-client";
 import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/scf")({
@@ -26,6 +27,7 @@ const fmt = (n: number) => new Intl.NumberFormat("ar-DZ", { minimumFractionDigit
 
 function ScfPage() {
   const qc = useQueryClient();
+  const ownerArg = useOwnerArg();
   const initFn = useTypedServerFn(initScfAccounts);
   const accFn = useTypedServerFn(listScfAccounts);
   const entriesFn = useTypedServerFn(listJournalEntries);
@@ -33,18 +35,24 @@ function ScfPage() {
   const saveEntryFn = useTypedServerFn(upsertJournalEntry);
 
   const initMut = useMutation({
-    mutationFn: () => initFn(),
+    mutationFn: () => initFn(ownerArg),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["scf-accounts"] });
       toast.success(tr("تم تهيئة المخطط المحاسبي"));
     },
   });
   const { data: accData, isLoading: accLoading } = useQuery({
-    queryKey: ["scf-accounts"],
-    queryFn: () => accFn(),
+    queryKey: ["scf-accounts", ownerArg.ownerId ?? "me"],
+    queryFn: () => accFn(ownerArg),
   });
-  const { data: entriesData } = useQuery({ queryKey: ["scf-entries"], queryFn: () => entriesFn() });
-  const { data: balanceData } = useQuery({ queryKey: ["scf-balance"], queryFn: () => balanceFn() });
+  const { data: entriesData } = useQuery({
+    queryKey: ["scf-entries", ownerArg.ownerId ?? "me"],
+    queryFn: () => entriesFn(ownerArg),
+  });
+  const { data: balanceData } = useQuery({
+    queryKey: ["scf-balance", ownerArg.ownerId ?? "me"],
+    queryFn: () => balanceFn(ownerArg),
+  });
 
   // Seed the chart of accounts once. Without this guard a failed or empty seed
   // re-triggers itself on every refetch (endless requests and toasts).
@@ -67,7 +75,7 @@ function ScfPage() {
   });
 
   const saveMut = useMutation({
-    mutationFn: () => saveEntryFn(entry as never),
+    mutationFn: () => saveEntryFn({ ...entry, ...ownerArg } as never),
     onSuccess: () => {
       toast.success(tr("تم تسجيل القيد"));
       qc.invalidateQueries({ queryKey: ["scf-entries"] });

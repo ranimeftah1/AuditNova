@@ -24,6 +24,7 @@ import { ACCOUNT_TYPES, SUBTYPES } from "@/lib/account-types";
 import { tr } from "@/lib/tr";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LEGAL_VERSION } from "@/lib/legal-content";
+import { setActingClient } from "@/lib/acting-client";
 
 type Mode = "signin" | "signup";
 
@@ -191,7 +192,10 @@ function SignInForm() {
         const { error } = await supabase.auth.signInWithPassword(parsed.data);
         setLoading(false);
         if (error) toast.error(error.message);
-        else navigate({ to: "/dashboard" });
+        else {
+          setActingClient(null); // a previous user's open client file never carries over
+          navigate({ to: "/dashboard" });
+        }
       }}
     >
       <div>

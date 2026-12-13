@@ -8,6 +8,39 @@ export type Database = {
   };
   public: {
     Tables: {
+      activity_log: {
+        Row: {
+          action: string;
+          actor_id: string | null;
+          created_at: string;
+          entity: string;
+          entity_id: string | null;
+          id: string;
+          owner_id: string;
+          summary: string | null;
+        };
+        Insert: {
+          action: string;
+          actor_id?: string | null;
+          created_at?: string;
+          entity: string;
+          entity_id?: string | null;
+          id?: string;
+          owner_id: string;
+          summary?: string | null;
+        };
+        Update: {
+          action?: string;
+          actor_id?: string | null;
+          created_at?: string;
+          entity?: string;
+          entity_id?: string | null;
+          id?: string;
+          owner_id?: string;
+          summary?: string | null;
+        };
+        Relationships: [];
+      };
       audit_reports: {
         Row: {
           created_at: string;
@@ -130,6 +163,39 @@ export type Database = {
           title?: string;
           updated_at?: string;
           user_id?: string;
+        };
+        Relationships: [];
+      };
+      client_access: {
+        Row: {
+          accepted_at: string | null;
+          created_at: string;
+          enterprise_id: string;
+          id: string;
+          invite_email: string;
+          professional_id: string | null;
+          revoked_at: string | null;
+          status: string;
+        };
+        Insert: {
+          accepted_at?: string | null;
+          created_at?: string;
+          enterprise_id: string;
+          id?: string;
+          invite_email: string;
+          professional_id?: string | null;
+          revoked_at?: string | null;
+          status?: string;
+        };
+        Update: {
+          accepted_at?: string | null;
+          created_at?: string;
+          enterprise_id?: string;
+          id?: string;
+          invite_email?: string;
+          professional_id?: string | null;
+          revoked_at?: string | null;
+          status?: string;
         };
         Relationships: [];
       };
@@ -624,6 +690,10 @@ export type Database = {
       };
       g50_declarations: {
         Row: {
+          approval_note: string | null;
+          approval_status: string;
+          approved_at: string | null;
+          approved_by: string | null;
           computed_data: Json;
           created_at: string;
           deadline_date: string | null;
@@ -632,12 +702,17 @@ export type Database = {
           notes: string | null;
           period_month: number;
           period_year: number;
+          prepared_by: string | null;
           status: string;
           total_due: number;
           updated_at: string;
           user_id: string;
         };
         Insert: {
+          approval_note?: string | null;
+          approval_status?: string;
+          approved_at?: string | null;
+          approved_by?: string | null;
           computed_data?: Json;
           created_at?: string;
           deadline_date?: string | null;
@@ -646,12 +721,17 @@ export type Database = {
           notes?: string | null;
           period_month: number;
           period_year: number;
+          prepared_by?: string | null;
           status?: string;
           total_due?: number;
           updated_at?: string;
           user_id: string;
         };
         Update: {
+          approval_note?: string | null;
+          approval_status?: string;
+          approved_at?: string | null;
+          approved_by?: string | null;
           computed_data?: Json;
           created_at?: string;
           deadline_date?: string | null;
@@ -660,6 +740,7 @@ export type Database = {
           notes?: string | null;
           period_month?: number;
           period_year?: number;
+          prepared_by?: string | null;
           status?: string;
           total_due?: number;
           updated_at?: string;
@@ -2376,6 +2457,10 @@ export type Database = {
       enqueue_email: {
         Args: { payload: Json; queue_name: string };
         Returns: number;
+      };
+      has_client_access: {
+        Args: { _owner: string };
+        Returns: boolean;
       };
       has_role: {
         Args: { _role: Database["public"]["Enums"]["app_role"]; _user_id: string };

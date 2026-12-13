@@ -64,6 +64,7 @@ import { Route as AuthenticatedDashboardAnnualTaxRouteImport } from './routes/_a
 import { Route as AuthenticatedDashboardAnalysisRouteImport } from './routes/_authenticated/dashboard.analysis'
 import { Route as AuthenticatedDashboardAiChatRouteImport } from './routes/_authenticated/dashboard.ai-chat'
 import { Route as AuthenticatedDashboardAdminRouteImport } from './routes/_authenticated/dashboard.admin'
+import { Route as AuthenticatedDashboardAccountantRouteImport } from './routes/_authenticated/dashboard.accountant'
 import { Route as AuthenticatedDashboardAiChatIndexRouteImport } from './routes/_authenticated/dashboard.ai-chat.index'
 import { Route as AuthenticatedDashboardAdminIndexRouteImport } from './routes/_authenticated/dashboard.admin.index'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
@@ -394,6 +395,12 @@ const AuthenticatedDashboardAdminRoute =
     path: '/admin',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardAccountantRoute =
+  AuthenticatedDashboardAccountantRouteImport.update({
+    id: '/accountant',
+    path: '/accountant',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardAiChatIndexRoute =
   AuthenticatedDashboardAiChatIndexRouteImport.update({
     id: '/',
@@ -486,6 +493,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/api/chat': typeof ApiChatRoute
   '/verify/$code': typeof VerifyCodeRoute
+  '/dashboard/accountant': typeof AuthenticatedDashboardAccountantRoute
   '/dashboard/admin': typeof AuthenticatedDashboardAdminRouteWithChildren
   '/dashboard/ai-chat': typeof AuthenticatedDashboardAiChatRouteWithChildren
   '/dashboard/analysis': typeof AuthenticatedDashboardAnalysisRoute
@@ -554,6 +562,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/verify/$code': typeof VerifyCodeRoute
+  '/dashboard/accountant': typeof AuthenticatedDashboardAccountantRoute
   '/dashboard/analysis': typeof AuthenticatedDashboardAnalysisRoute
   '/dashboard/annual-tax': typeof AuthenticatedDashboardAnnualTaxRoute
   '/dashboard/appointments': typeof AuthenticatedDashboardAppointmentsRoute
@@ -623,6 +632,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/api/chat': typeof ApiChatRoute
   '/verify/$code': typeof VerifyCodeRoute
+  '/_authenticated/dashboard/accountant': typeof AuthenticatedDashboardAccountantRoute
   '/_authenticated/dashboard/admin': typeof AuthenticatedDashboardAdminRouteWithChildren
   '/_authenticated/dashboard/ai-chat': typeof AuthenticatedDashboardAiChatRouteWithChildren
   '/_authenticated/dashboard/analysis': typeof AuthenticatedDashboardAnalysisRoute
@@ -694,6 +704,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/api/chat'
     | '/verify/$code'
+    | '/dashboard/accountant'
     | '/dashboard/admin'
     | '/dashboard/ai-chat'
     | '/dashboard/analysis'
@@ -762,6 +773,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/api/chat'
     | '/verify/$code'
+    | '/dashboard/accountant'
     | '/dashboard/analysis'
     | '/dashboard/annual-tax'
     | '/dashboard/appointments'
@@ -830,6 +842,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/api/chat'
     | '/verify/$code'
+    | '/_authenticated/dashboard/accountant'
     | '/_authenticated/dashboard/admin'
     | '/_authenticated/dashboard/ai-chat'
     | '/_authenticated/dashboard/analysis'
@@ -1290,6 +1303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardAdminRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/accountant': {
+      id: '/_authenticated/dashboard/accountant'
+      path: '/accountant'
+      fullPath: '/dashboard/accountant'
+      preLoaderRoute: typeof AuthenticatedDashboardAccountantRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/ai-chat/': {
       id: '/_authenticated/dashboard/ai-chat/'
       path: '/'
@@ -1492,6 +1512,7 @@ const AuthenticatedDashboardStartupRouteWithChildren =
   )
 
 interface AuthenticatedDashboardRouteChildren {
+  AuthenticatedDashboardAccountantRoute: typeof AuthenticatedDashboardAccountantRoute
   AuthenticatedDashboardAdminRoute: typeof AuthenticatedDashboardAdminRouteWithChildren
   AuthenticatedDashboardAiChatRoute: typeof AuthenticatedDashboardAiChatRouteWithChildren
   AuthenticatedDashboardAnalysisRoute: typeof AuthenticatedDashboardAnalysisRoute
@@ -1538,6 +1559,8 @@ interface AuthenticatedDashboardRouteChildren {
 
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
+    AuthenticatedDashboardAccountantRoute:
+      AuthenticatedDashboardAccountantRoute,
     AuthenticatedDashboardAdminRoute:
       AuthenticatedDashboardAdminRouteWithChildren,
     AuthenticatedDashboardAiChatRoute:

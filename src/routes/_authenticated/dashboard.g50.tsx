@@ -9,6 +9,7 @@ import {
   Loader2,
   Plus,
   Save,
+  Send,
   Sparkles,
   Trash2,
 } from "lucide-react";
@@ -35,7 +36,21 @@ import {
 import type { G50Input, G50Result, TvaLineInput, PayrollInput } from "@/lib/tax/calculations";
 import { sanitizeG50Lines } from "@/lib/tax/calculations";
 import { exportG50Excel, exportG50Pdf } from "@/lib/tax/export-g50-pdf";
+import { useOwnerArg, useActingClient } from "@/lib/acting-client";
+import { requestG50Approval } from "@/lib/client-access.functions";
 import { tr } from "@/lib/tr";
+
+const STATUS_LABELS: Record<string, string> = {
+  draft: "مسودة",
+  validated: "مصادق عليه",
+  submitted: "مودع",
+  paid: "مدفوع",
+};
+const APPROVAL_LABELS: Record<string, string> = {
+  requested: "بانتظار موافقة المؤسسة",
+  approved: "وافقت عليه المؤسسة",
+  rejected: "أُعيد للتعديل",
+};
 
 export const Route = createFileRoute("/_authenticated/dashboard/g50")({
   head: () => ({
@@ -66,9 +81,18 @@ function G50Page() {
   const save = useTypedServerFn(saveG50Declaration);
   const mockFn = useTypedServerFn(getMockG50Data);
   const listFn = useTypedServerFn(listG50Declarations);
+  const requestFn = useTypedServerFn(requestG50Approval);
 
-  const { data: companyData } = useQuery({ queryKey: ["company"], queryFn: () => getCo() });
-  const { data: listData } = useQuery({ queryKey: ["g50-list"], queryFn: () => listFn() });
+  const ownerArg = useOwnerArg();
+  const acting = useActingClient();
+  const { data: companyData } = useQuery({
+    queryKey: ["company", ownerArg.ownerId ?? "me"],
+    queryFn: () => getCo(ownerArg),
+  });
+  const { data: listData } = useQuery({
+    queryKey: ["g50-list", ownerArg.ownerId ?? "me"],
+    queryFn: () => listFn(ownerArg),
+  });
 
   const now = new Date();
   const [year, setYear] = useState(now.getFullYear());
@@ -95,6 +119,7 @@ function G50Page() {
       ibsRegime,
       ibsBase,
       previousIbsAnnual: previousIbs || undefined,
+      ...ownerArg,
     };
   };
 
@@ -112,6 +137,15 @@ function G50Page() {
     onSuccess: (d) => {
       setResult(d.result);
       toast.success(tr("تم حفظ التصريح"));
+      qc.invalidateQueries({ queryKey: ["g50-list"] });
+    },
+    onError: (e: Error) => toast.error(tr(e.message)),
+  });
+
+  const requestMut = useMutation({
+    mutationFn: () => requestFn({ ownerId: acting!.id, year, month }),
+    onSuccess: () => {
+      toast.success(tr("أُرسل التصريح إلى المؤسسة للموافقة"));
       qc.invalidateQueries({ queryKey: ["g50-list"] });
     },
     onError: (e: Error) => toast.error(tr(e.message)),
@@ -163,8 +197,17 @@ function G50Page() {
             {tr("احسب")}
           </Button>
           <Button onClick={() => saveMut.mutate()} disabled={saveMut.isPending}>
-            <Save className="h-4 w-4 me-1" /> {tr("حفظ")}
+            <Save className="h-4 w-4 me-1" /> {acting ? tr("حفظ كمسودة") : tr("حفظ")}
           </Button>
+          {acting && (
+            <Button
+              variant="secondary"
+              onClick={() => requestMut.mutate()}
+              disabled={requestMut.isPending}
+            >
+              <Send className="h-4 w-4 me-1" /> {tr("إرسال للموافقة")}
+            </Button>
+          )}
         </div>
       </div>
 
@@ -490,13 +533,25 @@ function G50Page() {
                 period_month: number;
                 total_due: number;
                 status: string;
+                approval_status?: string;
                 deadline_date: string | null;
               }) => (
                 <div key={d.id} className="flex items-center justify-between border rounded-lg p-3">
                   <span>
                     {d.period_year}/{d.period_month}
                   </span>
-                  <Badge>{d.status}</Badge>
+                  <span className="flex gap-1.5">
+                    <Badge variant={d.status === "draft" ? "outline" : "default"}>
+                      {tr(STATUS_LABELS[d.status] ?? d.status)}
+                    </Badge>
+                    {d.approval_status && d.approval_status !== "none" && (
+                      <Badge
+                        variant={d.approval_status === "rejected" ? "destructive" : "secondary"}
+                      >
+                        {tr(APPROVAL_LABELS[d.approval_status] ?? d.approval_status)}
+                      </Badge>
+                    )}
+                  </span>
                   <span className="font-semibold">{fmt(Number(d.total_due))}</span>
                   <span className="text-xs text-muted-foreground">{d.deadline_date ?? "—"}</span>
                 </div>

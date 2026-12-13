@@ -50,6 +50,7 @@ import type { LucideIcon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { isStartup, isMicroEnterprise, isSme } from "@/lib/enterprise-access";
 import { tr, trDeep } from "@/lib/tr";
+import { setActingClient } from "@/lib/acting-client";
 
 type AccountType = "enterprise" | "professional" | "academic" | "investor";
 
@@ -101,6 +102,13 @@ const TAX: Item[] = [
   { titleKey: "sidebar.annualTax", url: "/dashboard/annual-tax", icon: Scale },
   { titleKey: "sidebar.legalLibrary", url: "/dashboard/legal-library", icon: BookMarked },
 ];
+
+/** Companies choose and follow the accountant who works on their file. */
+const MY_ACCOUNTANT: Item = {
+  titleKey: "sidebar.myAccountant",
+  url: "/dashboard/accountant",
+  icon: UserCheck,
+};
 
 const ACADEMIC_STUDENT: Item[] = [
   { titleKey: "sidebar.learning", url: "/dashboard/learning", icon: BookOpen },
@@ -233,7 +241,7 @@ export function AppSidebar({
             <SidebarGroupLabel>{t("sidebar.taxModule")}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {TAX.map((i) => (
+                {(accountType === "enterprise" ? [...TAX, MY_ACCOUNTANT] : TAX).map((i) => (
                   <SidebarMenuItem key={i.url}>
                     <SidebarMenuButton asChild isActive={path === i.url}>
                       <Link to={i.url}>
@@ -279,6 +287,7 @@ export function AppSidebar({
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={async () => {
+                setActingClient(null);
                 await supabase.auth.signOut();
                 window.location.href = "/";
               }}

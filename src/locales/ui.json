@@ -5030,5 +5030,353 @@
  "معطياتك ملك لك: يمكنك تنزيل نسخة منها أو حذف حسابك في أي وقت.": {
   "fr": "Vos données vous appartiennent : téléchargez-en une copie ou supprimez votre compte à tout moment.",
   "en": "Your data belongs to you: download a copy or delete your account at any time."
+ },
+ "آخر أجل {{d}}": {
+  "fr": "Échéance {{d}}",
+  "en": "Due {{d}}"
+ },
+ "أنت": {
+  "fr": "Vous",
+  "en": "You"
+ },
+ "أُرسل التصريح إلى المؤسسة للموافقة": {
+  "fr": "Déclaration envoyée à l'entreprise pour approbation",
+  "en": "Return sent to the company for approval"
+ },
+ "أُرسلت الدعوة، ووصل المحاسب إشعار في حسابه": {
+  "fr": "Invitation envoyée : le comptable a reçu une notification",
+  "en": "Invitation sent: the accountant got a notification"
+ },
+ "أُعيد التصريح إلى المحاسب": {
+  "fr": "Déclaration renvoyée au comptable",
+  "en": "Return sent back to the accountant"
+ },
+ "أُعيد للتعديل": {
+  "fr": "Renvoyé pour correction",
+  "en": "Sent back for changes"
+ },
+ "إرسال الدعوة": {
+  "fr": "Envoyer l'invitation",
+  "en": "Send invitation"
+ },
+ "إرسال للموافقة": {
+  "fr": "Envoyer pour approbation",
+  "en": "Send for approval"
+ },
+ "إعادة التصريح للتعديل": {
+  "fr": "Renvoyer la déclaration pour correction",
+  "en": "Send the return back for changes"
+ },
+ "إعادة للتعديل": {
+  "fr": "Renvoyer pour correction",
+  "en": "Send back"
+ },
+ "إلغاء الدعوة": {
+  "fr": "Annuler l'invitation",
+  "en": "Cancel invitation"
+ },
+ "احفظ التصريح أولاً ثم أرسله للموافقة": {
+  "fr": "Enregistrez d'abord la déclaration, puis envoyez-la pour approbation",
+  "en": "Save the return first, then send it for approval"
+ },
+ "ادعُ محاسبك ليعمل على ملفك مباشرة: يحضّر G50 وكشوف الأجور والفواتير والقيود، وأنت توافق. كل تغيير يُسجَّل باسم صاحبه.": {
+  "fr": "Invitez votre comptable à travailler directement sur votre dossier : il prépare le G50, la paie, les factures et les écritures, vous approuvez. Chaque modification est enregistrée au nom de son auteur.",
+  "en": "Invite your accountant to work directly on your file: they prepare the G50, payroll, invoices and journal entries, and you approve. Every change is logged under its author's name."
+ },
+ "اكتب البريد الإلكتروني الذي يستعمله محاسبك على AuditNova (حساب احترافي).": {
+  "fr": "Saisissez l'e-mail que votre comptable utilise sur AuditNova (compte professionnel).",
+  "en": "Enter the email your accountant uses on AuditNova (professional account)."
+ },
+ "اكتب للمحاسب ما يجب تصحيحه. تصله الملاحظة في إشعار.": {
+  "fr": "Indiquez au comptable ce qu'il faut corriger. Il reçoit la note en notification.",
+  "en": "Tell the accountant what to fix. They get the note as a notification."
+ },
+ "العودة إلى حسابي": {
+  "fr": "Revenir à mon compte",
+  "en": "Back to my account"
+ },
+ "المؤسسات التي منحتك الصلاحية: افتح ملفها لتحضّر G50 والأجور والفواتير والقيود، ثم أرسل التصريح لموافقتها.": {
+  "fr": "Les entreprises qui vous ont donné accès : ouvrez leur dossier pour préparer le G50, la paie, les factures et les écritures, puis envoyez la déclaration pour approbation.",
+  "en": "Companies that gave you access: open their file to prepare the G50, payroll, invoices and entries, then send the return for their approval."
+ },
+ "بانتظار القبول": {
+  "fr": "En attente d'acceptation",
+  "en": "Awaiting acceptance"
+ },
+ "بانتظار موافقة المؤسسة": {
+  "fr": "En attente d'approbation",
+  "en": "Awaiting company approval"
+ },
+ "بريد المحاسب": {
+  "fr": "E-mail du comptable",
+  "en": "Accountant's email"
+ },
+ "تدعوك لمتابعة ملفها": {
+  "fr": "vous invite à suivre son dossier",
+  "en": "invites you to follow its file"
+ },
+ "تصاريح بانتظار موافقتك": {
+  "fr": "Déclarations à approuver",
+  "en": "Returns awaiting your approval"
+ },
+ "تعمل الآن على ملف: {{name}}": {
+  "fr": "Vous travaillez sur le dossier : {{name}}",
+  "en": "Working on the file of: {{name}}"
+ },
+ "تمت الموافقة على التصريح": {
+  "fr": "Déclaration approuvée",
+  "en": "Return approved"
+ },
+ "تمت مشاركة فرصة استثمار معك": {
+  "fr": "Une opportunité d'investissement a été partagée avec vous",
+  "en": "An investment opportunity was shared with you"
+ },
+ "حضّره {{name}}": {
+  "fr": "Préparé par {{name}}",
+  "en": "Prepared by {{name}}"
+ },
+ "حفظ كمسودة": {
+  "fr": "Enregistrer comme brouillon",
+  "en": "Save as draft"
+ },
+ "دج": {
+  "fr": "DA",
+  "en": "DZD"
+ },
+ "دعوة محاسب": {
+  "fr": "Inviter un comptable",
+  "en": "Invite an accountant"
+ },
+ "دفتر العملاء": {
+  "fr": "Carnet de clients",
+  "en": "Client book"
+ },
+ "راجع الأرقام ثم وافق، أو أعد التصريح للمحاسب مع ملاحظة.": {
+  "fr": "Vérifiez les montants puis approuvez, ou renvoyez la déclaration au comptable avec une note.",
+  "en": "Check the figures and approve, or send the return back to the accountant with a note."
+ },
+ "رفض الدعوة": {
+  "fr": "A refusé l'invitation",
+  "en": "Declined"
+ },
+ "رفضت الدعوة": {
+  "fr": "Invitation refusée",
+  "en": "Invitation declined"
+ },
+ "سجل التغييرات": {
+  "fr": "Historique",
+  "en": "Change log"
+ },
+ "سجل التغييرات على ملف {{name}}": {
+  "fr": "Historique du dossier {{name}}",
+  "en": "Change log of {{name}}"
+ },
+ "سجل التغييرات على ملفك": {
+  "fr": "Historique de votre dossier",
+  "en": "Change log of your file"
+ },
+ "سحب الصلاحية": {
+  "fr": "Retirer l'accès",
+  "en": "Remove access"
+ },
+ "سحب صلاحية {{name}}؟": {
+  "fr": "Retirer l'accès de {{name}} ?",
+  "en": "Remove {{name}}'s access?"
+ },
+ "سُجّلت الدعوة: تظهر للمحاسب حين ينشئ حسابه بهذا البريد": {
+  "fr": "Invitation enregistrée : le comptable la verra en créant son compte avec cet e-mail",
+  "en": "Invitation saved: the accountant will see it when they sign up with this email"
+ },
+ "سُحبت الصلاحية": {
+  "fr": "Accès retiré",
+  "en": "Access removed"
+ },
+ "سُحبت صلاحية المحاسب": {
+  "fr": "Accès du comptable retiré",
+  "en": "Accountant's access removed"
+ },
+ "فتح الملف": {
+  "fr": "Ouvrir le dossier",
+  "en": "Open file"
+ },
+ "قبلت الدعوة: يمكنك فتح ملف المؤسسة": {
+  "fr": "Invitation acceptée : vous pouvez ouvrir le dossier de l'entreprise",
+  "en": "Invitation accepted: you can open the company's file"
+ },
+ "قبول": {
+  "fr": "Accepter",
+  "en": "Accept"
+ },
+ "كل إضافة أو تعديل على التصاريح والفواتير والأجور والقيود، باسم صاحبها.": {
+  "fr": "Chaque ajout ou modification des déclarations, factures, paies et écritures, au nom de son auteur.",
+  "en": "Every addition or change to returns, invoices, payroll and entries, under its author's name."
+ },
+ "لا تملك صلاحية على ملف هذه المؤسسة": {
+  "fr": "Vous n'avez pas accès au dossier de cette entreprise",
+  "en": "You do not have access to this company's file"
+ },
+ "لا توجد تغييرات مسجلة بعد. تظهر هنا كل إضافة أو تعديل على التصاريح والفواتير والأجور والقيود.": {
+  "fr": "Aucune modification enregistrée. Chaque ajout ou modification des déclarations, factures, paies et écritures apparaîtra ici.",
+  "en": "No changes logged yet. Every addition or change to returns, invoices, payroll and entries will show here."
+ },
+ "لا توجد مؤسسة مرتبطة بك بعد. حين تدعوك مؤسسة من صفحة «محاسبي» ببريدك، تظهر دعوتها هنا.": {
+  "fr": "Aucune entreprise liée pour l'instant. Quand une entreprise vous invite depuis sa page « Mon comptable », son invitation apparaît ici.",
+  "en": "No company linked yet. When a company invites you from its \"My accountant\" page, the invitation shows here."
+ },
+ "لا يمكنك دعوة نفسك": {
+  "fr": "Vous ne pouvez pas vous inviter vous-même",
+  "en": "You cannot invite yourself"
+ },
+ "لن يتمكن من فتح ملفك بعد الآن. ما حضّره يبقى في ملفك، ويمكنك دعوته من جديد لاحقاً.": {
+  "fr": "Il ne pourra plus ouvrir votre dossier. Ce qu'il a préparé reste dans votre dossier, et vous pouvez le réinviter plus tard.",
+  "en": "They will no longer be able to open your file. What they prepared stays in your file, and you can invite them again later."
+ },
+ "مثلاً: أضف فاتورة المورد رقم 125": {
+  "fr": "Par exemple : ajoutez la facture fournisseur n° 125",
+  "en": "For example: add supplier invoice no. 125"
+ },
+ "محاسبي": {
+  "fr": "Mon comptable",
+  "en": "My accountant"
+ },
+ "محاسبي — AuditNova": {
+  "fr": "Mon comptable — AuditNova",
+  "en": "My accountant — AuditNova"
+ },
+ "مدفوع": {
+  "fr": "Payé",
+  "en": "Paid"
+ },
+ "مشاركة فرصة استثمار": {
+  "fr": "Partage d'une opportunité d'investissement",
+  "en": "Investment opportunity shared"
+ },
+ "مصادق عليه": {
+  "fr": "Validé",
+  "en": "Validated"
+ },
+ "مفتوح الآن": {
+  "fr": "Ouvert",
+  "en": "Open now"
+ },
+ "ملفات المؤسسات على المنصة": {
+  "fr": "Dossiers d'entreprises sur la plateforme",
+  "en": "Company files on the platform"
+ },
+ "من أضاف أو عدّل أو حذف تصريحاً أو فاتورة أو كشف أجر أو قيداً، ومتى.": {
+  "fr": "Qui a ajouté, modifié ou supprimé une déclaration, une facture, une fiche de paie ou une écriture, et quand.",
+  "en": "Who added, changed or deleted a return, invoice, payslip or entry, and when."
+ },
+ "مودع": {
+  "fr": "Déposé",
+  "en": "Filed"
+ },
+ "هذه الدعوة غير متاحة": {
+  "fr": "Cette invitation n'est plus disponible",
+  "en": "This invitation is no longer available"
+ },
+ "وافقت عليه المؤسسة": {
+  "fr": "Approuvé par l'entreprise",
+  "en": "Approved by the company"
+ },
+ "يتابع ملفك": {
+  "fr": "Suit votre dossier",
+  "en": "Following your file"
+ },
+ "أضاف تصريحاً": {
+  "fr": "a ajouté une déclaration",
+  "en": "added a return"
+ },
+ "أضاف فاتورة": {
+  "fr": "a ajouté une facture",
+  "en": "added an invoice"
+ },
+ "أضاف كشف أجر": {
+  "fr": "a ajouté une fiche de paie",
+  "en": "added a payslip"
+ },
+ "أضاف قيداً محاسبياً": {
+  "fr": "a ajouté une écriture",
+  "en": "added a journal entry"
+ },
+ "عدّل تصريحاً": {
+  "fr": "a modifié une déclaration",
+  "en": "updated a return"
+ },
+ "عدّل فاتورة": {
+  "fr": "a modifié une facture",
+  "en": "updated an invoice"
+ },
+ "عدّل كشف أجر": {
+  "fr": "a modifié une fiche de paie",
+  "en": "updated a payslip"
+ },
+ "عدّل قيداً محاسبياً": {
+  "fr": "a modifié une écriture",
+  "en": "updated a journal entry"
+ },
+ "حذف تصريحاً": {
+  "fr": "a supprimé une déclaration",
+  "en": "deleted a return"
+ },
+ "حذف فاتورة": {
+  "fr": "a supprimé une facture",
+  "en": "deleted an invoice"
+ },
+ "حذف كشف أجر": {
+  "fr": "a supprimé une fiche de paie",
+  "en": "deleted a payslip"
+ },
+ "حذف قيداً محاسبياً": {
+  "fr": "a supprimé une écriture",
+  "en": "deleted a journal entry"
+ },
+ "أرسل للموافقة تصريحاً": {
+  "fr": "a envoyé pour approbation une déclaration",
+  "en": "sent for approval a return"
+ },
+ "أرسل للموافقة فاتورة": {
+  "fr": "a envoyé pour approbation une facture",
+  "en": "sent for approval an invoice"
+ },
+ "أرسل للموافقة كشف أجر": {
+  "fr": "a envoyé pour approbation une fiche de paie",
+  "en": "sent for approval a payslip"
+ },
+ "أرسل للموافقة قيداً محاسبياً": {
+  "fr": "a envoyé pour approbation une écriture",
+  "en": "sent for approval a journal entry"
+ },
+ "وافق على تصريحاً": {
+  "fr": "a approuvé une déclaration",
+  "en": "approved a return"
+ },
+ "وافق على فاتورة": {
+  "fr": "a approuvé une facture",
+  "en": "approved an invoice"
+ },
+ "وافق على كشف أجر": {
+  "fr": "a approuvé une fiche de paie",
+  "en": "approved a payslip"
+ },
+ "وافق على قيداً محاسبياً": {
+  "fr": "a approuvé une écriture",
+  "en": "approved a journal entry"
+ },
+ "أعاد للتعديل تصريحاً": {
+  "fr": "a renvoyé pour correction une déclaration",
+  "en": "sent back a return"
+ },
+ "أعاد للتعديل فاتورة": {
+  "fr": "a renvoyé pour correction une facture",
+  "en": "sent back an invoice"
+ },
+ "أعاد للتعديل كشف أجر": {
+  "fr": "a renvoyé pour correction une fiche de paie",
+  "en": "sent back a payslip"
+ },
+ "أعاد للتعديل قيداً محاسبياً": {
+  "fr": "a renvoyé pour correction une écriture",
+  "en": "sent back a journal entry"
  }
 }

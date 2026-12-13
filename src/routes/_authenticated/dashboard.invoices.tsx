@@ -37,6 +37,7 @@ import {
   type InvoiceLineInput,
 } from "@/lib/tax/calculations";
 import { exportInvoiceExcel, exportInvoicePdf } from "@/lib/tax/export-invoice-pdf";
+import { useOwnerArg } from "@/lib/acting-client";
 import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/invoices")({
@@ -68,8 +69,15 @@ function InvoicesPage() {
   const mockFn = useTypedServerFn(getMockInvoiceData);
   const getCo = useTypedServerFn(getCompany);
 
-  const { data, isLoading } = useQuery({ queryKey: ["tax-invoices"], queryFn: () => listFn() });
-  const { data: coData } = useQuery({ queryKey: ["company"], queryFn: () => getCo() });
+  const ownerArg = useOwnerArg();
+  const { data, isLoading } = useQuery({
+    queryKey: ["tax-invoices", ownerArg.ownerId ?? "me"],
+    queryFn: () => listFn(ownerArg),
+  });
+  const { data: coData } = useQuery({
+    queryKey: ["company", ownerArg.ownerId ?? "me"],
+    queryFn: () => getCo(ownerArg),
+  });
 
   const co = coData?.company;
   const [form, setForm] = useState({
@@ -95,6 +103,7 @@ function InvoicesPage() {
         seller_rc: co?.rc ?? null,
         seller_ai: (co as { ai?: string })?.ai ?? null,
         seller_address: co?.address ?? null,
+        ...ownerArg,
       } as never),
     onSuccess: () => {
       toast.success(tr("تم حفظ الفاتورة"));
@@ -120,7 +129,7 @@ function InvoicesPage() {
   });
 
   const delMut = useMutation({
-    mutationFn: (id: string) => delFn({ id }),
+    mutationFn: (id: string) => delFn({ id, ...ownerArg }),
     onSuccess: () => {
       toast.success(tr("تم الحذف"));
       qc.invalidateQueries({ queryKey: ["tax-invoices"] });

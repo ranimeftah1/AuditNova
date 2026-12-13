@@ -12,6 +12,8 @@ import {
 } from "@/lib/tax/calculations";
 import { MOCK_G50_INPUT, MOCK_INVOICE, MOCK_PAYROLL } from "@/lib/tax/mock-data";
 import { IBS_RATES, SCF_DEFAULT_ACCOUNTS } from "@/lib/tax/constants";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 
 const TvaLineSchema = z.object({
   label: z.string().max(200),
@@ -27,7 +29,10 @@ const PayrollLineSchema = z.object({
   daysWorked: z.number().int().min(0).max(31).optional(),
 });
 
+const OWNER = { ownerId: z.string().uuid().optional() };
+
 const G50InputSchema = z.object({
+  ...OWNER,
   year: z.number().int().min(2000).max(2100),
   month: z.number().int().min(1).max(12),
   tvaLines: z.array(TvaLineSchema).max(50),
@@ -48,6 +53,7 @@ const InvoiceLineSchema = z.object({
 });
 
 const InvoiceSchema = z.object({
+  ...OWNER,
   id: z.string().uuid().optional(),
   invoice_number: z.string().min(1).max(50),
   invoice_date: z.string(),
@@ -66,6 +72,7 @@ const InvoiceSchema = z.object({
 });
 
 const PayrollSlipSchema = z.object({
+  ...OWNER,
   id: z.string().uuid().optional(),
   period_year: z.number().int().min(2000).max(2100),
   period_month: z.number().int().min(1).max(12),
@@ -89,12 +96,37 @@ const JournalLineSchema = z.object({
 });
 
 const JournalEntrySchema = z.object({
+  ...OWNER,
   id: z.string().uuid().optional(),
   entry_date: z.string(),
   reference: z.string().max(50).optional().nullable(),
   description: z.string().min(1).max(500),
   lines: z.array(JournalLineSchema).min(2).max(20),
 });
+
+/** Optional input of the read functions: whose records to read (default: mine). */
+const ownerInput = (d: unknown) => z.object(OWNER).parse(d ?? {});
+
+type Ctx = { supabase: SupabaseClient<Database>; userId: string };
+
+/**
+ * Whose records a call works on: the caller's own, or — for an accountant the
+ * company has granted access to — the company's. The database rules enforce the
+ * same thing; this check only gives a clear message instead of an empty list.
+ */
+export async function resolveOwner(ctx: Ctx, ownerId?: string): Promise<string> {
+  if (!ownerId || ownerId === ctx.userId) return ctx.userId;
+  const { data, error } = await ctx.supabase
+    .from("client_access")
+    .select("id")
+    .eq("enterprise_id", ownerId)
+    .eq("professional_id", ctx.userId)
+    .eq("status", "active")
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error("لا تملك صلاحية على ملف هذه المؤسسة");
+  return ownerId;
+}
 
 export const computeG50 = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -123,11 +155,13 @@ export const computeG50 = createServerFn({ method: "POST" })
 
 export const listG50Declarations = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator(ownerInput)
+  .handler(async ({ data: input, context }) => {
+    const owner = await resolveOwner(context, input.ownerId);
     const { data, error } = await context.supabase
       .from("g50_declarations")
       .select("*")
-      .eq("user_id", context.userId)
+      .eq("user_id", owner)
       .order("period_year", { ascending: false })
       .order("period_month", { ascending: false })
       .limit(36);
@@ -137,14 +171,15 @@ export const listG50Declarations = createServerFn({ method: "GET" })
 
 export const getG50Declaration = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { year: number; month: number }) =>
-    z.object({ year: z.number(), month: z.number() }).parse(d),
+  .inputValidator((d: { year: number; month: number; ownerId?: string }) =>
+    z.object({ year: z.number(), month: z.number(), ...OWNER }).parse(d),
   )
   .handler(async ({ data, context }) => {
+    const owner = await resolveOwner(context, data.ownerId);
     const { data: row, error } = await context.supabase
       .from("g50_declarations")
       .select("*")
-      .eq("user_id", context.userId)
+      .eq("user_id", owner)
       .eq("period_year", data.year)
       .eq("period_month", data.month)
       .maybeSingle();
@@ -175,11 +210,15 @@ export const saveG50Declaration = createServerFn({ method: "POST" })
       previousIbsAnnual: data.previousIbsAnnual,
     };
     const result = calcG50(input);
+    const owner = await resolveOwner(context, data.ownerId);
+    const own = owner === context.userId;
     const payload = {
-      user_id: context.userId,
+      user_id: owner,
       period_year: data.year,
       period_month: data.month,
-      status: "validated" as const,
+      // The company's own save validates; an accountant's save is a draft to approve.
+      status: own ? ("validated" as const) : ("draft" as const),
+      ...(own ? { approval_status: "none" } : {}),
       input_data: input,
       computed_data: result,
       total_due: result.totalDue,
@@ -204,11 +243,13 @@ export const getMockG50Data = createServerFn({ method: "GET" })
 
 export const listInvoices = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator(ownerInput)
+  .handler(async ({ data: input, context }) => {
+    const owner = await resolveOwner(context, input.ownerId);
     const { data, error } = await context.supabase
       .from("tax_invoices")
       .select("*")
-      .eq("user_id", context.userId)
+      .eq("user_id", owner)
       .order("invoice_date", { ascending: false })
       .limit(60);
     if (error) throw new Error(error.message);
@@ -220,20 +261,21 @@ export const upsertInvoice = createServerFn({ method: "POST" })
   .inputValidator((d) => InvoiceSchema.parse(d))
   .handler(async ({ data, context }) => {
     const totals = calcInvoiceTotals(data.lines);
+    const owner = await resolveOwner(context, data.ownerId);
+    const { ownerId: _ownerId, id: _id, ...fields } = data;
     const payload = {
-      ...data,
-      user_id: context.userId,
+      ...fields,
+      user_id: owner,
       lines: data.lines,
       totals,
     };
-    delete (payload as { id?: string }).id;
     let row;
     if (data.id) {
       const { data: updated, error } = await context.supabase
         .from("tax_invoices")
         .update(payload)
         .eq("id", data.id)
-        .eq("user_id", context.userId)
+        .eq("user_id", owner)
         .select()
         .single();
       if (error) throw new Error(error.message);
@@ -252,13 +294,16 @@ export const upsertInvoice = createServerFn({ method: "POST" })
 
 export const deleteInvoice = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
+  .inputValidator((d: { id: string; ownerId?: string }) =>
+    z.object({ id: z.string().uuid(), ...OWNER }).parse(d),
+  )
   .handler(async ({ data, context }) => {
+    const owner = await resolveOwner(context, data.ownerId);
     const { error } = await context.supabase
       .from("tax_invoices")
       .delete()
       .eq("id", data.id)
-      .eq("user_id", context.userId);
+      .eq("user_id", owner);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -269,11 +314,13 @@ export const getMockInvoiceData = createServerFn({ method: "GET" })
 
 export const listPayrollSlips = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator(ownerInput)
+  .handler(async ({ data: input, context }) => {
+    const owner = await resolveOwner(context, input.ownerId);
     const { data, error } = await context.supabase
       .from("payroll_slips")
       .select("*")
-      .eq("user_id", context.userId)
+      .eq("user_id", owner)
       .order("period_year", { ascending: false })
       .order("period_month", { ascending: false })
       .limit(60);
@@ -291,8 +338,9 @@ export const upsertPayrollSlip = createServerFn({ method: "POST" })
       grossSalary: data.gross_salary,
       daysWorked: data.days_worked,
     });
+    const owner = await resolveOwner(context, data.ownerId);
     const payload = {
-      user_id: context.userId,
+      user_id: owner,
       period_year: data.period_year,
       period_month: data.period_month,
       employee_name: data.employee_name,
@@ -316,7 +364,7 @@ export const upsertPayrollSlip = createServerFn({ method: "POST" })
         .from("payroll_slips")
         .update(payload)
         .eq("id", data.id)
-        .eq("user_id", context.userId)
+        .eq("user_id", owner)
         .select()
         .single();
       if (error) throw new Error(error.message);
@@ -335,13 +383,16 @@ export const upsertPayrollSlip = createServerFn({ method: "POST" })
 
 export const deletePayrollSlip = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
+  .inputValidator((d: { id: string; ownerId?: string }) =>
+    z.object({ id: z.string().uuid(), ...OWNER }).parse(d),
+  )
   .handler(async ({ data, context }) => {
+    const owner = await resolveOwner(context, data.ownerId);
     const { error } = await context.supabase
       .from("payroll_slips")
       .delete()
       .eq("id", data.id)
-      .eq("user_id", context.userId);
+      .eq("user_id", owner);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -352,15 +403,17 @@ export const getMockPayrollData = createServerFn({ method: "GET" })
 
 export const initScfAccounts = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator(ownerInput)
+  .handler(async ({ data: input, context }) => {
+    const owner = await resolveOwner(context, input.ownerId);
     const { count, error: countErr } = await context.supabase
       .from("scf_accounts")
       .select("*", { count: "exact", head: true })
-      .eq("user_id", context.userId);
+      .eq("user_id", owner);
     if (countErr) throw new Error(countErr.message);
     if ((count ?? 0) > 0) return { initialized: false, count: count ?? 0 };
     const rows = SCF_DEFAULT_ACCOUNTS.map((a) => ({
-      user_id: context.userId,
+      user_id: owner,
       code: a.code,
       label: a.label,
       class_num: a.class,
@@ -373,11 +426,13 @@ export const initScfAccounts = createServerFn({ method: "POST" })
 
 export const listScfAccounts = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator(ownerInput)
+  .handler(async ({ data: input, context }) => {
+    const owner = await resolveOwner(context, input.ownerId);
     const { data, error } = await context.supabase
       .from("scf_accounts")
       .select("*")
-      .eq("user_id", context.userId)
+      .eq("user_id", owner)
       .order("code");
     if (error) throw new Error(error.message);
     return { accounts: data ?? [] };
@@ -385,11 +440,13 @@ export const listScfAccounts = createServerFn({ method: "GET" })
 
 export const listJournalEntries = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator(ownerInput)
+  .handler(async ({ data: input, context }) => {
+    const owner = await resolveOwner(context, input.ownerId);
     const { data, error } = await context.supabase
       .from("scf_journal_entries")
       .select("*, scf_journal_lines(*)")
-      .eq("user_id", context.userId)
+      .eq("user_id", owner)
       .order("entry_date", { ascending: false })
       .limit(50);
     if (error) throw new Error(error.message);
@@ -405,10 +462,11 @@ export const upsertJournalEntry = createServerFn({ method: "POST" })
     if (Math.abs(totalDebit - totalCredit) > 0.01) {
       throw new Error("القيد غير متوازن: مجموع المدين يجب أن يساوي مجموع الدائن");
     }
+    const owner = await resolveOwner(context, data.ownerId);
     const { data: entry, error: entryErr } = await context.supabase
       .from("scf_journal_entries")
       .insert({
-        user_id: context.userId,
+        user_id: owner,
         entry_date: data.entry_date,
         reference: data.reference ?? null,
         description: data.description,
@@ -431,11 +489,13 @@ export const upsertJournalEntry = createServerFn({ method: "POST" })
 
 export const getScfBalance = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator(ownerInput)
+  .handler(async ({ data: input, context }) => {
+    const owner = await resolveOwner(context, input.ownerId);
     const { data: lines, error } = await context.supabase
       .from("scf_journal_lines")
       .select("account_code, debit, credit, scf_journal_entries!inner(user_id)")
-      .eq("scf_journal_entries.user_id", context.userId);
+      .eq("scf_journal_entries.user_id", owner);
     if (error) throw new Error(error.message);
     const map = new Map<string, { debit: number; credit: number }>();
     for (const l of lines ?? []) {

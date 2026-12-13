@@ -17,6 +17,7 @@ import {
 } from "@/lib/tax.functions";
 import { calcPayrollLine } from "@/lib/tax/calculations";
 import { exportPayrollPdf } from "@/lib/tax/export-payroll-pdf";
+import { useOwnerArg } from "@/lib/acting-client";
 import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/payroll")({
@@ -41,8 +42,15 @@ function PayrollPage() {
   const mockFn = useTypedServerFn(getMockPayrollData);
   const getCo = useTypedServerFn(getCompany);
 
-  const { data, isLoading } = useQuery({ queryKey: ["payroll-slips"], queryFn: () => listFn() });
-  const { data: coData } = useQuery({ queryKey: ["company"], queryFn: () => getCo() });
+  const ownerArg = useOwnerArg();
+  const { data, isLoading } = useQuery({
+    queryKey: ["payroll-slips", ownerArg.ownerId ?? "me"],
+    queryFn: () => listFn(ownerArg),
+  });
+  const { data: coData } = useQuery({
+    queryKey: ["company", ownerArg.ownerId ?? "me"],
+    queryFn: () => getCo(ownerArg),
+  });
 
   const now = new Date();
   const [form, setForm] = useState({
@@ -71,6 +79,7 @@ function PayrollPage() {
         employer_name: coData?.company?.legal_name ?? null,
         employer_nif: coData?.company?.nif ?? null,
         employer_address: coData?.company?.address ?? null,
+        ...ownerArg,
       } as never),
     onSuccess: () => {
       toast.success(tr("تم حفظ كشف الأجر"));
@@ -88,7 +97,7 @@ function PayrollPage() {
   });
 
   const delMut = useMutation({
-    mutationFn: (id: string) => delFn({ id }),
+    mutationFn: (id: string) => delFn({ id, ...ownerArg }),
     onSuccess: () => {
       toast.success(tr("تم الحذف"));
       qc.invalidateQueries({ queryKey: ["payroll-slips"] });
