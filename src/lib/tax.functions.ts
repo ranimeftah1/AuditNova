@@ -11,7 +11,15 @@ import {
   type G50Result,
 } from "@/lib/tax/calculations";
 import { MOCK_G50_INPUT, MOCK_INVOICE, MOCK_PAYROLL } from "@/lib/tax/mock-data";
-import { IBS_RATES, SCF_DEFAULT_ACCOUNTS } from "@/lib/tax/constants";
+import { IBS_RATES, INVOICE_NATURES, SCF_DEFAULT_ACCOUNTS } from "@/lib/tax/constants";
+import { creditFromPrevious, deriveG50Sources, monthEnd } from "@/lib/tax/journal";
+import {
+  removeInvoiceEntry,
+  syncAllEntries,
+  syncG50Entry,
+  syncInvoiceEntry,
+  syncPayrollMonth,
+} from "@/lib/journal-sync";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -20,6 +28,7 @@ const TvaLineSchema = z.object({
   baseHt: z.number().min(0),
   rateKey: z.enum(["standard", "reduced", "exempt"]),
   type: z.enum(["collectee", "deductible"]),
+  source: z.enum(["invoices", "manual"]).optional(),
 });
 
 const PayrollLineSchema = z.object({
@@ -27,6 +36,7 @@ const PayrollLineSchema = z.object({
   matricule: z.string().max(50).optional(),
   grossSalary: z.number().min(0),
   daysWorked: z.number().int().min(0).max(31).optional(),
+  source: z.enum(["payroll", "manual"]).optional(),
 });
 
 const OWNER = { ownerId: z.string().uuid().optional() };
@@ -42,6 +52,7 @@ const G50InputSchema = z.object({
   ibsRegime: z.enum(["standard", "production", "construction"]),
   ibsBase: z.number().min(0),
   previousIbsAnnual: z.number().min(0).optional(),
+  tvaCreditCarried: z.number().min(0).optional(),
   notes: z.string().max(2000).optional(),
 });
 
@@ -58,6 +69,7 @@ const InvoiceSchema = z.object({
   invoice_number: z.string().min(1).max(50),
   invoice_date: z.string(),
   invoice_type: z.enum(["sale", "purchase"]).default("sale"),
+  nature: z.enum(INVOICE_NATURES).default("goods"),
   seller_name: z.string().min(1).max(200),
   seller_nif: z.string().max(50).optional().nullable(),
   seller_nis: z.string().max(50).optional().nullable(),
@@ -149,6 +161,7 @@ export const computeG50 = createServerFn({ method: "POST" })
       ibsRegime: data.ibsRegime,
       ibsBase: data.ibsBase,
       previousIbsAnnual: data.previousIbsAnnual,
+      tvaCreditCarried: data.tvaCreditCarried,
     };
     return { result: calcG50(input) as G50Result };
   });
@@ -208,6 +221,7 @@ export const saveG50Declaration = createServerFn({ method: "POST" })
       ibsRegime: data.ibsRegime,
       ibsBase: data.ibsBase,
       previousIbsAnnual: data.previousIbsAnnual,
+      tvaCreditCarried: data.tvaCreditCarried,
     };
     const result = calcG50(input);
     const owner = await resolveOwner(context, data.ownerId);
@@ -231,6 +245,7 @@ export const saveG50Declaration = createServerFn({ method: "POST" })
       .select()
       .single();
     if (error) throw new Error(error.message);
+    await syncG50Entry(context.supabase, owner, row);
     return { declaration: row, result };
   });
 
@@ -289,6 +304,7 @@ export const upsertInvoice = createServerFn({ method: "POST" })
       if (error) throw new Error(error.message);
       row = inserted;
     }
+    await syncInvoiceEntry(context.supabase, owner, row);
     return { invoice: row, totals };
   });
 
@@ -305,6 +321,7 @@ export const deleteInvoice = createServerFn({ method: "POST" })
       .eq("id", data.id)
       .eq("user_id", owner);
     if (error) throw new Error(error.message);
+    await removeInvoiceEntry(context.supabase, owner, data.id);
     return { ok: true };
   });
 
@@ -358,6 +375,17 @@ export const upsertPayrollSlip = createServerFn({ method: "POST" })
       employer_address: data.employer_address ?? null,
       notes: data.notes ?? null,
     };
+    // A slip moved to another month changes the payroll entry of both months.
+    let previous: { period_year: number; period_month: number } | null = null;
+    if (data.id) {
+      const { data: old } = await context.supabase
+        .from("payroll_slips")
+        .select("period_year, period_month")
+        .eq("id", data.id)
+        .eq("user_id", owner)
+        .maybeSingle();
+      previous = old;
+    }
     let row;
     if (data.id) {
       const { data: updated, error } = await context.supabase
@@ -378,6 +406,13 @@ export const upsertPayrollSlip = createServerFn({ method: "POST" })
       if (error) throw new Error(error.message);
       row = inserted;
     }
+    await syncPayrollMonth(context.supabase, owner, data.period_year, data.period_month);
+    if (
+      previous &&
+      (previous.period_year !== data.period_year || previous.period_month !== data.period_month)
+    ) {
+      await syncPayrollMonth(context.supabase, owner, previous.period_year, previous.period_month);
+    }
     return { slip: row, computed };
   });
 
@@ -388,12 +423,16 @@ export const deletePayrollSlip = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const owner = await resolveOwner(context, data.ownerId);
-    const { error } = await context.supabase
+    const { data: removed, error } = await context.supabase
       .from("payroll_slips")
       .delete()
       .eq("id", data.id)
-      .eq("user_id", owner);
+      .eq("user_id", owner)
+      .select("period_year, period_month");
     if (error) throw new Error(error.message);
+    for (const r of removed ?? []) {
+      await syncPayrollMonth(context.supabase, owner, r.period_year, r.period_month);
+    }
     return { ok: true };
   });
 
@@ -504,13 +543,96 @@ export const getScfBalance = createServerFn({ method: "GET" })
       cur.credit += Number(l.credit);
       map.set(l.account_code, cur);
     }
-    const balance = [...map.entries()].map(([code, v]) => ({
-      account_code: code,
-      debit: v.debit,
-      credit: v.credit,
-      balance: v.debit - v.credit,
-    }));
-    return { balance };
+    const { data: accounts } = await context.supabase
+      .from("scf_accounts")
+      .select("code, label")
+      .eq("user_id", owner);
+    const labels = new Map((accounts ?? []).map((a) => [a.code, a.label]));
+    const round = (n: number) => Math.round(n * 100) / 100;
+    const balance = [...map.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([code, v]) => ({
+        account_code: code,
+        label: labels.get(code) ?? "",
+        debit: round(v.debit),
+        credit: round(v.credit),
+        balance: round(v.debit - v.credit),
+      }));
+    const totals = {
+      debit: round(balance.reduce((s, b) => s + b.debit, 0)),
+      credit: round(balance.reduce((s, b) => s + b.credit, 0)),
+    };
+    return { balance, totals };
+  });
+
+/**
+ * Everything the G50 page needs for one month: the saved declaration (if any),
+ * the lines built from that month's invoices and payslips, and the TVA credit
+ * brought forward from the previous month's declaration.
+ */
+export const getG50Month = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: { year: number; month: number; ownerId?: string }) =>
+    z
+      .object({
+        year: z.number().int().min(2000).max(2100),
+        month: z.number().int().min(1).max(12),
+        ...OWNER,
+      })
+      .parse(d),
+  )
+  .handler(async ({ data, context }) => {
+    const owner = await resolveOwner(context, data.ownerId);
+    const first = `${data.year}-${String(data.month).padStart(2, "0")}-01`;
+    const prevYear = data.month === 1 ? data.year - 1 : data.year;
+    const prevMonth = data.month === 1 ? 12 : data.month - 1;
+    const db = context.supabase;
+    const [decl, invoices, slips, prev] = await Promise.all([
+      db
+        .from("g50_declarations")
+        .select("*")
+        .eq("user_id", owner)
+        .eq("period_year", data.year)
+        .eq("period_month", data.month)
+        .maybeSingle(),
+      db
+        .from("tax_invoices")
+        .select("invoice_type, totals")
+        .eq("user_id", owner)
+        .gte("invoice_date", first)
+        .lte("invoice_date", monthEnd(data.year, data.month)),
+      db
+        .from("payroll_slips")
+        .select("employee_name, matricule, gross_salary, days_worked")
+        .eq("user_id", owner)
+        .eq("period_year", data.year)
+        .eq("period_month", data.month)
+        .order("employee_name"),
+      db
+        .from("g50_declarations")
+        .select("computed_data")
+        .eq("user_id", owner)
+        .eq("period_year", prevYear)
+        .eq("period_month", prevMonth)
+        .maybeSingle(),
+    ]);
+    for (const r of [decl, invoices, slips, prev]) if (r.error) throw new Error(r.error.message);
+    const sources = deriveG50Sources(invoices.data ?? [], slips.data ?? []);
+    return {
+      declaration: decl.data,
+      sources,
+      counts: { invoices: invoices.data?.length ?? 0, slips: slips.data?.length ?? 0 },
+      tvaCreditCarried: creditFromPrevious(prev.data?.computed_data ?? null),
+    };
+  });
+
+/** Writes the journal entries of invoices, payslips and G50s saved before phase 2b. */
+export const generateEntriesFromData = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(ownerInput)
+  .handler(async ({ data, context }) => {
+    const owner = await resolveOwner(context, data.ownerId);
+    return syncAllEntries(context.supabase, owner);
   });
 
 export const searchLegalDocs = createServerFn({ method: "GET" })

@@ -5378,5 +5378,281 @@
  "أعاد للتعديل قيداً محاسبياً": {
   "fr": "a renvoyé pour correction une écriture",
   "en": "sent back a journal entry"
+ },
+ "NIF الزبون": {
+  "fr": "NIF du client",
+  "en": "Client NIF"
+ },
+ "NIF المورّد": {
+  "fr": "NIF du fournisseur",
+  "en": "Supplier NIF"
+ },
+ "TVA القابلة للاسترجاع {{v0}}": {
+  "fr": "TVA déductible {{v0}}",
+  "en": "Deductible VAT {{v0}}"
+ },
+ "TVA المحصّلة {{v0}}": {
+  "fr": "TVA collectée {{v0}}",
+  "en": "Collected VAT {{v0}}"
+ },
+ "TVA في التصريح لا تطابق فواتير الشهر": {
+  "fr": "La TVA déclarée ne correspond pas aux factures du mois",
+  "en": "The declared VAT does not match the month's invoices"
+ },
+ "TVA في التصريح مطابقة لفواتير الشهر ({{v0}} فاتورة).": {
+  "fr": "La TVA déclarée correspond aux factures du mois ({{v0}} factures).",
+  "en": "The declared VAT matches the month's invoices ({{v0}} invoices)."
+ },
+ "آلي — من الأجور": {
+  "fr": "Auto — paie",
+  "en": "Auto — payroll"
+ },
+ "آلي — من فاتورة": {
+  "fr": "Auto — facture",
+  "en": "Auto — invoice"
+ },
+ "آلي — تسوية G50": {
+  "fr": "Auto — liquidation G50",
+  "en": "Auto — G50 settlement"
+ },
+ "آلي": {
+  "fr": "Auto",
+  "en": "Auto"
+ },
+ "إضافة أجر يدوي": {
+  "fr": "Ajouter un salaire manuel",
+  "en": "Add a manual salary"
+ },
+ "إضافة سطر TVA يدوي": {
+  "fr": "Ajouter une ligne de TVA manuelle",
+  "en": "Add a manual VAT line"
+ },
+ "إعادة توليد القيود من البيانات المحفوظة": {
+  "fr": "Régénérer les écritures à partir des données",
+  "en": "Regenerate entries from saved data"
+ },
+ "الأجور الخام {{v0}}": {
+  "fr": "Salaires bruts {{v0}}",
+  "en": "Gross salaries {{v0}}"
+ },
+ "التسمية": {
+  "fr": "Intitulé",
+  "en": "Account name"
+ },
+ "الرصيد": {
+  "fr": "Solde",
+  "en": "Balance"
+ },
+ "الزبون": {
+  "fr": "Client",
+  "en": "Client"
+ },
+ "السبب عادة أسطر يدوية أو فواتير لم تُسجَّل في المنصة.": {
+  "fr": "Cause habituelle : lignes manuelles ou factures non saisies sur la plateforme.",
+  "en": "Usually manual lines or invoices not entered on the platform."
+ },
+ "الفواتير والأجور والتصاريح المصادق عليها تُسجَّل هنا تلقائياً.": {
+  "fr": "Les factures, la paie et les G50 validées sont comptabilisées ici automatiquement.",
+  "en": "Invoices, payroll and validated G50s are recorded here automatically."
+ },
+ "القابلة للاسترجاع: {{v0}} عن الفواتير": {
+  "fr": "Déductible : {{v0}} par rapport aux factures",
+  "en": "Deductible: {{v0}} versus invoices"
+ },
+ "القيد الذي يُسجَّل في المحاسبة عند الحفظ": {
+  "fr": "Écriture comptabilisée à l'enregistrement",
+  "en": "Entry recorded in the books on save"
+ },
+ "المجموع": {
+  "fr": "Total",
+  "en": "Total"
+ },
+ "المحصّلة: {{v0}} عن الفواتير": {
+  "fr": "Collectée : {{v0}} par rapport aux factures",
+  "en": "Collected: {{v0}} versus invoices"
+ },
+ "المورّد": {
+  "fr": "Fournisseur",
+  "en": "Supplier"
+ },
+ "بيع": {
+  "fr": "Vente",
+  "en": "Sale"
+ },
+ "شراء": {
+  "fr": "Achat",
+  "en": "Purchase"
+ },
+ "بيع بضائع (700)": {
+  "fr": "Vente de marchandises (700)",
+  "en": "Sale of goods (700)"
+ },
+ "بيع منتجات تامة (701)": {
+  "fr": "Vente de produits finis (701)",
+  "en": "Sale of finished products (701)"
+ },
+ "تقديم خدمات (706)": {
+  "fr": "Prestations de services (706)",
+  "en": "Services provided (706)"
+ },
+ "شراء بضائع (380)": {
+  "fr": "Achat de marchandises (380)",
+  "en": "Purchase of goods (380)"
+ },
+ "شراء خدمات (604)": {
+  "fr": "Achat de prestations de services (604)",
+  "en": "Purchase of services (604)"
+ },
+ "شراء مواد أولية (381)": {
+  "fr": "Achat de matières premières (381)",
+  "en": "Purchase of raw materials (381)"
+ },
+ "تحديث من الفواتير والأجور": {
+  "fr": "Mettre à jour depuis les factures et la paie",
+  "en": "Update from invoices and payroll"
+ },
+ "تعديل الفاتورة {{v0}}": {
+  "fr": "Modifier la facture {{v0}}",
+  "en": "Edit invoice {{v0}}"
+ },
+ "تغيّرت فواتير أو أجور هذا الشهر بعد حفظ التصريح": {
+  "fr": "Les factures ou la paie du mois ont changé depuis l'enregistrement",
+  "en": "This month's invoices or payroll changed after the declaration was saved"
+ },
+ "حفظ التعديل": {
+  "fr": "Enregistrer la modification",
+  "en": "Save changes"
+ },
+ "حُدّثت الأسطر من فواتير وأجور الشهر": {
+  "fr": "Lignes mises à jour depuis les factures et la paie du mois",
+  "en": "Lines updated from the month's invoices and payroll"
+ },
+ "حُذفت الفاتورة وقيدها المحاسبي": {
+  "fr": "Facture et écriture supprimées",
+  "en": "Invoice and its entry deleted"
+ },
+ "حُفظ التصريح كمسودة": {
+  "fr": "Déclaration enregistrée en brouillon",
+  "en": "Declaration saved as a draft"
+ },
+ "حُفظ التصريح وسُجّل قيد تسوية TVA في المحاسبة": {
+  "fr": "Déclaration enregistrée, écriture de liquidation de TVA comptabilisée",
+  "en": "Declaration saved, VAT settlement entry recorded"
+ },
+ "حُفظ كشف الأجر وحُدّث قيد أجور الشهر": {
+  "fr": "Bulletin enregistré, écriture de paie du mois mise à jour",
+  "en": "Payslip saved, month's payroll entry updated"
+ },
+ "حُفظت الفاتورة وسُجّل قيدها المحاسبي": {
+  "fr": "Facture enregistrée et comptabilisée",
+  "en": "Invoice saved and recorded in the books"
+ },
+ "عُدّلت الفاتورة وقيدها المحاسبي": {
+  "fr": "Facture et écriture modifiées",
+  "en": "Invoice and its entry updated"
+ },
+ "رصيد TVA المرحّل من الشهر السابق": {
+  "fr": "Crédit de TVA reporté du mois précédent",
+  "en": "VAT credit brought forward from last month"
+ },
+ "رصيد TVA يُرحَّل للشهر القادم": {
+  "fr": "Crédit de TVA à reporter",
+  "en": "VAT credit carried to next month"
+ },
+ "سُجّلت قيود {{v0}} فاتورة و{{v1}} شهر أجور و{{v2}} تصريح G50": {
+  "fr": "Écritures générées : {{v0}} factures, {{v1}} mois de paie, {{v2}} G50",
+  "en": "Entries written: {{v0}} invoices, {{v1}} payroll months, {{v2}} G50s"
+ },
+ "طبيعة العملية": {
+  "fr": "Nature de l'opération",
+  "en": "Nature of the transaction"
+ },
+ "غير متوازن": {
+  "fr": "Déséquilibrée",
+  "en": "Unbalanced"
+ },
+ "متوازن": {
+  "fr": "Équilibrée",
+  "en": "Balanced"
+ },
+ "فاتورة بيع (TVA محصّلة)": {
+  "fr": "Facture de vente (TVA collectée)",
+  "en": "Sales invoice (VAT collected)"
+ },
+ "فاتورة شراء (TVA قابلة للاسترجاع)": {
+  "fr": "Facture d'achat (TVA déductible)",
+  "en": "Purchase invoice (VAT deductible)"
+ },
+ "فاتورة جديدة": {
+  "fr": "Nouvelle facture",
+  "en": "New invoice"
+ },
+ "قيد تسوية TVA لهذا التصريح مسجّل في المحاسبة (4457 / 4456 / 44551).": {
+  "fr": "L'écriture de liquidation de TVA de cette déclaration est comptabilisée (4457 / 4456 / 44551).",
+  "en": "This declaration's VAT settlement entry is in the books (4457 / 4456 / 44551)."
+ },
+ "لا توجد فواتير بعد. كل فاتورة تحفظها تُسجَّل في المحاسبة وتظهر في G50 شهرها.": {
+  "fr": "Aucune facture. Chaque facture enregistrée est comptabilisée et apparaît dans la G50 de son mois.",
+  "en": "No invoices yet. Each invoice you save is recorded in the books and appears in its month's G50."
+ },
+ "لا توجد فواتير لهذا الشهر. سجّل فواتير البيع والشراء في صفحة الفواتير، أو أضف سطراً يدوياً بـ +.": {
+  "fr": "Aucune facture ce mois-ci. Saisissez vos factures de vente et d'achat dans Factures, ou ajoutez une ligne manuelle avec +.",
+  "en": "No invoices this month. Enter sales and purchase invoices on the Invoices page, or add a manual line with +."
+ },
+ "لا توجد قسائم أجور لهذا الشهر. أنشئها في صفحة الأجور، أو أضف أجراً يدوياً بـ +.": {
+  "fr": "Aucun bulletin ce mois-ci. Créez-les dans Paie, ou ajoutez un salaire manuel avec +.",
+  "en": "No payslips this month. Create them on the Payroll page, or add a manual salary with +."
+ },
+ "لا توجد قيود بعد. احفظ فاتورة أو قسيمة أجر لتظهر هنا.": {
+  "fr": "Aucune écriture. Enregistrez une facture ou un bulletin pour la voir ici.",
+  "en": "No entries yet. Save an invoice or a payslip to see it here."
+ },
+ "من الأجور": {
+  "fr": "Paie",
+  "en": "Payroll"
+ },
+ "من الفواتير": {
+  "fr": "Factures",
+  "en": "Invoices"
+ },
+ "نوع الفاتورة": {
+  "fr": "Type de facture",
+  "en": "Invoice type"
+ },
+ "يتعبّى من فواتير وأجور الشهر، ويمكنك إضافة أسطر يدوية.": {
+  "fr": "Rempli à partir des factures et de la paie du mois ; vous pouvez ajouter des lignes manuelles.",
+  "en": "Filled from the month's invoices and payroll; you can add manual lines."
+ },
+ "يدوي": {
+  "fr": "Manuel",
+  "en": "Manual"
+ },
+ "يُعبّأ من تصريح الشهر السابق ويُخصم من TVA المستحقة.": {
+  "fr": "Repris de la déclaration du mois précédent et déduit de la TVA due.",
+  "en": "Taken from last month's declaration and deducted from the VAT due."
+ },
+ "مبيعات الشهر — 19%": {
+  "fr": "Ventes du mois — 19%",
+  "en": "Month's sales — 19%"
+ },
+ "مبيعات الشهر — 9%": {
+  "fr": "Ventes du mois — 9%",
+  "en": "Month's sales — 9%"
+ },
+ "مبيعات الشهر — 0%": {
+  "fr": "Ventes du mois — 0%",
+  "en": "Month's sales — 0%"
+ },
+ "مشتريات الشهر — 19%": {
+  "fr": "Achats du mois — 19%",
+  "en": "Month's purchases — 19%"
+ },
+ "مشتريات الشهر — 9%": {
+  "fr": "Achats du mois — 9%",
+  "en": "Month's purchases — 9%"
+ },
+ "مشتريات الشهر — 0%": {
+  "fr": "Achats du mois — 0%",
+  "en": "Month's purchases — 0%"
  }
 }

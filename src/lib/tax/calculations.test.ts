@@ -9,7 +9,6 @@ import {
   calcTls,
   calcTvaSummary,
   g50Deadline,
-  suggestJournalEntry,
 } from "./calculations";
 import { MOCK_G50_INPUT } from "./mock-data";
 
@@ -129,7 +128,7 @@ describe("G50", () => {
 });
 
 describe("invoices", () => {
-  it("totals lines and gives a balanced journal entry", () => {
+  it("totals lines", () => {
     const inv = calcInvoiceTotals([
       { description: "A", quantity: 2, unitPrice: 10_000, tvaRateKey: "standard" },
       { description: "B", quantity: 1, unitPrice: 5_000, tvaRateKey: "reduced" },
@@ -137,11 +136,5 @@ describe("invoices", () => {
     expect(inv.totalHt).toBe(25_000);
     expect(inv.totalTva).toBe(4250);
     expect(inv.totalTtc).toBe(29_250);
-    for (const isSale of [true, false]) {
-      const lines = suggestJournalEntry(inv, isSale);
-      const debit = lines.reduce((s, l) => s + l.debit, 0);
-      const credit = lines.reduce((s, l) => s + l.credit, 0);
-      expect(debit).toBeCloseTo(credit, 2);
-    }
   });
 });

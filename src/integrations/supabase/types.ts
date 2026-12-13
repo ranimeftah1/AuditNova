@@ -1,4 +1,10 @@
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
@@ -2016,6 +2022,7 @@ export type Database = {
           id: string;
           reference: string | null;
           source_id: string | null;
+          source_key: string | null;
           source_type: string | null;
           updated_at: string;
           user_id: string;
@@ -2027,6 +2034,7 @@ export type Database = {
           id?: string;
           reference?: string | null;
           source_id?: string | null;
+          source_key?: string | null;
           source_type?: string | null;
           updated_at?: string;
           user_id: string;
@@ -2038,6 +2046,7 @@ export type Database = {
           id?: string;
           reference?: string | null;
           source_id?: string | null;
+          source_key?: string | null;
           source_type?: string | null;
           updated_at?: string;
           user_id?: string;
@@ -2315,6 +2324,7 @@ export type Database = {
           invoice_number: string;
           invoice_type: string;
           lines: Json;
+          nature: string;
           notes: string | null;
           seller_address: string | null;
           seller_ai: string | null;
@@ -2336,6 +2346,7 @@ export type Database = {
           invoice_number: string;
           invoice_type?: string;
           lines?: Json;
+          nature?: string;
           notes?: string | null;
           seller_address?: string | null;
           seller_ai?: string | null;
@@ -2357,6 +2368,7 @@ export type Database = {
           invoice_number?: string;
           invoice_type?: string;
           lines?: Json;
+          nature?: string;
           notes?: string | null;
           seller_address?: string | null;
           seller_ai?: string | null;
@@ -2463,7 +2475,10 @@ export type Database = {
         Returns: boolean;
       };
       has_role: {
-        Args: { _role: Database["public"]["Enums"]["app_role"]; _user_id: string };
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"];
+          _user_id: string;
+        };
         Returns: boolean;
       };
       is_document_owner: {
@@ -2475,7 +2490,12 @@ export type Database = {
         Returns: boolean;
       };
       move_to_dlq: {
-        Args: { dlq_name: string; message_id: number; payload: Json; source_queue: string };
+        Args: {
+          dlq_name: string;
+          message_id: number;
+          payload: Json;
+          source_queue: string;
+        };
         Returns: number;
       };
       notify_user: {
@@ -2496,12 +2516,28 @@ export type Database = {
           read_ct: number;
         }[];
       };
+      replace_source_entry: {
+        Args: {
+          p_entry: Json;
+          p_lines: Json;
+          p_owner: string;
+          p_source_id: string;
+          p_source_key: string;
+          p_source_type: string;
+        };
+        Returns: string;
+      };
     };
     Enums: {
       account_type: "enterprise" | "professional" | "academic" | "investor";
       app_role: "admin" | "user" | "instructor";
       opportunity_recommendation: "go" | "hold" | "no_go" | "pending";
-      opportunity_status: "screening" | "due_diligence" | "negotiation" | "closed" | "passed";
+      opportunity_status:
+        | "screening"
+        | "due_diligence"
+        | "negotiation"
+        | "closed"
+        | "passed";
       risk_level: "low" | "medium" | "high" | "critical";
       risk_status: "open" | "mitigating" | "closed";
       subscription_plan: "free" | "monthly" | "annual";
@@ -2515,7 +2551,10 @@ export type Database = {
 
 type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
+type DefaultSchema = DatabaseWithoutInternals[Extract<
+  keyof Database,
+  "public"
+>];
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
@@ -2536,8 +2575,10 @@ export type Tables<
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
         Row: infer R;
       }
       ? R
@@ -2634,7 +2675,13 @@ export const Constants = {
       account_type: ["enterprise", "professional", "academic", "investor"],
       app_role: ["admin", "user", "instructor"],
       opportunity_recommendation: ["go", "hold", "no_go", "pending"],
-      opportunity_status: ["screening", "due_diligence", "negotiation", "closed", "passed"],
+      opportunity_status: [
+        "screening",
+        "due_diligence",
+        "negotiation",
+        "closed",
+        "passed",
+      ],
       risk_level: ["low", "medium", "high", "critical"],
       risk_status: ["open", "mitigating", "closed"],
       subscription_plan: ["free", "monthly", "annual"],
