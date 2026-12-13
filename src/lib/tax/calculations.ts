@@ -21,6 +21,8 @@ export type TvaLineInput = {
   baseHt: number;
   rateKey: TvaRateKey;
   type: "collectee" | "deductible";
+  /** Where the line came from: the month's invoices, or typed by hand. */
+  source?: "invoices" | "manual";
 };
 
 export type TvaLineResult = TvaLineInput & {
@@ -33,6 +35,8 @@ export type PayrollInput = {
   matricule?: string;
   grossSalary: number;
   daysWorked?: number;
+  /** Where the line came from: the month's payslips, or typed by hand. */
+  source?: "payroll" | "manual";
 };
 
 export type PayrollResult = PayrollInput & {
@@ -54,6 +58,8 @@ export type G50Input = {
   ibsRegime: IbsRegime;
   ibsBase: number;
   previousIbsAnnual?: number;
+  /** TVA credit brought forward from the previous month (précompte). */
+  tvaCreditCarried?: number;
 };
 
 export type G50Result = {
@@ -62,7 +68,12 @@ export type G50Result = {
   tva: {
     collectee: number;
     deductible: number;
+    /** Credit brought forward and used this month. */
+    creditCarried: number;
+    /** TVA to pay: max(0, collected − deductible − credit brought forward). */
     net: number;
+    /** Credit left over, carried to the next month. */
+    creditToCarry: number;
     lines: TvaLineResult[];
   };
   payroll: {
@@ -200,7 +211,15 @@ export function sanitizeG50Lines(input: Pick<G50Input, "tvaLines" | "payrollLine
 
 export function calcG50(input: G50Input): G50Result {
   const cleaned = sanitizeG50Lines(input);
-  const tva = calcTvaSummary(cleaned.tvaLines);
+  const summary = calcTvaSummary(cleaned.tvaLines);
+  const creditCarried = roundDzd(Math.max(0, input.tvaCreditCarried ?? 0));
+  const balance = roundDzd(summary.collectee - summary.deductible - creditCarried);
+  const tva = {
+    ...summary,
+    creditCarried,
+    net: Math.max(0, balance),
+    creditToCarry: Math.max(0, -balance),
+  };
   const payrollLines = cleaned.payrollLines.map(calcPayrollLine);
   const payroll = {
     lines: payrollLines,
@@ -212,7 +231,7 @@ export function calcG50(input: G50Input): G50Result {
   };
   const tls = calcTls(input.tlsBase ?? 0, input.tlsActivity ?? "none");
   const ibs = calcIbsAcompte(input.ibsBase, input.ibsRegime, input.previousIbsAnnual);
-  const totalDue = roundDzd(Math.max(0, tva.net) + payroll.totalIrg + tls.amount + ibs.acompte);
+  const totalDue = roundDzd(tva.net + payroll.totalIrg + tls.amount + ibs.acompte);
   const monthLabel = `${input.year}-${String(input.month).padStart(2, "0")}`;
   return {
     period: { year: input.year, month: input.month, label: monthLabel },
@@ -240,17 +259,3 @@ export function calcInvoiceTotals(lines: InvoiceLineInput[]): InvoiceTotals {
   };
 }
 
-export function suggestJournalEntry(invoice: InvoiceTotals, isSale: boolean) {
-  if (isSale) {
-    return [
-      { account: "411", debit: invoice.totalTtc, credit: 0, label: "Client" },
-      { account: "701", debit: 0, credit: invoice.totalHt, label: "Vente" },
-      { account: "445", debit: 0, credit: invoice.totalTva, label: "TVA collectée" },
-    ];
-  }
-  return [
-    { account: "607", debit: invoice.totalHt, credit: 0, label: "Achat" },
-    { account: "445", debit: invoice.totalTva, credit: 0, label: "TVA déductible" },
-    { account: "401", debit: 0, credit: invoice.totalTtc, label: "Fournisseur" },
-  ];
-}

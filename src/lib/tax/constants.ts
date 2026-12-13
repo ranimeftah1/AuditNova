@@ -71,19 +71,36 @@ export const SCF_ACCOUNT_CLASSES = trDeep([
   { class: 7, labelAr: "حسابات الإيرادات", labelFr: "Comptes de produits" },
 ] as const);
 
+/** Default chart of accounts (Algerian SCF) — the accounts the platform writes to. */
 export const SCF_DEFAULT_ACCOUNTS = [
-  { code: "101", label: "Capital social", class: 1 },
-  { code: "401", label: "Fournisseurs", class: 4 },
+  { code: "101", label: "Capital émis", class: 1 },
+  { code: "380", label: "Achats de marchandises", class: 3 },
+  { code: "381", label: "Achats de matières premières", class: 3 },
+  { code: "401", label: "Fournisseurs de stocks et services", class: 4 },
   { code: "411", label: "Clients", class: 4 },
-  { code: "421", label: "Personnel - Rémunérations dues", class: 4 },
-  { code: "431", label: "Sécurité sociale (CNAS)", class: 4 },
-  { code: "445", label: "État - TVA à payer", class: 4 },
+  { code: "421", label: "Personnel, rémunérations dues", class: 4 },
+  { code: "431", label: "Organismes sociaux (CNAS)", class: 4 },
+  { code: "442", label: "État, impôts et taxes recouvrables sur des tiers (IRG)", class: 4 },
+  { code: "4456", label: "TVA récupérable", class: 4 },
+  { code: "4457", label: "TVA collectée", class: 4 },
+  { code: "44551", label: "TVA à décaisser", class: 4 },
+  { code: "44567", label: "Crédit de TVA à reporter", class: 4 },
   { code: "512", label: "Banque", class: 5 },
-  { code: "531", label: "Caisse", class: 5 },
-  { code: "601", label: "Achats de marchandises", class: 6 },
-  { code: "607", label: "Achats de marchandises (TVA)", class: 6 },
-  { code: "641", label: "Rémunérations du personnel", class: 6 },
-  { code: "645", label: "Charges de sécurité sociale", class: 6 },
-  { code: "701", label: "Ventes de marchandises", class: 7 },
-  { code: "707", label: "Ventes de marchandises (TVA)", class: 7 },
+  { code: "53", label: "Caisse", class: 5 },
+  { code: "604", label: "Achats d'études et de prestations de services", class: 6 },
+  { code: "631", label: "Rémunérations du personnel", class: 6 },
+  { code: "635", label: "Cotisations aux organismes sociaux", class: 6 },
+  { code: "700", label: "Ventes de marchandises", class: 7 },
+  { code: "701", label: "Ventes de produits finis", class: 7 },
+  { code: "706", label: "Prestations de services", class: 7 },
 ] as const;
+
+/** What an invoice is about; decides its revenue or purchase account. */
+export const INVOICE_NATURES = ["goods", "products", "services"] as const;
+export type InvoiceNature = (typeof INVOICE_NATURES)[number];
+
+/** SCF account of an invoice, by direction and nature. */
+export const INVOICE_ACCOUNTS: Record<"sale" | "purchase", Record<InvoiceNature, string>> = {
+  sale: { goods: "700", products: "701", services: "706" },
+  purchase: { goods: "380", products: "381", services: "604" },
+};
