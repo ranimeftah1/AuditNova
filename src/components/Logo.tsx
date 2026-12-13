@@ -1,5 +1,5 @@
-import logoUrl from "@/assets/auditnova-logo.jpg";
 import markUrl from "@/assets/auditnova-mark.png";
+import roundLogoUrl from "@/assets/auditnova-logo-round.jpg";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
@@ -44,7 +44,7 @@ export function Logo({
         </span>
       )}
       <img
-        src={stacked ? logoUrl : markUrl}
+        src={stacked ? roundLogoUrl : markUrl}
         alt={t("brand.name")}
         width={size}
         height={size}

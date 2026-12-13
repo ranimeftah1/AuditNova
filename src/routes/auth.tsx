@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { toast } from "sonner";
+import { ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Logo } from "@/components/Logo";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -67,7 +68,7 @@ function AuthPage() {
     <div className="min-h-screen grid md:grid-cols-2">
       {/* Brand panel */}
       <aside className="hidden md:flex flex-col items-center justify-center gap-10 p-10 gradient-brand text-primary-foreground">
-        <Logo size={240} variant="stacked" />
+        <Logo size={260} variant="stacked" withWordmark={false} />
         <div className="text-center max-w-md">
           <h2 className="text-3xl font-bold leading-tight">{t("brand.tagline")}</h2>
           <p className="mt-4 opacity-90">{t("landing.heroSubtitle")}</p>
@@ -80,8 +81,12 @@ function AuthPage() {
       {/* Form panel */}
       <main className="flex flex-col">
         <div className="flex items-center justify-between p-4">
-          <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">
-            ← {t("auth.back")}
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
+            {t("auth.back")}
           </Link>
           <div className="flex items-center gap-1">
             <LanguageSwitcher />
@@ -93,7 +98,7 @@ function AuthPage() {
           <Card className="w-full max-w-md border-border/60">
             <CardContent className="p-8">
               <div className="md:hidden mb-8 flex justify-center">
-                <Logo size={200} variant="stacked" />
+                <Logo size={180} variant="stacked" withWordmark={false} />
               </div>
               <h1 className="text-2xl font-bold text-center">
                 {mode === "signin" ? t("auth.welcome") : t("auth.createAccount")}
