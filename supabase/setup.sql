@@ -1,6 +1,6 @@
 -- AuditNova: full database setup for a NEW, EMPTY Supabase project.
 -- Supabase dashboard > SQL Editor > New query > paste this whole file > Run.
--- Generated from supabase/migrations (34 files). Run it once only.
+-- Generated from supabase/migrations (35 files). Run it once only.
 
 -- ===== 20260606173954_a8bdf257-4ad1-48b3-870b-bd7ad29fae0d.sql =====
 
@@ -2605,6 +2605,45 @@ CREATE POLICY "lms_lessons_delete_own" ON storage.objects
   );
 commit;
 
+-- ===== 20261213120000_terms_consent.sql =====
+-- Consent to the terms of use and privacy policy (Law 18-07 / 25-11).
+-- Signup sends the accepted version in the user metadata; Google sign-ups and
+-- accounts created before this change accept it once from the dashboard.
+ALTER TABLE public.profiles
+  ADD COLUMN IF NOT EXISTS terms_version TEXT,
+  ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMPTZ;
+
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_at text := COALESCE(NEW.raw_user_meta_data->>'account_type', 'enterprise');
+  v_wc text := NEW.raw_user_meta_data->>'wilaya_code';
+  v_tv text := NULLIF(NEW.raw_user_meta_data->>'terms_version', '');
+BEGIN
+  INSERT INTO public.profiles (id, first_name, last_name, email, phone, wilaya_code, account_type, account_subtype, locale, terms_version, terms_accepted_at)
+  VALUES (
+    NEW.id,
+    NEW.raw_user_meta_data->>'first_name',
+    NEW.raw_user_meta_data->>'last_name',
+    NEW.email,
+    NEW.raw_user_meta_data->>'phone',
+    CASE WHEN v_wc ~ '^\d+$' THEN v_wc::int ELSE NULL END,
+    v_at::account_type,
+    NEW.raw_user_meta_data->>'account_subtype',
+    COALESCE(NEW.raw_user_meta_data->>'locale', 'ar'),
+    v_tv,
+    CASE WHEN v_tv IS NOT NULL THEN now() ELSE NULL END
+  )
+  ON CONFLICT (id) DO NOTHING;
+  RETURN NEW;
+END;
+$$;
+commit;
+
 -- ===== Migration history (lets `supabase db push` know these are applied) =====
 create schema if not exists supabase_migrations;
 create table if not exists supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
@@ -2642,5 +2681,6 @@ insert into supabase_migrations.schema_migrations (version, name) values
   ('20261211200000', 'documents_diligence_portfolio'),
   ('20261212090000', 'tap_abolished_tls'),
   ('20261212110000', 'irg_bareme_ibs_rates'),
-  ('20261212190000', 'lms_lessons_own_folder')
+  ('20261212190000', 'lms_lessons_own_folder'),
+  ('20261213120000', 'terms_consent')
 on conflict (version) do nothing;

@@ -42,6 +42,8 @@ import {
   Sparkles,
   ShieldCheck,
   Database,
+  LockKeyhole,
+  ClipboardCheck,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import type { LucideIcon } from "lucide-react";
@@ -65,7 +67,7 @@ const BY_TYPE: Record<AccountType, Item[]> = {
   enterprise: [
     { titleKey: "sidebar.company", url: "/dashboard/company", icon: Building2 },
     { titleKey: "sidebar.myListings", url: "/dashboard/my-listings", icon: FolderKanban },
-    { titleKey: "sidebar.audit", url: "/dashboard/audit", icon: Bot },
+    { titleKey: "sidebar.audit", url: "/dashboard/audit", icon: ClipboardCheck },
     { titleKey: "sidebar.health", url: "/dashboard/health", icon: Gauge },
     { titleKey: "sidebar.investment", url: "/dashboard/investment", icon: TrendingUp },
     { titleKey: "sidebar.kpi", url: "/dashboard/kpi", icon: Gauge },
@@ -266,6 +268,14 @@ export function AppSidebar({
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild isActive={path === "/dashboard/privacy"}>
+              <Link to="/dashboard/privacy">
+                <LockKeyhole className="h-4 w-4" />
+                <span>{tr("بياناتي وخصوصيتي")}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={async () => {

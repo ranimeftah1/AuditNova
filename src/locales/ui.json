@@ -4906,5 +4906,129 @@
  "خدمات المؤسسات الناشئة — AuditNova": {
   "fr": "Services startups — AuditNova",
   "en": "Startup services — AuditNova"
+ },
+ "6 أدوات لإدارة المؤسسة الصغيرة والمتوسطة: من سجل التدقيق إلى الامتثال الجبائي والمساعد الذكي.": {
+  "fr": "6 outils pour gérer une PME : du registre d'audit à la conformité fiscale et à l'assistant IA.",
+  "en": "6 tools to run an SME: from the audit log to tax compliance and the AI assistant."
+ },
+ "سجّل أول مهمة تدقيق": {
+  "fr": "Enregistrer une première mission d'audit",
+  "en": "Log a first audit engagement"
+ },
+ "اطرح أول سؤال على المساعد الذكي": {
+  "fr": "Poser une première question à l'assistant IA",
+  "en": "Ask the AI assistant a first question"
+ },
+ "سجل التدقيق — AuditNova": {
+  "fr": "Registre d'audit — AuditNova",
+  "en": "Audit log — AuditNova"
+ },
+ "بياناتي وخصوصيتي": {
+  "fr": "Mes données et confidentialité",
+  "en": "My data & privacy"
+ },
+ "بياناتي وخصوصيتي — AuditNova": {
+  "fr": "Mes données et confidentialité — AuditNova",
+  "en": "My data & privacy — AuditNova"
+ },
+ "الموافقة على الشروط": {
+  "fr": "Acceptation des conditions",
+  "en": "Consent to the terms"
+ },
+ "وافقت على شروط الاستخدام وسياسة الخصوصية يوم {{d}}.": {
+  "fr": "Vous avez accepté les conditions d'utilisation et la politique de confidentialité le {{d}}.",
+  "en": "You accepted the terms of use and the privacy policy on {{d}}."
+ },
+ "لم تسجَّل موافقتك بعد.": {
+  "fr": "Votre accord n'est pas encore enregistré.",
+  "en": "Your consent is not recorded yet."
+ },
+ "سياسة الخصوصية": {
+  "fr": "Politique de confidentialité",
+  "en": "Privacy policy"
+ },
+ "شروط الاستخدام": {
+  "fr": "Conditions d'utilisation",
+  "en": "Terms of use"
+ },
+ "تنزيل نسخة من بياناتي": {
+  "fr": "Télécharger une copie de mes données",
+  "en": "Download a copy of my data"
+ },
+ "ملف JSON فيه ملفك الشخصي وكل ما أدخلته: المؤسسة، الفواتير، الأجور، التصريحات، المستندات المسجلة، الدروس والرسائل.": {
+  "fr": "Un fichier JSON avec votre profil et tout ce que vous avez saisi : entreprise, factures, paie, déclarations, documents enregistrés, cours et messages.",
+  "en": "A JSON file with your profile and everything you entered: company, invoices, payroll, returns, registered documents, courses and messages."
+ },
+ "تنزيل بياناتي": {
+  "fr": "Télécharger mes données",
+  "en": "Download my data"
+ },
+ "تم تنزيل نسخة من بياناتك": {
+  "fr": "Copie de vos données téléchargée",
+  "en": "Copy of your data downloaded"
+ },
+ "حذف الحساب": {
+  "fr": "Supprimer le compte",
+  "en": "Delete the account"
+ },
+ "يُحذف حسابك وكل ما يملكه نهائياً: المؤسسة، التصريحات، المستندات وملفاتها، الدروس. لا يمكن التراجع عن الحذف، لذا نزّل نسخة من بياناتك قبله.": {
+  "fr": "Votre compte et tout ce qu'il possède sont supprimés définitivement : entreprise, déclarations, documents et leurs fichiers, cours. La suppression est irréversible : téléchargez d'abord une copie de vos données.",
+  "en": "Your account and everything it owns are deleted for good: company, returns, documents and their files, courses. Deletion cannot be undone, so download a copy of your data first."
+ },
+ "حذف حسابي": {
+  "fr": "Supprimer mon compte",
+  "en": "Delete my account"
+ },
+ "حذف الحساب نهائياً؟": {
+  "fr": "Supprimer définitivement le compte ?",
+  "en": "Delete the account for good?"
+ },
+ "للتأكيد، اكتب البريد الإلكتروني لحسابك.": {
+  "fr": "Pour confirmer, saisissez l'e-mail de votre compte.",
+  "en": "To confirm, type your account's email."
+ },
+ "البريد الإلكتروني": {
+  "fr": "E-mail",
+  "en": "Email"
+ },
+ "حذف الحساب نهائياً": {
+  "fr": "Supprimer définitivement",
+  "en": "Delete for good"
+ },
+ "البريد الإلكتروني المكتوب لا يطابق بريد الحساب": {
+  "fr": "L'e-mail saisi ne correspond pas à celui du compte",
+  "en": "The email typed does not match the account's email"
+ },
+ "حسابات العرض لا تُحذف من هنا": {
+  "fr": "Les comptes de démonstration ne se suppriment pas ici",
+  "en": "Demo accounts cannot be deleted here"
+ },
+ "تعذّر التحقق من الحساب": {
+  "fr": "Impossible de vérifier le compte",
+  "en": "Could not verify the account"
+ },
+ "شروط الاستخدام وسياسة الخصوصية": {
+  "fr": "Conditions d'utilisation et politique de confidentialité",
+  "en": "Terms of use and privacy policy"
+ },
+ "قبل المتابعة، اطّلع على كيفية حماية معطياتك واستعمالها، ووافق على الشروط لتستمر في استعمال المنصة.": {
+  "fr": "Avant de continuer, prenez connaissance de la façon dont vos données sont protégées et utilisées, et acceptez les conditions pour continuer à utiliser la plateforme.",
+  "en": "Before you continue, read how your data is protected and used, and accept the terms to keep using the platform."
+ },
+ "قرأت وأوافق على": {
+  "fr": "J'ai lu et j'accepte les",
+  "en": "I have read and accept the"
+ },
+ "وعلى": {
+  "fr": "et la",
+  "en": "and the"
+ },
+ "أوافق وأتابع": {
+  "fr": "J'accepte et je continue",
+  "en": "Accept and continue"
+ },
+ "معطياتك ملك لك: يمكنك تنزيل نسخة منها أو حذف حسابك في أي وقت.": {
+  "fr": "Vos données vous appartiennent : téléchargez-en une copie ou supprimez votre compte à tout moment.",
+  "en": "Your data belongs to you: download a copy or delete your account at any time."
  }
 }

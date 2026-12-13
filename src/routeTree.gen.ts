@@ -9,7 +9,9 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -31,6 +33,7 @@ import { Route as AuthenticatedDashboardRiskRouteImport } from './routes/_authen
 import { Route as AuthenticatedDashboardReportsRouteImport } from './routes/_authenticated/dashboard.reports'
 import { Route as AuthenticatedDashboardQuizzesRouteImport } from './routes/_authenticated/dashboard.quizzes'
 import { Route as AuthenticatedDashboardProgressRouteImport } from './routes/_authenticated/dashboard.progress'
+import { Route as AuthenticatedDashboardPrivacyRouteImport } from './routes/_authenticated/dashboard.privacy'
 import { Route as AuthenticatedDashboardPortfolioRouteImport } from './routes/_authenticated/dashboard.portfolio'
 import { Route as AuthenticatedDashboardPayrollRouteImport } from './routes/_authenticated/dashboard.payroll'
 import { Route as AuthenticatedDashboardNotificationsRouteImport } from './routes/_authenticated/dashboard.notifications'
@@ -75,9 +78,19 @@ import { Route as AuthenticatedDashboardAdminNotificationsRouteImport } from './
 import { Route as AuthenticatedDashboardAdminCoursesRouteImport } from './routes/_authenticated/dashboard.admin.courses'
 import { Route as AuthenticatedDashboardAdminContentRouteImport } from './routes/_authenticated/dashboard.admin.content'
 
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -193,6 +206,12 @@ const AuthenticatedDashboardProgressRoute =
   AuthenticatedDashboardProgressRouteImport.update({
     id: '/progress',
     path: '/progress',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardPrivacyRoute =
+  AuthenticatedDashboardPrivacyRouteImport.update({
+    id: '/privacy',
+    path: '/privacy',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardPortfolioRoute =
@@ -461,7 +480,9 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/features': typeof FeaturesRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/api/chat': typeof ApiChatRoute
   '/verify/$code': typeof VerifyCodeRoute
@@ -495,6 +516,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
   '/dashboard/payroll': typeof AuthenticatedDashboardPayrollRoute
   '/dashboard/portfolio': typeof AuthenticatedDashboardPortfolioRoute
+  '/dashboard/privacy': typeof AuthenticatedDashboardPrivacyRoute
   '/dashboard/progress': typeof AuthenticatedDashboardProgressRoute
   '/dashboard/quizzes': typeof AuthenticatedDashboardQuizzesRoute
   '/dashboard/reports': typeof AuthenticatedDashboardReportsRoute
@@ -527,7 +549,9 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/features': typeof FeaturesRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/verify/$code': typeof VerifyCodeRoute
   '/dashboard/analysis': typeof AuthenticatedDashboardAnalysisRoute
@@ -558,6 +582,7 @@ export interface FileRoutesByTo {
   '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
   '/dashboard/payroll': typeof AuthenticatedDashboardPayrollRoute
   '/dashboard/portfolio': typeof AuthenticatedDashboardPortfolioRoute
+  '/dashboard/privacy': typeof AuthenticatedDashboardPrivacyRoute
   '/dashboard/progress': typeof AuthenticatedDashboardProgressRoute
   '/dashboard/quizzes': typeof AuthenticatedDashboardQuizzesRoute
   '/dashboard/reports': typeof AuthenticatedDashboardReportsRoute
@@ -592,7 +617,9 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/features': typeof FeaturesRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/api/chat': typeof ApiChatRoute
   '/verify/$code': typeof VerifyCodeRoute
@@ -626,6 +653,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
   '/_authenticated/dashboard/payroll': typeof AuthenticatedDashboardPayrollRoute
   '/_authenticated/dashboard/portfolio': typeof AuthenticatedDashboardPortfolioRoute
+  '/_authenticated/dashboard/privacy': typeof AuthenticatedDashboardPrivacyRoute
   '/_authenticated/dashboard/progress': typeof AuthenticatedDashboardProgressRoute
   '/_authenticated/dashboard/quizzes': typeof AuthenticatedDashboardQuizzesRoute
   '/_authenticated/dashboard/reports': typeof AuthenticatedDashboardReportsRoute
@@ -660,7 +688,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/features'
     | '/pricing'
+    | '/privacy'
     | '/reset-password'
+    | '/terms'
     | '/dashboard'
     | '/api/chat'
     | '/verify/$code'
@@ -694,6 +724,7 @@ export interface FileRouteTypes {
     | '/dashboard/notifications'
     | '/dashboard/payroll'
     | '/dashboard/portfolio'
+    | '/dashboard/privacy'
     | '/dashboard/progress'
     | '/dashboard/quizzes'
     | '/dashboard/reports'
@@ -726,7 +757,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/features'
     | '/pricing'
+    | '/privacy'
     | '/reset-password'
+    | '/terms'
     | '/api/chat'
     | '/verify/$code'
     | '/dashboard/analysis'
@@ -757,6 +790,7 @@ export interface FileRouteTypes {
     | '/dashboard/notifications'
     | '/dashboard/payroll'
     | '/dashboard/portfolio'
+    | '/dashboard/privacy'
     | '/dashboard/progress'
     | '/dashboard/quizzes'
     | '/dashboard/reports'
@@ -790,7 +824,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/features'
     | '/pricing'
+    | '/privacy'
     | '/reset-password'
+    | '/terms'
     | '/_authenticated/dashboard'
     | '/api/chat'
     | '/verify/$code'
@@ -824,6 +860,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/notifications'
     | '/_authenticated/dashboard/payroll'
     | '/_authenticated/dashboard/portfolio'
+    | '/_authenticated/dashboard/privacy'
     | '/_authenticated/dashboard/progress'
     | '/_authenticated/dashboard/quizzes'
     | '/_authenticated/dashboard/reports'
@@ -858,7 +895,9 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FeaturesRoute: typeof FeaturesRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  TermsRoute: typeof TermsRoute
   ApiChatRoute: typeof ApiChatRoute
   VerifyCodeRoute: typeof VerifyCodeRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
@@ -866,11 +905,25 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -1018,6 +1071,13 @@ declare module '@tanstack/react-router' {
       path: '/progress'
       fullPath: '/dashboard/progress'
       preLoaderRoute: typeof AuthenticatedDashboardProgressRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/privacy': {
+      id: '/_authenticated/dashboard/privacy'
+      path: '/privacy'
+      fullPath: '/dashboard/privacy'
+      preLoaderRoute: typeof AuthenticatedDashboardPrivacyRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/portfolio': {
@@ -1462,6 +1522,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardNotificationsRoute: typeof AuthenticatedDashboardNotificationsRoute
   AuthenticatedDashboardPayrollRoute: typeof AuthenticatedDashboardPayrollRoute
   AuthenticatedDashboardPortfolioRoute: typeof AuthenticatedDashboardPortfolioRoute
+  AuthenticatedDashboardPrivacyRoute: typeof AuthenticatedDashboardPrivacyRoute
   AuthenticatedDashboardProgressRoute: typeof AuthenticatedDashboardProgressRoute
   AuthenticatedDashboardQuizzesRoute: typeof AuthenticatedDashboardQuizzesRoute
   AuthenticatedDashboardReportsRoute: typeof AuthenticatedDashboardReportsRoute
@@ -1520,6 +1581,7 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
       AuthenticatedDashboardNotificationsRoute,
     AuthenticatedDashboardPayrollRoute: AuthenticatedDashboardPayrollRoute,
     AuthenticatedDashboardPortfolioRoute: AuthenticatedDashboardPortfolioRoute,
+    AuthenticatedDashboardPrivacyRoute: AuthenticatedDashboardPrivacyRoute,
     AuthenticatedDashboardProgressRoute: AuthenticatedDashboardProgressRoute,
     AuthenticatedDashboardQuizzesRoute: AuthenticatedDashboardQuizzesRoute,
     AuthenticatedDashboardReportsRoute: AuthenticatedDashboardReportsRoute,
@@ -1558,7 +1620,9 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FeaturesRoute: FeaturesRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  TermsRoute: TermsRoute,
   ApiChatRoute: ApiChatRoute,
   VerifyCodeRoute: VerifyCodeRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,

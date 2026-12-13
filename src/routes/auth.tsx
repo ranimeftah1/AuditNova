@@ -22,6 +22,8 @@ import {
 } from "@/components/ui/select";
 import { ACCOUNT_TYPES, SUBTYPES } from "@/lib/account-types";
 import { tr } from "@/lib/tr";
+import { Checkbox } from "@/components/ui/checkbox";
+import { LEGAL_VERSION } from "@/lib/legal-content";
 
 type Mode = "signin" | "signup";
 
@@ -142,6 +144,16 @@ function AuthPage() {
               >
                 {t("auth.google")}
               </Button>
+              <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
+                {t("auth.googleConsent")}{" "}
+                <Link to="/terms" className="underline underline-offset-2 hover:text-foreground">
+                  {t("home.footer.terms")}
+                </Link>{" "}
+                {t("auth.consentAnd")}{" "}
+                <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">
+                  {t("home.footer.privacy")}
+                </Link>
+              </p>
             </CardContent>
           </Card>
         </div>
@@ -218,12 +230,12 @@ function SignInForm() {
 
 const signupSchema = z
   .object({
-    first_name: z.string().trim().min(1).max(60),
-    last_name: z.string().trim().min(1).max(60),
-    email: z.string().trim().email().max(255),
-    phone: z.string().trim().min(6).max(20),
-    wilaya_code: z.string().min(1),
-    password: z.string().min(6).max(72),
+    first_name: z.string().trim().min(1, "auth.err.name").max(60),
+    last_name: z.string().trim().min(1, "auth.err.name").max(60),
+    email: z.string().trim().email("auth.err.email").max(255),
+    phone: z.string().trim().min(6, "auth.err.phone").max(20, "auth.err.phone"),
+    wilaya_code: z.string().min(1, "auth.err.wilaya"),
+    password: z.string().min(6, "auth.err.password").max(72),
     confirm: z.string(),
     account_type: z.enum(ACCOUNT_TYPES),
     account_subtype: z.string().min(1),
@@ -237,6 +249,7 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
   const [accountType, setAccountType] = useState<(typeof ACCOUNT_TYPES)[number]>("enterprise");
   const [subtype, setSubtype] = useState<string>(SUBTYPES.enterprise[0]);
   const [wilayaCode, setWilayaCode] = useState<string>("");
+  const [accepted, setAccepted] = useState(false);
 
   const nameKey = locale === "fr" ? "name_fr" : locale === "en" ? "name_en" : "name_ar";
 
@@ -261,9 +274,12 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
         const parsed = signupSchema.safeParse(payload);
         if (!parsed.success) {
           const issue = parsed.error.issues[0];
-          toast.error(
-            issue.message === "auth.passwordMismatch" ? t("auth.passwordMismatch") : issue.message,
-          );
+          toast.error(issue.message.startsWith("auth.") ? t(issue.message) : issue.message);
+          return;
+        }
+        if (!accepted) {
+          toast.error(t("auth.consentRequired"));
+          document.getElementById("su-consent")?.focus();
           return;
         }
         setLoading(true);
@@ -280,6 +296,7 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
               account_type: parsed.data.account_type,
               account_subtype: parsed.data.account_subtype,
               locale,
+              terms_version: LEGAL_VERSION,
             },
           },
         });
@@ -401,6 +418,24 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
             className="mt-1"
           />
         </div>
+      </div>
+      <div className="flex items-start gap-2.5 pt-1">
+        <Checkbox
+          id="su-consent"
+          checked={accepted}
+          onCheckedChange={(v) => setAccepted(v === true)}
+          className="mt-0.5"
+        />
+        <Label htmlFor="su-consent" className="text-sm font-normal leading-relaxed">
+          {t("auth.consentBefore")}{" "}
+          <Link to="/terms" target="_blank" className="text-primary underline underline-offset-2">
+            {t("home.footer.terms")}
+          </Link>{" "}
+          {t("auth.consentAnd")}{" "}
+          <Link to="/privacy" target="_blank" className="text-primary underline underline-offset-2">
+            {t("home.footer.privacy")}
+          </Link>
+        </Label>
       </div>
       <Button type="submit" className="w-full mt-2" disabled={loading}>
         {loading ? t("common.loading") : t("auth.submitSignup")}

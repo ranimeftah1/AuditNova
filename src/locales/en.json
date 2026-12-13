@@ -42,12 +42,12 @@
   },
   "features": {
     "ai": {
-      "title": "AI Audit Assistant",
-      "desc": "Automated financial & operational reviews with recommendations."
+      "title": "AI assistant",
+      "desc": "Answers questions on accounting, tax and SCF, and helps you read your numbers."
     },
     "risk": {
-      "title": "AI Risk Detection",
-      "desc": "Early alerts and smart risk classification."
+      "title": "Risk management",
+      "desc": "A risk register rated by likelihood and impact, with a treatment plan for each risk."
     },
     "score": {
       "title": "Startup Maturity Score",
@@ -272,7 +272,18 @@
     "passwordMismatch": "Passwords don't match",
     "checkEmail": "Check your email to confirm your account.",
     "or": "or",
-    "back": "Back"
+    "back": "Back",
+    "consentBefore": "I have read and accept the",
+    "consentAnd": "and the",
+    "consentRequired": "Accept the terms of use and the privacy policy to create the account",
+    "googleConsent": "By continuing with Google, you accept the",
+    "err": {
+      "name": "Enter your first and last name",
+      "email": "Enter a valid email",
+      "phone": "Enter a valid phone number",
+      "wilaya": "Choose your wilaya",
+      "password": "The password needs at least 6 characters"
+    }
   },
   "reset": {
     "title": "Reset password",
@@ -308,7 +319,7 @@
     "overview": "Overview",
     "schema": "Database Schema",
     "company": "Company profile",
-    "audit": "Audit assistant",
+    "audit": "Audit log",
     "health": "Maturity score",
     "investment": "Investment readiness",
     "kpi": "KPIs",
@@ -932,7 +943,9 @@
     },
     "footer": {
       "about": "An Algerian platform that brings audit, tax compliance, support and investment together.",
-      "nav": "Site links"
+      "nav": "Site links",
+      "privacy": "Privacy policy",
+      "terms": "Terms of use"
     }
   }
 }
