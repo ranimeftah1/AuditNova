@@ -93,10 +93,13 @@ export async function syncG50Entry(db: Db, owner: string, row: G50Row) {
   const built =
     row.status === "validated" && tva
       ? buildG50SettlementEntry(row.period_year, row.period_month, {
-          ...tva,
-          creditCarried: tva.creditCarried ?? 0,
-          creditToCarry: tva.creditToCarry ?? 0,
-          net: Math.max(0, tva.net),
+          // Declarations saved before phase 2b may lack some of these amounts.
+          lines: [],
+          collectee: Number(tva.collectee) || 0,
+          deductible: Number(tva.deductible) || 0,
+          creditCarried: Number(tva.creditCarried) || 0,
+          creditToCarry: Number(tva.creditToCarry) || 0,
+          net: Math.max(0, Number(tva.net) || 0),
         })
       : null;
   await writeSourceEntry(
