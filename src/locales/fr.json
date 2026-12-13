@@ -352,7 +352,8 @@
     "enrollments": "Demandes d'inscription",
     "startupHub": "Services Startup",
     "cdeHub": "Mémoire CDE",
-    "smeHub": "Services SME"
+    "smeHub": "Services SME",
+    "myAccountant": "Mon comptable"
   },
   "footer": {
     "rights": "© {{year}} AuditNova. Tous droits réservés.",

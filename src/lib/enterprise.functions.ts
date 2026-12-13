@@ -25,11 +25,16 @@ const companySchema = z.object({
 
 export const getCompany = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator((d: unknown) =>
+    z.object({ ownerId: z.string().uuid().optional() }).parse(d ?? {}),
+  )
+  .handler(async ({ data: input, context }) => {
+    // An accountant reads their client's company (database rules allow it only
+    // with an active access); everyone else reads their own.
     const { data, error } = await context.supabase
       .from("companies")
       .select("*")
-      .eq("user_id", context.userId)
+      .eq("user_id", input.ownerId ?? context.userId)
       .maybeSingle();
     if (error) throw new Error(error.message);
     return { company: data };

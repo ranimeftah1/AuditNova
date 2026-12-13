@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/select";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { listClients, upsertClient, deleteClient } from "@/lib/professional.functions";
+import { ClientFilesPanel } from "@/components/ClientFilesPanel";
 import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/clients")({
@@ -98,6 +99,9 @@ function ClientsPage() {
         </Button>
       </div>
 
+      <ClientFilesPanel />
+
+      <h3 className="text-lg font-semibold">{tr("دفتر العملاء")}</h3>
       <div className="relative max-w-md">
         <Search className="h-4 w-4 absolute start-3 top-3 text-muted-foreground" />
         <Input

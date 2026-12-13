@@ -8,6 +8,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { supabase } from "@/integrations/supabase/client";
 import { tr } from "@/lib/tr";
 import { ConsentGate } from "@/components/ConsentGate";
+import { ActingClientBanner } from "@/components/ActingClientBanner";
+import { setActingClient } from "@/lib/acting-client";
 
 type Profile = {
   first_name: string | null;
@@ -53,6 +55,7 @@ function DashboardLayout() {
           .maybeSingle(),
       ]);
       setProfile(p as Profile | null);
+      if (p && (p as Profile).account_type !== "professional") setActingClient(null);
       setSub(s as Subscription | null);
       setIsAdmin(Boolean(adminRole));
     })();
@@ -99,6 +102,7 @@ function DashboardLayout() {
               <ThemeToggle />
             </div>
           </header>
+          <ActingClientBanner enabled={accountType === "professional"} />
           <main className="flex-1 min-h-0">
             <Outlet />
           </main>

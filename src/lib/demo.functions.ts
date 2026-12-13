@@ -1,7 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/admin.functions";
-import { calcInvoiceTotals, calcPayrollLine, type InvoiceLineInput } from "@/lib/tax/calculations";
+import {
+  calcG50,
+  calcInvoiceTotals,
+  calcPayrollLine,
+  type InvoiceLineInput,
+} from "@/lib/tax/calculations";
+import { MOCK_G50_INPUT } from "@/lib/tax/mock-data";
 
 /**
  * Demo accounts for presentations (the platform video, the label committee).
@@ -514,6 +520,97 @@ async function seedAccountant(userId: string, startupId: string) {
       })
     ).error,
     "إشعار المؤسسة",
+  );
+
+  await seedDelegation(userId, startupId);
+}
+
+/**
+ * The company has given its accountant access to its file: he prepared the
+ * November G50 and sent it for approval; it waits on the company's
+ * "My accountant" page, with the change log filled in.
+ */
+async function seedDelegation(accountantId: string, startupId: string) {
+  const db = await admin();
+  const accountant = DEMO_ACCOUNTS.find((a) => a.key === "accountant")!;
+  check(
+    (
+      await db.from("client_access").insert({
+        enterprise_id: startupId,
+        professional_id: accountantId,
+        invite_email: accountant.email,
+        status: "active",
+        accepted_at: new Date(Date.now() - 20 * 864e5).toISOString(),
+      })
+    ).error,
+    "صلاحية المحاسب",
+  );
+
+  const input = { ...MOCK_G50_INPUT(), year: 2026, month: 11 };
+  const result = calcG50(input);
+  const { data: g50, error } = await db
+    .from("g50_declarations")
+    .insert({
+      user_id: startupId,
+      period_year: 2026,
+      period_month: 11,
+      status: "draft",
+      input_data: input,
+      computed_data: result,
+      total_due: result.totalDue,
+      deadline_date: result.deadline,
+      prepared_by: accountantId,
+      approval_status: "requested",
+    })
+    .select("id")
+    .single();
+  check(error, "تصريح G50 للموافقة");
+
+  const ago = (h: number) => new Date(Date.now() - h * 36e5).toISOString();
+  check(
+    (
+      await db.from("activity_log").insert([
+        {
+          owner_id: startupId,
+          actor_id: startupId,
+          entity: "tax_invoices",
+          action: "insert",
+          summary: "FV-2026-043",
+          created_at: ago(70),
+        },
+        {
+          owner_id: startupId,
+          actor_id: accountantId,
+          entity: "g50_declarations",
+          entity_id: g50!.id,
+          action: "insert",
+          summary: "G50 2026-11",
+          created_at: ago(26),
+        },
+        {
+          owner_id: startupId,
+          actor_id: accountantId,
+          entity: "g50_declarations",
+          entity_id: g50!.id,
+          action: "request",
+          summary: "G50 2026-11",
+          created_at: ago(25),
+        },
+      ])
+    ).error,
+    "سجل التغييرات",
+  );
+  check(
+    (
+      await db.from("notifications").insert({
+        user_id: startupId,
+        title: "تصريح G50 2026-11 بانتظار موافقتك",
+        body: "حضّره سمير حدّاد. راجعه ووافق عليه أو أعده للتعديل.",
+        type: "info",
+        link: "/dashboard/accountant",
+      })
+    ).error,
+    "إشعار الموافقة",
   );
 }
 

@@ -352,7 +352,8 @@
     "enrollments": "Enrollment requests",
     "startupHub": "Startup Services",
     "cdeHub": "CDE Thesis",
-    "smeHub": "SME Services"
+    "smeHub": "SME Services",
+    "myAccountant": "My accountant"
   },
   "footer": {
     "rights": "© {{year}} AuditNova. All rights reserved.",
