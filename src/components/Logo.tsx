@@ -1,5 +1,5 @@
-import markUrl from "@/assets/auditnova-mark.png";
-import roundLogoUrl from "@/assets/auditnova-logo-round.jpg";
+import markUrl from "@/assets/auditnova-mark.webp";
+import roundLogoUrl from "@/assets/auditnova-logo-round.webp";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 

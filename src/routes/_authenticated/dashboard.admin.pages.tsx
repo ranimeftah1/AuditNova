@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ExternalLink, Eye, Users, Trash2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { clearAccountCache, getAccount } from "@/lib/session";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { adminSwitchMyView } from "@/lib/admin.functions";
 import { adminDeleteDemo, adminDemoStatus, adminSeedDemo } from "@/lib/demo.functions";
@@ -178,13 +178,7 @@ function SwitchView() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const { data: auth } = await supabase.auth.getUser();
-      if (!auth.user) return;
-      const { data } = await supabase
-        .from("profiles")
-        .select("account_type, account_subtype")
-        .eq("id", auth.user.id)
-        .maybeSingle();
+      const data = (await getAccount())?.profile;
       if (cancelled || !data) return;
       setType(data.account_type as AccountType);
       setSubtype(data.account_subtype ?? "");
@@ -201,6 +195,7 @@ function SwitchView() {
     mutationFn: () => switchFn({ account_type: type, account_subtype: subtype || null }),
     onSuccess: () => {
       toast.success(tr("تم تغيير العرض. جارٍ إعادة التحميل…"));
+      clearAccountCache();
       window.location.assign("/dashboard");
     },
     onError: (e: Error) => toast.error(tr(e.message)),

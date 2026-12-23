@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState, useCallback } from "react";
 import { toast } from "sonner";
-import { z } from "zod";
+import { uuidParam } from "@/lib/search-params";
 import { ensureAcademicAccount } from "@/lib/academic-access";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import {
@@ -18,10 +18,10 @@ import { Progress } from "@/components/ui/progress";
 import { Sparkles, GraduationCap, Bot, Clock } from "lucide-react";
 import { tr } from "@/lib/tr";
 
-const quizzesSearchSchema = z.object({ quiz: z.string().uuid().optional() });
-
 export const Route = createFileRoute("/_authenticated/dashboard/quizzes")({
-  validateSearch: quizzesSearchSchema,
+  validateSearch: (search: Record<string, unknown>): { quiz?: string } => ({
+    quiz: uuidParam(search.quiz),
+  }),
   beforeLoad: ensureAcademicAccount,
   head: () => ({
     meta: [{ title: tr("الاختبارات — AuditNova") }, { name: "robots", content: "noindex" }],

@@ -28,14 +28,14 @@ import { setActingClient } from "@/lib/acting-client";
 
 type Mode = "signin" | "signup";
 
-const authSearchSchema = z.object({
-  mode: z.enum(["signin", "signup"]).optional().default("signin"),
-});
+type AuthSearch = { mode?: "signin" | "signup" };
 
 type Wilaya = { code: number; name_ar: string; name_fr: string; name_en: string };
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: authSearchSchema,
+  validateSearch: (search: Record<string, unknown>): AuthSearch => ({
+    mode: search.mode === "signup" ? "signup" : "signin",
+  }),
   head: () => ({
     meta: [
       { title: "Sign in — AuditNova" },
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { mode: initialMode } = Route.useSearch();
+  const { mode: initialMode = "signin" } = Route.useSearch();
   const [mode, setMode] = useState<Mode>(initialMode);
   const [wilayas, setWilayas] = useState<Wilaya[]>([]);
 

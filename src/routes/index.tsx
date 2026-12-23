@@ -16,7 +16,7 @@ import {
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
-import markUrl from "@/assets/auditnova-mark.png";
+import markUrl from "@/assets/auditnova-mark.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({

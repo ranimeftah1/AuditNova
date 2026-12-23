@@ -11,15 +11,15 @@
   "dir": "rtl",
   "icons": [
     {
-      "src": "/__l5e/assets-v1/33da60b1-3cd3-4451-8cb4-298cf1da764e/auditnova-logo.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/__l5e/assets-v1/33da60b1-3cd3-4451-8cb4-298cf1da764e/auditnova-logo.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg",
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

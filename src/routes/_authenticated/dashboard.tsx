@@ -5,19 +5,11 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { supabase } from "@/integrations/supabase/client";
+import { getAccount, type Account } from "@/lib/session";
 import { tr } from "@/lib/tr";
 import { ConsentGate } from "@/components/ConsentGate";
 import { ActingClientBanner } from "@/components/ActingClientBanner";
 import { setActingClient } from "@/lib/acting-client";
-
-type Profile = {
-  first_name: string | null;
-  last_name: string | null;
-  account_type: "enterprise" | "professional" | "academic" | "investor";
-  account_subtype: string | null;
-};
-type Subscription = { plan: string; status: string; trial_ends_at: string | null };
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -28,37 +20,16 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function DashboardLayout() {
   const { t } = useTranslation();
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [sub, setSub] = useState<Subscription | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [account, setAccount] = useState<Account | null>(null);
+  const profile = account?.profile ?? null;
+  const sub = account?.subscription ?? null;
+  const isAdmin = Boolean(account?.isAdmin);
 
   useEffect(() => {
-    (async () => {
-      const { data: user } = await supabase.auth.getUser();
-      if (!user.user) return;
-      const [{ data: p }, { data: s }, { data: adminRole }] = await Promise.all([
-        supabase
-          .from("profiles")
-          .select("first_name,last_name,account_type,account_subtype")
-          .eq("id", user.user.id)
-          .maybeSingle(),
-        supabase
-          .from("subscriptions")
-          .select("plan,status,trial_ends_at")
-          .eq("user_id", user.user.id)
-          .maybeSingle(),
-        supabase
-          .from("user_roles")
-          .select("role")
-          .eq("user_id", user.user.id)
-          .eq("role", "admin")
-          .maybeSingle(),
-      ]);
-      setProfile(p as Profile | null);
-      if (p && (p as Profile).account_type !== "professional") setActingClient(null);
-      setSub(s as Subscription | null);
-      setIsAdmin(Boolean(adminRole));
-    })();
+    void getAccount().then((a) => {
+      setAccount(a);
+      if (a?.profile && a.profile.account_type !== "professional") setActingClient(null);
+    });
   }, []);
 
   const accountType = profile?.account_type ?? "enterprise";

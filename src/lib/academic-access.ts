@@ -1,7 +1,8 @@
 import { redirect } from "@tanstack/react-router";
 import { createMiddleware } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { supabase } from "@/integrations/supabase/client";
+import type { supabase } from "@/integrations/supabase/client";
+import { getAccount } from "@/lib/session";
 import { tr } from "@/lib/tr";
 
 export type AcademicProfile = {
@@ -18,14 +19,7 @@ export function isStudent(subtype: string | null | undefined) {
 }
 
 export async function getAcademicProfile(): Promise<AcademicProfile | null> {
-  const { data: user } = await supabase.auth.getUser();
-  if (!user.user) return null;
-  const { data } = await supabase
-    .from("profiles")
-    .select("account_type,account_subtype")
-    .eq("id", user.user.id)
-    .maybeSingle();
-  return data as AcademicProfile | null;
+  return (await getAccount())?.profile ?? null;
 }
 
 export async function ensureAcademicAccount() {

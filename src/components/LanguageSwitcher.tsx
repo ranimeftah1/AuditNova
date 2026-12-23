@@ -7,10 +7,17 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { SUPPORTED_LOCALES } from "@/lib/i18n";
-import { trDeep } from "@/lib/tr";
+import { SUPPORTED_LOCALES, setLanguage } from "@/lib/i18n";
+import { toast } from "sonner";
 
-const LABELS: Record<string, string> = trDeep({ ar: "العربية", fr: "Français", en: "English" });
+const LABELS: Record<string, string> = { ar: "العربية", fr: "Français", en: "English" };
+
+/** Shown when the texts of a language could not be downloaded, in that language. */
+const LOAD_ERROR: Record<string, string> = {
+  ar: "تعذّر تغيير اللغة. تحقق من الاتصال وأعد المحاولة.",
+  fr: "Impossible de changer la langue. Vérifiez la connexion et réessayez.",
+  en: "Could not change the language. Check your connection and try again.",
+};
 
 export function LanguageSwitcher() {
   const { i18n } = useTranslation();
@@ -24,7 +31,10 @@ export function LanguageSwitcher() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {SUPPORTED_LOCALES.map((l) => (
-          <DropdownMenuItem key={l} onClick={() => i18n.changeLanguage(l)}>
+          <DropdownMenuItem
+            key={l}
+            onClick={() => setLanguage(l).catch(() => toast.error(LOAD_ERROR[l]))}
+          >
             {LABELS[l]}
           </DropdownMenuItem>
         ))}
