@@ -5654,5 +5654,945 @@
  "مشتريات الشهر — 0%": {
   "fr": "Achats du mois — 0%",
   "en": "Month's purchases — 0%"
+ },
+ "جديد": {
+  "fr": "Nouveau",
+  "en": "New"
+ },
+ "حصري": {
+  "fr": "Exclusif",
+  "en": "Exclusive"
+ },
+ "تحديث": {
+  "fr": "Mise à jour",
+  "en": "Update"
+ },
+ "حُذف الإعلان": {
+  "fr": "Annonce supprimée",
+  "en": "Announcement deleted"
+ },
+ "إعلانات المنصة": {
+  "fr": "Annonces de la plateforme",
+  "en": "Platform announcements"
+ },
+ "من فريق AuditNova": {
+  "fr": "De l'équipe AuditNova",
+  "en": "From the AuditNova team"
+ },
+ "احذف الإعلان": {
+  "fr": "Supprimer l'annonce",
+  "en": "Delete announcement"
+ },
+ "اكتب عنوان الإعلان": {
+  "fr": "Écrivez le titre de l'annonce",
+  "en": "Write the announcement title"
+ },
+ "نُشر الإعلان ووصل إشعاره إلى الأعضاء: {{v0}}": {
+  "fr": "Annonce publiée, membres notifiés : {{v0}}",
+  "en": "Announcement published, members notified: {{v0}}"
+ },
+ "نُشر الإعلان في أعلى الصفحة": {
+  "fr": "Annonce publiée en haut de la page",
+  "en": "Announcement published at the top of the page"
+ },
+ "إعلان باسم المنصة": {
+  "fr": "Annonce au nom de la plateforme",
+  "en": "Announce as the platform"
+ },
+ "أرسل إشعاراً إلى كل الأعضاء أيضاً": {
+  "fr": "Envoyer aussi une notification à tous les membres",
+  "en": "Also notify every member"
+ },
+ "انشر الإعلان": {
+  "fr": "Publier l'annonce",
+  "en": "Publish announcement"
+ },
+ "خبر": {
+  "fr": "Actualité",
+  "en": "News"
+ },
+ "سؤال": {
+  "fr": "Question",
+  "en": "Question"
+ },
+ "فرصة": {
+  "fr": "Opportunité",
+  "en": "Opportunity"
+ },
+ "استطلاع": {
+  "fr": "Sondage",
+  "en": "Poll"
+ },
+ "حساب عرض": {
+  "fr": "Compte de démonstration",
+  "en": "Demo account"
+ },
+ "عدد الأصوات: {{v0}}. اختر إجابة لتصوّت.": {
+  "fr": "Votes : {{v0}}. Choisissez une réponse pour voter.",
+  "en": "Votes: {{v0}}. Pick an answer to vote."
+ },
+ "عدد الأصوات: {{v0}}، وصوتك محسوب.": {
+  "fr": "Votes : {{v0}}, le vôtre compris.",
+  "en": "Votes: {{v0}}, including yours."
+ },
+ "وصل بلاغك إلى إدارة المنصة": {
+  "fr": "Votre signalement est arrivé à l'administration",
+  "en": "Your report reached the administrators"
+ },
+ "حُذف المنشور": {
+  "fr": "Publication supprimée",
+  "en": "Post deleted"
+ },
+ "خيارات المنشور": {
+  "fr": "Options de la publication",
+  "en": "Post options"
+ },
+ "احذف المنشور": {
+  "fr": "Supprimer la publication",
+  "en": "Delete post"
+ },
+ "أبلغ الإدارة عنه": {
+  "fr": "Signaler à l'administration",
+  "en": "Report to the administrators"
+ },
+ "مفيد ({{v0}})": {
+  "fr": "Utile ({{v0}})",
+  "en": "Useful ({{v0}})"
+ },
+ "الردود ({{v0}})": {
+  "fr": "Réponses ({{v0}})",
+  "en": "Replies ({{v0}})"
+ },
+ "افتح غرفة حول هذا": {
+  "fr": "Ouvrir une salle à ce sujet",
+  "en": "Open a room about this"
+ },
+ "احذف رد {{v0}}": {
+  "fr": "Supprimer la réponse de {{v0}}",
+  "en": "Delete {{v0}}'s reply"
+ },
+ "اكتب رداً": {
+  "fr": "Écrire une réponse",
+  "en": "Write a reply"
+ },
+ "رد": {
+  "fr": "Répondre",
+  "en": "Reply"
+ },
+ "اكتب نص المنشور أولاً": {
+  "fr": "Écrivez d'abord le texte",
+  "en": "Write the post first"
+ },
+ "اكتب خيارين على الأقل للاستطلاع": {
+  "fr": "Écrivez au moins deux choix pour le sondage",
+  "en": "Write at least two poll options"
+ },
+ "نُشر في المجتمع": {
+  "fr": "Publié dans la communauté",
+  "en": "Posted to the community"
+ },
+ "ماذا تريد أن تشارك؟": {
+  "fr": "Que voulez-vous partager ?",
+  "en": "What do you want to share?"
+ },
+ "مثال: ما أكثر شيء يأخذ وقتك في نهاية الشهر؟": {
+  "fr": "Exemple : qu'est-ce qui vous prend le plus de temps en fin de mois ?",
+  "en": "Example: what takes most of your time at month end?"
+ },
+ "مثال: نبحث عن مزرعة لتجربة نظام سقي": {
+  "fr": "Exemple : nous cherchons une ferme pour tester un système d'irrigation",
+  "en": "Example: we are looking for a farm to test an irrigation system"
+ },
+ "الخيار {{v0}}": {
+  "fr": "Choix {{v0}}",
+  "en": "Option {{v0}}"
+ },
+ "أضف خياراً": {
+  "fr": "Ajouter un choix",
+  "en": "Add an option"
+ },
+ "انشر": {
+  "fr": "Publier",
+  "en": "Post"
+ },
+ "يظهر منشورك باسمك لكل أعضاء المنصة. لا تنشر أرقام مؤسستك ولا معطيات أشخاص آخرين.": {
+  "fr": "Tous les membres voient votre publication et votre nom. N'y mettez ni les chiffres de votre entreprise ni les données d'autres personnes.",
+  "en": "Every member sees your post and your name. Leave out your company's figures and other people's data."
+ },
+ "محادثة الغرفة": {
+  "fr": "Conversation de la salle",
+  "en": "Room conversation"
+ },
+ "اكتب رسالة": {
+  "fr": "Écrire un message",
+  "en": "Write a message"
+ },
+ "أرسل": {
+  "fr": "Envoyer",
+  "en": "Send"
+ },
+ "اكتب ما اتفقتم عليه: يظهر في المحضر ويصبح مهمة عند صاحبه.": {
+  "fr": "Écrivez ce que vous avez convenu : cela figure au procès-verbal et devient une tâche pour son responsable.",
+  "en": "Write what you agreed: it goes in the minutes and becomes a task for the person in charge."
+ },
+ "لم يُسجَّل أي قرار.": {
+  "fr": "Aucune décision enregistrée.",
+  "en": "No decision was recorded."
+ },
+ "أُنجز: {{v0}}": {
+  "fr": "Fait : {{v0}}",
+  "en": "Done: {{v0}}"
+ },
+ "على {{v0}}": {
+  "fr": "Pour {{v0}}",
+  "en": "For {{v0}}"
+ },
+ "بلا مسؤول": {
+  "fr": "Sans responsable",
+  "en": "Nobody in charge"
+ },
+ "قبل {{v0}}": {
+  "fr": "avant le {{v0}}",
+  "en": "by {{v0}}"
+ },
+ "احذف القرار: {{v0}}": {
+  "fr": "Supprimer la décision : {{v0}}",
+  "en": "Delete decision: {{v0}}"
+ },
+ "نص القرار": {
+  "fr": "Texte de la décision",
+  "en": "Decision"
+ },
+ "مثال: إيداع التصريح في قباضة الضرائب": {
+  "fr": "Exemple : déposer la déclaration à la recette des impôts",
+  "en": "Example: file the return at the tax office"
+ },
+ "المسؤول عن التنفيذ": {
+  "fr": "Responsable",
+  "en": "Person in charge"
+ },
+ "من المسؤول؟": {
+  "fr": "Qui s'en charge ?",
+  "en": "Who does it?"
+ },
+ "الأجل": {
+  "fr": "Échéance",
+  "en": "Due date"
+ },
+ "سجّل القرار": {
+  "fr": "Enregistrer la décision",
+  "en": "Record decision"
+ },
+ "ابحث عن عضو بالاسم": {
+  "fr": "Chercher un membre par son nom",
+  "en": "Search a member by name"
+ },
+ "مدعو": {
+  "fr": "Invité",
+  "en": "Invited"
+ },
+ "ادعُ": {
+  "fr": "Inviter",
+  "en": "Invite"
+ },
+ "لا يوجد عضو بهذا الاسم.": {
+  "fr": "Aucun membre ne porte ce nom.",
+  "en": "No member has this name."
+ },
+ "اكتب اسم العضو للبحث عنه في المنصة.": {
+  "fr": "Écrivez le nom d'un membre pour le trouver.",
+  "en": "Type a member's name to find them."
+ },
+ "صادقت عليه المؤسسة": {
+  "fr": "Validée par l'entreprise",
+  "en": "Validated by the company"
+ },
+ "ينتظر موافقة المؤسسة": {
+  "fr": "En attente de l'accord de l'entreprise",
+  "en": "Waiting for the company's approval"
+ },
+ "لم يُصادق عليه بعد": {
+  "fr": "Pas encore validée",
+  "en": "Not validated yet"
+ },
+ "محضر جلسة": {
+  "fr": "Procès-verbal de séance",
+  "en": "Meeting minutes"
+ },
+ "بداية الجلسة": {
+  "fr": "Début de la séance",
+  "en": "Start"
+ },
+ "نهاية الجلسة": {
+  "fr": "Fin de la séance",
+  "en": "End"
+ },
+ "الحاضرون": {
+  "fr": "Présents",
+  "en": "Present"
+ },
+ "الملف": {
+  "fr": "Dossier",
+  "en": "File"
+ },
+ "المؤسسة": {
+  "fr": "Entreprise",
+  "en": "Company"
+ },
+ "التصريح": {
+  "fr": "Déclaration",
+  "en": "Return"
+ },
+ "المجموع عند فتح الغرفة": {
+  "fr": "Total à l'ouverture de la salle",
+  "en": "Total when the room opened"
+ },
+ "المجموع عند نهاية الجلسة": {
+  "fr": "Total à la fin de la séance",
+  "en": "Total at the end"
+ },
+ "فواتير أُضيفت أثناء الجلسة": {
+  "fr": "Factures ajoutées pendant la séance",
+  "en": "Invoices added during the meeting"
+ },
+ "حالة التصريح": {
+  "fr": "État de la déclaration",
+  "en": "Return status"
+ },
+ "القرارات": {
+  "fr": "Décisions",
+  "en": "Decisions"
+ },
+ "القرار": {
+  "fr": "Décision",
+  "en": "Decision"
+ },
+ "من": {
+  "fr": "Du",
+  "en": "From"
+ },
+ "إلى": {
+  "fr": "au",
+  "en": "to"
+ },
+ "محضر الجلسة": {
+  "fr": "Procès-verbal",
+  "en": "Minutes"
+ },
+ "اطبع أو احفظ PDF": {
+  "fr": "Imprimer ou enregistrer en PDF",
+  "en": "Print or save as PDF"
+ },
+ "تصريح G50، {{v0}}": {
+  "fr": "Déclaration G50, {{v0}}",
+  "en": "G50 return, {{v0}}"
+ },
+ "مراجعة G50 {{v0}}": {
+  "fr": "Revue du G50 {{v0}}",
+  "en": "G50 review, {{v0}}"
+ },
+ "اكتب موضوع الغرفة": {
+  "fr": "Écrivez le sujet de la salle",
+  "en": "Write the room's topic"
+ },
+ "اختر تاريخ الموعد وساعته": {
+  "fr": "Choisissez la date et l'heure",
+  "en": "Pick the date and time"
+ },
+ "حُجزت الغرفة ووصلت الدعوات": {
+  "fr": "Salle réservée, invitations envoyées",
+  "en": "Room booked, invitations sent"
+ },
+ "افتح غرفة": {
+  "fr": "Ouvrir une salle",
+  "en": "Open a room"
+ },
+ "ادعُ من تحتاج، وتحدثوا حول نفس الملف، واخرجوا بمحضر ومهام.": {
+  "fr": "Invitez qui il faut, travaillez sur le même dossier et repartez avec un procès-verbal et des tâches.",
+  "en": "Invite who you need, work on the same file, and leave with minutes and tasks."
+ },
+ "اجتماع، حتى 8 أشخاص": {
+  "fr": "Réunion, jusqu'à 8 personnes",
+  "en": "Meeting, up to 8 people"
+ },
+ "مكتب، حتى 3 أشخاص": {
+  "fr": "Bureau, jusqu'à 3 personnes",
+  "en": "Office, up to 3 people"
+ },
+ "ماذا على الطاولة؟": {
+  "fr": "Qu'y a-t-il sur la table ?",
+  "en": "What is on the table?"
+ },
+ "حديث بلا ملف": {
+  "fr": "Discussion sans dossier",
+  "en": "Talk without a file"
+ },
+ "ملف أي مؤسسة؟": {
+  "fr": "Dossier de quelle entreprise ?",
+  "en": "Which company's file?"
+ },
+ "شهر التصريح": {
+  "fr": "Mois de la déclaration",
+  "en": "Month of the return"
+ },
+ "لا توجد مؤسسة فتحت لك ملفها بعد. تدعوك المؤسسة من صفحة «محاسبي».": {
+  "fr": "Aucune entreprise ne vous a encore ouvert son dossier. L'entreprise vous invite depuis sa page « Mon comptable ».",
+  "en": "No company has opened its file to you yet. The company invites you from its \"My accountant\" page."
+ },
+ "الموضوع": {
+  "fr": "Sujet",
+  "en": "Topic"
+ },
+ "مثال: عقد المورد الجديد": {
+  "fr": "Exemple : contrat du nouveau fournisseur",
+  "en": "Example: the new supplier's contract"
+ },
+ "تصل الدعوة إلى المؤسسة صاحبة الملف. وهي وحدها تدعو أشخاصاً آخرين إلى ملفها.": {
+  "fr": "L'invitation part à l'entreprise propriétaire du dossier. Elle seule peut y inviter d'autres personnes.",
+  "en": "The invitation goes to the company that owns the file. Only the company can invite others to it."
+ },
+ "من تدعو؟": {
+  "fr": "Qui invitez-vous ?",
+  "en": "Who do you invite?"
+ },
+ "في موعد": {
+  "fr": "À une date",
+  "en": "Later"
+ },
+ "تاريخ الموعد وساعته": {
+  "fr": "Date et heure",
+  "en": "Date and time"
+ },
+ "احجز الغرفة وأرسل الدعوات": {
+  "fr": "Réserver la salle et envoyer les invitations",
+  "en": "Book the room and send invitations"
+ },
+ "افتح الغرفة وأرسل الدعوات": {
+  "fr": "Ouvrir la salle et envoyer les invitations",
+  "en": "Open the room and send invitations"
+ },
+ "بيع بضائع": {
+  "fr": "Vente de marchandises",
+  "en": "Sale of goods"
+ },
+ "بيع منتجات مصنّعة": {
+  "fr": "Vente de produits fabriqués",
+  "en": "Sale of manufactured products"
+ },
+ "تقديم خدمات": {
+  "fr": "Prestation de services",
+  "en": "Services provided"
+ },
+ "شراء بضائع": {
+  "fr": "Achat de marchandises",
+  "en": "Purchase of goods"
+ },
+ "شراء مواد أولية": {
+  "fr": "Achat de matières premières",
+  "en": "Purchase of raw materials"
+ },
+ "خدمات ودراسات": {
+  "fr": "Services et études",
+  "en": "Services and studies"
+ },
+ "اكتب رقم الفاتورة واسم الطرف الآخر": {
+  "fr": "Écrivez le numéro de la facture et le nom de l'autre partie",
+  "en": "Write the invoice number and the other party's name"
+ },
+ "اكتب المبلغ خارج الرسم": {
+  "fr": "Écrivez le montant hors taxe",
+  "en": "Write the amount before tax"
+ },
+ "دخلت الفاتورة وتحدّثت الأرقام عند كل الحاضرين": {
+  "fr": "Facture ajoutée, les chiffres ont changé pour tous les présents",
+  "en": "Invoice added, the figures changed for everyone present"
+ },
+ "المبلغ خارج الرسم (دج)": {
+  "fr": "Montant HT (DA)",
+  "en": "Amount before tax (DZD)"
+ },
+ "أدخل الفاتورة": {
+  "fr": "Ajouter la facture",
+  "en": "Add invoice"
+ },
+ "أرسله المحاسب، وينتظر موافقة المؤسسة.": {
+  "fr": "Envoyée par le comptable, en attente de l'accord de l'entreprise.",
+  "en": "Sent by the accountant, waiting for the company's approval."
+ },
+ "تغيّرت الأرقام بعد إرسال التصريح للموافقة.": {
+  "fr": "Les chiffres ont changé depuis l'envoi pour accord.",
+  "en": "The figures changed after the return was sent for approval."
+ },
+ "أعادته المؤسسة للتعديل: {{v0}}": {
+  "fr": "Renvoyée par l'entreprise pour correction : {{v0}}",
+  "en": "Returned by the company for changes: {{v0}}"
+ },
+ "أعادته المؤسسة للتعديل.": {
+  "fr": "Renvoyée par l'entreprise pour correction.",
+  "en": "Returned by the company for changes."
+ },
+ "لم يُحفظ هذا التصريح بعد.": {
+  "fr": "Cette déclaration n'est pas encore enregistrée.",
+  "en": "This return is not saved yet."
+ },
+ "محفوظ كمسودة.": {
+  "fr": "Enregistrée comme brouillon.",
+  "en": "Saved as a draft."
+ },
+ "صادقت عليه المؤسسة.": {
+  "fr": "Validée par l'entreprise.",
+  "en": "Validated by the company."
+ },
+ "تغيّرت الأرقام بعد المصادقة على التصريح.": {
+  "fr": "Les chiffres ont changé depuis la validation.",
+  "en": "The figures changed after the return was validated."
+ },
+ "صادقت على التصريح وسُجّل قيده في المحاسبة": {
+  "fr": "Déclaration validée, son écriture est passée en comptabilité",
+  "en": "Return validated, its entry is in the books"
+ },
+ "الرسم على المبيعات (TVA المحصّلة)": {
+  "fr": "TVA collectée sur les ventes",
+  "en": "VAT collected on sales"
+ },
+ "الرسم على المشتريات (TVA القابلة للاسترجاع)": {
+  "fr": "TVA récupérable sur les achats",
+  "en": "VAT recoverable on purchases"
+ },
+ "رصيد مرحّل من الشهر السابق": {
+  "fr": "Crédit reporté du mois précédent",
+  "en": "Credit from the previous month"
+ },
+ "TVA الواجب دفعها": {
+  "fr": "TVA à payer",
+  "en": "VAT to pay"
+ },
+ "رصيد يُرحّل للشهر القادم": {
+  "fr": "Crédit à reporter au mois suivant",
+  "en": "Credit carried to next month"
+ },
+ "IRG المقتطع من الأجور": {
+  "fr": "IRG retenu sur les salaires",
+  "en": "Income tax withheld on wages (IRG)"
+ },
+ "الملف على الطاولة": {
+  "fr": "Dossier sur la table",
+  "en": "File on the table"
+ },
+ "محسوب الآن من فواتير الشهر ({{v0}}) وكشوف أجوره ({{v1}}). آخر أجل للإيداع: {{v2}}.": {
+  "fr": "Calculé à l'instant depuis les factures du mois ({{v0}}) et ses fiches de paie ({{v1}}). Date limite de dépôt : {{v2}}.",
+  "en": "Computed now from the month's invoices ({{v0}}) and payslips ({{v1}}). Filing deadline: {{v2}}."
+ },
+ "البند": {
+  "fr": "Rubrique",
+  "en": "Item"
+ },
+ "منذ فتح الغرفة: {{v0}}": {
+  "fr": "Depuis l'ouverture de la salle : {{v0}}",
+  "en": "Since the room opened: {{v0}}"
+ },
+ "صادق على التصريح": {
+  "fr": "Valider la déclaration",
+  "en": "Validate the return"
+ },
+ "أرسل للموافقة": {
+  "fr": "Envoyer pour accord",
+  "en": "Send for approval"
+ },
+ "أعده للتعديل": {
+  "fr": "Renvoyer pour correction",
+  "en": "Return for changes"
+ },
+ "أضف فاتورة ناقصة": {
+  "fr": "Ajouter une facture manquante",
+  "en": "Add a missing invoice"
+ },
+ "ما الذي يجب تعديله؟": {
+  "fr": "Que faut-il corriger ?",
+  "en": "What needs changing?"
+ },
+ "فواتير الشهر ({{v0}})": {
+  "fr": "Factures du mois ({{v0}})",
+  "en": "Invoices of the month ({{v0}})"
+ },
+ "ترى المجاميع فقط. تعديل الملف للمؤسسة ومحاسبها.": {
+  "fr": "Vous voyez seulement les totaux. L'entreprise et son comptable modifient le dossier.",
+  "en": "You see totals only. The company and its accountant change the file."
+ },
+ "داخل الغرفة": {
+  "fr": "Dans la salle",
+  "en": "In the room"
+ },
+ "لم يجب بعد": {
+  "fr": "Pas encore répondu",
+  "en": "No answer yet"
+ },
+ "خارج الغرفة": {
+  "fr": "Hors de la salle",
+  "en": "Out of the room"
+ },
+ "مكتب": {
+  "fr": "Bureau",
+  "en": "Office"
+ },
+ "اجتماع": {
+  "fr": "Réunion",
+  "en": "Meeting"
+ },
+ "مباشر": {
+  "fr": "En direct",
+  "en": "Live"
+ },
+ "داخلها الآن: {{v0}} من {{v1}}": {
+  "fr": "Présents : {{v0}} sur {{v1}}",
+  "en": "Inside now: {{v0}} of {{v1}}"
+ },
+ "أعتذر": {
+  "fr": "Décliner",
+  "en": "Decline"
+ },
+ "اقبل وادخل": {
+  "fr": "Accepter et entrer",
+  "en": "Accept and enter"
+ },
+ "ادخل": {
+  "fr": "Entrer",
+  "en": "Enter"
+ },
+ "وصلت إلى الحد اليومي: 20 منشوراً في 24 ساعة": {
+  "fr": "Limite atteinte : 20 publications en 24 heures",
+  "en": "Daily limit reached: 20 posts in 24 hours"
+ },
+ "لا يمكنك حذف هذا المنشور": {
+  "fr": "Vous ne pouvez pas supprimer cette publication",
+  "en": "You cannot delete this post"
+ },
+ "وصلت إلى الحد اليومي: 100 رد في 24 ساعة": {
+  "fr": "Limite atteinte : 100 réponses en 24 heures",
+  "en": "Daily limit reached: 100 replies in 24 hours"
+ },
+ "لا يمكنك حذف هذا الرد": {
+  "fr": "Vous ne pouvez pas supprimer cette réponse",
+  "en": "You cannot delete this reply"
+ },
+ "هذه الغرفة غير موجودة أو لست مدعواً إليها": {
+  "fr": "Cette salle n'existe pas, ou vous n'y êtes pas invité",
+  "en": "This room does not exist, or you are not invited to it"
+ },
+ "انتهت هذه الغرفة": {
+  "fr": "Cette salle est fermée",
+  "en": "This room is closed"
+ },
+ "المؤسسة وحدها تدعو أشخاصاً آخرين إلى ملفها": {
+  "fr": "Seule l'entreprise peut inviter d'autres personnes à son dossier",
+  "en": "Only the company can invite others to its file"
+ },
+ "ادعُ شخصاً واحداً على الأقل": {
+  "fr": "Invitez au moins une personne",
+  "en": "Invite at least one person"
+ },
+ "الغرفة ممتلئة: المكتب لـ 3 أشخاص والاجتماع لـ 8": {
+  "fr": "Salle pleine : un bureau accueille 3 personnes, une réunion 8",
+  "en": "The room is full: an office holds 3 people, a meeting 8"
+ },
+ "لا تملك صلاحية الدعوة إلى هذه الغرفة": {
+  "fr": "Vous ne pouvez pas inviter dans cette salle",
+  "en": "You cannot invite people to this room"
+ },
+ "لا تملك صلاحية إخراج هذا العضو": {
+  "fr": "Vous ne pouvez pas retirer ce membre",
+  "en": "You cannot remove this member"
+ },
+ "تعذّر الإرسال: الغرفة منتهية أو لم تدخلها بعد": {
+  "fr": "Message non envoyé : la salle est fermée ou vous n'y êtes pas entré",
+  "en": "Not sent: the room is closed or you have not entered it"
+ },
+ "تعذّر حفظ القرار: الغرفة منتهية أو لم تدخلها بعد": {
+  "fr": "Décision non enregistrée : la salle est fermée ou vous n'y êtes pas entré",
+  "en": "Not saved: the room is closed or you have not entered it"
+ },
+ "هذه المهمة ليست لك": {
+  "fr": "Cette tâche n'est pas la vôtre",
+  "en": "This task is not yours"
+ },
+ "المؤسسة ومحاسبها فقط يعدّلان الملف": {
+  "fr": "Seuls l'entreprise et son comptable modifient le dossier",
+  "en": "Only the company and its accountant can change the file"
+ },
+ "تاريخ الفاتورة خارج شهر هذا التصريح": {
+  "fr": "La date de la facture est hors du mois de cette déclaration",
+  "en": "The invoice date is outside this return's month"
+ },
+ "هذه الفاتورة مسجّلة من قبل": {
+  "fr": "Cette facture est déjà enregistrée",
+  "en": "This invoice is already recorded"
+ },
+ "المحاسب هو من يرسل التصريح للموافقة": {
+  "fr": "C'est le comptable qui envoie la déclaration pour accord",
+  "en": "The accountant sends the return for approval"
+ },
+ "المؤسسة وحدها توافق على تصريحها": {
+  "fr": "Seule l'entreprise valide sa déclaration",
+  "en": "Only the company approves its return"
+ },
+ "تغيّرت الأرقام منذ لحظات. راجع المبلغ الجديد ثم أعد المحاولة": {
+  "fr": "Les chiffres viennent de changer. Vérifiez le nouveau montant puis réessayez",
+  "en": "The figures have just changed. Check the new amount and try again"
+ },
+ "لا يوجد تصريح ينتظر موافقتك": {
+  "fr": "Aucune déclaration n'attend votre accord",
+  "en": "No return is waiting for your approval"
+ },
+ "صاحب الغرفة أو المؤسسة فقط ينهيان الجلسة": {
+  "fr": "Seul l'hôte ou l'entreprise peut terminer la séance",
+  "en": "Only the host or the company can end the meeting"
+ },
+ "مجتمع أوديتنوفا": {
+  "fr": "Communauté AuditNova",
+  "en": "AuditNova Community"
+ },
+ "المحاسبون والمهنيون": {
+  "fr": "Comptables et professionnels",
+  "en": "Accountants and professionals"
+ },
+ "المستثمرون": {
+  "fr": "Investisseurs",
+  "en": "Investors"
+ },
+ "الجامعة": {
+  "fr": "Université",
+  "en": "University"
+ },
+ "المكان الذي يجمع كل أعضاء المنصة: مؤسسات، محاسبون، مستثمرون وجامعة.": {
+  "fr": "Le lieu qui réunit tous les membres : entreprises, comptables, investisseurs et université.",
+  "en": "Where every member meets: companies, accountants, investors and academics."
+ },
+ "المنشورات": {
+  "fr": "Publications",
+  "en": "Posts"
+ },
+ "من تريد أن تقرأ؟": {
+  "fr": "Qui voulez-vous lire ?",
+  "en": "Who do you want to read?"
+ },
+ "لا يوجد منشور بعد. كن أول من يكتب.": {
+  "fr": "Aucune publication pour l'instant. Écrivez la première.",
+  "en": "No posts yet. Write the first one."
+ },
+ "لا يوجد منشور من هذه الفئة بعد.": {
+  "fr": "Aucune publication de cette catégorie pour l'instant.",
+  "en": "No posts from this group yet."
+ },
+ "اطرح سؤالاً محاسبياً، أو اعرض فرصة، أو ابحث عن شريك.": {
+  "fr": "Posez une question comptable, proposez une opportunité ou cherchez un partenaire.",
+  "en": "Ask an accounting question, offer an opportunity, or look for a partner."
+ },
+ "اعرض منشورات أقدم": {
+  "fr": "Voir les publications plus anciennes",
+  "en": "Show older posts"
+ },
+ "غرفك المفتوحة": {
+  "fr": "Vos salles ouvertes",
+  "en": "Your open rooms"
+ },
+ "افتح غرفة مع محاسبك أو شريكك حول تصريح أو موضوع، واخرجوا بمحضر ومهام.": {
+  "fr": "Ouvrez une salle avec votre comptable ou votre partenaire sur une déclaration ou un sujet, et repartez avec un procès-verbal et des tâches.",
+  "en": "Open a room with your accountant or partner about a return or a topic, and leave with minutes and tasks."
+ },
+ "دعوة جديدة": {
+  "fr": "Nouvelle invitation",
+  "en": "New invitation"
+ },
+ "داخلها الآن: {{v0}}": {
+  "fr": "Présents : {{v0}}",
+  "en": "Inside now: {{v0}}"
+ },
+ "لا أحد داخلها الآن": {
+  "fr": "Personne pour l'instant",
+  "en": "Nobody inside now"
+ },
+ "ادخل إلى الغرف": {
+  "fr": "Aller aux salles",
+  "en": "Go to the rooms"
+ },
+ "غرفة — AuditNova": {
+  "fr": "Salle — AuditNova",
+  "en": "Room — AuditNova"
+ },
+ "وصلت الدعوة": {
+  "fr": "Invitation envoyée",
+  "en": "Invitation sent"
+ },
+ "انتهت الجلسة، والمحضر جاهز": {
+  "fr": "Séance terminée, le procès-verbal est prêt",
+  "en": "Meeting ended, the minutes are ready"
+ },
+ "كل الغرف": {
+  "fr": "Toutes les salles",
+  "en": "All rooms"
+ },
+ "انتهت": {
+  "fr": "Terminée",
+  "en": "Ended"
+ },
+ "ادعُ شخصاً": {
+  "fr": "Inviter quelqu'un",
+  "en": "Invite someone"
+ },
+ "أنهِ الجلسة": {
+  "fr": "Terminer la séance",
+  "en": "End meeting"
+ },
+ "تنهي الجلسة وتكتب المحضر؟": {
+  "fr": "Terminer la séance et rédiger le procès-verbal ?",
+  "en": "End the meeting and write the minutes?"
+ },
+ "تُغلق الغرفة على الجميع. عدد القرارات المسجّلة: {{v0}}، وكل قرار له مسؤول يصبح مهمة عنده.": {
+  "fr": "La salle se ferme pour tout le monde. Décisions enregistrées : {{v0}}. Chaque décision qui a un responsable devient sa tâche.",
+  "en": "The room closes for everyone. Decisions recorded: {{v0}}. Each decision with a person in charge becomes their task."
+ },
+ "تابع الجلسة": {
+  "fr": "Continuer la séance",
+  "en": "Keep going"
+ },
+ "أعضاء الغرفة": {
+  "fr": "Membres de la salle",
+  "en": "Room members"
+ },
+ "أخرج {{v0}} من الغرفة": {
+  "fr": "Retirer {{v0}} de la salle",
+  "en": "Remove {{v0}} from the room"
+ },
+ "أنت مدعو إلى هذه الغرفة": {
+  "fr": "Vous êtes invité dans cette salle",
+  "en": "You are invited to this room"
+ },
+ "ترى الملف وتشارك في الحديث بعد أن تقبل الدعوة.": {
+  "fr": "Vous verrez le dossier et pourrez participer après avoir accepté.",
+  "en": "You see the file and can take part once you accept."
+ },
+ "تشارك في الحديث بعد أن تقبل الدعوة.": {
+  "fr": "Vous pourrez participer après avoir accepté.",
+  "en": "You can take part once you accept."
+ },
+ "الحديث والقرارات": {
+  "fr": "Conversation et décisions",
+  "en": "Conversation and decisions"
+ },
+ "المحادثة": {
+  "fr": "Conversation",
+  "en": "Chat"
+ },
+ "القرارات ({{v0}})": {
+  "fr": "Décisions ({{v0}})",
+  "en": "Decisions ({{v0}})"
+ },
+ "القرارات والمهام": {
+  "fr": "Décisions et tâches",
+  "en": "Decisions and tasks"
+ },
+ "محادثة الجلسة": {
+  "fr": "Conversation de la séance",
+  "en": "Meeting conversation"
+ },
+ "ادعُ شخصاً إلى الغرفة": {
+  "fr": "Inviter quelqu'un dans la salle",
+  "en": "Invite someone to the room"
+ },
+ "من تدعوه يرى مجاميع هذا التصريح والمحادثة، ولا يرى الفواتير ولا الأجور.": {
+  "fr": "La personne invitée voit les totaux de cette déclaration et la conversation, pas les factures ni les salaires.",
+  "en": "The person you invite sees this return's totals and the chat, not the invoices or wages."
+ },
+ "الغرف — AuditNova": {
+  "fr": "Salles de travail — AuditNova",
+  "en": "Work rooms — AuditNova"
+ },
+ "أُنجزت المهمة": {
+  "fr": "Tâche terminée",
+  "en": "Task done"
+ },
+ "الغرف": {
+  "fr": "Salles de travail",
+  "en": "Work rooms"
+ },
+ "مكتب أو اجتماع حول نفس الملف، بالدعوة فقط.": {
+  "fr": "Un bureau ou une réunion autour du même dossier, sur invitation.",
+  "en": "An office or a meeting around the same file, by invitation only."
+ },
+ "مخطط الغرف المفتوحة": {
+  "fr": "Plan des salles ouvertes",
+  "en": "Plan of the open rooms"
+ },
+ "قاعة اجتماع": {
+  "fr": "Salle de réunion",
+  "en": "Meeting room"
+ },
+ "حتى 8 أشخاص حول تصريح أو موضوع.": {
+  "fr": "Jusqu'à 8 personnes autour d'une déclaration ou d'un sujet.",
+  "en": "Up to 8 people around a return or a topic."
+ },
+ "حديث خاص بين شخصين أو ثلاثة.": {
+  "fr": "Un échange privé à deux ou trois.",
+  "en": "A private talk between two or three people."
+ },
+ "افتح اجتماعاً": {
+  "fr": "Ouvrir une réunion",
+  "en": "Open a meeting"
+ },
+ "افتح مكتباً": {
+  "fr": "Ouvrir un bureau",
+  "en": "Open an office"
+ },
+ "الغرف المفتوحة لك: {{v0}}": {
+  "fr": "Vos salles ouvertes : {{v0}}",
+  "en": "Rooms open to you: {{v0}}"
+ },
+ "لا توجد غرفة مفتوحة الآن.": {
+  "fr": "Aucune salle ouverte pour l'instant.",
+  "en": "No room is open right now."
+ },
+ "مهامك من الجلسات": {
+  "fr": "Vos tâches issues des séances",
+  "en": "Your tasks from meetings"
+ },
+ "من «{{v0}}»، قبل {{v1}}": {
+  "fr": "De « {{v0}} », avant le {{v1}}",
+  "en": "From \"{{v0}}\", by {{v1}}"
+ },
+ "من «{{v0}}»": {
+  "fr": "De « {{v0}} »",
+  "en": "From \"{{v0}}\""
+ },
+ "محاضر الجلسات السابقة": {
+  "fr": "Procès-verbaux des séances passées",
+  "en": "Minutes of past meetings"
+ },
+ "فتح الغرفة ({{v0}})": {
+  "fr": "Salle ouverte par {{v0}}",
+  "en": "Room opened by {{v0}}"
+ },
+ "إدخال فاتورة ناقصة ({{v0}})، والرسم فيها {{v1}}": {
+  "fr": "Facture manquante ajoutée par {{v0}}, TVA {{v1}}",
+  "en": "Missing invoice added by {{v0}}, VAT {{v1}}"
+ },
+ "إرسال التصريح للموافقة ({{v0}}): {{v1}}": {
+  "fr": "Déclaration envoyée pour accord par {{v0}} : {{v1}}",
+  "en": "Return sent for approval by {{v0}}: {{v1}}"
+ },
+ "المصادقة على التصريح ({{v0}}): {{v1}}": {
+  "fr": "Déclaration validée par {{v0}} : {{v1}}",
+  "en": "Return validated by {{v0}}: {{v1}}"
+ },
+ "إعادة التصريح للتعديل ({{v0}}): {{v1}}": {
+  "fr": "Déclaration renvoyée pour correction par {{v0}} : {{v1}}",
+  "en": "Return sent back for changes by {{v0}}: {{v1}}"
+ },
+ "إعادة التصريح للتعديل ({{v0}})": {
+  "fr": "Déclaration renvoyée pour correction par {{v0}}",
+  "en": "Return sent back for changes by {{v0}}"
+ },
+ "نهاية الجلسة ({{v0}})": {
+  "fr": "Séance terminée par {{v0}}",
+  "en": "Meeting ended by {{v0}}"
  }
 }

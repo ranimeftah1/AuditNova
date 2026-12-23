@@ -44,6 +44,8 @@ import {
   Database,
   LockKeyhole,
   ClipboardCheck,
+  UsersRound,
+  DoorOpen,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import type { LucideIcon } from "lucide-react";
@@ -58,6 +60,8 @@ type Item = { titleKey: string; url: string; icon: LucideIcon };
 
 const SHARED: Item[] = [
   { titleKey: "dashboard.welcome", url: "/dashboard", icon: LayoutDashboard },
+  { titleKey: "sidebar.community", url: "/dashboard/community", icon: UsersRound },
+  { titleKey: "sidebar.rooms", url: "/dashboard/rooms", icon: DoorOpen },
   { titleKey: "dashboard.aiChat", url: "/dashboard/ai-chat", icon: Bot },
   { titleKey: "dashboard.notifications", url: "/dashboard/notifications", icon: Bell },
   { titleKey: "dashboard.messages", url: "/dashboard/messages", icon: MessageSquare },
@@ -222,7 +226,12 @@ export function AppSidebar({
             <SidebarMenu>
               {SHARED.map((i) => (
                 <SidebarMenuItem key={i.url}>
-                  <SidebarMenuButton asChild isActive={path === i.url}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={
+                      path === i.url || (i.url !== "/dashboard" && path.startsWith(`${i.url}/`))
+                    }
+                  >
                     <Link to={i.url}>
                       <i.icon className="h-4 w-4" />
                       <span>

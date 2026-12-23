@@ -316,6 +316,8 @@
     "allMarkedRead": "All notifications marked as read"
   },
   "sidebar": {
+    "community": "AuditNova Community",
+    "rooms": "Work rooms",
     "overview": "Overview",
     "schema": "Database Schema",
     "company": "Company profile",

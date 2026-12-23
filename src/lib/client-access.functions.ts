@@ -1,8 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import { resolveOwner } from "@/lib/tax.functions";
 import { syncG50Entry } from "@/lib/journal-sync";
+
+type Ctx = { supabase: SupabaseClient<Database>; userId: string };
 
 /**
  * Accountant delegation.
@@ -167,6 +171,50 @@ export const listPendingApprovals = createServerFn({ method: "GET" })
   });
 
 /** Approve (validates the declaration) or send it back with a note. */
+export async function decideApprovalFor(
+  context: Ctx,
+  data: { id: string; approve: boolean; note?: string },
+) {
+  const { supabase, userId } = context;
+  const now = new Date().toISOString();
+  const { data: row, error } = await supabase
+    .from("g50_declarations")
+    .update(
+      data.approve
+        ? {
+            status: "validated",
+            approval_status: "approved",
+            approved_by: userId,
+            approved_at: now,
+            approval_note: data.note ?? null,
+          }
+        : {
+            status: "draft",
+            approval_status: "rejected",
+            approved_by: null,
+            approved_at: null,
+            approval_note: data.note ?? null,
+          },
+    )
+    .eq("id", data.id)
+    .eq("user_id", userId)
+    .select("id,period_year,period_month,prepared_by,status,computed_data")
+    .single();
+  if (error) throw new Error(error.message);
+  // Approval validates the declaration: its TVA settlement entry goes into the books.
+  await syncG50Entry(supabase, userId, row);
+  if (row.prepared_by && row.prepared_by !== userId) {
+    const period = `${row.period_year}-${String(row.period_month).padStart(2, "0")}`;
+    await notify(
+      row.prepared_by,
+      data.approve ? `تمت الموافقة على G50 ${period}` : `أُعيد تصريح G50 ${period} للتعديل`,
+      data.note ?? "",
+      "/dashboard/clients",
+    );
+  }
+  return { ok: true };
+}
+
 export const decideG50Approval = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
@@ -178,46 +226,7 @@ export const decideG50Approval = createServerFn({ method: "POST" })
       })
       .parse(d),
   )
-  .handler(async ({ data, context }) => {
-    const { supabase, userId } = context;
-    const now = new Date().toISOString();
-    const { data: row, error } = await supabase
-      .from("g50_declarations")
-      .update(
-        data.approve
-          ? {
-              status: "validated",
-              approval_status: "approved",
-              approved_by: userId,
-              approved_at: now,
-              approval_note: data.note ?? null,
-            }
-          : {
-              status: "draft",
-              approval_status: "rejected",
-              approved_by: null,
-              approved_at: null,
-              approval_note: data.note ?? null,
-            },
-      )
-      .eq("id", data.id)
-      .eq("user_id", userId)
-      .select("id,period_year,period_month,prepared_by,status,computed_data")
-      .single();
-    if (error) throw new Error(error.message);
-    // Approval validates the declaration: its TVA settlement entry goes into the books.
-    await syncG50Entry(supabase, userId, row);
-    if (row.prepared_by && row.prepared_by !== userId) {
-      const period = `${row.period_year}-${String(row.period_month).padStart(2, "0")}`;
-      await notify(
-        row.prepared_by,
-        data.approve ? `تمت الموافقة على G50 ${period}` : `أُعيد تصريح G50 ${period} للتعديل`,
-        data.note ?? "",
-        "/dashboard/clients",
-      );
-    }
-    return { ok: true };
-  });
+  .handler(async ({ data, context }) => decideApprovalFor(context, data));
 
 // ------------------------------------------------------------- accountant side
 
@@ -283,6 +292,32 @@ export const respondToInvitation = createServerFn({ method: "POST" })
   });
 
 /** Send a prepared G50 to the company for approval. */
+export async function requestApprovalFor(
+  context: Ctx,
+  data: { ownerId: string; year: number; month: number },
+) {
+  const { supabase } = context;
+  await resolveOwner(context, data.ownerId);
+  const { data: row, error } = await supabase
+    .from("g50_declarations")
+    .update({ approval_status: "requested" })
+    .eq("user_id", data.ownerId)
+    .eq("period_year", data.year)
+    .eq("period_month", data.month)
+    .select("id")
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!row) throw new Error("احفظ التصريح أولاً ثم أرسله للموافقة");
+  const period = `${data.year}-${String(data.month).padStart(2, "0")}`;
+  await notify(
+    data.ownerId,
+    `تصريح G50 ${period} بانتظار موافقتك`,
+    "حضّر محاسبك التصريح. راجعه ووافق عليه أو أعده للتعديل.",
+    "/dashboard/accountant",
+  );
+  return { ok: true };
+}
+
 export const requestG50Approval = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
@@ -294,28 +329,7 @@ export const requestG50Approval = createServerFn({ method: "POST" })
       })
       .parse(d),
   )
-  .handler(async ({ data, context }) => {
-    const { supabase } = context;
-    await resolveOwner(context, data.ownerId);
-    const { data: row, error } = await supabase
-      .from("g50_declarations")
-      .update({ approval_status: "requested" })
-      .eq("user_id", data.ownerId)
-      .eq("period_year", data.year)
-      .eq("period_month", data.month)
-      .select("id")
-      .maybeSingle();
-    if (error) throw new Error(error.message);
-    if (!row) throw new Error("احفظ التصريح أولاً ثم أرسله للموافقة");
-    const period = `${data.year}-${String(data.month).padStart(2, "0")}`;
-    await notify(
-      data.ownerId,
-      `تصريح G50 ${period} بانتظار موافقتك`,
-      "حضّر محاسبك التصريح. راجعه ووافق عليه أو أعده للتعديل.",
-      "/dashboard/accountant",
-    );
-    return { ok: true };
-  });
+  .handler(async ({ data, context }) => requestApprovalFor(context, data));
 
 // ---------------------------------------------------------------- both sides
 
