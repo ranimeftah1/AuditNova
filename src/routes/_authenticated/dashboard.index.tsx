@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { getAccount } from "@/lib/session";
 import { isStartup, isMicroEnterprise, isSme } from "@/lib/enterprise-access";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { getDashboardStats } from "@/lib/dashboard.functions";
@@ -368,16 +368,7 @@ function DashboardHome() {
   const statsFn = useTypedServerFn(getDashboardStats);
 
   useEffect(() => {
-    (async () => {
-      const { data: user } = await supabase.auth.getUser();
-      if (!user.user) return;
-      const { data } = await supabase
-        .from("profiles")
-        .select("first_name,last_name,account_type,account_subtype")
-        .eq("id", user.user.id)
-        .maybeSingle();
-      setProfile(data as Profile | null);
-    })();
+    void getAccount().then((a) => setProfile((a?.profile as Profile | undefined) ?? null));
   }, []);
 
   const { data: statsData, isLoading: statsLoading } = useQuery({

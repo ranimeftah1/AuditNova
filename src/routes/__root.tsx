@@ -12,11 +12,10 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import logoUrl from "../assets/auditnova-logo.jpg";
 import "../lib/i18n";
 import { useTranslation } from "react-i18next";
 import { I18nBoot } from "../components/I18nBoot";
-import { supabase } from "../integrations/supabase/client";
+import { clearAccountCache, loadSupabase } from "../lib/session";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -99,15 +98,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/jpeg", href: logoUrl },
-      { rel: "apple-touch-icon", href: logoUrl },
+      { rel: "icon", type: "image/png", sizes: "48x48", href: "/icon-48.png" },
+      { rel: "apple-touch-icon", href: "/icon-180.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap",
-      },
     ],
     scripts: [
       {
@@ -130,7 +123,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ar">
+    // The server always renders Arabic, so the page is right-to-left from the start.
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -150,12 +144,29 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      router.invalidate();
-      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    // undefined: not known yet. The library also reports SIGNED_IN each time the
+    // tab is opened again, so only a different user reloads the page's data.
+    let userId: string | null | undefined;
+    void loadSupabase().then((supabase) => {
+      if (cancelled) return;
+      const { data } = supabase.auth.onAuthStateChange((event, session) => {
+        const next = session?.user.id ?? null;
+        const changed = userId !== undefined && next !== userId;
+        userId = next;
+        if (!changed && event !== "USER_UPDATED" && event !== "SIGNED_OUT") return;
+        clearAccountCache();
+        router.invalidate();
+        if (next) queryClient.invalidateQueries();
+        else queryClient.clear();
+      });
+      stop = () => data.subscription.unsubscribe();
     });
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
   }, [router, queryClient]);
 
   return (

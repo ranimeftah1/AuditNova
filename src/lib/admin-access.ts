@@ -1,17 +1,9 @@
 import { redirect } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
+import { getAccount } from "@/lib/session";
 
 /** True when the signed-in user has the `admin` role (read from their own roles). */
 export async function isCurrentUserAdmin(): Promise<boolean> {
-  const { data: user } = await supabase.auth.getUser();
-  if (!user.user) return false;
-  const { data } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", user.user.id)
-    .eq("role", "admin")
-    .maybeSingle();
-  return Boolean(data);
+  return Boolean((await getAccount())?.isAdmin);
 }
 
 /**

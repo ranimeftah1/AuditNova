@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient, useInfiniteQuery } from "@tansta
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { z } from "zod";
+import { uuidParam } from "@/lib/search-params";
 import {
   MessageSquare,
   Send,
@@ -45,12 +45,10 @@ import {
 } from "@/lib/messages.functions";
 import { tr, dateLocale } from "@/lib/tr";
 
-const messagesSearchSchema = z.object({
-  peer: z.string().uuid().optional(),
-});
-
 export const Route = createFileRoute("/_authenticated/dashboard/messages")({
-  validateSearch: messagesSearchSchema,
+  validateSearch: (search: Record<string, unknown>): { peer?: string } => ({
+    peer: uuidParam(search.peer),
+  }),
   head: () => ({ meta: [{ title: tr("الرسائل — AuditNova") }] }),
   component: MessagesPage,
   errorComponent: ({ error }) => (

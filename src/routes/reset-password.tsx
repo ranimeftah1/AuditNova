@@ -43,9 +43,7 @@ function ResetPasswordPage() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4">
-      <Link to="/" className="mb-6">
-        <Logo />
-      </Link>
+      <Logo className="mb-6" />
       <Card className="w-full max-w-md border-border/60">
         <CardContent className="p-8">
           <h1 className="text-2xl font-bold text-center">{t("reset.title")}</h1>

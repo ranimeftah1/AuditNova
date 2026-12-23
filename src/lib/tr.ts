@@ -1,5 +1,4 @@
-import i18n from "@/lib/i18n";
-import ui from "@/locales/ui.json";
+import i18n, { uiDictionary } from "@/lib/i18n";
 
 /**
  * Interface text written in Arabic in the code, translated at render time.
@@ -13,8 +12,6 @@ import ui from "@/locales/ui.json";
  * so a `tr()` call anywhere in a render picks up the new language. Module-level
  * constants keep the Arabic source and are passed through `tr()` where shown.
  */
-type Entry = { fr?: string; en?: string };
-const dict = ui as Record<string, Entry>;
 
 export function currentLang(): "ar" | "fr" | "en" {
   const l = (i18n.resolvedLanguage ?? i18n.language ?? "ar").slice(0, 2);
@@ -26,7 +23,7 @@ export function tr(
   vars?: Record<string, string | number | null | undefined>,
 ): string {
   const lang = currentLang();
-  let out = lang === "ar" ? text : (dict[text]?.[lang] ?? text);
+  let out = lang === "ar" ? text : (uiDictionary[text]?.[lang] ?? text);
   if (vars) out = out.replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(vars[k] ?? ""));
   return out;
 }
