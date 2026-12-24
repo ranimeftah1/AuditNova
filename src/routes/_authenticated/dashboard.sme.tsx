@@ -21,12 +21,12 @@ import {
 import { tr } from "@/lib/tr";
 
 const SERVICES = [
-  { id: "ai-audit", icon: Bot, color: "text-blue-600" },
-  { id: "risk", icon: ShieldAlert, color: "text-rose-600" },
-  { id: "kpi", icon: Gauge, color: "text-emerald-600" },
-  { id: "internal-control", icon: ClipboardCheck, color: "text-amber-600" },
-  { id: "legal-compliance", icon: Scale, color: "text-indigo-600" },
-  { id: "ai-assistant", icon: Sparkles, color: "text-violet-600" },
+  { id: "ai-audit", icon: Bot, color: "text-blue-600 dark:text-blue-400" },
+  { id: "risk", icon: ShieldAlert, color: "text-rose-600 dark:text-rose-400" },
+  { id: "kpi", icon: Gauge, color: "text-emerald-600 dark:text-emerald-400" },
+  { id: "internal-control", icon: ClipboardCheck, color: "text-amber-600 dark:text-amber-400" },
+  { id: "legal-compliance", icon: Scale, color: "text-indigo-600 dark:text-indigo-400" },
+  { id: "ai-assistant", icon: Sparkles, color: "text-violet-600 dark:text-violet-400" },
 ] as const;
 
 export const Route = createFileRoute("/_authenticated/dashboard/sme")({

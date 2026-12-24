@@ -410,17 +410,25 @@ function DashboardHome() {
   return (
     <div className="p-4 md:p-8">
       <div className="max-w-6xl mx-auto space-y-8">
-        <section className="rounded-2xl bg-gradient-to-br from-primary to-primary/70 text-primary-foreground p-6 md:p-10 shadow-lg">
-          <p className="text-xs md:text-sm opacity-80 mb-2">
+        <section className="gradient-brand rounded-2xl bg-secondary p-6 text-white shadow-lg md:p-10">
+          <p className="mb-2 text-xs opacity-90 md:text-sm">
             {t(`accounts.${accountType}.title`)}
             {subtypeLabel ? ` · ${subtypeLabel}` : ""}
           </p>
           <h2 className="text-2xl md:text-3xl font-bold">
-            {name ? t("dashboard.welcome", { name }) : t("common.loading")}
+            {name
+              ? t("dashboard.welcome", { name })
+              : profile
+                ? tr("مرحباً بك")
+                : t("common.loading")}
           </h2>
-          <p className="mt-3 opacity-90 max-w-2xl">{c.tagline}</p>
+          <p className="mt-3 max-w-2xl">{c.tagline}</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Button asChild variant="secondary" size="sm">
+            <Button
+              asChild
+              size="sm"
+              className="bg-white text-slate-900 hover:bg-white/90 focus-visible:ring-white"
+            >
               <Link to="/dashboard/ai-chat">
                 <Bot className="h-4 w-4" />
                 {tr("ابدأ محادثة مع المساعد")}
@@ -430,7 +438,7 @@ function DashboardHome() {
               asChild
               variant="outline"
               size="sm"
-              className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+              className="border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white focus-visible:ring-white"
             >
               <a href="/dashboard/documents">
                 <FileText className="h-4 w-4" />

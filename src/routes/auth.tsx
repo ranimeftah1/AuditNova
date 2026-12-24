@@ -70,13 +70,13 @@ function AuthPage() {
   return (
     <div className="min-h-screen grid md:grid-cols-2">
       {/* Brand panel */}
-      <aside className="hidden md:flex flex-col items-center justify-center gap-10 p-10 gradient-brand text-primary-foreground">
+      <aside className="hidden md:flex flex-col items-center justify-center gap-10 p-10 gradient-brand bg-secondary text-white">
         <Logo size={260} variant="stacked" withWordmark={false} />
         <div className="text-center max-w-md">
           <h2 className="text-3xl font-bold leading-tight">{t("brand.tagline")}</h2>
           <p className="mt-4 opacity-90">{t("landing.heroSubtitle")}</p>
         </div>
-        <p className="text-sm opacity-70 text-center">
+        <p className="text-center text-sm opacity-90">
           {t("footer.rights", { year: new Date().getFullYear() })}
         </p>
       </aside>
