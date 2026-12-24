@@ -3,6 +3,690 @@
   "fr": " · {{v0}} min",
   "en": " · {{v0}} min"
  },
+ "الخانة التالية التي تنتظرك": {
+  "fr": "La prochaine case à remplir",
+  "en": "The next box waiting for you"
+ },
+ "استثمار {{v0}}": {
+  "fr": "Investissement {{v0}}",
+  "en": "Investment {{v0}}"
+ },
+ "رقم أعمال السنة الأولى {{v0}}": {
+  "fr": "Chiffre d'affaires de la 1re année : {{v0}}",
+  "en": "First-year turnover {{v0}}"
+ },
+ "فصول المذكرة": {
+  "fr": "Chapitres du mémoire",
+  "en": "Memo chapters"
+ },
+ "{{v0}} من {{v1}} خانات": {
+  "fr": "{{v0}} cases sur {{v1}}",
+  "en": "{{v0}} of {{v1}} boxes"
+ },
+ "المذكرة": {
+  "fr": "Le mémoire",
+  "en": "The memo"
+ },
+ "اطبع": {
+  "fr": "Imprimer",
+  "en": "Print"
+ },
+ "التالي: {{v0}}": {
+  "fr": "Suivant : {{v0}}",
+  "en": "Next: {{v0}}"
+ },
+ "عد إلى المذكرة": {
+  "fr": "Revenir au mémoire",
+  "en": "Back to the memo"
+ },
+ "أدخل المصاريف والمبيعات لترى هل يغطي المشروع نفسه.": {
+  "fr": "Saisissez les dépenses et les ventes pour voir si le projet se paie lui-même.",
+  "en": "Enter costs and sales to see whether the project pays for itself."
+ },
+ "المشروع يخسر {{v0}} كل شهر بهذه الأرقام. راجع السعر أو الكمية أو المصاريف.": {
+  "fr": "Avec ces chiffres, le projet perd {{v0}} par mois. Revoyez le prix, la quantité ou les dépenses.",
+  "en": "With these figures the project loses {{v0}} a month. Review the price, the quantity or the costs."
+ },
+ "يبقى للمشروع {{v0}} كل شهر. مدة استرجاع الاستثمار: حوالي {{v1}} شهر.": {
+  "fr": "Il reste {{v0}} au projet chaque mois. Investissement récupéré en {{v1}} mois environ.",
+  "en": "The project keeps {{v0}} a month. The investment comes back in about {{v1}} months."
+ },
+ "يبقى للمشروع {{v0}} كل شهر.": {
+  "fr": "Il reste {{v0}} au projet chaque mois.",
+  "en": "The project keeps {{v0}} a month."
+ },
+ "المبلغ (دج)": {
+  "fr": "Montant (DA)",
+  "en": "Amount (DZD)"
+ },
+ "تدفعه مرة واحدة قبل الانطلاق.": {
+  "fr": "Payé une seule fois, avant le démarrage.",
+  "en": "Paid once, before you start."
+ },
+ "أضف المعدات من الدراسة التقنية ({{v0}})": {
+  "fr": "Ajouter le matériel de l'étude technique ({{v0}})",
+  "en": "Add the equipment from the technical study ({{v0}})"
+ },
+ "أضف بنداً": {
+  "fr": "Ajouter un poste",
+  "en": "Add an item"
+ },
+ "المصاريف كل شهر": {
+  "fr": "Dépenses par mois",
+  "en": "Monthly costs"
+ },
+ "الكراء، الأجور، المواد الأولية، الكهرباء، الاشتراكات الاجتماعية…": {
+  "fr": "Loyer, salaires, matières premières, électricité, cotisations sociales…",
+  "en": "Rent, wages, raw materials, electricity, social contributions…"
+ },
+ "أضف مصروفاً": {
+  "fr": "Ajouter une dépense",
+  "en": "Add a cost"
+ },
+ "المبيعات كل شهر": {
+  "fr": "Ventes par mois",
+  "en": "Monthly sales"
+ },
+ "كن حذراً: احسب شهراً عادياً، لا أحسن شهر.": {
+  "fr": "Soyez prudent : comptez un mois ordinaire, pas le meilleur.",
+  "en": "Be careful: count an ordinary month, not the best one."
+ },
+ "المنتج أو الخدمة": {
+  "fr": "Produit ou service",
+  "en": "Product or service"
+ },
+ "الكمية في الشهر": {
+  "fr": "Quantité par mois",
+  "en": "Quantity per month"
+ },
+ "سعر الوحدة (دج)": {
+  "fr": "Prix unitaire (DA)",
+  "en": "Unit price (DZD)"
+ },
+ "أضف منتجاً": {
+  "fr": "Ajouter un produit",
+  "en": "Add a product"
+ },
+ "الحصيلة": {
+  "fr": "Bilan",
+  "en": "Summary"
+ },
+ "الاستثمار المطلوب": {
+  "fr": "Investissement nécessaire",
+  "en": "Investment needed"
+ },
+ "مبيعات الشهر": {
+  "fr": "Ventes du mois",
+  "en": "Sales in a month"
+ },
+ "مصاريف الشهر": {
+  "fr": "Dépenses du mois",
+  "en": "Costs in a month"
+ },
+ "من مسودتك السابقة": {
+  "fr": "De votre ancien brouillon",
+  "en": "From your earlier draft"
+ },
+ "انقل منها ما تحتاجه إلى الخانات، ثم احذفها. ما يبقى هنا يُطبع مع المذكرة.": {
+  "fr": "Reprenez ce qu'il vous faut dans les cases, puis supprimez le reste. Ce qui reste ici s'imprime avec le mémoire.",
+  "en": "Move what you need into the boxes, then delete the rest. Whatever stays here is printed with the memo."
+ },
+ "فقرة": {
+  "fr": "Paragraphe",
+  "en": "Paragraph"
+ },
+ "احذف الفقرة: {{v0}}": {
+  "fr": "Supprimer le paragraphe : {{v0}}",
+  "en": "Delete the paragraph: {{v0}}"
+ },
+ "{{v0}}، الفكرة {{v1}}": {
+  "fr": "{{v0}}, idée {{v1}}",
+  "en": "{{v0}}, idea {{v1}}"
+ },
+ "احذف: {{v0}}": {
+  "fr": "Supprimer : {{v0}}",
+  "en": "Delete: {{v0}}"
+ },
+ "أضف إلى {{v0}}": {
+  "fr": "Ajouter à : {{v0}}",
+  "en": "Add to {{v0}}"
+ },
+ "أضف فكرة": {
+  "fr": "Ajouter une idée",
+  "en": "Add an idea"
+ },
+ "حجم السوق": {
+  "fr": "Taille du marché",
+  "en": "Market size"
+ },
+ "كم من زبون محتمل في منطقتك، وكم ينفق في السنة؟ اذكر مصدر الرقم.": {
+  "fr": "Combien de clients possibles dans votre zone, et combien dépensent-ils par an ? Citez la source.",
+  "en": "How many possible customers are in your area, and what do they spend a year? Name the source."
+ },
+ "العرض والطلب": {
+  "fr": "Offre et demande",
+  "en": "Supply and demand"
+ },
+ "هل الطلب أكبر من المعروض؟ متى يزيد ومتى ينقص؟": {
+  "fr": "La demande dépasse-t-elle l'offre ? Quand monte-t-elle, quand baisse-t-elle ?",
+  "en": "Is demand greater than supply? When does it rise and fall?"
+ },
+ "الفئة المستهدفة": {
+  "fr": "Clientèle visée",
+  "en": "Target customers"
+ },
+ "من هم أول الزبائن الذين ستذهب إليهم؟ أين يسكنون وماذا يهمهم؟": {
+  "fr": "Vers quels premiers clients irez-vous ? Où vivent-ils et qu'est-ce qui compte pour eux ?",
+  "en": "Which customers will you go to first? Where do they live and what matters to them?"
+ },
+ "قنوات التوزيع": {
+  "fr": "Canaux de distribution",
+  "en": "Distribution channels"
+ },
+ "كيف يصل المنتج إلى الزبون: محل، توصيل، موزّع، إنترنت؟": {
+  "fr": "Comment le produit arrive-t-il au client : magasin, livraison, distributeur, internet ?",
+  "en": "How does the product reach the customer: shop, delivery, distributor, internet?"
+ },
+ "المنافسون": {
+  "fr": "Concurrents",
+  "en": "Competitors"
+ },
+ "ثلاثة أسماء تكفي للبداية. ما ينقصهم هو مكانك في السوق.": {
+  "fr": "Trois noms suffisent pour commencer. Ce qui leur manque, c'est votre place sur le marché.",
+  "en": "Three names are enough to start. What they lack is your place in the market."
+ },
+ "المنافس": {
+  "fr": "Concurrent",
+  "en": "Competitor"
+ },
+ "ما يتقنه": {
+  "fr": "Ce qu'il fait bien",
+  "en": "What they do well"
+ },
+ "ما ينقصه": {
+  "fr": "Ce qui lui manque",
+  "en": "What they lack"
+ },
+ "أضف منافساً": {
+  "fr": "Ajouter un concurrent",
+  "en": "Add a competitor"
+ },
+ "مذكرة المشروع": {
+  "fr": "Mémoire du projet",
+  "en": "Project memo"
+ },
+ "ستة فصول تكتبها هنا، وتطبعها ملفاً واحداً لمركز تطوير المقاولاتية (CDE).": {
+  "fr": "Six chapitres à écrire ici, puis à imprimer en un seul document pour le Centre de développement de l'entrepreneuriat (CDE).",
+  "en": "Six chapters to write here and print as one document for the entrepreneurship development centre (CDE)."
+ },
+ "تقدّم المذكرة": {
+  "fr": "Avancement du mémoire",
+  "en": "Memo progress"
+ },
+ "{{v0}} من {{v1}} خانة مكتوبة": {
+  "fr": "{{v0}} cases remplies sur {{v1}}",
+  "en": "{{v0}} of {{v1}} boxes written"
+ },
+ "ابدأ بفصل {{v0}}": {
+  "fr": "Commencer par : {{v0}}",
+  "en": "Start with: {{v0}}"
+ },
+ "تابع: {{v0}}": {
+  "fr": "Continuer : {{v0}}",
+  "en": "Continue: {{v0}}"
+ },
+ "اطبع المذكرة": {
+  "fr": "Imprimer le mémoire",
+  "en": "Print the memo"
+ },
+ "لم يبدأ بعد": {
+  "fr": "Pas encore commencé",
+  "en": "Not started yet"
+ },
+ "ابدأ باسم المشروع وفكرته. تكتبهما مرة واحدة، وتستعملهما كل الأدوات.": {
+  "fr": "Commencez par le nom et l'idée du projet. Vous les écrivez une fois, tous les outils s'en servent.",
+  "en": "Start with the name and idea of the project. You write them once and every tool uses them."
+ },
+ "اسم المشروع": {
+  "fr": "Nom du projet",
+  "en": "Project name"
+ },
+ "الفكرة في سطرين أو ثلاثة": {
+  "fr": "L'idée en deux ou trois lignes",
+  "en": "The idea in two or three lines"
+ },
+ "ماذا تبيع، لمن، وأين؟ المساعد الذكي يعتمد على هذا الوصف.": {
+  "fr": "Que vendez-vous, à qui et où ? L'assistant s'appuie sur cette description.",
+  "en": "What do you sell, to whom and where? The assistant works from this description."
+ },
+ "احفظ المشروع": {
+  "fr": "Enregistrer le projet",
+  "en": "Save the project"
+ },
+ "ابدأ المذكرة": {
+  "fr": "Commencer le mémoire",
+  "en": "Start the memo"
+ },
+ "تراجع": {
+  "fr": "Annuler",
+  "en": "Cancel"
+ },
+ "عدّل المشروع": {
+  "fr": "Modifier le projet",
+  "en": "Edit the project"
+ },
+ "السنة {{v0}}": {
+  "fr": "Année {{v0}}",
+  "en": "Year {{v0}}"
+ },
+ "احذف السطر {{v0}} من {{v1}}": {
+  "fr": "Supprimer la ligne {{v0}} de : {{v1}}",
+  "en": "Delete row {{v0}} of {{v1}}"
+ },
+ "يُحفظ…": {
+  "fr": "Enregistrement…",
+  "en": "Saving…"
+ },
+ "محفوظ": {
+  "fr": "Enregistré",
+  "en": "Saved"
+ },
+ "لم يُحفظ بعد، سنحاول من جديد.": {
+  "fr": "Pas encore enregistré, nouvel essai en cours.",
+  "en": "Not saved yet, trying again."
+ },
+ "احفظ الآن": {
+  "fr": "Enregistrer maintenant",
+  "en": "Save now"
+ },
+ "تعذّر فتح هذه الأداة. تأكد من الاتصال ثم حاول مرة أخرى.": {
+  "fr": "Impossible d'ouvrir cet outil. Vérifiez votre connexion, puis réessayez.",
+  "en": "Could not open this tool. Check your connection, then try again."
+ },
+ "امتلأت الخانات الفارغة باقتراحات. راجعها وعدّلها.": {
+  "fr": "Les cases vides ont reçu des suggestions. Relisez-les et modifiez-les.",
+  "en": "The empty boxes now hold suggestions. Review and edit them."
+ },
+ "مذكرة مشروع": {
+  "fr": "Mémoire de projet",
+  "en": "Project memo"
+ },
+ "المساعد يكتب…": {
+  "fr": "L'assistant écrit…",
+  "en": "The assistant is writing…"
+ },
+ "اقترح للخانات الفارغة": {
+  "fr": "Proposer pour les cases vides",
+  "en": "Suggest for the empty boxes"
+ },
+ "اكتب وصف المشروع أولاً ليعمل المساعد.": {
+  "fr": "Décrivez d'abord le projet pour que l'assistant puisse aider.",
+  "en": "Describe the project first so the assistant can help."
+ },
+ "قد يأخذ نصف دقيقة.": {
+  "fr": "Cela peut prendre une demi-minute.",
+  "en": "This can take half a minute."
+ },
+ "لا يمسّ ما كتبته. راجع أرقامه قبل إيداع المذكرة.": {
+  "fr": "Il ne touche pas à ce que vous avez écrit. Vérifiez ses chiffres avant de déposer le mémoire.",
+  "en": "It leaves what you wrote alone. Check its figures before you submit the memo."
+ },
+ "من داخل المشروع": {
+  "fr": "À l'intérieur du projet",
+  "en": "Inside the project"
+ },
+ "تتحكم فيها أنت": {
+  "fr": "Vous les maîtrisez",
+  "en": "You control these"
+ },
+ "من خارج المشروع": {
+  "fr": "À l'extérieur du projet",
+  "en": "Outside the project"
+ },
+ "لا تتحكم فيها، لكن تستعد لها": {
+  "fr": "Vous ne les maîtrisez pas, mais vous vous y préparez",
+  "en": "You do not control these, but you can prepare"
+ },
+ "رزنامة الانطلاق بالأشهر": {
+  "fr": "Calendrier de lancement, en mois",
+  "en": "Launch calendar, in months"
+ },
+ "من الشهر {{v0}} إلى الشهر {{v1}}": {
+  "fr": "Du mois {{v0}} au mois {{v1}}",
+  "en": "From month {{v0}} to month {{v1}}"
+ },
+ "الموارد البشرية": {
+  "fr": "Ressources humaines",
+  "en": "People"
+ },
+ "من سيعمل معك في البداية، وكم عددهم؟": {
+  "fr": "Qui travaillera avec vous au début, et combien ?",
+  "en": "Who will work with you at the start, and how many?"
+ },
+ "الوظيفة": {
+  "fr": "Fonction",
+  "en": "Role"
+ },
+ "العدد": {
+  "fr": "Nombre",
+  "en": "Number"
+ },
+ "أضف وظيفة": {
+  "fr": "Ajouter une fonction",
+  "en": "Add a role"
+ },
+ "المعدات": {
+  "fr": "Matériel",
+  "en": "Equipment"
+ },
+ "كل ما تشتريه قبل أن تبدأ العمل.": {
+  "fr": "Tout ce que vous achetez avant de commencer.",
+  "en": "Everything you buy before you start."
+ },
+ "التجهيز": {
+  "fr": "Équipement",
+  "en": "Item"
+ },
+ "أضف تجهيزاً": {
+  "fr": "Ajouter un équipement",
+  "en": "Add an item of equipment"
+ },
+ "مجموع المعدات:": {
+  "fr": "Total du matériel :",
+  "en": "Equipment total:"
+ },
+ "خطوات العمل": {
+  "fr": "Étapes du travail",
+  "en": "Work steps"
+ },
+ "من وصول الطلب إلى تسليمه، بالترتيب.": {
+  "fr": "De la commande à la livraison, dans l'ordre.",
+  "en": "From order to delivery, in order."
+ },
+ "أول خطوة": {
+  "fr": "Première étape",
+  "en": "First step"
+ },
+ "أين المحل أو الورشة؟ لماذا هذا المكان، وكم مساحته؟": {
+  "fr": "Où se trouve le local ou l'atelier ? Pourquoi là, et quelle surface ?",
+  "en": "Where is the shop or workshop? Why there, and how large is it?"
+ },
+ "رزنامة الانطلاق": {
+  "fr": "Calendrier de lancement",
+  "en": "Launch calendar"
+ },
+ "الشهر 1 هو الشهر الذي تبدأ فيه.": {
+  "fr": "Le mois 1 est celui où vous commencez.",
+  "en": "Month 1 is the month you start."
+ },
+ "المهمة": {
+  "fr": "Tâche",
+  "en": "Task"
+ },
+ "تبدأ في الشهر": {
+  "fr": "Commence au mois",
+  "en": "Starts in month"
+ },
+ "مدتها بالأشهر": {
+  "fr": "Durée en mois",
+  "en": "Length in months"
+ },
+ "أضف مهمة": {
+  "fr": "Ajouter une tâche",
+  "en": "Add a task"
+ },
+ "تحليل SWOT": {
+  "fr": "SWOT",
+  "en": "SWOT"
+ },
+ "نموذج الأعمال": {
+  "fr": "Modèle économique",
+  "en": "Business model"
+ },
+ "التقني": {
+  "fr": "Technique",
+  "en": "Technical"
+ },
+ "التكاليف": {
+  "fr": "Coûts",
+  "en": "Costs"
+ },
+ "المالي": {
+  "fr": "Finances",
+  "en": "Financial"
+ },
+ "ما يبقى كل شهر:": {
+  "fr": "Ce qui reste chaque mois :",
+  "en": "What is left each month:"
+ },
+ "مدة استرجاع الاستثمار: حوالي {{v0}} شهر": {
+  "fr": "Investissement récupéré en {{v0}} mois environ",
+  "en": "Investment recovered in about {{v0}} months"
+ },
+ "نقطة التعادل: {{v0}} وحدة في السنة، والكمية المتوقعة {{v1}}.": {
+  "fr": "Point mort : {{v0}} unités par an ; quantité prévue : {{v1}}.",
+  "en": "Break-even: {{v0}} units a year; expected quantity: {{v1}}."
+ },
+ "النتائج قبل الضريبة على الأرباح.": {
+  "fr": "Résultats avant impôt sur les bénéfices.",
+  "en": "Results before profit tax."
+ },
+ "القيمة": {
+  "fr": "Valeur",
+  "en": "Value"
+ },
+ "الزبائن": {
+  "fr": "Clients",
+  "en": "Customers"
+ },
+ "التشغيل": {
+  "fr": "Fonctionnement",
+  "en": "Operations"
+ },
+ "المال": {
+  "fr": "Argent",
+  "en": "Money"
+ },
+ "نقاط القوة": {
+  "fr": "Forces",
+  "en": "Strengths"
+ },
+ "ما الذي تملكه أو تتقنه أحسن من غيرك؟": {
+  "fr": "Que possédez-vous ou faites-vous mieux que les autres ?",
+  "en": "What do you have or do better than others?"
+ },
+ "نقاط الضعف": {
+  "fr": "Faiblesses",
+  "en": "Weaknesses"
+ },
+ "ما الذي ينقصك اليوم؟": {
+  "fr": "Que vous manque-t-il aujourd'hui ?",
+  "en": "What do you lack today?"
+ },
+ "ما الذي يتغيّر حولك ويخدم المشروع؟": {
+  "fr": "Qu'est-ce qui change autour de vous et sert le projet ?",
+  "en": "What is changing around you that helps the project?"
+ },
+ "التهديدات": {
+  "fr": "Menaces",
+  "en": "Threats"
+ },
+ "ما الذي قد يوقف المشروع من خارجه؟": {
+  "fr": "Qu'est-ce qui, de l'extérieur, pourrait arrêter le projet ?",
+  "en": "What from outside could stop the project?"
+ },
+ "أدخل التكاليف وسعر البيع والكمية لترى نقطة التعادل.": {
+  "fr": "Saisissez les coûts, le prix de vente et la quantité pour voir le point mort.",
+  "en": "Enter costs, selling price and quantity to see the break-even point."
+ },
+ "سعر البيع لا يغطي تكلفة الوحدة: كل وحدة تباع تزيد الخسارة. ارفع السعر أو خفّض التكلفة.": {
+  "fr": "Le prix de vente ne couvre pas le coût d'une unité : chaque vente augmente la perte. Relevez le prix ou réduisez le coût.",
+  "en": "The selling price does not cover the cost of a unit: every sale adds to the loss. Raise the price or lower the cost."
+ },
+ "المشروع يبدأ الربح بعد {{v0}} وحدة، أي حوالي الشهر {{v1}} من السنة.": {
+  "fr": "Le projet gagne de l'argent après {{v0}} unités, soit vers le mois {{v1}} de l'année.",
+  "en": "The project makes money after {{v0}} units, around month {{v1}} of the year."
+ },
+ "تنقص {{v0}} وحدة في السنة لتغطية كل التكاليف.": {
+  "fr": "Il manque {{v0}} unités par an pour couvrir tous les coûts.",
+  "en": "{{v0}} more units a year are needed to cover every cost."
+ },
+ "الكمية المتوقعة: {{v0}}": {
+  "fr": "Quantité prévue : {{v0}}",
+  "en": "Expected quantity: {{v0}}"
+ },
+ "التعادل {{v0}}": {
+  "fr": "Point mort {{v0}}",
+  "en": "Break-even {{v0}}"
+ },
+ "النتيجة قبل الضريبة": {
+  "fr": "Résultat avant impôt",
+  "en": "Result before tax"
+ },
+ "تظهر نتائج السنوات الخمس هنا بعد إدخال الإيرادات والمصاريف.": {
+  "fr": "Les résultats des cinq années s'affichent ici après la saisie des recettes et des dépenses.",
+  "en": "The results of the five years appear here once income and costs are entered."
+ },
+ "النتائج قبل الضريبة على الأرباح. الأجور تشمل 26% اشتراكات صاحب العمل.": {
+  "fr": "Résultats avant impôt sur les bénéfices. Les salaires comprennent 26 % de charges patronales.",
+  "en": "Results before profit tax. Wages include the employer's 26% contributions."
+ },
+ "رقم أعمال السنة الأولى": {
+  "fr": "Chiffre d'affaires, 1re année",
+  "en": "First-year turnover"
+ },
+ "نتيجة السنة الأولى": {
+  "fr": "Résultat, 1re année",
+  "en": "First-year result"
+ },
+ "قبل الضريبة": {
+  "fr": "Avant impôt",
+  "en": "Before tax"
+ },
+ "الاستثمار في خمس سنوات": {
+  "fr": "Investissement sur cinq ans",
+  "en": "Investment over five years"
+ },
+ "التمويل المطلوب للسنة الأولى": {
+  "fr": "Financement nécessaire, 1re année",
+  "en": "Funding needed, first year"
+ },
+ "الاستثمار والأجور والمصاريف الخارجية": {
+  "fr": "Investissement, salaires et charges externes",
+  "en": "Investment, wages and external costs"
+ },
+ "ماذا تبيع، بكم، وكم وحدة في كل سنة؟": {
+  "fr": "Que vendez-vous, à quel prix, et combien d'unités chaque année ?",
+  "en": "What do you sell, at what price, and how many units each year?"
+ },
+ "تحت كل سنة: عدد الوحدات المباعة.": {
+  "fr": "Sous chaque année : le nombre d'unités vendues.",
+  "en": "Under each year: the number of units sold."
+ },
+ "المواد الأولية والسلع التي تشتريها لتبيع. تحت كل سنة: الكمية المشتراة.": {
+  "fr": "Les matières et marchandises achetées pour vendre. Sous chaque année : la quantité achetée.",
+  "en": "The materials and goods you buy in order to sell. Under each year: the quantity bought."
+ },
+ "أضف مادة أو سلعة": {
+  "fr": "Ajouter une matière ou une marchandise",
+  "en": "Add a material or good"
+ },
+ "تحت كل سنة: عدد العمال في هذه الوظيفة. نضيف 26% اشتراكات صاحب العمل.": {
+  "fr": "Sous chaque année : l'effectif dans cette fonction. Nous ajoutons 26 % de charges patronales.",
+  "en": "Under each year: the number of people in this role. We add the employer's 26% contributions."
+ },
+ "الأجر الشهري (دج)": {
+  "fr": "Salaire mensuel (DA)",
+  "en": "Monthly wage (DZD)"
+ },
+ "الكراء، الكهرباء، التأمين، الإشهار… بالدينار في السنة.": {
+  "fr": "Loyer, électricité, assurance, publicité… en dinars par an.",
+  "en": "Rent, electricity, insurance, advertising… in dinars a year."
+ },
+ "المعدات والتهيئة، بالدينار في السنة التي تشتريها فيها.": {
+  "fr": "Matériel et aménagement, en dinars, l'année de l'achat.",
+  "en": "Equipment and fitting out, in dinars, in the year you buy them."
+ },
+ "أضف استثماراً": {
+  "fr": "Ajouter un investissement",
+  "en": "Add an investment"
+ },
+ "تكلفة الوحدة الواحدة": {
+  "fr": "Coût d'une unité",
+  "en": "Cost of one unit"
+ },
+ "تكاليف ثابتة أخرى في السنة": {
+  "fr": "Autres coûts fixes par an",
+  "en": "Other fixed costs a year"
+ },
+ "الأجور والمصاريف الخارجية للسنة الأولى محسوبة من قبل ({{v0}}). لا تكتبها هنا مرة ثانية.": {
+  "fr": "Les salaires et charges externes de la 1re année sont déjà comptés ({{v0}}). Ne les écrivez pas une seconde fois ici.",
+  "en": "First-year wages and external costs are already counted ({{v0}}). Do not enter them again here."
+ },
+ "اكتب عنوان المشروع": {
+  "fr": "Écrivez le nom du projet",
+  "en": "Write the name of the project"
+ },
+ "اكتب عنوان المشروع وفكرته أولاً (سطران يكفيان)": {
+  "fr": "Écrivez d'abord le nom et l'idée du projet (deux lignes suffisent)",
+  "en": "Write the name and idea of the project first (two lines are enough)"
+ },
+ "لم يجب المساعد الآن. ما كتبته محفوظ: أكمل بيدك أو حاول بعد قليل.": {
+  "fr": "L'assistant n'a pas répondu. Ce que vous avez écrit est enregistré : continuez vous-même ou réessayez dans un moment.",
+  "en": "The assistant did not answer. What you wrote is saved: carry on yourself or try again in a moment."
+ },
+ "لمن تبيع؟ من سيدفع لك فعلاً؟": {
+  "fr": "À qui vendez-vous ? Qui vous paiera vraiment ?",
+  "en": "Who do you sell to? Who will really pay you?"
+ },
+ "أي مشكلة تحلّها لهم، ولماذا يختارونك أنت؟": {
+  "fr": "Quel problème réglez-vous pour eux, et pourquoi vous choisir ?",
+  "en": "What problem do you solve for them, and why choose you?"
+ },
+ "أين يجدونك وكيف يصلهم المنتج؟": {
+  "fr": "Où vous trouvent-ils et comment reçoivent-ils le produit ?",
+  "en": "Where do they find you and how does the product reach them?"
+ },
+ "كيف تكسب الزبون وتحافظ عليه؟": {
+  "fr": "Comment gagner le client et le garder ?",
+  "en": "How do you win a customer and keep them?"
+ },
+ "كيف تدخل الأموال: بيع، اشتراك، عمولة؟": {
+  "fr": "Comment l'argent entre-t-il : vente, abonnement, commission ?",
+  "en": "How does money come in: sales, subscription, commission?"
+ },
+ "ما الذي لا يعمل المشروع بدونه؟": {
+  "fr": "Sans quoi le projet ne peut-il pas fonctionner ?",
+  "en": "What can the project not run without?"
+ },
+ "ما الذي يجب أن تتقنه كل يوم؟": {
+  "fr": "Que devez-vous bien faire chaque jour ?",
+  "en": "What must you do well every day?"
+ },
+ "من يوفّر لك ما لا تنتجه بنفسك؟": {
+  "fr": "Qui vous fournit ce que vous ne produisez pas ?",
+  "en": "Who provides what you do not make yourself?"
+ },
+ "ما أكبر المصاريف كل شهر؟": {
+  "fr": "Quelles sont les plus grosses dépenses du mois ?",
+  "en": "What are the biggest costs each month?"
+ },
+ "قائمة التحقق": {
+  "fr": "Liste de contrôle",
+  "en": "Checklist"
+ },
+ "هذا الفصل غير موجود في المذكرة.": {
+  "fr": "Ce chapitre n'existe pas dans le mémoire.",
+  "en": "This chapter is not in the memo."
+ },
+ "من التكاليف: {{v0}} في الشهر": {
+  "fr": "D'après les coûts : {{v0}} par mois",
+  "en": "From the costs: {{v0}} a month"
+ },
+ "تعذّر فتح المذكرة. تأكد من الاتصال ثم حاول مرة أخرى.": {
+  "fr": "Impossible d'ouvrir le mémoire. Vérifiez votre connexion, puis réessayez.",
+  "en": "Could not open the memo. Check your connection, then try again."
+ },
  " · التقدّم {{v0}}%": {
   "fr": " · Progression {{v0}}%",
   "en": " · Progress {{v0}}%"

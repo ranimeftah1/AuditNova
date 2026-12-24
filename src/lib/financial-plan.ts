@@ -130,7 +130,7 @@ function payrollYear(line: FinancialPlanInput["payroll"][number], yearIndex: num
 
 export function computeFinancialPlan(plan: FinancialPlanInput): FinancialPlanReport {
   const years: YearMetrics[] = [];
-  let cumulativeCapex = 0;
+  const life = Math.max(plan.depreciationYears, 1);
 
   for (let y = 0; y < PLAN_YEARS; y++) {
     const revenue = plan.products.reduce((acc, p) => acc + p.quantities[y] * p.unitPrice, 0);
@@ -142,8 +142,12 @@ export function computeFinancialPlan(plan: FinancialPlanInput): FinancialPlanRep
     const externalCharges = plan.externalCharges.reduce((acc, c) => acc + c.amounts[y], 0);
     const payroll = plan.payroll.reduce((acc, p) => acc + payrollYear(p, y), 0);
     const investment = plan.investments.reduce((acc, inv) => acc + inv.amounts[y], 0);
-    cumulativeCapex += investment;
-    const depreciation = cumulativeCapex / Math.max(plan.depreciationYears, 1);
+    // An asset stops costing once its life is over, even if the plan goes on.
+    const depreciation = plan.investments.reduce(
+      (acc, inv) =>
+        acc + inv.amounts.slice(Math.max(0, y - life + 1), y + 1).reduce((a, b) => a + b, 0) / life,
+      0,
+    );
     const ebitda = grossMargin - externalCharges - payroll;
     const ebit = ebitda - depreciation;
     const netResult = ebit;
@@ -208,9 +212,43 @@ export function computeFinancialPlan(plan: FinancialPlanInput): FinancialPlanRep
   };
 }
 
+const blankRow = (row: Record<string, unknown>) =>
+  !Object.entries(row).some(
+    ([k, v]) =>
+      k !== "id" &&
+      (typeof v === "string"
+        ? v.trim()
+        : Array.isArray(v)
+          ? v.some((n) => Number(n) > 0)
+          : Number(v) > 0),
+  );
+
+/** Puts a suggestion into the tables that are still empty, and nowhere else. */
+export function fillEmptyPlan(
+  current: FinancialPlanInput,
+  suggested: FinancialPlanInput,
+): FinancialPlanInput {
+  const rows = <T extends Record<string, unknown>>(mine: T[], theirs: T[]) =>
+    mine.every(blankRow) ? theirs : mine;
+  return {
+    ...current,
+    variableCosts: rows(current.variableCosts, suggested.variableCosts),
+    fixedCosts: rows(current.fixedCosts, suggested.fixedCosts),
+    products: rows(current.products, suggested.products),
+    directCosts: rows(current.directCosts, suggested.directCosts),
+    payroll: rows(current.payroll, suggested.payroll),
+    externalCharges: rows(current.externalCharges, suggested.externalCharges),
+    investments: rows(current.investments, suggested.investments),
+    sellingPrice: current.sellingPrice || suggested.sellingPrice,
+    expectedAnnualQty: current.expectedAnnualQty || suggested.expectedAnnualQty,
+  };
+}
+
 export function formatDzd(n: number) {
   if (!Number.isFinite(n)) return "—";
-  return tr("{{v0}} دج", { v0: Math.round(n).toLocaleString("fr-DZ") });
+  const amount = Math.round(n).toLocaleString("fr-DZ");
+  // Isolated, or the minus sign lands on the wrong side of the number in Arabic.
+  return tr("{{v0}} دج", { v0: n < 0 ? `\u2066${amount}\u2069` : amount });
 }
 
 export function pct(n: number) {

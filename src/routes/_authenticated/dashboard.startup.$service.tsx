@@ -15,9 +15,6 @@ import {
   refreshComplianceAlerts,
   updateComplianceAlert,
   getLatestAssessment,
-  getStartupWork,
-  generateStartupWork,
-  startupWorkModuleIds,
 } from "@/lib/startup.functions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -27,9 +24,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
-import { BusinessModelCanvas } from "@/components/BusinessModelCanvas";
-import { FinancialPlanBuilder } from "@/components/FinancialPlanBuilder";
-import type { BmcBlocks } from "@/lib/bmc";
+import { StartupCanvas, StartupFinancialPlan } from "@/components/memo/StartupTools";
 import { tr } from "@/lib/tr";
 
 const VALID = [
@@ -43,7 +38,6 @@ const VALID = [
   "label1275",
 ] as const;
 type ServiceId = (typeof VALID)[number];
-type StartupWorkId = (typeof startupWorkModuleIds)[number];
 
 export const Route = createFileRoute("/_authenticated/dashboard/startup/$service")({
   beforeLoad: ensureStartupAccount,
@@ -59,7 +53,9 @@ function StartupServicePage() {
   const id = service as ServiceId;
 
   return (
-    <div className={`p-4 md:p-6 mx-auto space-y-6 ${id === "bmc" ? "max-w-6xl" : "max-w-4xl"}`}>
+    <div
+      className={`p-4 md:p-6 mx-auto space-y-6 ${id === "bmc" || id === "financial" ? "max-w-6xl" : "max-w-4xl"}`}
+    >
       <Button variant="ghost" size="sm" asChild>
         <Link to="/dashboard/startup">
           <ArrowLeft className="h-4 w-4 me-2" />
@@ -78,10 +74,8 @@ function StartupServicePage() {
       {id === "compliance" && <CompliancePanel />}
       {id === "risk-ai" && <RiskPanel />}
       {id === "growth" && <GrowthPanel />}
-      {id === "bmc" && <StartupWorkPanel module="bmc" />}
-      {id === "financial" && (
-        <FinancialPlanBuilder backUrl="/dashboard/startup" backLabelKey="startup.hub.back" />
-      )}
+      {id === "bmc" && <StartupCanvas />}
+      {id === "financial" && <StartupFinancialPlan />}
       {id === "label1275" && <Label1275Panel />}
     </div>
   );
@@ -393,139 +387,6 @@ function GrowthPanel() {
       <Button asChild variant="outline" size="sm">
         <Link to="/dashboard/kpi">{t("startup.growth.addData")}</Link>
       </Button>
-    </div>
-  );
-}
-
-function StartupWorkPanel({ module }: { module: StartupWorkId }) {
-  const { t } = useTranslation();
-  const qc = useQueryClient();
-  const getFn = useTypedServerFn(getStartupWork);
-  const genFn = useTypedServerFn(generateStartupWork);
-  const { data } = useQuery({
-    queryKey: ["startup-work", module],
-    queryFn: () => getFn({ module }),
-  });
-
-  const [projectTitle, setProjectTitle] = useState("");
-  const [projectSummary, setProjectSummary] = useState("");
-  const [extraNotes, setExtraNotes] = useState("");
-
-  useEffect(() => {
-    const w = data?.work as { project_title?: string; payload?: Record<string, string> } | null;
-    if (!w) return;
-    setProjectTitle(w.project_title ?? "");
-    setProjectSummary(w.payload?.projectSummary ?? "");
-    setExtraNotes(w.payload?.extraNotes ?? "");
-  }, [data?.work]);
-
-  const generate = useMutation({
-    mutationFn: () =>
-      genFn({
-        module,
-        projectTitle,
-        projectSummary,
-        extraNotes: extraNotes || undefined,
-      }),
-    onSuccess: () => {
-      toast.success(t("startup.work.saved"));
-      qc.invalidateQueries({ queryKey: ["startup-work", module] });
-    },
-    onError: (e: Error) => toast.error(tr(e.message)),
-  });
-
-  const report = (
-    data?.work as {
-      report?: {
-        sections?: Array<{ title: string; content: string }>;
-        checklist?: string[];
-        blocks?: BmcBlocks;
-      };
-    } | null
-  )?.report;
-  const bmcBlocks = report?.blocks;
-  const emptyBmc: BmcBlocks = {
-    customerSegments: "",
-    valuePropositions: "",
-    channels: "",
-    customerRelationships: "",
-    revenueStreams: "",
-    keyResources: "",
-    keyActivities: "",
-    keyPartners: "",
-    costStructure: "",
-  };
-
-  return (
-    <div className="space-y-4">
-      {module === "bmc" && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">{t("bmc.title")}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <BusinessModelCanvas blocks={bmcBlocks ?? emptyBmc} />
-          </CardContent>
-        </Card>
-      )}
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">{t("startup.work.formTitle")}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div>
-            <Label>{t("startup.work.projectTitle")}</Label>
-            <Input value={projectTitle} onChange={(e) => setProjectTitle(e.target.value)} />
-          </div>
-          <div>
-            <Label>{t("startup.work.projectSummary")}</Label>
-            <Textarea
-              value={projectSummary}
-              onChange={(e) => setProjectSummary(e.target.value)}
-              rows={6}
-            />
-          </div>
-          <div>
-            <Label>{t("startup.work.extraNotes")}</Label>
-            <Textarea value={extraNotes} onChange={(e) => setExtraNotes(e.target.value)} rows={3} />
-          </div>
-          <Button
-            onClick={() => generate.mutate()}
-            disabled={
-              generate.isPending ||
-              projectTitle.trim().length < 2 ||
-              projectSummary.trim().length < 20
-            }
-          >
-            {generate.isPending && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
-            {t("startup.work.generate")}
-          </Button>
-        </CardContent>
-      </Card>
-
-      {report?.sections && report.sections.length > 0 && module !== "bmc" && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">{t("startup.result")}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-sm">
-            {report.sections.map((s) => (
-              <div key={s.title}>
-                <p className="font-medium">{s.title}</p>
-                <p className="text-muted-foreground whitespace-pre-wrap mt-1">{s.content}</p>
-              </div>
-            ))}
-            {report.checklist && report.checklist.length > 0 && (
-              <ul className="list-disc list-inside text-muted-foreground space-y-1 border-t pt-3">
-                {report.checklist.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 }

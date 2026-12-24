@@ -530,14 +530,6 @@
       "noData": "Add a financial period in KPI to see burn rate and runway",
       "addData": "Add financial data"
     },
-    "work": {
-      "saved": "Draft saved",
-      "formTitle": "Project details",
-      "projectTitle": "Project title *",
-      "projectSummary": "Project description *",
-      "extraNotes": "Extra notes (optional)",
-      "generate": "Generate draft"
-    },
     "label1275": {
       "isInnovative": "Innovative project",
       "hasTechComponent": "Has tech component",
@@ -705,58 +697,40 @@
     }
   },
   "cde": {
-    "saved": "Draft saved",
-    "result": "Generated draft",
-    "hub": {
-      "title": "CDE Thesis",
-      "subtitle": "Tools for CDE entrepreneurship center thesis — from market study to financials",
-      "badge": "CDE track",
-      "start": "Start module",
-      "edit": "Edit draft",
-      "back": "Back"
-    },
-    "form": {
-      "title": "Project details",
-      "projectTitle": "Project title *",
-      "projectSummary": "Project description *",
-      "extraNotes": "Extra notes (optional)",
-      "generate": "Generate draft"
-    },
     "modules": {
       "market": {
         "title": "Market study",
         "desc": "Market size, competitors, target customers.",
-        "longDesc": "Full market study for CDE thesis."
+        "longDesc": "Who will buy, how much, and who sells to them today."
       },
       "swot": {
         "title": "SWOT analysis",
         "desc": "Strengths, weaknesses, opportunities, threats.",
-        "longDesc": "Strategic SWOT for your project."
+        "longDesc": "What helps the project and what holds it back, from inside and outside."
       },
       "bmc": {
         "title": "Business Model Canvas",
         "desc": "Value proposition, segments, channels, costs & revenue.",
-        "longDesc": "Complete BMC for your project."
+        "longDesc": "How the whole project works, on one page. Start with box 1."
       },
       "technical": {
         "title": "Technical study",
         "desc": "Resources, equipment, processes, schedule.",
-        "longDesc": "Technical and operational study."
+        "longDesc": "How you will produce: people, equipment, steps, place and timing."
       },
       "costs": {
         "title": "Costs & revenue",
         "desc": "Investment and operating cost estimates.",
-        "longDesc": "Cost and revenue tables."
+        "longDesc": "What it takes to start, and what goes out and comes in each month."
       },
       "financial": {
         "title": "Financial aspects",
         "desc": "Break-even, profitability, cash flow.",
-        "longDesc": "Financial feasibility analysis."
+        "longDesc": "Five years of income and spending, and when the profit starts."
       }
     }
   },
   "bmc": {
-    "title": "Business Model Canvas",
     "blocks": {
       "customerSegments": "Customer Segments",
       "valuePropositions": "Value Propositions",
@@ -770,22 +744,8 @@
     }
   },
   "financialPlan": {
-    "title": "Project financial plan",
-    "subtitle": "Based on Ministry Startup Business Plan & break-even template",
-    "back": "Back",
-    "projectTitle": "Project title",
-    "projectSummary": "Project description (for AI draft)",
     "depreciationYears": "Depreciation period (years)",
-    "save": "Save plan",
-    "generateAi": "Generate AI draft",
-    "saved": "Financial plan saved",
-    "draftReady": "Draft generated",
-    "addRow": "Add row",
-    "label": "Item",
     "designation": "Label",
-    "functionality": "Function",
-    "unitPrice": "Price",
-    "total": "Total",
     "tabs": {
       "breakEven": "Break-even",
       "revenue": "Revenue",
@@ -796,14 +756,8 @@
       "pl": "P&L & results"
     },
     "be": {
-      "variable": "Variable costs (CV) — per unit",
-      "fixed": "Fixed costs (CF) — annual",
       "sellingPrice": "Selling price per unit",
-      "expectedQty": "Expected annual quantity",
-      "unitCost": "Unit cost",
-      "breakEven": "Break-even (qty)",
-      "revenue": "Annual revenue",
-      "funding": "Funding need — Year 1"
+      "expectedQty": "Expected annual quantity"
     },
     "pl": {
       "line": "Line",
@@ -814,14 +768,10 @@
       "payroll": "Payroll & social",
       "ebitda": "EBITDA",
       "depreciation": "Depreciation",
-      "net": "Net result",
+      "net": "Result before tax",
       "grossRate": "Gross margin %",
       "ebitdaRate": "EBITDA %"
-    },
-    "synthesis": "Funding summary",
-    "synthesis.investment": "Total investment",
-    "synthesis.payroll": "Payroll — Year 1",
-    "synthesis.external": "External — Year 1"
+    }
   },
   "home": {
     "hero": {

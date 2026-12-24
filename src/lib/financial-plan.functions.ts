@@ -167,35 +167,14 @@ export const generateFinancialPlanDraft = createServerFn({ method: "POST" })
 استخدم أرقام واقعية بالدينار الجزائري.`,
       });
       draft = withIds(object);
-    } catch {
-      draft = null;
+    } catch (e) {
+      console.error("[plan] suggestion failed:", e instanceof Error ? e.message : e);
     }
-
     if (!draft) {
-      throw new Error("تعذّر توليد المسودة — أكمل الحقول يدوياً");
+      throw new Error("لم يجب المساعد الآن. ما كتبته محفوظ: أكمل بيدك أو حاول بعد قليل.");
     }
 
     draft.projectTitle = data.projectTitle;
-    const report = computeFinancialPlan(draft);
-
-    const { data: row, error } = await context.supabase
-      .from("financial_plans")
-      .upsert(
-        {
-          user_id: context.userId,
-          payload: draft,
-          report,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "user_id" },
-      )
-      .select("*")
-      .single();
-
-    if (error?.message.includes("financial_plans")) {
-      throw new Error("طبّق migration financial_plans على Supabase ثم أعد المحاولة");
-    }
-    if (error) throw new Error(error.message);
-
-    return { plan: row.payload, report };
+    // Not saved here: the page fills the empty tables, and the member keeps what they typed.
+    return { plan: draft };
   });
