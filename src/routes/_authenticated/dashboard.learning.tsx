@@ -117,7 +117,7 @@ function LearningCatalog() {
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center gradient-brand">
-                    <GraduationCap className="h-12 w-12 text-primary-foreground/80" />
+                    <GraduationCap className="h-12 w-12 text-white/80" />
                   </div>
                 )}
                 {c.price_dzd === 0 && (

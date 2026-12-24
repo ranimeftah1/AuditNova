@@ -24,14 +24,14 @@ import {
 import { tr } from "@/lib/tr";
 
 const SERVICES = [
-  { id: "readiness", icon: ClipboardCheck, color: "text-blue-600" },
-  { id: "investor", icon: TrendingUp, color: "text-emerald-600" },
-  { id: "compliance", icon: Shield, color: "text-amber-600" },
-  { id: "risk-ai", icon: Brain, color: "text-rose-600" },
-  { id: "growth", icon: BarChart3, color: "text-cyan-600" },
-  { id: "bmc", icon: BookOpen, color: "text-violet-600" },
-  { id: "financial", icon: Wallet, color: "text-indigo-600" },
-  { id: "label1275", icon: Award, color: "text-orange-600" },
+  { id: "readiness", icon: ClipboardCheck, color: "text-blue-600 dark:text-blue-400" },
+  { id: "investor", icon: TrendingUp, color: "text-emerald-600 dark:text-emerald-400" },
+  { id: "compliance", icon: Shield, color: "text-amber-600 dark:text-amber-400" },
+  { id: "risk-ai", icon: Brain, color: "text-rose-600 dark:text-rose-400" },
+  { id: "growth", icon: BarChart3, color: "text-cyan-600 dark:text-cyan-400" },
+  { id: "bmc", icon: BookOpen, color: "text-violet-600 dark:text-violet-400" },
+  { id: "financial", icon: Wallet, color: "text-indigo-600 dark:text-indigo-400" },
+  { id: "label1275", icon: Award, color: "text-orange-600 dark:text-orange-400" },
 ] as const;
 
 export const Route = createFileRoute("/_authenticated/dashboard/startup")({

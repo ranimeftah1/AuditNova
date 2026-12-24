@@ -141,7 +141,7 @@ function CourseDetail() {
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center gradient-brand min-h-[200px]">
-                <GraduationCap className="h-16 w-16 text-primary-foreground/80" />
+                <GraduationCap className="h-16 w-16 text-white/80" />
               </div>
             )}
           </div>

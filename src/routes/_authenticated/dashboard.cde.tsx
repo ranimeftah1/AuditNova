@@ -20,12 +20,12 @@ import {
 import { tr } from "@/lib/tr";
 
 const MODULES = [
-  { id: "market", icon: BarChart3, color: "text-blue-600" },
-  { id: "swot", icon: Grid3x3, color: "text-violet-600" },
-  { id: "bmc", icon: BookOpen, color: "text-emerald-600" },
-  { id: "technical", icon: Wrench, color: "text-amber-600" },
-  { id: "costs", icon: Calculator, color: "text-rose-600" },
-  { id: "financial", icon: Wallet, color: "text-cyan-600" },
+  { id: "market", icon: BarChart3, color: "text-blue-600 dark:text-blue-400" },
+  { id: "swot", icon: Grid3x3, color: "text-violet-600 dark:text-violet-400" },
+  { id: "bmc", icon: BookOpen, color: "text-emerald-600 dark:text-emerald-400" },
+  { id: "technical", icon: Wrench, color: "text-amber-600 dark:text-amber-400" },
+  { id: "costs", icon: Calculator, color: "text-rose-600 dark:text-rose-400" },
+  { id: "financial", icon: Wallet, color: "text-cyan-600 dark:text-cyan-400" },
 ] as const;
 
 export const Route = createFileRoute("/_authenticated/dashboard/cde")({

@@ -49,7 +49,7 @@ function FeaturesPage() {
           {items.map(({ k, Icon }) => (
             <Card key={k} className="border-border/60">
               <CardContent className="p-6">
-                <div className="h-12 w-12 rounded-xl gradient-brand flex items-center justify-center text-primary-foreground mb-4">
+                <div className="h-12 w-12 rounded-xl gradient-brand flex items-center justify-center text-white mb-4">
                   <Icon className="h-6 w-6" />
                 </div>
                 <h2 className="text-lg font-semibold">{t(`features.${k}.title`)}</h2>
