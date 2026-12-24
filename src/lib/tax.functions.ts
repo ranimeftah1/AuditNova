@@ -200,6 +200,46 @@ export const getG50Declaration = createServerFn({ method: "GET" })
     return { declaration: row };
   });
 
+/** Saves a G50 for its owner; an accountant's save is a draft to approve. */
+export async function saveG50For(context: Ctx, data: z.output<typeof G50InputSchema>) {
+  const input: G50Input = {
+    year: data.year,
+    month: data.month,
+    tvaLines: data.tvaLines,
+    payrollLines: data.payrollLines,
+    tlsActivity: data.tlsActivity,
+    tlsBase: data.tlsBase,
+    ibsRegime: data.ibsRegime,
+    ibsBase: data.ibsBase,
+    previousIbsAnnual: data.previousIbsAnnual,
+    tvaCreditCarried: data.tvaCreditCarried,
+  };
+  const result = calcG50(input);
+  const owner = await resolveOwner(context, data.ownerId);
+  const own = owner === context.userId;
+  const payload = {
+    user_id: owner,
+    period_year: data.year,
+    period_month: data.month,
+    // The company's own save validates; an accountant's save is a draft to approve.
+    status: own ? ("validated" as const) : ("draft" as const),
+    ...(own ? { approval_status: "none" } : {}),
+    input_data: input,
+    computed_data: result,
+    total_due: result.totalDue,
+    deadline_date: result.deadline,
+    notes: data.notes ?? null,
+  };
+  const { data: row, error } = await context.supabase
+    .from("g50_declarations")
+    .upsert(payload, { onConflict: "user_id,period_year,period_month" })
+    .select()
+    .single();
+  if (error) throw new Error(error.message);
+  await syncG50Entry(context.supabase, owner, row);
+  return { declaration: row, result };
+}
+
 export const saveG50Declaration = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => {
@@ -210,44 +250,7 @@ export const saveG50Declaration = createServerFn({ method: "POST" })
     });
     return G50InputSchema.parse({ ...body, ...cleaned });
   })
-  .handler(async ({ data, context }) => {
-    const input: G50Input = {
-      year: data.year,
-      month: data.month,
-      tvaLines: data.tvaLines,
-      payrollLines: data.payrollLines,
-      tlsActivity: data.tlsActivity,
-      tlsBase: data.tlsBase,
-      ibsRegime: data.ibsRegime,
-      ibsBase: data.ibsBase,
-      previousIbsAnnual: data.previousIbsAnnual,
-      tvaCreditCarried: data.tvaCreditCarried,
-    };
-    const result = calcG50(input);
-    const owner = await resolveOwner(context, data.ownerId);
-    const own = owner === context.userId;
-    const payload = {
-      user_id: owner,
-      period_year: data.year,
-      period_month: data.month,
-      // The company's own save validates; an accountant's save is a draft to approve.
-      status: own ? ("validated" as const) : ("draft" as const),
-      ...(own ? { approval_status: "none" } : {}),
-      input_data: input,
-      computed_data: result,
-      total_due: result.totalDue,
-      deadline_date: result.deadline,
-      notes: data.notes ?? null,
-    };
-    const { data: row, error } = await context.supabase
-      .from("g50_declarations")
-      .upsert(payload, { onConflict: "user_id,period_year,period_month" })
-      .select()
-      .single();
-    if (error) throw new Error(error.message);
-    await syncG50Entry(context.supabase, owner, row);
-    return { declaration: row, result };
-  });
+  .handler(async ({ data, context }) => saveG50For(context, data));
 
 export const getMockG50Data = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -271,42 +274,45 @@ export const listInvoices = createServerFn({ method: "GET" })
     return { invoices: data ?? [] };
   });
 
+/** Creates or updates an invoice and its journal entry. */
+export async function saveInvoiceFor(context: Ctx, data: z.output<typeof InvoiceSchema>) {
+  const totals = calcInvoiceTotals(data.lines);
+  const owner = await resolveOwner(context, data.ownerId);
+  const { ownerId: _ownerId, id: _id, ...fields } = data;
+  const payload = {
+    ...fields,
+    user_id: owner,
+    lines: data.lines,
+    totals,
+  };
+  let row;
+  if (data.id) {
+    const { data: updated, error } = await context.supabase
+      .from("tax_invoices")
+      .update(payload)
+      .eq("id", data.id)
+      .eq("user_id", owner)
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    row = updated;
+  } else {
+    const { data: inserted, error } = await context.supabase
+      .from("tax_invoices")
+      .insert(payload)
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    row = inserted;
+  }
+  await syncInvoiceEntry(context.supabase, owner, row);
+  return { invoice: row, totals };
+}
+
 export const upsertInvoice = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => InvoiceSchema.parse(d))
-  .handler(async ({ data, context }) => {
-    const totals = calcInvoiceTotals(data.lines);
-    const owner = await resolveOwner(context, data.ownerId);
-    const { ownerId: _ownerId, id: _id, ...fields } = data;
-    const payload = {
-      ...fields,
-      user_id: owner,
-      lines: data.lines,
-      totals,
-    };
-    let row;
-    if (data.id) {
-      const { data: updated, error } = await context.supabase
-        .from("tax_invoices")
-        .update(payload)
-        .eq("id", data.id)
-        .eq("user_id", owner)
-        .select()
-        .single();
-      if (error) throw new Error(error.message);
-      row = updated;
-    } else {
-      const { data: inserted, error } = await context.supabase
-        .from("tax_invoices")
-        .insert(payload)
-        .select()
-        .single();
-      if (error) throw new Error(error.message);
-      row = inserted;
-    }
-    await syncInvoiceEntry(context.supabase, owner, row);
-    return { invoice: row, totals };
-  });
+  .handler(async ({ data, context }) => saveInvoiceFor(context, data));
 
 export const deleteInvoice = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -570,6 +576,54 @@ export const getScfBalance = createServerFn({ method: "GET" })
  * the lines built from that month's invoices and payslips, and the TVA credit
  * brought forward from the previous month's declaration.
  */
+export async function readG50Month(
+  db: SupabaseClient<Database>,
+  owner: string,
+  year: number,
+  month: number,
+) {
+  const first = `${year}-${String(month).padStart(2, "0")}-01`;
+  const prevYear = month === 1 ? year - 1 : year;
+  const prevMonth = month === 1 ? 12 : month - 1;
+  const [decl, invoices, slips, prev] = await Promise.all([
+    db
+      .from("g50_declarations")
+      .select("*")
+      .eq("user_id", owner)
+      .eq("period_year", year)
+      .eq("period_month", month)
+      .maybeSingle(),
+    db
+      .from("tax_invoices")
+      .select("invoice_type, totals")
+      .eq("user_id", owner)
+      .gte("invoice_date", first)
+      .lte("invoice_date", monthEnd(year, month)),
+    db
+      .from("payroll_slips")
+      .select("employee_name, matricule, gross_salary, days_worked")
+      .eq("user_id", owner)
+      .eq("period_year", year)
+      .eq("period_month", month)
+      .order("employee_name"),
+    db
+      .from("g50_declarations")
+      .select("computed_data")
+      .eq("user_id", owner)
+      .eq("period_year", prevYear)
+      .eq("period_month", prevMonth)
+      .maybeSingle(),
+  ]);
+  for (const r of [decl, invoices, slips, prev]) if (r.error) throw new Error(r.error.message);
+  const sources = deriveG50Sources(invoices.data ?? [], slips.data ?? []);
+  return {
+    declaration: decl.data,
+    sources,
+    counts: { invoices: invoices.data?.length ?? 0, slips: slips.data?.length ?? 0 },
+    tvaCreditCarried: creditFromPrevious(prev.data?.computed_data ?? null),
+  };
+}
+
 export const getG50Month = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { year: number; month: number; ownerId?: string }) =>
@@ -583,47 +637,7 @@ export const getG50Month = createServerFn({ method: "GET" })
   )
   .handler(async ({ data, context }) => {
     const owner = await resolveOwner(context, data.ownerId);
-    const first = `${data.year}-${String(data.month).padStart(2, "0")}-01`;
-    const prevYear = data.month === 1 ? data.year - 1 : data.year;
-    const prevMonth = data.month === 1 ? 12 : data.month - 1;
-    const db = context.supabase;
-    const [decl, invoices, slips, prev] = await Promise.all([
-      db
-        .from("g50_declarations")
-        .select("*")
-        .eq("user_id", owner)
-        .eq("period_year", data.year)
-        .eq("period_month", data.month)
-        .maybeSingle(),
-      db
-        .from("tax_invoices")
-        .select("invoice_type, totals")
-        .eq("user_id", owner)
-        .gte("invoice_date", first)
-        .lte("invoice_date", monthEnd(data.year, data.month)),
-      db
-        .from("payroll_slips")
-        .select("employee_name, matricule, gross_salary, days_worked")
-        .eq("user_id", owner)
-        .eq("period_year", data.year)
-        .eq("period_month", data.month)
-        .order("employee_name"),
-      db
-        .from("g50_declarations")
-        .select("computed_data")
-        .eq("user_id", owner)
-        .eq("period_year", prevYear)
-        .eq("period_month", prevMonth)
-        .maybeSingle(),
-    ]);
-    for (const r of [decl, invoices, slips, prev]) if (r.error) throw new Error(r.error.message);
-    const sources = deriveG50Sources(invoices.data ?? [], slips.data ?? []);
-    return {
-      declaration: decl.data,
-      sources,
-      counts: { invoices: invoices.data?.length ?? 0, slips: slips.data?.length ?? 0 },
-      tvaCreditCarried: creditFromPrevious(prev.data?.computed_data ?? null),
-    };
+    return readG50Month(context.supabase, owner, data.year, data.month);
   });
 
 /** Writes the journal entries of invoices, payslips and G50s saved before phase 2b. */

@@ -3,7 +3,7 @@
  * Written against Algerian Law 18-07 on personal data, as amended by Law 25-11 (2025).
  * Bump LEGAL_VERSION whenever the text changes: signup stores the version the user accepted.
  */
-export const LEGAL_VERSION = "2026-12-13";
+export const LEGAL_VERSION = "2026-12-23";
 export const LEGAL_CONTACT_EMAIL = "ranimeftah1@gmail.com";
 
 export type LegalSection = { h: string; p?: string[]; list?: string[] };
@@ -15,7 +15,7 @@ const E = LEGAL_CONTACT_EMAIL;
 export const PRIVACY: Record<Lang, LegalDoc> = {
   ar: {
     title: "سياسة الخصوصية",
-    updated: "آخر تحديث: 13 ديسمبر 2026",
+    updated: "آخر تحديث: 23 ديسمبر 2026",
     intro:
       "توضح هذه السياسة كيف تجمع منصة AuditNova معطياتك الشخصية وتستعملها وتحميها، طبقاً للقانون رقم 18-07 المتعلق بحماية الأشخاص الطبيعيين في مجال معالجة المعطيات ذات الطابع الشخصي، المعدّل والمتمّم بالقانون رقم 25-11.",
     sections: [
@@ -32,6 +32,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "معطيات المؤسسة التي تدخلها: بطاقة المؤسسة، الفواتير، التصريحات الجبائية، القوائم المالية والمستندات.",
           "معطيات العمال التي تدخلها في كشوف الأجور: الاسم والأجر الخام والاقتطاعات. أنت مسؤول عن إعلام عمالك بذلك.",
           "محتوى المحادثات مع المساعد الذكي والملفات التي ترفعها.",
+          "ما تكتبه في مجتمع أوديتنوفا (منشورات، ردود، تصويت) وفي الغرف (رسائل، قرارات، محاضر).",
           "معطيات تقنية ضرورية لتشغيل الخدمة: جلسة الدخول، اللغة والمظهر المحفوظان في متصفحك.",
         ],
       },
@@ -40,6 +41,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         list: [
           "تقديم الخدمة: الحسابات الجبائية، حفظ ملفاتك، الدروس، فرص الاستثمار والمراسلة.",
           "مشاركة ما تختار مشاركته فقط، مع الحسابات التي تحددها أنت.",
+          "عرض منشوراتك وردودك باسمك لكل الأعضاء المسجلين. أما الغرفة فلا يراها إلا أعضاؤها، ويبقى محضرها عند من كانوا فيها.",
           "الرد على طلباتك ورسائلك، وإرسال رسائل الحساب (التفعيل واستعادة كلمة المرور).",
           "تأمين المنصة ومنع الاستعمال غير المشروع.",
         ],
@@ -96,7 +98,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
   },
   fr: {
     title: "Politique de confidentialité",
-    updated: "Dernière mise à jour : 13 décembre 2026",
+    updated: "Dernière mise à jour : 23 décembre 2026",
     intro:
       "Cette politique explique comment AuditNova collecte, utilise et protège vos données personnelles, conformément à la loi n° 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée et complétée par la loi n° 25-11.",
     sections: [
@@ -113,6 +115,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Données d'entreprise que vous saisissez : fiche entreprise, factures, déclarations fiscales, états financiers et documents.",
           "Données des salariés saisies dans la paie : nom, salaire brut et retenues. Il vous revient d'en informer vos salariés.",
           "Contenu des échanges avec l'assistant IA et fichiers que vous déposez.",
+          "Ce que vous écrivez dans la Communauté AuditNova (publications, réponses, votes) et dans les salles de travail (messages, décisions, procès-verbaux).",
           "Données techniques nécessaires au service : session de connexion, langue et thème enregistrés dans votre navigateur.",
         ],
       },
@@ -121,6 +124,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         list: [
           "Fournir le service : calculs fiscaux, conservation de vos dossiers, cours, opportunités d'investissement et messagerie.",
           "Partager uniquement ce que vous choisissez de partager, avec les comptes que vous désignez.",
+          "Montrer vos publications et réponses, sous votre nom, à tous les membres inscrits. Une salle de travail n'est visible que de ses membres, qui gardent son procès-verbal.",
           "Répondre à vos demandes et envoyer les e-mails du compte (activation, mot de passe).",
           "Sécuriser la plateforme et prévenir les usages abusifs.",
         ],
@@ -177,7 +181,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
   },
   en: {
     title: "Privacy policy",
-    updated: "Last updated: 13 December 2026",
+    updated: "Last updated: 23 December 2026",
     intro:
       "This policy explains how AuditNova collects, uses and protects your personal data, in line with Algerian Law No. 18-07 on the protection of natural persons in the processing of personal data, as amended by Law No. 25-11.",
     sections: [
@@ -194,6 +198,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Company data you enter: company profile, invoices, tax returns, financial statements and documents.",
           "Employee data you enter in payroll: name, gross salary and deductions. You are responsible for informing your employees.",
           "Conversations with the AI assistant and files you upload.",
+          "What you write in the AuditNova Community (posts, replies, votes) and in work rooms (messages, decisions, minutes).",
           "Technical data needed to run the service: sign-in session, language and theme stored in your browser.",
         ],
       },
@@ -202,6 +207,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         list: [
           "To provide the service: tax calculations, storing your files, courses, investment opportunities and messaging.",
           "To share only what you choose to share, with the accounts you choose.",
+          "Showing your posts and replies, under your name, to every registered member. A work room is visible only to its members, who keep its minutes.",
           "To answer your requests and send account emails (activation, password reset).",
           "To secure the platform and prevent misuse.",
         ],
@@ -261,7 +267,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
 export const TERMS: Record<Lang, LegalDoc> = {
   ar: {
     title: "شروط الاستخدام",
-    updated: "آخر تحديث: 13 ديسمبر 2026",
+    updated: "آخر تحديث: 23 ديسمبر 2026",
     intro:
       "تنظم هذه الشروط استعمالك لمنصة AuditNova. بإنشاء حساب أو استعمال المنصة، فإنك توافق عليها وعلى سياسة الخصوصية.",
     sections: [
@@ -298,6 +304,7 @@ export const TERMS: Record<Lang, LegalDoc> = {
           "يُمنع إدخال معطيات لا تملك حق معالجتها.",
           "يُمنع استعمال المنصة لأغراض غير مشروعة أو لنشر محتوى مضلل في فرص الاستثمار.",
           "يُمنع محاولة الوصول إلى حسابات أو معطيات الغير أو تعطيل المنصة.",
+          "في مجتمع أوديتنوفا: يُمنع نشر معطيات سرية أو شخصية للغير، والإساءة، والإشهار المتكرر. يمكن للإدارة حذف ما يخالف ذلك.",
         ],
       },
       {
@@ -328,7 +335,7 @@ export const TERMS: Record<Lang, LegalDoc> = {
   },
   fr: {
     title: "Conditions d'utilisation",
-    updated: "Dernière mise à jour : 13 décembre 2026",
+    updated: "Dernière mise à jour : 23 décembre 2026",
     intro:
       "Ces conditions encadrent votre utilisation d'AuditNova. En créant un compte ou en utilisant la plateforme, vous les acceptez ainsi que la politique de confidentialité.",
     sections: [
@@ -365,6 +372,7 @@ export const TERMS: Record<Lang, LegalDoc> = {
           "Ne pas saisir de données que vous n'avez pas le droit de traiter.",
           "Ne pas utiliser la plateforme à des fins illicites ni publier d'informations trompeuses dans les opportunités d'investissement.",
           "Ne pas tenter d'accéder aux comptes ou données d'autrui ni perturber la plateforme.",
+          "Dans la Communauté AuditNova : pas de données confidentielles ou personnelles d'autrui, pas d'insultes, pas de publicité répétée. L'administration peut supprimer ce qui y contrevient.",
         ],
       },
       {
@@ -395,7 +403,7 @@ export const TERMS: Record<Lang, LegalDoc> = {
   },
   en: {
     title: "Terms of use",
-    updated: "Last updated: 13 December 2026",
+    updated: "Last updated: 23 December 2026",
     intro:
       "These terms govern your use of AuditNova. By creating an account or using the platform, you accept them and the privacy policy.",
     sections: [
@@ -432,6 +440,7 @@ export const TERMS: Record<Lang, LegalDoc> = {
           "Do not enter data you have no right to process.",
           "Do not use the platform for unlawful purposes or publish misleading information in investment opportunities.",
           "Do not try to access other people's accounts or data, or disrupt the platform.",
+          "In the AuditNova Community: no confidential or personal data about others, no abuse, no repeated advertising. The administrators may remove what breaks this rule.",
         ],
       },
       {

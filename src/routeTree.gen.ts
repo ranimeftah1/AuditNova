@@ -55,6 +55,7 @@ import { Route as AuthenticatedDashboardCoursesRouteImport } from './routes/_aut
 import { Route as AuthenticatedDashboardComplianceRouteImport } from './routes/_authenticated/dashboard.compliance'
 import { Route as AuthenticatedDashboardComparisonRouteImport } from './routes/_authenticated/dashboard.comparison'
 import { Route as AuthenticatedDashboardCompanyRouteImport } from './routes/_authenticated/dashboard.company'
+import { Route as AuthenticatedDashboardCommunityRouteImport } from './routes/_authenticated/dashboard.community'
 import { Route as AuthenticatedDashboardClientsRouteImport } from './routes/_authenticated/dashboard.clients'
 import { Route as AuthenticatedDashboardCertificatesRouteImport } from './routes/_authenticated/dashboard.certificates'
 import { Route as AuthenticatedDashboardCdeRouteImport } from './routes/_authenticated/dashboard.cde'
@@ -65,11 +66,13 @@ import { Route as AuthenticatedDashboardAnalysisRouteImport } from './routes/_au
 import { Route as AuthenticatedDashboardAiChatRouteImport } from './routes/_authenticated/dashboard.ai-chat'
 import { Route as AuthenticatedDashboardAdminRouteImport } from './routes/_authenticated/dashboard.admin'
 import { Route as AuthenticatedDashboardAccountantRouteImport } from './routes/_authenticated/dashboard.accountant'
+import { Route as AuthenticatedDashboardRoomsIndexRouteImport } from './routes/_authenticated/dashboard.rooms.index'
 import { Route as AuthenticatedDashboardAiChatIndexRouteImport } from './routes/_authenticated/dashboard.ai-chat.index'
 import { Route as AuthenticatedDashboardAdminIndexRouteImport } from './routes/_authenticated/dashboard.admin.index'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as AuthenticatedDashboardStartupServiceRouteImport } from './routes/_authenticated/dashboard.startup.$service'
 import { Route as AuthenticatedDashboardSmeServiceRouteImport } from './routes/_authenticated/dashboard.sme.$service'
+import { Route as AuthenticatedDashboardRoomsRoomIdRouteImport } from './routes/_authenticated/dashboard.rooms.$roomId'
 import { Route as AuthenticatedDashboardCoursesSlugRouteImport } from './routes/_authenticated/dashboard.courses.$slug'
 import { Route as AuthenticatedDashboardCdeModuleRouteImport } from './routes/_authenticated/dashboard.cde.$module'
 import { Route as AuthenticatedDashboardAiChatThreadIdRouteImport } from './routes/_authenticated/dashboard.ai-chat.$threadId'
@@ -341,6 +344,12 @@ const AuthenticatedDashboardCompanyRoute =
     path: '/company',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardCommunityRoute =
+  AuthenticatedDashboardCommunityRouteImport.update({
+    id: '/community',
+    path: '/community',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardClientsRoute =
   AuthenticatedDashboardClientsRouteImport.update({
     id: '/clients',
@@ -401,6 +410,12 @@ const AuthenticatedDashboardAccountantRoute =
     path: '/accountant',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardRoomsIndexRoute =
+  AuthenticatedDashboardRoomsIndexRouteImport.update({
+    id: '/rooms/',
+    path: '/rooms/',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardAiChatIndexRoute =
   AuthenticatedDashboardAiChatIndexRouteImport.update({
     id: '/',
@@ -430,6 +445,12 @@ const AuthenticatedDashboardSmeServiceRoute =
     id: '/$service',
     path: '/$service',
     getParentRoute: () => AuthenticatedDashboardSmeRoute,
+  } as any)
+const AuthenticatedDashboardRoomsRoomIdRoute =
+  AuthenticatedDashboardRoomsRoomIdRouteImport.update({
+    id: '/rooms/$roomId',
+    path: '/rooms/$roomId',
+    getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardCoursesSlugRoute =
   AuthenticatedDashboardCoursesSlugRouteImport.update({
@@ -503,6 +524,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/cde': typeof AuthenticatedDashboardCdeRouteWithChildren
   '/dashboard/certificates': typeof AuthenticatedDashboardCertificatesRoute
   '/dashboard/clients': typeof AuthenticatedDashboardClientsRoute
+  '/dashboard/community': typeof AuthenticatedDashboardCommunityRoute
   '/dashboard/company': typeof AuthenticatedDashboardCompanyRoute
   '/dashboard/comparison': typeof AuthenticatedDashboardComparisonRoute
   '/dashboard/compliance': typeof AuthenticatedDashboardComplianceRoute
@@ -544,11 +566,13 @@ export interface FileRoutesByFullPath {
   '/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
   '/dashboard/courses/$slug': typeof AuthenticatedDashboardCoursesSlugRoute
+  '/dashboard/rooms/$roomId': typeof AuthenticatedDashboardRoomsRoomIdRoute
   '/dashboard/sme/$service': typeof AuthenticatedDashboardSmeServiceRoute
   '/dashboard/startup/$service': typeof AuthenticatedDashboardStartupServiceRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/dashboard/admin/': typeof AuthenticatedDashboardAdminIndexRoute
   '/dashboard/ai-chat/': typeof AuthenticatedDashboardAiChatIndexRoute
+  '/dashboard/rooms/': typeof AuthenticatedDashboardRoomsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -570,6 +594,7 @@ export interface FileRoutesByTo {
   '/dashboard/cde': typeof AuthenticatedDashboardCdeRouteWithChildren
   '/dashboard/certificates': typeof AuthenticatedDashboardCertificatesRoute
   '/dashboard/clients': typeof AuthenticatedDashboardClientsRoute
+  '/dashboard/community': typeof AuthenticatedDashboardCommunityRoute
   '/dashboard/company': typeof AuthenticatedDashboardCompanyRoute
   '/dashboard/comparison': typeof AuthenticatedDashboardComparisonRoute
   '/dashboard/compliance': typeof AuthenticatedDashboardComplianceRoute
@@ -611,11 +636,13 @@ export interface FileRoutesByTo {
   '/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
   '/dashboard/courses/$slug': typeof AuthenticatedDashboardCoursesSlugRoute
+  '/dashboard/rooms/$roomId': typeof AuthenticatedDashboardRoomsRoomIdRoute
   '/dashboard/sme/$service': typeof AuthenticatedDashboardSmeServiceRoute
   '/dashboard/startup/$service': typeof AuthenticatedDashboardStartupServiceRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/dashboard/admin': typeof AuthenticatedDashboardAdminIndexRoute
   '/dashboard/ai-chat': typeof AuthenticatedDashboardAiChatIndexRoute
+  '/dashboard/rooms': typeof AuthenticatedDashboardRoomsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -642,6 +669,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/cde': typeof AuthenticatedDashboardCdeRouteWithChildren
   '/_authenticated/dashboard/certificates': typeof AuthenticatedDashboardCertificatesRoute
   '/_authenticated/dashboard/clients': typeof AuthenticatedDashboardClientsRoute
+  '/_authenticated/dashboard/community': typeof AuthenticatedDashboardCommunityRoute
   '/_authenticated/dashboard/company': typeof AuthenticatedDashboardCompanyRoute
   '/_authenticated/dashboard/comparison': typeof AuthenticatedDashboardComparisonRoute
   '/_authenticated/dashboard/compliance': typeof AuthenticatedDashboardComplianceRoute
@@ -683,11 +711,13 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/_authenticated/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
   '/_authenticated/dashboard/courses/$slug': typeof AuthenticatedDashboardCoursesSlugRoute
+  '/_authenticated/dashboard/rooms/$roomId': typeof AuthenticatedDashboardRoomsRoomIdRoute
   '/_authenticated/dashboard/sme/$service': typeof AuthenticatedDashboardSmeServiceRoute
   '/_authenticated/dashboard/startup/$service': typeof AuthenticatedDashboardStartupServiceRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/_authenticated/dashboard/admin/': typeof AuthenticatedDashboardAdminIndexRoute
   '/_authenticated/dashboard/ai-chat/': typeof AuthenticatedDashboardAiChatIndexRoute
+  '/_authenticated/dashboard/rooms/': typeof AuthenticatedDashboardRoomsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -714,6 +744,7 @@ export interface FileRouteTypes {
     | '/dashboard/cde'
     | '/dashboard/certificates'
     | '/dashboard/clients'
+    | '/dashboard/community'
     | '/dashboard/company'
     | '/dashboard/comparison'
     | '/dashboard/compliance'
@@ -755,11 +786,13 @@ export interface FileRouteTypes {
     | '/dashboard/ai-chat/$threadId'
     | '/dashboard/cde/$module'
     | '/dashboard/courses/$slug'
+    | '/dashboard/rooms/$roomId'
     | '/dashboard/sme/$service'
     | '/dashboard/startup/$service'
     | '/lovable/email/queue/process'
     | '/dashboard/admin/'
     | '/dashboard/ai-chat/'
+    | '/dashboard/rooms/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -781,6 +814,7 @@ export interface FileRouteTypes {
     | '/dashboard/cde'
     | '/dashboard/certificates'
     | '/dashboard/clients'
+    | '/dashboard/community'
     | '/dashboard/company'
     | '/dashboard/comparison'
     | '/dashboard/compliance'
@@ -822,11 +856,13 @@ export interface FileRouteTypes {
     | '/dashboard/ai-chat/$threadId'
     | '/dashboard/cde/$module'
     | '/dashboard/courses/$slug'
+    | '/dashboard/rooms/$roomId'
     | '/dashboard/sme/$service'
     | '/dashboard/startup/$service'
     | '/lovable/email/queue/process'
     | '/dashboard/admin'
     | '/dashboard/ai-chat'
+    | '/dashboard/rooms'
   id:
     | '__root__'
     | '/'
@@ -852,6 +888,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/cde'
     | '/_authenticated/dashboard/certificates'
     | '/_authenticated/dashboard/clients'
+    | '/_authenticated/dashboard/community'
     | '/_authenticated/dashboard/company'
     | '/_authenticated/dashboard/comparison'
     | '/_authenticated/dashboard/compliance'
@@ -893,11 +930,13 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/ai-chat/$threadId'
     | '/_authenticated/dashboard/cde/$module'
     | '/_authenticated/dashboard/courses/$slug'
+    | '/_authenticated/dashboard/rooms/$roomId'
     | '/_authenticated/dashboard/sme/$service'
     | '/_authenticated/dashboard/startup/$service'
     | '/lovable/email/queue/process'
     | '/_authenticated/dashboard/admin/'
     | '/_authenticated/dashboard/ai-chat/'
+    | '/_authenticated/dashboard/rooms/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1240,6 +1279,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardCompanyRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/community': {
+      id: '/_authenticated/dashboard/community'
+      path: '/community'
+      fullPath: '/dashboard/community'
+      preLoaderRoute: typeof AuthenticatedDashboardCommunityRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/clients': {
       id: '/_authenticated/dashboard/clients'
       path: '/clients'
@@ -1310,6 +1356,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardAccountantRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/rooms/': {
+      id: '/_authenticated/dashboard/rooms/'
+      path: '/rooms'
+      fullPath: '/dashboard/rooms/'
+      preLoaderRoute: typeof AuthenticatedDashboardRoomsIndexRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/ai-chat/': {
       id: '/_authenticated/dashboard/ai-chat/'
       path: '/'
@@ -1344,6 +1397,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/sme/$service'
       preLoaderRoute: typeof AuthenticatedDashboardSmeServiceRouteImport
       parentRoute: typeof AuthenticatedDashboardSmeRoute
+    }
+    '/_authenticated/dashboard/rooms/$roomId': {
+      id: '/_authenticated/dashboard/rooms/$roomId'
+      path: '/rooms/$roomId'
+      fullPath: '/dashboard/rooms/$roomId'
+      preLoaderRoute: typeof AuthenticatedDashboardRoomsRoomIdRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/courses/$slug': {
       id: '/_authenticated/dashboard/courses/$slug'
@@ -1522,6 +1582,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardCdeRoute: typeof AuthenticatedDashboardCdeRouteWithChildren
   AuthenticatedDashboardCertificatesRoute: typeof AuthenticatedDashboardCertificatesRoute
   AuthenticatedDashboardClientsRoute: typeof AuthenticatedDashboardClientsRoute
+  AuthenticatedDashboardCommunityRoute: typeof AuthenticatedDashboardCommunityRoute
   AuthenticatedDashboardCompanyRoute: typeof AuthenticatedDashboardCompanyRoute
   AuthenticatedDashboardComparisonRoute: typeof AuthenticatedDashboardComparisonRoute
   AuthenticatedDashboardComplianceRoute: typeof AuthenticatedDashboardComplianceRoute
@@ -1555,6 +1616,8 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardTeachingRoute: typeof AuthenticatedDashboardTeachingRoute
   AuthenticatedDashboardWorkspaceRoute: typeof AuthenticatedDashboardWorkspaceRoute
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
+  AuthenticatedDashboardRoomsRoomIdRoute: typeof AuthenticatedDashboardRoomsRoomIdRoute
+  AuthenticatedDashboardRoomsIndexRoute: typeof AuthenticatedDashboardRoomsIndexRoute
 }
 
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
@@ -1574,6 +1637,7 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
     AuthenticatedDashboardCertificatesRoute:
       AuthenticatedDashboardCertificatesRoute,
     AuthenticatedDashboardClientsRoute: AuthenticatedDashboardClientsRoute,
+    AuthenticatedDashboardCommunityRoute: AuthenticatedDashboardCommunityRoute,
     AuthenticatedDashboardCompanyRoute: AuthenticatedDashboardCompanyRoute,
     AuthenticatedDashboardComparisonRoute:
       AuthenticatedDashboardComparisonRoute,
@@ -1617,6 +1681,10 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
     AuthenticatedDashboardTeachingRoute: AuthenticatedDashboardTeachingRoute,
     AuthenticatedDashboardWorkspaceRoute: AuthenticatedDashboardWorkspaceRoute,
     AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
+    AuthenticatedDashboardRoomsRoomIdRoute:
+      AuthenticatedDashboardRoomsRoomIdRoute,
+    AuthenticatedDashboardRoomsIndexRoute:
+      AuthenticatedDashboardRoomsIndexRoute,
   }
 
 const AuthenticatedDashboardRouteWithChildren =

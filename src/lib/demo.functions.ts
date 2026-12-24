@@ -157,6 +157,7 @@ export const adminSeedDemo = createServerFn({ method: "POST" })
       await seedStartupDocuments(ids.startup, ids.accountant, startup);
       await seedAcademic(ids.professor, ids.student, ids.student2);
       await seedInvestor(ids.investor, ids.startup, startup);
+      await seedCommunity(ids);
     } catch (e) {
       // Leave nothing half-made: remove the accounts (their rows go with them).
       await removeDemo().catch(() => undefined);
@@ -1200,5 +1201,99 @@ async function seedInvestor(investorId: string, startupId: string, startup: Star
         ])
     ).error,
     "متابعات المحفظة",
+  );
+}
+
+// -------------------------------------------------------- community and rooms
+
+/**
+ * A few posts (shown with a "demo account" label) and an open room where the
+ * demo accountant and the demo company review the November G50.
+ */
+async function seedCommunity(ids: Record<DemoKey, string>) {
+  const db = await admin();
+  const { data: posts, error } = await db
+    .from("community_posts")
+    .insert([
+      {
+        author_id: ids.professor,
+        kind: "opportunity",
+        body: "أبحث عن مؤسسة في بسكرة تستقبل ثلاثة طلبة ماستر لتربص تطبيقي في المحاسبة خلال فيفري.",
+      },
+      {
+        author_id: ids.startup,
+        kind: "question",
+        body: "فاتورة كهرباء ديسمبر تصلنا في جانفي. هل نسجلها في 2026 أو في 2027؟",
+      },
+      {
+        author_id: ids.accountant,
+        kind: "poll",
+        body: "ما أكثر شيء يأخذ وقتك في نهاية الشهر؟",
+        poll_options: ["جمع الفواتير", "تصريح G50", "كشوف الأجور", "متابعة الديون"],
+      },
+    ])
+    .select("id,kind");
+  check(error, "منشورات المجتمع");
+  const post = (kind: string) => posts!.find((p) => p.kind === kind)!.id;
+  check(
+    (
+      await db.from("community_replies").insert([
+        {
+          post_id: post("question"),
+          author_id: ids.accountant,
+          body: "في 2026، لأن المصروف يخص ديسمبر. سجّلوها ضمن الفواتير التي لم تصل (حساب 408).",
+        },
+        {
+          post_id: post("opportunity"),
+          author_id: ids.startup,
+          body: "نستقبل طالبين. نفتح غرفة ونتفق على البرنامج.",
+        },
+      ])
+    ).error,
+    "ردود المجتمع",
+  );
+  check(
+    (
+      await db.from("community_votes").insert([
+        { post_id: post("poll"), user_id: ids.startup, option_index: 0 },
+        { post_id: post("poll"), user_id: ids.investor, option_index: 1 },
+        { post_id: post("poll"), user_id: ids.professor, option_index: 1 },
+      ])
+    ).error,
+    "استطلاع المجتمع",
+  );
+
+  const { data: room, error: roomErr } = await db.rpc("create_room", {
+    p_room: {
+      created_by: ids.accountant,
+      title: "مراجعة G50 نوفمبر 2026",
+      kind: "meeting",
+      file_owner_id: ids.startup,
+      period_year: 2026,
+      period_month: 11,
+    },
+    p_invitees: [ids.startup],
+  });
+  check(roomErr, "غرفة العرض");
+  check(
+    (
+      await db.from("room_messages").insert({
+        room_id: room!,
+        author_id: ids.accountant,
+        body: "راجعت فواتير نوفمبر. هل بقيت فاتورة شراء لم تُدخل بعد؟",
+      })
+    ).error,
+    "رسائل غرفة العرض",
+  );
+  check(
+    (
+      await db.from("room_decisions").insert({
+        room_id: room!,
+        body: "إيداع تصريح نوفمبر في قباضة الضرائب",
+        assignee_id: ids.startup,
+        created_by: ids.accountant,
+      })
+    ).error,
+    "قرارات غرفة العرض",
   );
 }

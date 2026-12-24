@@ -1,10 +1,4 @@
-export type Json =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: Json | undefined }
-  | Json[];
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
@@ -204,6 +198,170 @@ export type Database = {
           status?: string;
         };
         Relationships: [];
+      };
+      community_announcements: {
+        Row: {
+          body: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          tag: string;
+          title: string;
+        };
+        Insert: {
+          body?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          tag: string;
+          title: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          tag?: string;
+          title?: string;
+        };
+        Relationships: [];
+      };
+      community_likes: {
+        Row: {
+          post_id: string;
+          user_id: string;
+        };
+        Insert: {
+          post_id: string;
+          user_id: string;
+        };
+        Update: {
+          post_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_likes_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_posts: {
+        Row: {
+          author_id: string;
+          author_type: string;
+          body: string;
+          created_at: string;
+          id: string;
+          kind: string;
+          poll_options: string[] | null;
+        };
+        Insert: {
+          author_id: string;
+          author_type?: string;
+          body: string;
+          created_at?: string;
+          id?: string;
+          kind: string;
+          poll_options?: string[] | null;
+        };
+        Update: {
+          author_id?: string;
+          author_type?: string;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          poll_options?: string[] | null;
+        };
+        Relationships: [];
+      };
+      community_replies: {
+        Row: {
+          author_id: string;
+          body: string;
+          created_at: string;
+          id: string;
+          post_id: string;
+        };
+        Insert: {
+          author_id: string;
+          body: string;
+          created_at?: string;
+          id?: string;
+          post_id: string;
+        };
+        Update: {
+          author_id?: string;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          post_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_replies_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_reports: {
+        Row: {
+          created_at: string;
+          post_id: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          post_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          post_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_reports_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_votes: {
+        Row: {
+          option_index: number;
+          post_id: string;
+          user_id: string;
+        };
+        Insert: {
+          option_index: number;
+          post_id: string;
+          user_id: string;
+        };
+        Update: {
+          option_index?: number;
+          post_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_votes_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       companies: {
         Row: {
@@ -1984,6 +2142,171 @@ export type Database = {
         };
         Relationships: [];
       };
+      room_decisions: {
+        Row: {
+          assignee_id: string | null;
+          body: string;
+          created_at: string;
+          created_by: string | null;
+          done_at: string | null;
+          due_date: string | null;
+          id: string;
+          room_id: string;
+        };
+        Insert: {
+          assignee_id?: string | null;
+          body: string;
+          created_at?: string;
+          created_by?: string | null;
+          done_at?: string | null;
+          due_date?: string | null;
+          id?: string;
+          room_id: string;
+        };
+        Update: {
+          assignee_id?: string | null;
+          body?: string;
+          created_at?: string;
+          created_by?: string | null;
+          done_at?: string | null;
+          due_date?: string | null;
+          id?: string;
+          room_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "room_decisions_room_id_fkey";
+            columns: ["room_id"];
+            isOneToOne: false;
+            referencedRelation: "rooms";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      room_members: {
+        Row: {
+          invited_at: string;
+          invited_by: string | null;
+          last_seen_at: string | null;
+          role: string;
+          room_id: string;
+          status: string;
+          user_id: string;
+        };
+        Insert: {
+          invited_at?: string;
+          invited_by?: string | null;
+          last_seen_at?: string | null;
+          role?: string;
+          room_id: string;
+          status?: string;
+          user_id: string;
+        };
+        Update: {
+          invited_at?: string;
+          invited_by?: string | null;
+          last_seen_at?: string | null;
+          role?: string;
+          room_id?: string;
+          status?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "room_members_room_id_fkey";
+            columns: ["room_id"];
+            isOneToOne: false;
+            referencedRelation: "rooms";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      room_messages: {
+        Row: {
+          author_id: string;
+          body: string;
+          created_at: string;
+          id: string;
+          kind: string;
+          room_id: string;
+        };
+        Insert: {
+          author_id: string;
+          body: string;
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          room_id: string;
+        };
+        Update: {
+          author_id?: string;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          room_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "room_messages_room_id_fkey";
+            columns: ["room_id"];
+            isOneToOne: false;
+            referencedRelation: "rooms";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      rooms: {
+        Row: {
+          closed_at: string | null;
+          closed_by: string | null;
+          created_at: string;
+          created_by: string | null;
+          file_owner_id: string | null;
+          id: string;
+          kind: string;
+          minutes: Json | null;
+          opening_total: number | null;
+          period_month: number | null;
+          period_year: number | null;
+          starts_at: string | null;
+          status: string;
+          title: string;
+        };
+        Insert: {
+          closed_at?: string | null;
+          closed_by?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          file_owner_id?: string | null;
+          id?: string;
+          kind?: string;
+          minutes?: Json | null;
+          opening_total?: number | null;
+          period_month?: number | null;
+          period_year?: number | null;
+          starts_at?: string | null;
+          status?: string;
+          title: string;
+        };
+        Update: {
+          closed_at?: string | null;
+          closed_by?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          file_owner_id?: string | null;
+          id?: string;
+          kind?: string;
+          minutes?: Json | null;
+          opening_total?: number | null;
+          period_month?: number | null;
+          period_year?: number | null;
+          starts_at?: string | null;
+          status?: string;
+          title?: string;
+        };
+        Relationships: [];
+      };
       scf_accounts: {
         Row: {
           class_num: number;
@@ -2462,6 +2785,23 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      can_write_room: {
+        Args: { _assignee?: string; _room: string };
+        Returns: boolean;
+      };
+      community_stats: {
+        Args: { _posts: string[] };
+        Returns: {
+          likes: number;
+          post_id: string;
+          replies: number;
+          votes: number[];
+        }[];
+      };
+      create_room: {
+        Args: { p_invitees: string[]; p_room: Json };
+        Returns: string;
+      };
       delete_email: {
         Args: { message_id: number; queue_name: string };
         Returns: boolean;
@@ -2475,10 +2815,7 @@ export type Database = {
         Returns: boolean;
       };
       has_role: {
-        Args: {
-          _role: Database["public"]["Enums"]["app_role"];
-          _user_id: string;
-        };
+        Args: { _role: Database["public"]["Enums"]["app_role"]; _user_id: string };
         Returns: boolean;
       };
       is_document_owner: {
@@ -2489,13 +2826,12 @@ export type Database = {
         Args: { _doc: string };
         Returns: boolean;
       };
+      is_room_member: {
+        Args: { _room: string };
+        Returns: boolean;
+      };
       move_to_dlq: {
-        Args: {
-          dlq_name: string;
-          message_id: number;
-          payload: Json;
-          source_queue: string;
-        };
+        Args: { dlq_name: string; message_id: number; payload: Json; source_queue: string };
         Returns: number;
       };
       notify_user: {
@@ -2527,17 +2863,16 @@ export type Database = {
         };
         Returns: string;
       };
+      room_allows: {
+        Args: { _room: string; _user: string };
+        Returns: boolean;
+      };
     };
     Enums: {
       account_type: "enterprise" | "professional" | "academic" | "investor";
       app_role: "admin" | "user" | "instructor";
       opportunity_recommendation: "go" | "hold" | "no_go" | "pending";
-      opportunity_status:
-        | "screening"
-        | "due_diligence"
-        | "negotiation"
-        | "closed"
-        | "passed";
+      opportunity_status: "screening" | "due_diligence" | "negotiation" | "closed" | "passed";
       risk_level: "low" | "medium" | "high" | "critical";
       risk_status: "open" | "mitigating" | "closed";
       subscription_plan: "free" | "monthly" | "annual";
@@ -2551,10 +2886,7 @@ export type Database = {
 
 type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<
-  keyof Database,
-  "public"
->];
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
@@ -2575,10 +2907,8 @@ export type Tables<
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
         Row: infer R;
       }
       ? R
@@ -2675,13 +3005,7 @@ export const Constants = {
       account_type: ["enterprise", "professional", "academic", "investor"],
       app_role: ["admin", "user", "instructor"],
       opportunity_recommendation: ["go", "hold", "no_go", "pending"],
-      opportunity_status: [
-        "screening",
-        "due_diligence",
-        "negotiation",
-        "closed",
-        "passed",
-      ],
+      opportunity_status: ["screening", "due_diligence", "negotiation", "closed", "passed"],
       risk_level: ["low", "medium", "high", "critical"],
       risk_status: ["open", "mitigating", "closed"],
       subscription_plan: ["free", "monthly", "annual"],
