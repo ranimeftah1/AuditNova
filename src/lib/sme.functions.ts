@@ -279,45 +279,53 @@ function groupRisksByCategory<T extends { category?: string | null }>(risks: T[]
   return cats;
 }
 
+/** The figures of a small or medium business, for its services page and its home page. */
+export async function smeFigures(supabase: SupabaseClient<Database>, userId: string) {
+  const ctx = await loadContext(supabase, userId);
+  const alerts = smeRiskAlerts(ctx.periods, ctx.risks);
+  const kpis = computeKpiMetrics(
+    ctx.periods,
+    ctx.company?.employees_count != null ? Number(ctx.company.employees_count) : null,
+  );
+
+  // The list above stops at ten reports; the figure must not.
+  const { count: auditCount } = await supabase
+    .from("audit_reports")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId);
+
+  let dueObligations = 0;
+  const { count, error: oblErr } = await supabase
+    .from("sme_compliance_obligations")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .in("status", ["pending", "overdue"]);
+  if (!oblErr) dueObligations = count ?? 0;
+
+  let controlScore: number | null = null;
+  const { data: latestControl, error: ctrlErr } = await supabase
+    .from("sme_control_assessments")
+    .select("total_score")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!ctrlErr && latestControl) controlScore = latestControl.total_score;
+
+  return {
+    auditCount: auditCount ?? ctx.audits.length,
+    riskAlertCount: alerts.length,
+    dueObligations,
+    controlScore,
+    netMargin: kpis.profitability?.netMargin ?? null,
+    hasCompany: !!ctx.company,
+    hasFinancialData: kpis.hasData,
+  };
+}
+
 export const getSmeOverview = createServerFn({ method: "GET" })
   .middleware([...smeAuth])
-  .handler(async ({ context }) => {
-    const { supabase, userId } = context;
-    const ctx = await loadContext(supabase, userId);
-    const alerts = smeRiskAlerts(ctx.periods, ctx.risks);
-    const kpis = computeKpiMetrics(
-      ctx.periods,
-      ctx.company?.employees_count != null ? Number(ctx.company.employees_count) : null,
-    );
-
-    let dueObligations = 0;
-    const { count, error: oblErr } = await supabase
-      .from("sme_compliance_obligations")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", userId)
-      .in("status", ["pending", "overdue"]);
-    if (!oblErr) dueObligations = count ?? 0;
-
-    let controlScore: number | null = null;
-    const { data: latestControl, error: ctrlErr } = await supabase
-      .from("sme_control_assessments")
-      .select("total_score")
-      .eq("user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    if (!ctrlErr && latestControl) controlScore = latestControl.total_score;
-
-    return {
-      auditCount: ctx.audits.length,
-      riskAlertCount: alerts.length,
-      dueObligations,
-      controlScore,
-      netMargin: kpis.profitability?.netMargin ?? null,
-      hasCompany: !!ctx.company,
-      hasFinancialData: kpis.hasData,
-    };
-  });
+  .handler(({ context }) => smeFigures(context.supabase, context.userId));
 
 export const listSmeAudits = createServerFn({ method: "GET" })
   .middleware([...smeAuth])
