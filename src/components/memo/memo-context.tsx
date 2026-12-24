@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { draftsSettled, useDrafts, type SaveState } from "@/hooks/use-drafts";
 import {
   getMemo,
+  memoProgress,
   saveMemoPart,
   saveMemoProject,
   suggestMemoPart,
@@ -12,15 +13,7 @@ import {
 } from "@/lib/cde.functions";
 import { fillEmptyPlan, type FinancialPlanInput } from "@/lib/financial-plan";
 import { generateFinancialPlanDraft, saveFinancialPlan } from "@/lib/financial-plan.functions";
-import {
-  fillEmpty,
-  MEMO_CHAPTERS,
-  planProgress,
-  progressOf,
-  type MemoChapter,
-  type MemoContent,
-  type MemoPart,
-} from "@/lib/memo/content";
+import { fillEmpty, type MemoChapter, type MemoContent, type MemoPart } from "@/lib/memo/content";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { tr } from "@/lib/tr";
 
@@ -34,7 +27,7 @@ type MemoStore = {
   suggest: (chapter: MemoChapter) => Promise<void>;
   /** The chapter the assistant is writing for, if any. */
   suggesting: MemoChapter | null;
-  progress: Record<MemoChapter, { done: number; total: number }>;
+  progress: ReturnType<typeof memoProgress>;
   saveState: SaveState;
   saveNow: () => void;
 };
@@ -45,15 +38,6 @@ export function useProjectMemo(): MemoStore {
   const store = useContext(Context);
   if (!store) throw new Error("useProjectMemo outside the memo");
   return store;
-}
-
-export function memoProgress(memo: Memo): MemoStore["progress"] {
-  return Object.fromEntries(
-    MEMO_CHAPTERS.map((c) => [
-      c,
-      c === "financial" ? planProgress(memo.plan) : progressOf(c, memo.parts[c]),
-    ]),
-  ) as MemoStore["progress"];
 }
 
 /**

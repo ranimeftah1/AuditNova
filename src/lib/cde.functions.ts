@@ -5,7 +5,16 @@ import type { Database, Json } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requireCdeAccount } from "@/lib/enterprise-access";
 import { financialPlanSchema, type FinancialPlanInput } from "@/lib/financial-plan";
-import { MEMO_PARTS, memoSchemas, readContent, type MemoContent } from "@/lib/memo/content";
+import {
+  MEMO_CHAPTERS,
+  MEMO_PARTS,
+  memoSchemas,
+  planProgress,
+  progressOf,
+  readContent,
+  type MemoChapter,
+  type MemoContent,
+} from "@/lib/memo/content";
 
 /**
  * The project memo (CDE): one project, six chapters. Five are kept in `cde_works`,
@@ -33,7 +42,7 @@ const typedOf = (payload: Json) =>
     string | undefined
   >;
 
-async function readMemo(supabase: SupabaseClient<Database>, userId: string) {
+export async function readMemo(supabase: SupabaseClient<Database>, userId: string) {
   const [{ data, error }, { data: planRow }] = await Promise.all([
     supabase
       .from("cde_works")
@@ -64,6 +73,16 @@ async function readMemo(supabase: SupabaseClient<Database>, userId: string) {
 }
 
 export type Memo = Awaited<ReturnType<typeof readMemo>>;
+
+/** How many boxes of each chapter are written. */
+export function memoProgress(memo: Memo) {
+  return Object.fromEntries(
+    MEMO_CHAPTERS.map((c) => [
+      c,
+      c === "financial" ? planProgress(memo.plan) : progressOf(c, memo.parts[c]),
+    ]),
+  ) as Record<MemoChapter, { done: number; total: number }>;
+}
 
 export const getMemo = createServerFn({ method: "GET" })
   .middleware([...cdeAuth])

@@ -7378,5 +7378,49 @@
  "الصوت مسموع الآن": {
   "fr": "Parle en ce moment",
   "en": "Heard now"
+ },
+ "من آخر تقييم ذاتي": {
+  "fr": "D'après la dernière auto-évaluation",
+  "en": "From the latest self-assessment"
+ },
+ "بالأشهر، حسب آخر فترة مالية": {
+  "fr": "En mois, selon la dernière période financière",
+  "en": "In months, from the latest financial period"
+ },
+ "من بياناتك المالية وسجل المخاطر": {
+  "fr": "D'après vos données financières et le registre des risques",
+  "en": "From your financial data and risk register"
+ },
+ "لا تنبيهات حالياً": {
+  "fr": "Aucune alerte pour le moment",
+  "en": "No alerts right now"
+ },
+ "تنبيهات تنتظر المعالجة": {
+  "fr": "Alertes à traiter",
+  "en": "Alerts to handle"
+ },
+ "لا تنبيهات مفتوحة": {
+  "fr": "Aucune alerte ouverte",
+  "en": "No open alerts"
+ },
+ "تقارير محفوظة": {
+  "fr": "Rapports enregistrés",
+  "en": "Saved reports"
+ },
+ "من آخر تقييم للرقابة": {
+  "fr": "D'après la dernière évaluation du contrôle",
+  "en": "From the latest control assessment"
+ },
+ "في رزنامة الامتثال": {
+  "fr": "Dans le calendrier de conformité",
+  "en": "In the compliance calendar"
+ },
+ "لا التزامات مستحقة": {
+  "fr": "Aucune obligation due",
+  "en": "No obligations due"
+ },
+ "من 6 وحدات": {
+  "fr": "Sur 6 modules",
+  "en": "Of 6 modules"
  }
 }
