@@ -6594,5 +6594,105 @@
  "نهاية الجلسة ({{v0}})": {
   "fr": "Séance terminée par {{v0}}",
   "en": "Meeting ended by {{v0}}"
+ },
+ "انتقل صوتك إلى نافذة أخرى مفتوحة على الغرفة": {
+  "fr": "Votre voix est passée dans un autre onglet ouvert sur la salle",
+  "en": "Your voice moved to another tab open on this room"
+ },
+ "انتهى الصوت في هذه الغرفة": {
+  "fr": "L'audio de cette salle est terminé",
+  "en": "Voice has ended in this room"
+ },
+ "تعذّر الدخول بالصوت. تأكد من الاتصال ثم حاول مرة أخرى.": {
+  "fr": "Impossible de rejoindre l'audio. Vérifiez votre connexion, puis réessayez.",
+  "en": "Could not join by voice. Check your connection, then try again."
+ },
+ "المتصفح لا يسمح باستعمال الميكروفون. اضغط على رمز القفل بجانب عنوان الموقع، واسمح بالميكروفون، ثم حاول مرة أخرى.": {
+  "fr": "Le navigateur bloque le micro. Cliquez sur le cadenas à côté de l'adresse du site, autorisez le micro, puis réessayez.",
+  "en": "The browser is blocking the microphone. Press the lock next to the site address, allow the microphone, then try again."
+ },
+ "لا يوجد ميكروفون موصول بهذا الجهاز. وصّل واحداً ثم حاول مرة أخرى.": {
+  "fr": "Aucun micro n'est branché sur cet appareil. Branchez-en un, puis réessayez.",
+  "en": "No microphone is connected to this device. Connect one, then try again."
+ },
+ "تطبيق آخر يستعمل الميكروفون. أغلقه ثم حاول مرة أخرى.": {
+  "fr": "Une autre application utilise le micro. Fermez-la, puis réessayez.",
+  "en": "Another app is using the microphone. Close it, then try again."
+ },
+ "هذا المتصفح لا يدعم الصوت. افتح الصفحة في Chrome أو Edge أو Safari أو Firefox.": {
+  "fr": "Ce navigateur ne prend pas en charge l'audio. Ouvrez la page dans Chrome, Edge, Safari ou Firefox.",
+  "en": "This browser does not support voice. Open the page in Chrome, Edge, Safari or Firefox."
+ },
+ "الصوت": {
+  "fr": "Audio",
+  "en": "Voice"
+ },
+ "شغّل الميكروفون": {
+  "fr": "Activer le micro",
+  "en": "Turn on microphone"
+ },
+ "اكتم الميكروفون": {
+  "fr": "Couper le micro",
+  "en": "Mute microphone"
+ },
+ "تسمع الغرفة بلا ميكروفون": {
+  "fr": "Vous écoutez sans micro",
+  "en": "You are listening without a microphone"
+ },
+ "اخرج من الصوت": {
+  "fr": "Quitter l'audio",
+  "en": "Leave voice"
+ },
+ "اسمع الآخرين": {
+  "fr": "Écouter les autres",
+  "en": "Hear the others"
+ },
+ "لم يصل الصوت بينك وبين أحد الأعضاء. شبكة أحدكما تمنع الاتصال المباشر: جرّب شبكة أخرى، والمحادثة المكتوبة تبقى متاحة.": {
+  "fr": "L'audio ne passe pas entre vous et un membre. L'un des deux réseaux bloque la connexion directe : essayez un autre réseau. La discussion écrite reste disponible.",
+  "en": "Voice is not getting through between you and one member. One of your networks blocks the direct connection: try another network. The written chat stays available."
+ },
+ "لا يُسجَّل الصوت، ويتوقف إذا غادرت هذه الصفحة.": {
+  "fr": "L'audio n'est pas enregistré et s'arrête si vous quittez cette page.",
+  "en": "Voice is not recorded, and it stops if you leave this page."
+ },
+ "ادخل بالصوت": {
+  "fr": "Rejoindre avec le micro",
+  "en": "Join by voice"
+ },
+ "اسمع فقط": {
+  "fr": "Écouter seulement",
+  "en": "Just listen"
+ },
+ "إذا سألك المتصفح عن الميكروفون فاضغط على السماح.": {
+  "fr": "Si le navigateur demande l'accès au micro, choisissez Autoriser.",
+  "en": "If the browser asks about the microphone, choose Allow."
+ },
+ "على الصوت الآن:": {
+  "fr": "En audio maintenant :",
+  "en": "On voice now:"
+ },
+ "الحديث مباشر بين أعضاء الغرفة ولا يُسجَّل.": {
+  "fr": "La conversation se fait en direct entre les membres de la salle et n'est pas enregistrée.",
+  "en": "The conversation is live between the room's members and is not recorded."
+ },
+ "يتصل الصوت…": {
+  "fr": "Connexion audio…",
+  "en": "Connecting voice…"
+ },
+ "لا يصل الصوت": {
+  "fr": "Audio indisponible",
+  "en": "Voice not getting through"
+ },
+ "على الصوت": {
+  "fr": "En audio",
+  "en": "On voice"
+ },
+ "الميكروفون مكتوم": {
+  "fr": "Micro coupé",
+  "en": "Microphone muted"
+ },
+ "الصوت مسموع الآن": {
+  "fr": "Parle en ce moment",
+  "en": "Heard now"
  }
 }

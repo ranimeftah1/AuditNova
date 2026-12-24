@@ -2256,6 +2256,80 @@ export type Database = {
           },
         ];
       };
+      room_voice: {
+        Row: {
+          joined_at: string;
+          muted: boolean;
+          room_id: string;
+          seen_at: string;
+          session_id: string;
+          user_id: string;
+        };
+        Insert: {
+          joined_at?: string;
+          muted?: boolean;
+          room_id: string;
+          seen_at?: string;
+          session_id: string;
+          user_id: string;
+        };
+        Update: {
+          joined_at?: string;
+          muted?: boolean;
+          room_id?: string;
+          seen_at?: string;
+          session_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "room_voice_room_id_user_id_fkey";
+            columns: ["room_id", "user_id"];
+            isOneToOne: true;
+            referencedRelation: "room_members";
+            referencedColumns: ["room_id", "user_id"];
+          },
+        ];
+      };
+      room_voice_signals: {
+        Row: {
+          created_at: string;
+          from_session: string;
+          id: number;
+          payload: Json;
+          to_session: string;
+        };
+        Insert: {
+          created_at?: string;
+          from_session: string;
+          id?: never;
+          payload: Json;
+          to_session: string;
+        };
+        Update: {
+          created_at?: string;
+          from_session?: string;
+          id?: never;
+          payload?: Json;
+          to_session?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "room_voice_signals_from_session_fkey";
+            columns: ["from_session"];
+            isOneToOne: false;
+            referencedRelation: "room_voice";
+            referencedColumns: ["session_id"];
+          },
+          {
+            foreignKeyName: "room_voice_signals_to_session_fkey";
+            columns: ["to_session"];
+            isOneToOne: false;
+            referencedRelation: "room_voice";
+            referencedColumns: ["session_id"];
+          },
+        ];
+      };
       rooms: {
         Row: {
           closed_at: string | null;
@@ -2866,6 +2940,22 @@ export type Database = {
       room_allows: {
         Args: { _room: string; _user: string };
         Returns: boolean;
+      };
+      voice_leave: {
+        Args: { _session: string };
+        Returns: undefined;
+      };
+      voice_present: {
+        Args: { _room: string };
+        Returns: string[];
+      };
+      voice_send: {
+        Args: { _payload: Json; _room: string; _session: string; _to: string };
+        Returns: boolean;
+      };
+      voice_sync: {
+        Args: { _join?: boolean; _muted: boolean; _room: string; _session: string };
+        Returns: Json;
       };
     };
     Enums: {

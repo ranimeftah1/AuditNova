@@ -3,7 +3,7 @@
  * Written against Algerian Law 18-07 on personal data, as amended by Law 25-11 (2025).
  * Bump LEGAL_VERSION whenever the text changes: signup stores the version the user accepted.
  */
-export const LEGAL_VERSION = "2026-12-23";
+export const LEGAL_VERSION = "2026-12-24";
 export const LEGAL_CONTACT_EMAIL = "ranimeftah1@gmail.com";
 
 export type LegalSection = { h: string; p?: string[]; list?: string[] };
@@ -33,6 +33,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "معطيات العمال التي تدخلها في كشوف الأجور: الاسم والأجر الخام والاقتطاعات. أنت مسؤول عن إعلام عمالك بذلك.",
           "محتوى المحادثات مع المساعد الذكي والملفات التي ترفعها.",
           "ما تكتبه في مجتمع أوديتنوفا (منشورات، ردود، تصويت) وفي الغرف (رسائل، قرارات، محاضر).",
+          "صوتك في الغرف إذا دخلت بالميكروفون: ينتقل مباشرة ومشفّراً بين متصفحات الأعضاء. لا نسجّله ولا نحتفظ به.",
           "معطيات تقنية ضرورية لتشغيل الخدمة: جلسة الدخول، اللغة والمظهر المحفوظان في متصفحك.",
         ],
       },
@@ -53,7 +54,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         h: "من يعالج معطياتك معنا",
         list: [
           "Supabase: قاعدة البيانات والملفات والمصادقة، على خوادم في فرانكفورت بألمانيا.",
-          "Cloudflare: تشغيل الموقع وإيصاله.",
+          "Cloudflare: تشغيل الموقع وإيصاله، ومساعدة متصفحات أعضاء الغرفة على الاتصال ببعضها. عند تعذّر الاتصال المباشر يمرّ الصوت مشفّراً عبر خوادمها. الاتصال المباشر يُظهر عنوان الإنترنت (IP) لأجهزة بقية أعضاء الغرفة.",
           "Google (Gemini): معالجة الأسئلة والنصوص التي ترسلها إلى المساعد الذكي وأدوات التحليل الذكي.",
           "Brevo: إرسال رسائل البريد الإلكتروني الخاصة بالحساب.",
           "Telegram: إشعار الإدارة بطلبات الاشتراك.",
@@ -116,6 +117,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Données des salariés saisies dans la paie : nom, salaire brut et retenues. Il vous revient d'en informer vos salariés.",
           "Contenu des échanges avec l'assistant IA et fichiers que vous déposez.",
           "Ce que vous écrivez dans la Communauté AuditNova (publications, réponses, votes) et dans les salles de travail (messages, décisions, procès-verbaux).",
+          "Votre voix dans les salles, si vous activez le micro : elle circule en direct et chiffrée entre les navigateurs des membres. Nous ne l'enregistrons pas et ne la conservons pas.",
           "Données techniques nécessaires au service : session de connexion, langue et thème enregistrés dans votre navigateur.",
         ],
       },
@@ -136,7 +138,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         h: "Sous-traitants",
         list: [
           "Supabase : base de données, fichiers et authentification, serveurs à Francfort (Allemagne).",
-          "Cloudflare : hébergement et diffusion du site.",
+          "Cloudflare : hébergement et diffusion du site, et mise en relation des navigateurs des membres d'une salle. Si la connexion directe est impossible, la voix passe, chiffrée, par ses serveurs. Une connexion directe rend votre adresse IP visible des appareils des autres membres de la salle.",
           "Google (Gemini) : traitement des questions et textes envoyés à l'assistant IA et aux outils d'analyse.",
           "Brevo : envoi des e-mails du compte.",
           "Telegram : notification de l'administration lors des demandes d'abonnement.",
@@ -199,6 +201,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Employee data you enter in payroll: name, gross salary and deductions. You are responsible for informing your employees.",
           "Conversations with the AI assistant and files you upload.",
           "What you write in the AuditNova Community (posts, replies, votes) and in work rooms (messages, decisions, minutes).",
+          "Your voice in the rooms, if you turn on the microphone: it travels live and encrypted between the members' browsers. We do not record or keep it.",
           "Technical data needed to run the service: sign-in session, language and theme stored in your browser.",
         ],
       },
@@ -219,7 +222,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         h: "Who processes your data with us",
         list: [
           "Supabase: database, files and authentication, on servers in Frankfurt, Germany.",
-          "Cloudflare: hosting and delivery of the site.",
+          "Cloudflare: hosting and delivery of the site, and helping the browsers of a room's members reach each other. When a direct connection is not possible, the voice passes, encrypted, through its servers. A direct connection makes your IP address visible to the other room members' devices.",
           "Google (Gemini): processing questions and text sent to the AI assistant and analysis tools.",
           "Brevo: sending account emails.",
           "Telegram: notifying the administrators of subscription requests.",
