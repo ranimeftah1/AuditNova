@@ -59,3 +59,29 @@ Room and membership rows are written only by the server after these checks; the 
 add chat messages and decisions, under database rules. An office holds 3 people, a meeting 8.
 Rooms refresh through Supabase Realtime, and every 5 seconds as a fallback.
 The production migration and the merge need the owner's explicit approval.
+
+## Voice in the rooms (second step, 2026-12-24)
+
+**What members get.** A microphone button in the room header: join by voice, mute, leave,
+or only listen. Each member's tile shows who is on voice, who is muted and who is heard
+right now. Audio only. Nothing is recorded.
+
+**How it works.** A room has 8 seats at most, so every pair of members is connected
+directly (WebRTC, encrypted between the two browsers). No media server is needed. The
+database passes the two short messages that open each connection (`voice_sync`,
+`voice_send`) and deletes them once read. The member who came later makes the offer, so
+two browsers never offer to each other at the same time.
+
+**Who may talk.** The same rule as writing in the room: joined, still allowed, room open.
+It is checked at every turn (1 to 3 seconds), so closing the room, removing a member or
+withdrawing an accountant's access ends their voice at once. The voice tables are closed
+to browsers; only the four functions reach them.
+
+**Relay.** Some mobile operators and company firewalls block direct connections. With a
+Cloudflare TURN key (`TURN_KEY_ID`, `TURN_KEY_API_TOKEN`, Worker secrets) the encrypted
+sound goes through a relay there. Without the key, voice works on the other networks, and
+members who cannot be reached are told so after 30 seconds.
+
+**Considered and left out.** A media server (Cloudflare SFU): it is useful above about
+8 people or with cameras, and it adds an account, a secret and a cost that audio for a
+small room does not need. To be looked at again for the classroom.

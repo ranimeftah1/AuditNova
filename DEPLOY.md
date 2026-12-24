@@ -80,6 +80,7 @@
    | `SUPABASE_SERVICE_ROLE_KEY` | service_role key |
    | `GEMINI_API_KEY` | مفتاح Gemini |
    | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | اختياري: طلبات الاشتراك |
+   | `TURN_KEY_ID` / `TURN_KEY_API_TOKEN` | اختياري: وصول الصوت في الغرف على الشبكات التي تمنع الاتصال المباشر. من **Realtime > TURN Server** أنشئ مفتاحاً |
 
 ## 4. منع توقف Supabase
 

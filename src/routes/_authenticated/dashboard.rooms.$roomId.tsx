@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { ArrowRight, LogOut, UserPlus, X } from "lucide-react";
+import { ArrowRight, AudioLines, LogOut, MicOff, UserPlus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -24,6 +24,8 @@ import { DecisionsPanel } from "@/components/rooms/DecisionsPanel";
 import { InvitePicker } from "@/components/rooms/InvitePicker";
 import { MinutesView } from "@/components/rooms/MinutesView";
 import { RoomFilePanel } from "@/components/rooms/RoomFilePanel";
+import { VoiceBar } from "@/components/rooms/VoiceBar";
+import { useRoomVoice } from "@/hooks/use-room-voice";
 import { supabase } from "@/integrations/supabase/client";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import {
@@ -92,6 +94,7 @@ function RoomPage() {
   });
   const joined = Boolean(data?.me.joined);
   const open = data?.room.status === "open";
+  const voice = useRoomVoice(roomId, data?.me.id, joined && open);
   // An event line (invoice added, G50 sent…) means the figures may have moved.
   const events = data?.messages.filter((m) => m.event).length ?? 0;
   const { data: file } = useQuery({
@@ -228,43 +231,83 @@ function RoomPage() {
           )}
         </div>
         <ul aria-label={tr("أعضاء الغرفة")} className="flex flex-wrap gap-2">
-          {members.map((m) => (
-            <li
-              key={m.id}
-              className={cn(
-                "flex items-center gap-2 rounded-xl bg-white/10 py-1.5 pe-3 ps-1.5",
-                !m.here && open && "opacity-60",
-              )}
-            >
-              <PersonAvatar
-                name={m.name}
-                accountType={m.accountType}
-                className={cn("h-9 w-9", m.here && "ring-2 ring-emerald-400")}
-              />
-              <span className="leading-tight">
-                <span className="block text-sm font-semibold">
-                  <bdi>{m.id === me.id ? tr("أنت") : m.name}</bdi>
-                </span>
-                {open && (
-                  <span className="text-xs opacity-80">
-                    {m.here ? tr("داخل الغرفة") : m.pending ? tr("لم يجب بعد") : tr("خارج الغرفة")}
-                  </span>
+          {members.map((m) => {
+            const heard = voice.view?.members[m.id];
+            const onVoice = Boolean(heard) || voice.present.includes(m.id);
+            return (
+              <li
+                key={m.id}
+                className={cn(
+                  "flex items-center gap-2 rounded-xl bg-white/10 py-1.5 pe-3 ps-1.5",
+                  !m.here && !onVoice && open && "opacity-60",
                 )}
-              </span>
-              {me.canRemove && open && m.id !== me.id && (
-                <button
-                  type="button"
-                  aria-label={tr("أخرج {{v0}} من الغرفة", { v0: m.name })}
-                  disabled={remove.isPending}
-                  onClick={() => remove.mutate(m.id)}
-                  className="-me-1 inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </li>
-          ))}
+              >
+                <PersonAvatar
+                  name={m.name}
+                  accountType={m.accountType}
+                  className={cn(
+                    "h-9 w-9 transition-shadow",
+                    (m.here || onVoice) && "ring-2 ring-emerald-400",
+                    heard?.speaking && "ring-4 ring-amber-300",
+                  )}
+                />
+                <span className="leading-tight">
+                  <span className="block text-sm font-semibold">
+                    <bdi>{m.id === me.id ? tr("أنت") : m.name}</bdi>
+                  </span>
+                  {open && (
+                    <span className="text-xs opacity-80">
+                      {heard?.state === "connecting"
+                        ? tr("يتصل الصوت…")
+                        : heard?.state === "unreachable"
+                          ? tr("لا يصل الصوت")
+                          : onVoice
+                            ? tr("على الصوت")
+                            : m.here
+                              ? tr("داخل الغرفة")
+                              : m.pending
+                                ? tr("لم يجب بعد")
+                                : tr("خارج الغرفة")}
+                    </span>
+                  )}
+                </span>
+                {heard?.muted ? (
+                  <MicOff
+                    role="img"
+                    aria-label={tr("الميكروفون مكتوم")}
+                    className="h-4 w-4 opacity-80"
+                  />
+                ) : (
+                  heard && (
+                    <AudioLines
+                      role={heard.speaking ? "img" : undefined}
+                      aria-hidden={!heard.speaking}
+                      aria-label={heard.speaking ? tr("الصوت مسموع الآن") : undefined}
+                      className={cn("h-4 w-4", heard.speaking ? "text-amber-300" : "opacity-40")}
+                    />
+                  )
+                )}
+                {me.canRemove && open && m.id !== me.id && (
+                  <button
+                    type="button"
+                    aria-label={tr("أخرج {{v0}} من الغرفة", { v0: m.name })}
+                    disabled={remove.isPending}
+                    onClick={() => remove.mutate(m.id)}
+                    className="-me-1 inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </li>
+            );
+          })}
         </ul>
+        {canWrite && (
+          <VoiceBar
+            voice={voice}
+            names={members.filter((m) => voice.present.includes(m.id)).map((m) => m.name)}
+          />
+        )}
       </header>
 
       {open && !joined && (
