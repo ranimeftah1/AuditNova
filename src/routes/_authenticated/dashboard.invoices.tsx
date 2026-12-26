@@ -17,7 +17,7 @@ import { ReminderDialog } from "@/components/invoices/ReminderDialog";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useOwnerArg } from "@/lib/acting-client";
-import { getCompany } from "@/lib/enterprise.functions";
+import { useCompany } from "@/lib/use-company";
 import { getMockInvoiceData, listInvoices } from "@/lib/tax.functions";
 import type { InvoiceLineInput } from "@/lib/tax/calculations";
 import type { InvoiceNature } from "@/lib/tax/constants";
@@ -71,16 +71,12 @@ function InvoicesPage() {
   const ownerArg = useOwnerArg();
   const owner = ownerArg.ownerId ?? "me";
   const listFn = useTypedServerFn(listInvoices);
-  const companyFn = useTypedServerFn(getCompany);
   const exampleFn = useTypedServerFn(getMockInvoiceData);
   const { data, error } = useQuery({
     queryKey: ["tax-invoices", owner],
     queryFn: () => listFn(ownerArg),
   });
-  const company = useQuery({
-    queryKey: ["company", owner],
-    queryFn: () => companyFn(ownerArg),
-  }).data?.company;
+  const company = useCompany();
   const [form, setForm] = useState<InvoiceForm | null>(null);
   const [paying, setPaying] = useState<InvoiceView | null>(null);
   const [reminding, setReminding] = useState<InvoiceView | null>(null);

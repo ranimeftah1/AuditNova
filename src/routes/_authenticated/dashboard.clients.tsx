@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { WilayaSelect } from "@/components/WilayaSelect";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, useMemo } from "react";
 import { toast } from "sonner";
@@ -245,12 +246,12 @@ function ClientsPage() {
                 />
               </div>
               <div>
-                <Label>{tr("الولاية (رقم)")}</Label>
-                <Input
-                  type="number"
-                  value={form.wilaya_code ?? ""}
-                  onChange={(e) => setForm({ ...form, wilaya_code: e.target.value })}
+                <Label htmlFor="client-wilaya">{tr("الولاية")}</Label>
+                <WilayaSelect
+                  id="client-wilaya"
                   className="mt-1"
+                  value={form.wilaya_code}
+                  onChange={(wilaya_code) => setForm({ ...form, wilaya_code })}
                 />
               </div>
               <div>

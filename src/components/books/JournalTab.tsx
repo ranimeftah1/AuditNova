@@ -128,9 +128,14 @@ function Entry({
   return (
     <li className="space-y-2 rounded-xl border bg-card p-4 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-medium">
-          <bdi className="tabular-nums">{e.date}</bdi> — <bdi>{e.description}</bdi>
-        </p>
+        <div>
+          <p className="font-medium" dir="auto">
+            {e.description}
+          </p>
+          <p className="text-muted-foreground tabular-nums">
+            <bdi>{e.date}</bdi>
+          </p>
+        </div>
         <div className="flex items-center gap-1">
           <Badge variant={e.source ? "secondary" : "outline"} className="font-normal">
             {e.source ? tr(SOURCES[e.source] ?? "آلي") : tr("يدوي")}

@@ -30,7 +30,8 @@ import {
   type AccessRow,
 } from "@/lib/client-access.functions";
 import { ActivityList } from "@/components/ActivityList";
-import { dateLocale, tr } from "@/lib/tr";
+import { fmtMoney as fmt } from "@/lib/format-time";
+import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/accountant")({
   head: () => ({
@@ -48,9 +49,6 @@ const STATUS: Record<
   declined: { label: "رفض الدعوة", variant: "destructive" },
   revoked: { label: "سُحبت الصلاحية", variant: "secondary" },
 };
-
-const fmt = (n: number) =>
-  `${new Intl.NumberFormat(dateLocale(), { maximumFractionDigits: 0 }).format(n)} ${tr("دج")}`;
 
 type Computed = {
   tva?: { net?: number };
@@ -167,10 +165,12 @@ function AccountantPage() {
                       <dt className="text-muted-foreground">{tr("IRG على الأجور")}</dt>
                       <dd className="tabular-nums">{fmt(c.payroll?.totalIrg ?? 0)}</dd>
                     </div>
-                    <div>
-                      <dt className="text-muted-foreground">{tr("تسبيق IBS")}</dt>
-                      <dd className="tabular-nums">{fmt(c.ibs?.acompte ?? 0)}</dd>
-                    </div>
+                    {(c.ibs?.acompte ?? 0) > 0 && (
+                      <div>
+                        <dt className="text-muted-foreground">{tr("التسبيق على الأرباح")}</dt>
+                        <dd className="tabular-nums">{fmt(c.ibs?.acompte ?? 0)}</dd>
+                      </div>
+                    )}
                     {(c.tls?.amount ?? 0) > 0 && (
                       <div>
                         <dt className="text-muted-foreground">{tr("الرسم المحلي للتضامن")}</dt>

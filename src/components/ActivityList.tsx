@@ -15,18 +15,22 @@ const PHRASES: Record<string, string> = {
   "delete:tax_invoices": "حذف فاتورة",
   "delete:payroll_slips": "حذف كشف أجر",
   "delete:scf_journal_entries": "حذف قيداً محاسبياً",
-  "request:g50_declarations": "أرسل للموافقة تصريحاً",
-  "request:tax_invoices": "أرسل للموافقة فاتورة",
-  "request:payroll_slips": "أرسل للموافقة كشف أجر",
-  "request:scf_journal_entries": "أرسل للموافقة قيداً محاسبياً",
-  "approve:g50_declarations": "وافق على تصريحاً",
+  "insert:invoice_payments": "سجّل دفعة",
+  "delete:invoice_payments": "حذف دفعة",
+  "insert:month_closings": "أقفل شهراً",
+  "delete:month_closings": "أعاد فتح شهر",
+  "request:g50_declarations": "أرسل تصريحاً للموافقة",
+  "request:tax_invoices": "أرسل فاتورة للموافقة",
+  "request:payroll_slips": "أرسل كشف أجر للموافقة",
+  "request:scf_journal_entries": "أرسل قيداً محاسبياً للموافقة",
+  "approve:g50_declarations": "وافق على تصريح",
   "approve:tax_invoices": "وافق على فاتورة",
   "approve:payroll_slips": "وافق على كشف أجر",
-  "approve:scf_journal_entries": "وافق على قيداً محاسبياً",
-  "reject:g50_declarations": "أعاد للتعديل تصريحاً",
-  "reject:tax_invoices": "أعاد للتعديل فاتورة",
-  "reject:payroll_slips": "أعاد للتعديل كشف أجر",
-  "reject:scf_journal_entries": "أعاد للتعديل قيداً محاسبياً",
+  "approve:scf_journal_entries": "وافق على قيد محاسبي",
+  "reject:g50_declarations": "أعاد تصريحاً للتعديل",
+  "reject:tax_invoices": "أعاد فاتورة للتعديل",
+  "reject:payroll_slips": "أعاد كشف أجر للتعديل",
+  "reject:scf_journal_entries": "أعاد قيداً محاسبياً للتعديل",
 };
 
 type Item = {
@@ -74,7 +78,11 @@ export function ActivityList({ items, loading }: { items?: Item[]; loading?: boo
           <span>
             <span className="font-medium">{a.isMe ? tr("أنت") : a.actor}</span>{" "}
             {tr(PHRASES[`${a.action}:${a.entity}`] ?? `${a.action} ${a.entity}`)}
-            {a.summary ? <span className="text-muted-foreground"> · {a.summary}</span> : null}
+            {a.summary && (
+              <span className="text-muted-foreground">
+                : <bdi>{a.summary}</bdi>
+              </span>
+            )}
           </span>
           <time className="text-xs text-muted-foreground tabular-nums">{when(a.created_at)}</time>
         </li>

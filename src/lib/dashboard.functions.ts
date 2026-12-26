@@ -257,7 +257,7 @@ async function figuresOf(
         },
         {
           value: String(f.dueObligations),
-          hint: f.dueObligations ? "في رزنامة الامتثال" : "لا التزامات مستحقة",
+          hint: f.dueObligations ? "متأخرة أو خلال 10 أيام" : "لا شيء خلال 10 أيام",
         },
       ] satisfies DashboardStat[],
     };

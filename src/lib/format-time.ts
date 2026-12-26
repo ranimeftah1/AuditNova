@@ -1,4 +1,5 @@
-import { currentLang, dateLocale } from "@/lib/tr";
+import { dz } from "@/lib/dz";
+import { currentLang, dateLocale, tr } from "@/lib/tr";
 
 const STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
   ["day", 86_400],
@@ -47,13 +48,12 @@ export const fmtMonth = (year: number, month: number) =>
     timeZone: "UTC",
   });
 
-export const fmtMoney = (n: number) =>
-  new Intl.NumberFormat(dateLocale(), {
-    style: "currency",
-    currency: "DZD",
-    maximumFractionDigits: 0,
-  }).format(n);
+/** An amount with its currency, written the same way on every page: 12 500 دج. */
+export const fmtMoney = (n: number) => tr("{{v0}} دج", { v0: dz(Math.round(n)) });
+
+/** The comma of the current language, with its space. */
+export const comma = () => (currentLang() === "ar" ? "، " : ", ");
 
 /** Joins short facts of one line: "مكتب، نخلة تك" / "Bureau, Nakhla Tech". */
 export const joinFacts = (parts: (string | null | undefined | false)[]) =>
-  parts.filter(Boolean).join(currentLang() === "ar" ? "، " : ", ");
+  parts.filter(Boolean).join(comma());

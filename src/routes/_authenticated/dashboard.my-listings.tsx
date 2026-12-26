@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { WilayaSelect } from "@/components/WilayaSelect";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useState } from "react";
@@ -284,16 +285,11 @@ function EditDialog({
             />
           </div>
           <div>
-            <Label>{tr("الولاية (رقم)")}</Label>
-            <Input
-              type="number"
-              value={form.wilaya_code ?? ""}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  wilaya_code: e.target.value ? Number(e.target.value) : undefined,
-                })
-              }
+            <Label htmlFor="listing-wilaya">{tr("الولاية")}</Label>
+            <WilayaSelect
+              id="listing-wilaya"
+              value={form.wilaya_code}
+              onChange={(wilaya_code) => setForm({ ...form, wilaya_code })}
             />
           </div>
           <div>

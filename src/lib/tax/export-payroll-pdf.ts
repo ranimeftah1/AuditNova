@@ -1,63 +1,70 @@
-import type { PayrollResult } from "./calculations";
-import {
-  buildPrintHtml,
-  escapeHtml,
-  fmtDzd,
-  fmtDzdAr,
-  openPrintDocument,
-} from "@/lib/export-html-pdf";
+import type { Company } from "@/components/invoices/model";
+import { buildPrintHtml, escapeHtml, openPrintDocument } from "@/lib/export-html-pdf";
+import { num } from "@/lib/dz";
+import { companyBlock, line, PAPER } from "@/lib/tax/paper";
+import { amountInArabic, amountInFrench } from "@/lib/tax/words";
 import { isTrainingMode } from "@/lib/training-mode";
+import type { PayrollResult } from "./calculations";
 
-export function exportPayrollPdf(opts: {
-  slip: PayrollResult & {
-    period_year: number;
-    period_month: number;
-    job_title?: string;
-    employer_name?: string;
-    employer_nif?: string;
-    employer_address?: string;
-  };
-}) {
-  const s = opts.slip;
-  const date = new Date().toLocaleString("ar-DZ");
+export type SlipToPrint = PayrollResult & {
+  year: number;
+  month: number;
+  job?: string | null;
+  hiredOn?: string | null;
+};
 
+/** The payslip handed to the employee: what was earned, what was withheld, what is paid. */
+export function exportPayrollPdf(slip: SlipToPrint, company: Company) {
+  const period = `${String(slip.month).padStart(2, "0")}/${slip.year}`;
+  const row = (name: string, rate: string, plus: number | null, minus: number | null) => `<tr>
+      <td>${name}</td><td class="n">${rate}</td>
+      <td class="n">${plus === null ? "" : num(plus)}</td>
+      <td class="n">${minus === null ? "" : num(minus)}</td>
+    </tr>`;
   const body = `
-  <div class="header-official">
-    <h1>الجمهورية الجزائرية الديمقراطية الشعبية</h1>
-    <h2>Fiche de paie — كشف الراتب</h2>
-    <div class="meta">الفترة: <strong>${s.period_month}/${s.period_year}</strong></div>
-  </div>
-
-  <div class="box">
-    <p><strong>صاحب العمل:</strong> ${escapeHtml(s.employer_name ?? "—")}</p>
-    <p><strong>NIF:</strong> <span class="ltr">${escapeHtml(s.employer_nif ?? "—")}</span></p>
-    <p><strong>العنوان:</strong> ${escapeHtml(s.employer_address ?? "—")}</p>
-  </div>
-
-  <div class="box">
-    <p><strong>الموظف:</strong> ${escapeHtml(s.employeeName)}</p>
-    <p><strong>Matricule:</strong> <span class="ltr">${escapeHtml(s.matricule ?? "—")}</span></p>
-    <p><strong>المنصب:</strong> ${escapeHtml(s.job_title ?? "—")}</p>
-  </div>
-
-  <h3>تفاصيل الراتب</h3>
-  <div class="box" style="padding:0;overflow:hidden">
-    <div class="amount-row"><span>الراتب الإجمالي (Brut)</span><span>${fmtDzdAr(s.grossSalary)}</span></div>
-    <div class="amount-row"><span>CNAS أجير (9%)</span><span>- ${fmtDzdAr(s.cnasEmployee)}</span></div>
-    <div class="amount-row"><span>IRG</span><span>- ${fmtDzdAr(s.irg)}</span></div>
-    <div class="amount-row"><span>CNAS صاحب العمل (26%)</span><span>${fmtDzdAr(s.cnasEmployer)}</span></div>
-    <div class="amount-row"><span>الصافي للدفع (Net)</span><span>${fmtDzdAr(s.netSalary)}</span></div>
-  </div>
-
-  <div class="footer">
-    <p>تم الإنشاء بواسطة AuditNova — ${date}</p>
-    <p>الحسابات مبرمجة وفق قواعد CNAS/IRG الجزائرية. يُرجى المراجعة قبل الاستعمال الرسمي.</p>
+  <div class="paper">
+    <div class="top">
+      <div><h1>Fiche de paie – كشف الأجر</h1></div>
+      <div class="ref"><strong>Période – الفترة : <span class="ltr">${period}</span></strong></div>
+    </div>
+    <div class="two">
+      <div class="box"><div class="cap">Employeur – صاحب العمل</div>${companyBlock(company)}</div>
+      <div class="box"><div class="cap">Salarié – العامل</div>
+        <b class="name">${escapeHtml(slip.employeeName)}</b>
+        ${line("Matricule", slip.matricule)}
+        ${slip.job ? `<div>Poste : <bdi>${escapeHtml(slip.job)}</bdi></div>` : ""}
+        ${line("Date de recrutement", slip.hiredOn)}
+        ${line("Jours travaillés", slip.daysWorked)}
+      </div>
+    </div>
+    <table>
+      <thead><tr>
+        <th>Rubrique – البند</th><th class="n">Taux</th><th class="n">Gains (DA)</th><th class="n">Retenues (DA)</th>
+      </tr></thead>
+      <tbody>
+        ${row("Salaire brut – الأجر الخام", "", slip.grossSalary, null)}
+        ${row("Sécurité sociale, part salariale – اشتراك العامل في CNAS", "9%", null, slip.cnasEmployee)}
+        ${row("IRG sur salaire – الضريبة على الأجر", "", null, slip.irg)}
+      </tbody>
+    </table>
+    <table class="sum">
+      <tr><td>Salaire imposable – الأجر الخاضع للضريبة</td><td class="n">${num(slip.taxableBase)}</td></tr>
+      <tr class="due"><td>Net à payer – الصافي</td><td class="n">${num(slip.netSalary)} DA</td></tr>
+    </table>
+    <div class="words">
+      <div dir="ltr">Net à payer : <b>${amountInFrench(slip.netSalary)}</b>.</div>
+      <div dir="rtl">الصافي: <b>${amountInArabic(slip.netSalary)}</b>.</div>
+    </div>
+    <p>Part patronale de sécurité sociale (26%), à la charge de l'employeur : <span class="ltr">${num(slip.cnasEmployer)} DA</span></p>
+    <div class="sign"><div>Employeur – صاحب العمل</div><div>Salarié – العامل</div></div>
   </div>`;
-
   openPrintDocument(
     buildPrintHtml({
-      title: `Paie ${s.period_year}-${s.period_month}`,
+      title: `Fiche de paie ${slip.year}-${String(slip.month).padStart(2, "0")}`,
       body,
+      lang: "fr",
+      dir: "ltr",
+      extraStyles: PAPER,
       training: isTrainingMode(),
     }),
   );

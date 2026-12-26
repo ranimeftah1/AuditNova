@@ -68,6 +68,7 @@ export function buildInvoiceEntry(inv: InvoiceForEntry): BuiltEntry {
   const stamp = inv.totals.stampDuty ?? 0;
   const total = toPay(inv.totals);
   const account = INVOICE_ACCOUNTS[inv.invoice_type][inv.nature];
+  const lost = inv.totals.vatLost ? totalTva : 0;
   const lines =
     inv.invoice_type === "sale"
       ? [
@@ -77,8 +78,8 @@ export function buildInvoiceEntry(inv: InvoiceForEntry): BuiltEntry {
           credit("447", "Droit de timbre", stamp),
         ]
       : [
-          debit(account, `Achat ${inv.invoice_number}`, totalHt),
-          debit("4456", "TVA récupérable", totalTva),
+          debit(account, `Achat ${inv.invoice_number}`, totalHt + lost),
+          debit("4456", "TVA récupérable", totalTva - lost),
           debit("645", "Droit de timbre", stamp),
           credit("401", inv.counterparty, total),
         ];
@@ -201,7 +202,9 @@ export function deriveG50Sources(invoices: InvoiceForG50[], slips: SlipForG50[])
   const bases = new Map<string, number>();
   for (const inv of invoices) {
     const type = inv.invoice_type === "purchase" ? "deductible" : "collectee";
-    const lines = ((inv.totals as InvoiceTotals | null)?.lines ?? []) as InvoiceTotals["lines"];
+    const totals = inv.totals as InvoiceTotals | null;
+    if (totals?.vatLost) continue;
+    const lines = (totals?.lines ?? []) as InvoiceTotals["lines"];
     for (const l of lines) {
       const k = `${type}:${l.tvaRateKey}`;
       bases.set(k, roundDzd((bases.get(k) ?? 0) + Number(l.ht)));

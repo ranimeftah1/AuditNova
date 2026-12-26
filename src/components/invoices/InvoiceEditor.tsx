@@ -1,14 +1,14 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ChevronDown, Loader2, Plus, Trash2 } from "lucide-react";
 import { EntryLines } from "@/components/EntryLines";
+import { Field } from "@/components/Field";
 import { NumberInput } from "@/components/memo/NumberInput";
 import { missingFromCard, type Company, type InvoiceForm } from "@/components/invoices/model";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { useOwnerArg } from "@/lib/acting-client";
 import { num } from "@/lib/dz";
+import { joinFacts } from "@/lib/format-time";
 import { upsertInvoice } from "@/lib/tax.functions";
 import { calcInvoiceTotals, toPay, type InvoiceLineInput } from "@/lib/tax/calculations";
 import type { InvoiceNature } from "@/lib/tax/constants";
@@ -25,7 +26,7 @@ import { isIfu } from "@/lib/tax/deadlines";
 import { METHOD_NAMES, PAYMENT_METHODS, type PaymentMethod } from "@/lib/tax/invoicing";
 import { buildInvoiceEntry } from "@/lib/tax/journal";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
-import { currentLang, tr } from "@/lib/tr";
+import { tr } from "@/lib/tr";
 
 /** What the invoice is about, with the SCF account it is written to. */
 const NATURES: Record<InvoiceForm["invoice_type"], { value: InvoiceNature; label: string }[]> = {
@@ -81,7 +82,10 @@ export function InvoiceEditor({
   const lines = f.lines
     .filter((l) => l.description.trim() || l.unitPrice)
     .map((l) => (noVat ? { ...l, tvaRateKey: "exempt" as const } : l));
-  const totals = calcInvoiceTotals(lines, f.payment_method === "cash");
+  const totals = calcInvoiceTotals(lines, {
+    cash: f.payment_method === "cash",
+    vatLost: !sale && isIfu(company?.tax_regime),
+  });
   const entry = buildInvoiceEntry({
     invoice_number: f.invoice_number,
     invoice_date: f.invoice_date,
@@ -158,7 +162,11 @@ export function InvoiceEditor({
       onSubmit={(e: FormEvent) => {
         e.preventDefault();
         setAsked(true);
-        if (!blocked) save.mutate();
+        if (!blocked) return save.mutate();
+        const form = e.currentTarget as HTMLFormElement;
+        requestAnimationFrame(() =>
+          form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),
+        );
       }}
       className="space-y-6 rounded-xl border bg-card p-5"
     >
@@ -225,6 +233,7 @@ export function InvoiceEditor({
           <Input
             id="due"
             type="date"
+            aria-invalid={Boolean(errors.due)}
             value={f.due_date}
             onChange={(e) => patch({ due_date: e.target.value })}
           />
@@ -343,6 +352,7 @@ export function InvoiceEditor({
                 id={`text-${i}`}
                 dir="auto"
                 aria-label={tr("الوصف، السطر {{v0}}", { v0: i + 1 })}
+                aria-invalid={asked && Boolean(errors.lines) && !l.description.trim()}
                 maxLength={300}
                 value={l.description}
                 onChange={(e) => setLine(i, { description: e.target.value })}
@@ -451,7 +461,7 @@ export function InvoiceEditor({
       {card.length > 0 && (
         <p className="rounded-lg bg-warning/10 p-3 text-sm">
           {tr("ينقص فاتورتك من بطاقة المؤسسة: {{v0}}.", {
-            v0: card.map((x) => tr(x)).join(currentLang() === "ar" ? "، " : ", "),
+            v0: joinFacts(card.map((x) => tr(x))),
           })}{" "}
           {!ownerArg.ownerId && (
             <Link to="/dashboard/company" className="font-medium text-primary underline">
@@ -471,41 +481,6 @@ export function InvoiceEditor({
         </Button>
       </div>
     </form>
-  );
-}
-
-function Field({
-  id,
-  label,
-  name,
-  error,
-  help,
-  children,
-}: {
-  id: string;
-  label: string;
-  /** The label of a repeated line, shown on a phone where the columns are stacked. */
-  name?: string;
-  error?: string | false;
-  help?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="space-y-1.5">
-      {(label || name) && (
-        <Label htmlFor={id} className={label ? undefined : "sm:hidden"}>
-          {label || name}
-        </Label>
-      )}
-      {children}
-      {error ? (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
-      ) : (
-        help && <p className="text-sm text-muted-foreground">{help}</p>
-      )}
-    </div>
   );
 }
 

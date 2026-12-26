@@ -5,6 +5,8 @@ import type { Database } from "@/integrations/supabase/types";
 export async function eraseTraining(db: SupabaseClient<Database>, userId: string) {
   // One after the other: deleting an invoice may still rewrite its entry.
   for (const table of [
+    // First, or a closed month would keep its papers. Payments go with their invoice.
+    "month_closings",
     "tax_invoices",
     "payroll_slips",
     "g50_declarations",

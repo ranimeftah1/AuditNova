@@ -22,9 +22,17 @@ export const TAX_REGIMES = ["real", "simplified", "ifu", "auto"] as const;
 export type TaxRegime = (typeof TAX_REGIMES)[number];
 export const REGIME_NAMES: Record<TaxRegime, string> = {
   real: "النظام الحقيقي",
-  simplified: "النظام الحقيقي المبسّط",
+  simplified: "النظام المبسّط للمهن غير التجارية",
   ifu: "الضريبة الجزافية الوحيدة (IFU)",
   auto: "المقاول الذاتي",
+};
+
+/** What each regime means for the owner, in one line. */
+export const REGIME_HELP: Record<TaxRegime, string> = {
+  real: "TVA على مبيعاتك، وتصريح G50 كل شهر.",
+  simplified: "للمهن الحرة مثل الطبيب والمحامي: تصريح G50 كل ثلاثة أشهر.",
+  ifu: "ضريبة واحدة: 5% على البيع والإنتاج و12% على الخدمات، حتى 8 ملايين دج في السنة. فواتيرك دون TVA.",
+  auto: "0,5% من رقم الأعمال، حتى 5 ملايين دج في السنة. فواتيرك دون TVA.",
 };
 
 export const isIfu = (regime: string | null | undefined) => regime === "ifu" || regime === "auto";
@@ -103,7 +111,7 @@ const RULES: Rule[] = [
         const [y, before] = monthBefore(year, m);
         return {
           key: `g50-${periodKey(y, before)}`,
-          title: "تصريح G50 لشهر {{v0}}",
+          title: "تصريح G50، {{v0}}",
           vars: { v0: periodKey(y, before) },
           due: iso(year, m, 20),
           ref: "CTCA 76 – CIDTA 129",
@@ -171,11 +179,16 @@ const RULES: Rule[] = [
     ),
   },
   {
+    applies: (p) => p.regime === "real" && p.form === "person",
+    inYear: yearly("g11", 4, 30, "التصريح السنوي G11 (BIC) لسنة {{v0}}", "CIDTA 18", null),
+  },
+  {
+    applies: (p) => p.regime === "simplified",
+    inYear: yearly("g13", 4, 30, "التصريح السنوي G13 (BNC) لسنة {{v0}}", "CIDTA 28", null),
+  },
+  {
     applies: (p) => onBooks(p) && p.form === "person",
-    inYear: (year) => [
-      ...yearly("g11", 4, 30, "التصريح السنوي G11 (BIC) لسنة {{v0}}", "CIDTA 18", null)(year),
-      ...yearly("g1", 4, 30, "تصريح الدخل الإجمالي G1 لسنة {{v0}}", "CIDTA 99", null)(year),
-    ],
+    inYear: yearly("g1", 4, 30, "تصريح الدخل الإجمالي G1 لسنة {{v0}}", "CIDTA 99", null),
   },
   {
     applies: onBooks,
@@ -244,7 +257,7 @@ const RULES: Rule[] = [
     inYear: (year) =>
       MONTHS.map((m) => ({
         key: `cnas-${periodKey(year, m)}`,
-        title: "اشتراكات CNAS لشهر {{v0}}",
+        title: "اشتراكات CNAS، {{v0}}",
         vars: { v0: periodKey(year, m) },
         due: thirtyDaysAfter(year, m),
         ref: "القانون 83-14، المادة 21",
@@ -328,3 +341,82 @@ export const isRestDay = (day: string) => {
   const d = new Date(`${day}T00:00:00Z`).getUTCDay();
   return d === 5 || d === 6;
 };
+
+// ---------------------------------------------------------------- one company's list
+
+/** The kind of a deadline: `g50` for `g50-2026-11`. */
+export const ruleOf = (key: string) => key.split("-")[0];
+/** The mark that hides a kind of deadline: "this does not concern us". */
+export const hideKey = (rule: string) => `off-${rule}`;
+
+/** How a hidden kind is named in the list where it can be shown again. */
+export const RULE_NAMES: Record<string, string> = {
+  g50: "G50",
+  g50t: "G50 كل ثلاثة أشهر",
+  ibs: "تسبيقات IBS",
+  irg: "تسبيقات IRG",
+  g4: "G4",
+  g11: "G11",
+  g13: "G13",
+  g1: "G1",
+  solde: "رصيد التصفية",
+  g29: "G29",
+  g12bis: "G12 bis",
+  g12: "G12",
+  ifu2: "الدفعة الثانية من IFU",
+  ifu3: "الدفعة الثالثة من IFU",
+  cnas: "CNAS",
+  cnast: "CNAS",
+  das: "DAS",
+  casnos: "CASNOS",
+  agm: "الجمعية العامة",
+  cnrc: "إيداع الحسابات لدى CNRC",
+};
+
+export type DeadlineMark = { key: string; done_on: string };
+export type CompanyCalendar = {
+  ownerId: string;
+  name: string;
+  profile: TaxProfile;
+  /** The day the company opened its card here: what was due before is not our business. */
+  since: string;
+  marks: DeadlineMark[];
+};
+export type AgendaItem = Deadline & { state: DeadlineState; doneOn: string | null };
+
+const shift = (day: string, days: number) => {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+};
+/** A missed date is shown for two months, then the list lets it go. */
+const LATE_DAYS = 60;
+
+export function agendaOf(
+  c: Pick<CompanyCalendar, "profile" | "since" | "marks">,
+  today: string,
+  ahead: number,
+): { items: AgendaItem[]; hidden: string[] } {
+  const done = new Map(c.marks.map((m) => [m.key, m.done_on]));
+  const floor = shift(today, -LATE_DAYS);
+  const from = c.since > floor ? c.since : floor;
+  const all = deadlinesFor(c.profile, from, shift(today, ahead));
+  const off = (rule: string) => done.has(hideKey(rule));
+  return {
+    items: all
+      .filter((d) => !off(ruleOf(d.key)))
+      .map((d) => {
+        const doneOn = done.get(d.key) ?? null;
+        return { ...d, doneOn, state: deadlineState(d.due, doneOn !== null, today) };
+      }),
+    hidden: Object.keys(RULE_NAMES).filter(
+      (rule) =>
+        off(rule) &&
+        deadlinesFor(c.profile, today, shift(today, 366)).some((d) => ruleOf(d.key) === rule),
+    ),
+  };
+}
+
+/** Late, or due within ten days. */
+export const pressing = (items: AgendaItem[]) =>
+  items.filter((d) => d.state === "late" || d.state === "soon");

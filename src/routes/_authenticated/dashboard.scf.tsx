@@ -23,7 +23,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useOwnerArg } from "@/lib/acting-client";
 import { readBooks } from "@/lib/books.functions";
-import { getCompany } from "@/lib/enterprise.functions";
+import { useCompany } from "@/lib/use-company";
 import { fmtMonth } from "@/lib/format-time";
 import { generateEntriesFromData, initScfAccounts } from "@/lib/tax.functions";
 import { tr } from "@/lib/tr";
@@ -45,7 +45,6 @@ function ScfPage() {
   const [year, setYear] = useState(thisYear);
   const [month, setMonth] = useState(0);
   const readFn = useTypedServerFn(readBooks);
-  const companyFn = useTypedServerFn(getCompany);
   const initFn = useTypedServerFn(initScfAccounts);
   const generateFn = useTypedServerFn(generateEntriesFromData);
   const owner = ownerArg.ownerId ?? "me";
@@ -54,10 +53,7 @@ function ScfPage() {
     queryKey: ["scf-books", owner, year, month],
     queryFn: () => readFn({ year, month, ...ownerArg }),
   });
-  const company = useQuery({
-    queryKey: ["company", owner],
-    queryFn: () => companyFn(ownerArg),
-  }).data?.company;
+  const company = useCompany();
   const refresh = () => {
     void qc.invalidateQueries({ queryKey: ["scf-books"] });
     void qc.invalidateQueries({ queryKey: ["closing-check"] });

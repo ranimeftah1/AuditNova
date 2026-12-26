@@ -17,9 +17,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useOwnerArg } from "@/lib/acting-client";
 import { checkMonth, closeMonth, reopenMonth, type Books } from "@/lib/books.functions";
 import { dz } from "@/lib/dz";
-import { fmtDate, fmtMonth } from "@/lib/format-time";
+import { fmtDate, fmtMonth, joinFacts } from "@/lib/format-time";
 import { isIfu } from "@/lib/tax/deadlines";
-import { currentLang, tr } from "@/lib/tr";
+import { tr } from "@/lib/tr";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 
 const split = (key: string) => key.split("-").map(Number) as [year: number, month: number];
@@ -77,8 +77,10 @@ function Checks({ month, refresh }: { month: string; refresh: () => void }) {
   const ownerArg = useOwnerArg();
   const checkFn = useTypedServerFn(checkMonth);
   const closeFn = useTypedServerFn(closeMonth);
-  const [goods, setGoods] = useState(0);
-  const [materials, setMaterials] = useState(0);
+  // Null until it is typed: an uncounted stock is not a stock of zero.
+  const [goods, setGoods] = useState<number | null>(null);
+  const [materials, setMaterials] = useState<number | null>(null);
+  const [asked, setAsked] = useState(false);
   const args = { year, month: m, ...ownerArg };
   const { data: c, error } = useQuery({
     queryKey: ["closing-check", month, ownerArg.ownerId ?? "me"],
@@ -86,7 +88,7 @@ function Checks({ month, refresh }: { month: string; refresh: () => void }) {
     staleTime: 0,
   });
   const close = useMutation({
-    mutationFn: () => closeFn({ ...args, stockGoods: goods, stockMaterials: materials }),
+    mutationFn: () => closeFn({ ...args, stockGoods: goods ?? 0, stockMaterials: materials ?? 0 }),
     onSuccess: () => {
       toast.success(tr("أُقفل {{v0}}", { v0: nameOf(month) }));
       refresh();
@@ -111,12 +113,16 @@ function Checks({ month, refresh }: { month: string; refresh: () => void }) {
       set: setMaterials,
     },
   ].filter((s) => s.at.opening !== 0 || s.at.bought !== 0);
-  const flat = isIfu(c.regime);
+  // A flat-rate company and the months inside a quarter have no monthly return.
+  const noReturn = isIfu(c.regime) || (c.regime === "simplified" && m % 3 !== 0);
   return (
     <form
       onSubmit={(e: FormEvent) => {
         e.preventDefault();
-        close.mutate();
+        setAsked(true);
+        const empty = stock.find((s) => s.value === null);
+        if (!empty) return close.mutate();
+        document.getElementById(`stock-${empty.id}`)?.focus();
       }}
       className="space-y-5"
     >
@@ -130,7 +136,7 @@ function Checks({ month, refresh }: { month: string; refresh: () => void }) {
         <Item ok={c.balanced}>
           {c.balanced ? tr("القيود متوازنة.") : tr("القيود غير متوازنة. صحّحها قبل الإقفال.")}
         </Item>
-        {!flat && (
+        {!noReturn && (
           <Item ok={c.g50 === "validated"}>
             {
               {
@@ -150,7 +156,7 @@ function Checks({ month, refresh }: { month: string; refresh: () => void }) {
         {c.earlier.length > 0 && (
           <Item ok={false}>
             {tr("تُقفل معه أشهر سابقة ما زالت مفتوحة: {{v0}}.", {
-              v0: c.earlier.map(nameOf).join(currentLang() === "ar" ? "، " : ", "),
+              v0: joinFacts(c.earlier.map(nameOf)),
             })}
           </Item>
         )}
@@ -170,9 +176,15 @@ function Checks({ month, refresh }: { month: string; refresh: () => void }) {
                 id={`stock-${s.id}`}
                 className="max-w-xs"
                 aria-describedby={`stock-${s.id}-help`}
-                value={s.value}
+                aria-invalid={asked && s.value === null}
+                value={s.value ?? 0}
                 onChange={s.set}
               />
+              {asked && s.value === null && (
+                <p role="alert" className="text-sm text-destructive">
+                  {tr("اكتب القيمة، ولو كانت 0.")}
+                </p>
+              )}
               <p id={`stock-${s.id}-help`} className="text-sm text-muted-foreground">
                 {tr("كان عندك {{v0}} دج، واشتريت {{v1}} دج.", {
                   v0: dz(s.at.opening),

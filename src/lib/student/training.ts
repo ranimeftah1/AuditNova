@@ -9,6 +9,21 @@ import type { InvoiceNature, TvaRateKey } from "@/lib/tax/constants";
 export const TRAINING_PERIOD = { year: 2026, month: 3 } as const;
 export const TRAINING_COMPANY = "مؤسسة الواحة للتوزيع (تدريب)";
 
+/** Its card, so a student's printed papers are complete. Every number is made of zeros. */
+export const TRAINING_CARD = {
+  legal_name: TRAINING_COMPANY,
+  legal_form: "sarl",
+  tax_regime: "real",
+  capital_dzd: 1_000_000,
+  activity: "توزيع الأواني المنزلية",
+  address: "حي الواحة، بسكرة",
+  contact_phone: "000 00 00 00",
+  rc: "07/00-0000000 B 00",
+  nif: "000000000000000",
+  nis: "000000000000000",
+  ai: "00000000000",
+};
+
 export type TrainingInvoice = {
   id: string;
   number: string;
@@ -78,6 +93,9 @@ export const TRAINING_SLIPS = [
   { id: "pay_nawal", name: "نوال حمدي", job: "مسيّرة المخزن", gross: 62000 },
 ] as const;
 
+/** What is left in the store on the last day: 20 of the 60 boxes, at the price they were bought. */
+export const TRAINING_STOCK = { quantity: 20, unitPrice: 5000, value: 100_000 } as const;
+
 export const totalsOf = (i: TrainingInvoice) =>
   calcInvoiceTotals([
     { description: i.line, quantity: i.quantity, unitPrice: i.unitPrice, tvaRateKey: i.rate },
@@ -94,7 +112,20 @@ export function trainingAnswers() {
   const slips = TRAINING_SLIPS.map((s) =>
     calcPayrollLine({ employeeName: s.name, grossSalary: s.gross }),
   );
+  const ht = (type: "sale" | "purchase", nature: InvoiceNature) =>
+    sum(
+      TRAINING_INVOICES.filter((i) => i.type === type && i.nature === nature).map(
+        (i) => totalsOf(i).totalHt,
+      ),
+    );
   return {
+    /** Result before tax, once the stock is counted. */
+    result: roundDzd(
+      ht("sale", "goods") -
+        (ht("purchase", "goods") - TRAINING_STOCK.value) -
+        ht("purchase", "services") -
+        sum(slips.map((s) => s.grossSalary + s.cnasEmployer)),
+    ),
     collected,
     deductible,
     net: roundDzd(collected - deductible),
@@ -118,6 +149,8 @@ export type TrainingRecords = {
   /** Balance of the accounts 411 and 401. */
   clients: number;
   suppliers: number;
+  /** March closed, with the value written for the stock. */
+  closing: { stock: number } | null;
 };
 
 export type TaskState = { id: string; state: "todo" | "wrong" | "done"; hint: string };
@@ -184,6 +217,17 @@ export function checkTraining(r: TrainingRecords): TaskState[] {
       : near(r.clients, a.clients) && near(r.suppliers, a.suppliers)
         ? { id: "balance", state: "done", hint: "" }
         : { id: "balance", state: "wrong", hint: "رصيد ح/411 أو ح/401 لا يطابق مجموع الفواتير." },
+  );
+  out.push(
+    !r.closing
+      ? { id: "closing", state: "todo", hint: "" }
+      : near(r.closing.stock, TRAINING_STOCK.value)
+        ? { id: "closing", state: "done", hint: "" }
+        : {
+            id: "closing",
+            state: "wrong",
+            hint: "قيمة المخزون لا تطابق الجرد. أعد فتح الشهر من «إقفال الشهر» ثم صحّحها.",
+          },
   );
   return out;
 }

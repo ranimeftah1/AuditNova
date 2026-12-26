@@ -2,7 +2,8 @@ import type { Company } from "@/components/invoices/model";
 import { loadXlsx } from "@/lib/browser-libs";
 import { buildPrintHtml, escapeHtml, openPrintDocument } from "@/lib/export-html-pdf";
 import { num } from "@/lib/dz";
-import { FORM_NAMES, isIfu, type LegalForm } from "@/lib/tax/deadlines";
+import { isIfu } from "@/lib/tax/deadlines";
+import { companyBlock, line, PAPER } from "@/lib/tax/paper";
 import { METHOD_FR, METHOD_NAMES, type PaymentMethod } from "@/lib/tax/invoicing";
 import { amountInArabic, amountInFrench } from "@/lib/tax/words";
 import { isTrainingMode } from "@/lib/training-mode";
@@ -26,53 +27,6 @@ export type PrintInvoice = {
   party: PrintParty;
   totals: InvoiceTotals;
 };
-
-const STYLES = `
-  .inv { font-size: 13px; line-height: 1.55; color: #111827; }
-  .inv h1 { font-size: 26px; margin: 0; }
-  .inv .top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; border-bottom: 2px solid #0b1e47; padding-bottom: 12px; }
-  .inv .ref { text-align: end; }
-  .inv .ref strong { font-size: 16px; }
-  .inv .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
-  .inv .box { border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; }
-  .inv .box b.name { display: block; font-size: 15px; }
-  .inv .box .cap { color: #6b7280; font-size: 11px; }
-  .inv table { width: 100%; border-collapse: collapse; }
-  .inv th { background: #f3f4f6; font-weight: 600; }
-  .inv th, .inv td { border: 1px solid #d1d5db; padding: 6px 8px; text-align: start; vertical-align: top; }
-  .inv .n { text-align: end; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
-  .inv .sum { width: 60%; margin-inline-start: auto; margin-top: 10px; }
-  .inv .sum td:first-child { width: 60%; }
-  .inv .due td { font-weight: 700; font-size: 15px; background: #eef4ff; }
-  .inv .words { margin-top: 14px; border-inline-start: 3px solid #0b1e47; padding-inline-start: 10px; }
-  .inv .sign { display: flex; justify-content: space-between; margin-top: 28px; min-height: 110px; }
-  .inv .sign div { width: 45%; border-top: 1px dashed #9ca3af; padding-top: 6px; }
-  .inv .ltr { direction: ltr; unicode-bidi: isolate; }
-`;
-
-const line = (fr: string, value: string | number | null | undefined) =>
-  value === null || value === undefined || value === ""
-    ? ""
-    : `<div>${fr} : <span class="ltr">${escapeHtml(String(value))}</span></div>`;
-
-function companyBlock(co: Company): string {
-  if (!co) return "<b class='name'>—</b>";
-  const form = co.legal_form && co.legal_form !== "other" ? co.legal_form : null;
-  const formText =
-    form === "person" ? "Personne physique" : form ? FORM_NAMES[form as LegalForm] : null;
-  return `
-    <b class="name">${escapeHtml(co.legal_name)}</b>
-    ${line("Forme juridique", formText)}
-    ${co.capital_dzd ? line("Capital social", `${num(Number(co.capital_dzd))} DA`) : ""}
-    ${co.activity ? `<div>Activité : <bdi>${escapeHtml(co.activity)}</bdi></div>` : ""}
-    ${co.address ? `<div><bdi>${escapeHtml(co.address)}</bdi></div>` : ""}
-    ${line("Tél", co.contact_phone)}
-    ${line("E-mail", co.contact_email)}
-    ${line("RC", co.rc)}
-    ${line("NIF", co.nif)}
-    ${line("NIS", co.nis)}
-    ${line("AI", co.ai)}`;
-}
 
 const partyBlock = (p: PrintParty) => `
     <b class="name">${escapeHtml(p.name || "—")}</b>
@@ -111,7 +65,7 @@ export function exportInvoicePdf(inv: PrintInvoice) {
     })
     .join("");
   const body = `
-  <div class="inv">
+  <div class="paper">
     <div class="top">
       <div><h1>Facture – فاتورة</h1></div>
       <div class="ref">
@@ -149,7 +103,9 @@ export function exportInvoicePdf(inv: PrintInvoice) {
     buildPrintHtml({
       title: `Facture ${inv.number}`,
       body,
-      extraStyles: STYLES,
+      lang: "fr",
+      dir: "ltr",
+      extraStyles: PAPER,
       training: isTrainingMode(),
     }),
   );

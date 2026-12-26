@@ -31,6 +31,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useOwnerArg } from "@/lib/acting-client";
 import { dz, num } from "@/lib/dz";
+import { comma } from "@/lib/format-time";
 import { deleteInvoice } from "@/lib/tax.functions";
 import type { InvoiceTotals } from "@/lib/tax/calculations";
 import { exportInvoiceExcel, exportInvoicePdf } from "@/lib/tax/export-invoice-pdf";
@@ -203,7 +204,8 @@ export function InvoiceList({
                 </p>
                 <p className="text-sm text-muted-foreground">
                   {isSale(v.invoice) ? tr("بيع") : tr("شراء")} <bdi>{v.invoice.invoice_number}</bdi>
-                  ، <bdi>{v.invoice.invoice_date}</bdi>
+                  {comma()}
+                  <bdi>{v.invoice.invoice_date}</bdi>
                 </p>
               </div>
               <div className="sm:text-end">

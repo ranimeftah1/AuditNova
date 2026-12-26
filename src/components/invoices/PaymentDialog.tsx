@@ -24,6 +24,7 @@ import {
 import { useOwnerArg } from "@/lib/acting-client";
 import { addInvoicePayment, deleteInvoicePayment } from "@/lib/books.functions";
 import { dz } from "@/lib/dz";
+import { comma } from "@/lib/format-time";
 import { METHOD_NAMES, PAYMENT_METHODS, type PaymentMethod } from "@/lib/tax/invoicing";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { tr } from "@/lib/tr";
@@ -88,8 +89,11 @@ export function PaymentDialog({
                 className="flex items-center justify-between gap-2 border-t py-1.5 first:border-t-0"
               >
                 <span>
-                  <strong>{tr("{{v0}} دج", { v0: dz(Number(p.amount_dzd)) })}</strong>،{" "}
-                  {tr(METHOD_NAMES[p.method as PaymentMethod])}، <bdi>{p.paid_on}</bdi>
+                  <strong>{tr("{{v0}} دج", { v0: dz(Number(p.amount_dzd)) })}</strong>
+                  {comma()}
+                  {tr(METHOD_NAMES[p.method as PaymentMethod])}
+                  {comma()}
+                  <bdi>{p.paid_on}</bdi>
                   {p.note && (
                     <span className="block text-muted-foreground">
                       <bdi>{p.note}</bdi>

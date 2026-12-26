@@ -30,16 +30,23 @@ export function liveG50Input({
   saved,
   sources,
   credit,
+  quarterly,
+  advance,
 }: {
   year: number;
   month: number;
   saved: G50Input | null;
   sources: Pick<G50Input, "tvaLines" | "payrollLines">;
   credit: number;
+  /** From the company card, as in the saved declaration. */
+  quarterly?: boolean;
+  advance?: G50Input["advance"];
 }): G50Input {
   return {
     year,
     month,
+    quarterly: quarterly || undefined,
+    advance,
     tvaLines: [...sources.tvaLines, ...(saved?.tvaLines ?? []).filter((l) => !fromData(l))],
     payrollLines: [
       ...sources.payrollLines,

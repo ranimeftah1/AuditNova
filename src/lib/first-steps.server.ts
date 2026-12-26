@@ -24,7 +24,9 @@ export async function firstSteps(
       .match(match);
   type Query = ReturnType<typeof mine>;
 
-  const card = (): Query => mine("companies").neq("nif", "").neq("rc", "");
+  // The tax regime is what the deadlines and the returns are worked out from.
+  const card = (): Query =>
+    mine("companies").neq("nif", "").not("tax_regime" as "id", "is", null);
   const invoice = (): Query => mine("tax_invoices");
   const steps = ((): [string, string, Query][] => {
     if (account.type === "professional") {

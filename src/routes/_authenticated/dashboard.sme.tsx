@@ -127,9 +127,13 @@ function SmeHubPage() {
                 <CardContent className="space-y-3">
                   <p className="text-sm text-muted-foreground">{t(`sme.services.${s.id}.desc`)}</p>
                   <Button asChild size="sm" className="w-full">
-                    <Link to="/dashboard/sme/$service" params={{ service: s.id }}>
-                      {t("sme.hub.open")}
-                    </Link>
+                    {s.id === "legal-compliance" ? (
+                      <Link to="/dashboard/deadlines">{t("sme.hub.open")}</Link>
+                    ) : (
+                      <Link to="/dashboard/sme/$service" params={{ service: s.id }}>
+                        {t("sme.hub.open")}
+                      </Link>
+                    )}
                   </Button>
                 </CardContent>
               </Card>

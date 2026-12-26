@@ -17,6 +17,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
 import markUrl from "@/assets/auditnova-mark.webp";
+import { dz } from "@/lib/dz";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,8 +54,8 @@ const ROLES = [
   { k: "academic", Icon: GraduationCap },
 ] as const;
 
-/** Sample G50 (December 2026) — the platform's own demo data, computed with the current rules. */
-const SAMPLE_G50 = { tva: 438_700, irg: 48_018, ibs: 71_500 };
+/** Sample G50 (October 2026, with the third advance) — the platform's own demo data, current rules. */
+const SAMPLE_G50 = { tva: 438_700, irg: 48_018, ibs: 257_400 };
 
 function HubDiagram() {
   const { t } = useTranslation();
@@ -103,12 +104,8 @@ function HubDiagram() {
 }
 
 function LandingPage() {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.resolvedLanguage ?? "ar";
-  const nf = new Intl.NumberFormat(lang === "ar" ? "ar-DZ" : lang === "fr" ? "fr-DZ" : "en-US", {
-    maximumFractionDigits: 0,
-  });
-  const dzd = (n: number) => `${nf.format(n)} ${t("home.product.currency")}`;
+  const { t } = useTranslation();
+  const dzd = (n: number) => `${dz(n)} ${t("home.product.currency")}`;
   const total = SAMPLE_G50.tva + SAMPLE_G50.irg + SAMPLE_G50.ibs;
 
   return (
@@ -275,7 +272,7 @@ function LandingPage() {
           <ol className="mt-10 grid gap-8 md:grid-cols-3">
             {[1, 2, 3].map((n) => (
               <li key={n} className="relative border-t-2 border-primary pt-5">
-                <span className="font-display text-sm font-bold text-primary">{nf.format(n)}</span>
+                <span className="font-display text-sm font-bold text-primary">{n}</span>
                 <h3 className="mt-2 text-lg font-bold">{t(`home.steps.s${n}.title`)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {t(`home.steps.s${n}.desc`)}

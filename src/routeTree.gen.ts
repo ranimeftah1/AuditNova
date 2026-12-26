@@ -48,6 +48,7 @@ import { Route as AuthenticatedDashboardLearningRouteImport } from './routes/_au
 import { Route as AuthenticatedDashboardKpiRouteImport } from './routes/_authenticated/dashboard.kpi'
 import { Route as AuthenticatedDashboardInvoicesRouteImport } from './routes/_authenticated/dashboard.invoices'
 import { Route as AuthenticatedDashboardInvestmentRouteImport } from './routes/_authenticated/dashboard.investment'
+import { Route as AuthenticatedDashboardIfuRouteImport } from './routes/_authenticated/dashboard.ifu'
 import { Route as AuthenticatedDashboardHealthRouteImport } from './routes/_authenticated/dashboard.health'
 import { Route as AuthenticatedDashboardGraduationRouteImport } from './routes/_authenticated/dashboard.graduation'
 import { Route as AuthenticatedDashboardG50RouteImport } from './routes/_authenticated/dashboard.g50'
@@ -56,6 +57,7 @@ import { Route as AuthenticatedDashboardEnrollmentsRouteImport } from './routes/
 import { Route as AuthenticatedDashboardDocumentsRouteImport } from './routes/_authenticated/dashboard.documents'
 import { Route as AuthenticatedDashboardDiscoveryRouteImport } from './routes/_authenticated/dashboard.discovery'
 import { Route as AuthenticatedDashboardDiligenceRouteImport } from './routes/_authenticated/dashboard.diligence'
+import { Route as AuthenticatedDashboardDeadlinesRouteImport } from './routes/_authenticated/dashboard.deadlines'
 import { Route as AuthenticatedDashboardCoursesRouteImport } from './routes/_authenticated/dashboard.courses'
 import { Route as AuthenticatedDashboardComplianceRouteImport } from './routes/_authenticated/dashboard.compliance'
 import { Route as AuthenticatedDashboardComparisonRouteImport } from './routes/_authenticated/dashboard.comparison'
@@ -311,6 +313,12 @@ const AuthenticatedDashboardInvestmentRoute =
     path: '/investment',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardIfuRoute =
+  AuthenticatedDashboardIfuRouteImport.update({
+    id: '/ifu',
+    path: '/ifu',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardHealthRoute =
   AuthenticatedDashboardHealthRouteImport.update({
     id: '/health',
@@ -357,6 +365,12 @@ const AuthenticatedDashboardDiligenceRoute =
   AuthenticatedDashboardDiligenceRouteImport.update({
     id: '/diligence',
     path: '/diligence',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardDeadlinesRoute =
+  AuthenticatedDashboardDeadlinesRouteImport.update({
+    id: '/deadlines',
+    path: '/deadlines',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardCoursesRoute =
@@ -592,6 +606,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/comparison': typeof AuthenticatedDashboardComparisonRoute
   '/dashboard/compliance': typeof AuthenticatedDashboardComplianceRoute
   '/dashboard/courses': typeof AuthenticatedDashboardCoursesRouteWithChildren
+  '/dashboard/deadlines': typeof AuthenticatedDashboardDeadlinesRoute
   '/dashboard/diligence': typeof AuthenticatedDashboardDiligenceRoute
   '/dashboard/discovery': typeof AuthenticatedDashboardDiscoveryRoute
   '/dashboard/documents': typeof AuthenticatedDashboardDocumentsRoute
@@ -600,6 +615,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/g50': typeof AuthenticatedDashboardG50Route
   '/dashboard/graduation': typeof AuthenticatedDashboardGraduationRouteWithChildren
   '/dashboard/health': typeof AuthenticatedDashboardHealthRoute
+  '/dashboard/ifu': typeof AuthenticatedDashboardIfuRoute
   '/dashboard/investment': typeof AuthenticatedDashboardInvestmentRoute
   '/dashboard/invoices': typeof AuthenticatedDashboardInvoicesRoute
   '/dashboard/kpi': typeof AuthenticatedDashboardKpiRoute
@@ -671,6 +687,7 @@ export interface FileRoutesByTo {
   '/dashboard/comparison': typeof AuthenticatedDashboardComparisonRoute
   '/dashboard/compliance': typeof AuthenticatedDashboardComplianceRoute
   '/dashboard/courses': typeof AuthenticatedDashboardCoursesRouteWithChildren
+  '/dashboard/deadlines': typeof AuthenticatedDashboardDeadlinesRoute
   '/dashboard/diligence': typeof AuthenticatedDashboardDiligenceRoute
   '/dashboard/discovery': typeof AuthenticatedDashboardDiscoveryRoute
   '/dashboard/documents': typeof AuthenticatedDashboardDocumentsRoute
@@ -679,6 +696,7 @@ export interface FileRoutesByTo {
   '/dashboard/g50': typeof AuthenticatedDashboardG50Route
   '/dashboard/graduation': typeof AuthenticatedDashboardGraduationRouteWithChildren
   '/dashboard/health': typeof AuthenticatedDashboardHealthRoute
+  '/dashboard/ifu': typeof AuthenticatedDashboardIfuRoute
   '/dashboard/investment': typeof AuthenticatedDashboardInvestmentRoute
   '/dashboard/invoices': typeof AuthenticatedDashboardInvoicesRoute
   '/dashboard/kpi': typeof AuthenticatedDashboardKpiRoute
@@ -755,6 +773,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/comparison': typeof AuthenticatedDashboardComparisonRoute
   '/_authenticated/dashboard/compliance': typeof AuthenticatedDashboardComplianceRoute
   '/_authenticated/dashboard/courses': typeof AuthenticatedDashboardCoursesRouteWithChildren
+  '/_authenticated/dashboard/deadlines': typeof AuthenticatedDashboardDeadlinesRoute
   '/_authenticated/dashboard/diligence': typeof AuthenticatedDashboardDiligenceRoute
   '/_authenticated/dashboard/discovery': typeof AuthenticatedDashboardDiscoveryRoute
   '/_authenticated/dashboard/documents': typeof AuthenticatedDashboardDocumentsRoute
@@ -763,6 +782,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/g50': typeof AuthenticatedDashboardG50Route
   '/_authenticated/dashboard/graduation': typeof AuthenticatedDashboardGraduationRouteWithChildren
   '/_authenticated/dashboard/health': typeof AuthenticatedDashboardHealthRoute
+  '/_authenticated/dashboard/ifu': typeof AuthenticatedDashboardIfuRoute
   '/_authenticated/dashboard/investment': typeof AuthenticatedDashboardInvestmentRoute
   '/_authenticated/dashboard/invoices': typeof AuthenticatedDashboardInvoicesRoute
   '/_authenticated/dashboard/kpi': typeof AuthenticatedDashboardKpiRoute
@@ -839,6 +859,7 @@ export interface FileRouteTypes {
     | '/dashboard/comparison'
     | '/dashboard/compliance'
     | '/dashboard/courses'
+    | '/dashboard/deadlines'
     | '/dashboard/diligence'
     | '/dashboard/discovery'
     | '/dashboard/documents'
@@ -847,6 +868,7 @@ export interface FileRouteTypes {
     | '/dashboard/g50'
     | '/dashboard/graduation'
     | '/dashboard/health'
+    | '/dashboard/ifu'
     | '/dashboard/investment'
     | '/dashboard/invoices'
     | '/dashboard/kpi'
@@ -918,6 +940,7 @@ export interface FileRouteTypes {
     | '/dashboard/comparison'
     | '/dashboard/compliance'
     | '/dashboard/courses'
+    | '/dashboard/deadlines'
     | '/dashboard/diligence'
     | '/dashboard/discovery'
     | '/dashboard/documents'
@@ -926,6 +949,7 @@ export interface FileRouteTypes {
     | '/dashboard/g50'
     | '/dashboard/graduation'
     | '/dashboard/health'
+    | '/dashboard/ifu'
     | '/dashboard/investment'
     | '/dashboard/invoices'
     | '/dashboard/kpi'
@@ -1001,6 +1025,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/comparison'
     | '/_authenticated/dashboard/compliance'
     | '/_authenticated/dashboard/courses'
+    | '/_authenticated/dashboard/deadlines'
     | '/_authenticated/dashboard/diligence'
     | '/_authenticated/dashboard/discovery'
     | '/_authenticated/dashboard/documents'
@@ -1009,6 +1034,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/g50'
     | '/_authenticated/dashboard/graduation'
     | '/_authenticated/dashboard/health'
+    | '/_authenticated/dashboard/ifu'
     | '/_authenticated/dashboard/investment'
     | '/_authenticated/dashboard/invoices'
     | '/_authenticated/dashboard/kpi'
@@ -1347,6 +1373,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardInvestmentRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/ifu': {
+      id: '/_authenticated/dashboard/ifu'
+      path: '/ifu'
+      fullPath: '/dashboard/ifu'
+      preLoaderRoute: typeof AuthenticatedDashboardIfuRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/health': {
       id: '/_authenticated/dashboard/health'
       path: '/health'
@@ -1401,6 +1434,13 @@ declare module '@tanstack/react-router' {
       path: '/diligence'
       fullPath: '/dashboard/diligence'
       preLoaderRoute: typeof AuthenticatedDashboardDiligenceRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/deadlines': {
+      id: '/_authenticated/dashboard/deadlines'
+      path: '/deadlines'
+      fullPath: '/dashboard/deadlines'
+      preLoaderRoute: typeof AuthenticatedDashboardDeadlinesRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/courses': {
@@ -1803,6 +1843,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardComparisonRoute: typeof AuthenticatedDashboardComparisonRoute
   AuthenticatedDashboardComplianceRoute: typeof AuthenticatedDashboardComplianceRoute
   AuthenticatedDashboardCoursesRoute: typeof AuthenticatedDashboardCoursesRouteWithChildren
+  AuthenticatedDashboardDeadlinesRoute: typeof AuthenticatedDashboardDeadlinesRoute
   AuthenticatedDashboardDiligenceRoute: typeof AuthenticatedDashboardDiligenceRoute
   AuthenticatedDashboardDiscoveryRoute: typeof AuthenticatedDashboardDiscoveryRoute
   AuthenticatedDashboardDocumentsRoute: typeof AuthenticatedDashboardDocumentsRoute
@@ -1811,6 +1852,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardG50Route: typeof AuthenticatedDashboardG50Route
   AuthenticatedDashboardGraduationRoute: typeof AuthenticatedDashboardGraduationRouteWithChildren
   AuthenticatedDashboardHealthRoute: typeof AuthenticatedDashboardHealthRoute
+  AuthenticatedDashboardIfuRoute: typeof AuthenticatedDashboardIfuRoute
   AuthenticatedDashboardInvestmentRoute: typeof AuthenticatedDashboardInvestmentRoute
   AuthenticatedDashboardInvoicesRoute: typeof AuthenticatedDashboardInvoicesRoute
   AuthenticatedDashboardKpiRoute: typeof AuthenticatedDashboardKpiRoute
@@ -1866,6 +1908,7 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
       AuthenticatedDashboardComplianceRoute,
     AuthenticatedDashboardCoursesRoute:
       AuthenticatedDashboardCoursesRouteWithChildren,
+    AuthenticatedDashboardDeadlinesRoute: AuthenticatedDashboardDeadlinesRoute,
     AuthenticatedDashboardDiligenceRoute: AuthenticatedDashboardDiligenceRoute,
     AuthenticatedDashboardDiscoveryRoute: AuthenticatedDashboardDiscoveryRoute,
     AuthenticatedDashboardDocumentsRoute: AuthenticatedDashboardDocumentsRoute,
@@ -1877,6 +1920,7 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
     AuthenticatedDashboardGraduationRoute:
       AuthenticatedDashboardGraduationRouteWithChildren,
     AuthenticatedDashboardHealthRoute: AuthenticatedDashboardHealthRoute,
+    AuthenticatedDashboardIfuRoute: AuthenticatedDashboardIfuRoute,
     AuthenticatedDashboardInvestmentRoute:
       AuthenticatedDashboardInvestmentRoute,
     AuthenticatedDashboardInvoicesRoute: AuthenticatedDashboardInvoicesRoute,

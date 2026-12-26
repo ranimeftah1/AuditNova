@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { deadlinesFor, deadlineState, isRestDay, type TaxProfile } from "@/lib/tax/deadlines";
+import {
+  agendaOf,
+  deadlinesFor,
+  deadlineState,
+  hideKey,
+  isRestDay,
+  pressing,
+  RULE_NAMES,
+  ruleOf,
+  type TaxProfile,
+} from "@/lib/tax/deadlines";
+import { calendarFile } from "@/lib/tax/ics";
 import { balanceSheet, incomeStatement, stockEntry } from "@/lib/tax/statements";
 
 const sarl: TaxProfile = { form: "sarl", regime: "real", workers: 12 };
@@ -71,6 +82,83 @@ describe("deadlines", () => {
     // 20 November 2026 is a Friday, 20 December a Sunday.
     expect(isRestDay("2026-11-20")).toBe(true);
     expect(isRestDay("2026-12-20")).toBe(false);
+  });
+});
+
+describe("a company's list", () => {
+  const today = "2026-12-26";
+  it("keeps what was missed for two months, but nothing from before the card", () => {
+    const old = { profile: sarl, since: "2025-01-01", marks: [] };
+    const late = (since: string) =>
+      agendaOf({ ...old, since }, today, 30)
+        .items.filter((d) => d.state === "late")
+        .map((d) => d.key);
+    expect(late("2025-01-01")).toEqual([
+      "cnas-2026-09",
+      "g50-2026-10",
+      "ibs-2026-3",
+      "cnas-2026-10",
+      "g50-2026-11",
+    ]);
+    expect(late("2026-12-01")).toEqual(["g50-2026-11"]);
+    expect(late(today)).toEqual([]);
+  });
+  it("a tick closes one date, a hidden kind leaves the list and can come back", () => {
+    const c = {
+      profile: sarl,
+      since: "2026-12-01",
+      marks: [
+        { key: "g50-2026-11", done_on: "2026-12-18" },
+        { key: hideKey("cnas"), done_on: today },
+      ],
+    };
+    const { items, hidden } = agendaOf(c, today, 40);
+    expect(items.find((d) => d.key === "g50-2026-11")).toMatchObject({
+      state: "done",
+      doneOn: "2026-12-18",
+    });
+    expect(items.some((d) => ruleOf(d.key) === "cnas")).toBe(false);
+    expect(hidden).toEqual(["cnas"]);
+    expect(pressing(items)).toEqual([]);
+  });
+  it("every kind of deadline has a name", () => {
+    const profiles: TaxProfile[] = [
+      sarl,
+      { ...sarl, workers: 3 },
+      shop,
+      { ...shop, workers: 2 },
+      { form: "person", regime: "real", workers: 1 },
+      { form: "person", regime: "simplified", workers: 0 },
+    ];
+    for (const p of profiles) {
+      for (const d of deadlinesFor(p, "2026-01-01", "2026-12-31")) {
+        expect(RULE_NAMES[ruleOf(d.key)], d.key).toBeTruthy();
+      }
+    }
+  });
+});
+
+describe("calendar file", () => {
+  const file = calendarFile("AuditNova", [
+    {
+      uid: "g50-2026-12@x",
+      day: "2027-01-20",
+      title: "تصريح G50 لشهر 2026-12, قبل الأجل; مهم",
+      note: "CTCA 76\nالمرجع",
+    },
+  ]);
+  it("one whole-day event with two reminders", () => {
+    expect(file).toContain("DTSTART;VALUE=DATE:20270120\r\n");
+    expect(file).toContain("DTEND;VALUE=DATE:20270121\r\n");
+    expect(file.match(/BEGIN:VALARM/g)).toHaveLength(2);
+  });
+  it("escapes the text, and no line passes 75 bytes", () => {
+    const unfolded = file.replace(/\r\n /g, "");
+    expect(unfolded).toContain("SUMMARY:تصريح G50 لشهر 2026-12\\, قبل الأجل\\; مهم\r\n");
+    expect(unfolded).toContain("DESCRIPTION:CTCA 76\\nالمرجع");
+    for (const l of file.split("\r\n")) {
+      expect(new TextEncoder().encode(l).length).toBeLessThanOrEqual(75);
+    }
   });
 });
 

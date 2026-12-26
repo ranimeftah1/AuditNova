@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { LEGAL_FORMS, TAX_REGIMES } from "@/lib/tax/deadlines";
 
 // ============ COMPANY ============
 const companySchema = z.object({
@@ -12,7 +13,7 @@ const companySchema = z.object({
   ai: z.string().trim().max(50).optional().nullable(),
   sector: z.string().trim().max(100).optional().nullable(),
   stage: z.string().trim().max(50).optional().nullable(),
-  wilaya_code: z.number().int().nullable().optional(),
+  wilaya_code: z.number().int().min(1).max(69).nullable().optional(),
   address: z.string().trim().max(500).optional().nullable(),
   founded_year: z.number().int().min(1900).max(2100).nullable().optional(),
   employees_count: z.number().int().min(0).max(1_000_000).nullable().optional(),
@@ -21,6 +22,10 @@ const companySchema = z.object({
   contact_phone: z.string().trim().max(50).optional().nullable(),
   logo_url: z.string().trim().max(500).optional().nullable(),
   description: z.string().trim().max(2000).optional().nullable(),
+  legal_form: z.enum(LEGAL_FORMS).optional().nullable(),
+  tax_regime: z.enum(TAX_REGIMES).optional().nullable(),
+  capital_dzd: z.number().min(0).max(1e12).optional().nullable(),
+  activity: z.string().trim().max(200).optional().nullable(),
 });
 
 export const getCompany = createServerFn({ method: "GET" })

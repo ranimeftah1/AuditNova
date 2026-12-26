@@ -1,4 +1,5 @@
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
+import { WilayaSelect } from "@/components/WilayaSelect";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -566,13 +567,10 @@ function OpportunityDialog({
               </SelectContent>
             </Select>
           </Field>
-          <Field label={tr("رمز الولاية (1-58)")}>
-            <Input
-              type="number"
-              min={1}
-              max={58}
-              value={wilayaCode}
-              onChange={(e) => setWilayaCode(e.target.value)}
+          <Field label={tr("الولاية")}>
+            <WilayaSelect
+              value={Number(wilayaCode) || null}
+              onChange={(code) => setWilayaCode(String(code))}
             />
           </Field>
           <Field label={tr("تذكرة الاستثمار (DZD)")}>

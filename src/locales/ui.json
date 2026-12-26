@@ -2388,8 +2388,8 @@
   "en": "Reference"
  },
  "المرجع:": {
-  "fr": "Ref:",
-  "en": "Ref:"
+  "fr": "Référence :",
+  "en": "Reference:"
  },
  "المرحلة": {
   "fr": "Stade",
@@ -11838,5 +11838,2221 @@
  "أسئلة قبل الاشتراك": {
   "fr": "Questions avant de s'abonner",
   "en": "Questions before you subscribe"
+ },
+ "سجّل دفعة": {
+  "fr": "a enregistré un paiement",
+  "en": "recorded a payment"
+ },
+ "حذف دفعة": {
+  "fr": "a supprimé un paiement",
+  "en": "deleted a payment"
+ },
+ "أقفل شهراً": {
+  "fr": "a clôturé un mois",
+  "en": "closed a month"
+ },
+ "أعاد فتح شهر": {
+  "fr": "a rouvert un mois",
+  "en": "reopened a month"
+ },
+ "أرسل تصريحاً للموافقة": {
+  "fr": "a envoyé une déclaration pour accord",
+  "en": "sent a return for approval"
+ },
+ "أرسل فاتورة للموافقة": {
+  "fr": "a envoyé une facture pour accord",
+  "en": "sent an invoice for approval"
+ },
+ "أرسل كشف أجر للموافقة": {
+  "fr": "a envoyé une fiche de paie pour accord",
+  "en": "sent a payslip for approval"
+ },
+ "أرسل قيداً محاسبياً للموافقة": {
+  "fr": "a envoyé une écriture pour accord",
+  "en": "sent an entry for approval"
+ },
+ "وافق على تصريح": {
+  "fr": "a approuvé une déclaration",
+  "en": "approved a return"
+ },
+ "وافق على قيد محاسبي": {
+  "fr": "a approuvé une écriture",
+  "en": "approved an entry"
+ },
+ "أعاد تصريحاً للتعديل": {
+  "fr": "a renvoyé une déclaration à corriger",
+  "en": "sent a return back for changes"
+ },
+ "أعاد فاتورة للتعديل": {
+  "fr": "a renvoyé une facture à corriger",
+  "en": "sent an invoice back for changes"
+ },
+ "أعاد كشف أجر للتعديل": {
+  "fr": "a renvoyé une fiche de paie à corriger",
+  "en": "sent a payslip back for changes"
+ },
+ "أعاد قيداً محاسبياً للتعديل": {
+  "fr": "a renvoyé une écriture à corriger",
+  "en": "sent an entry back for changes"
+ },
+ "اختر الولاية": {
+  "fr": "Choisissez la wilaya",
+  "en": "Choose the wilaya"
+ },
+ "أُضيف الحساب إلى مدونتك": {
+  "fr": "Compte ajouté à votre plan",
+  "en": "Account added to your chart"
+ },
+ "حساباتي ({{v0}})": {
+  "fr": "Mes comptes ({{v0}})",
+  "en": "My accounts ({{v0}})"
+ },
+ "الصنف {{v0}}": {
+  "fr": "Classe {{v0}}",
+  "en": "Class {{v0}}"
+ },
+ "أضف حساباً": {
+  "fr": "Ajouter un compte",
+  "en": "Add an account"
+ },
+ "ابحث في مدونة SCF برقم أو كلمة": {
+  "fr": "Cherchez dans le plan SCF par numéro ou par mot",
+  "en": "Search the SCF chart by number or word"
+ },
+ "أضف الحساب {{v0}}": {
+  "fr": "Ajouter le compte {{v0}}",
+  "en": "Add account {{v0}}"
+ },
+ "أضف": {
+  "fr": "Ajouter",
+  "en": "Add"
+ },
+ "لا يوجد في القائمة. اكتبه بنفسك في الأسفل.": {
+  "fr": "Absent de la liste. Saisissez-le vous-même plus bas.",
+  "en": "Not in the list. Type it yourself below."
+ },
+ "حساب فرعي خاص بك، مثل 5121 لبنك ثانٍ:": {
+  "fr": "Un sous-compte à vous, comme 5121 pour une deuxième banque :",
+  "en": "A sub-account of your own, such as 5121 for a second bank:"
+ },
+ "الرقم": {
+  "fr": "Numéro",
+  "en": "Number"
+ },
+ "من رقمين إلى عشرة أرقام، يبدأ برقم الصنف من 1 إلى 7": {
+  "fr": "De deux à dix chiffres, en commençant par la classe, de 1 à 7",
+  "en": "Two to ten digits, starting with the class, 1 to 7"
+ },
+ "أضف الحساب": {
+  "fr": "Ajouter le compte",
+  "en": "Add the account"
+ },
+ "لا توجد حركة في هذه المدة.": {
+  "fr": "Aucun mouvement sur cette période.",
+  "en": "No movement in this period."
+ },
+ "الميزان متوازن": {
+  "fr": "La balance est équilibrée",
+  "en": "The trial balance balances"
+ },
+ "الميزان غير متوازن. راجع القيود اليدوية.": {
+  "fr": "La balance n'est pas équilibrée. Vérifiez les écritures manuelles.",
+  "en": "The trial balance does not balance. Check the manual entries."
+ },
+ "قبل المدة": {
+  "fr": "Avant la période",
+  "en": "Before the period"
+ },
+ "بعد الإقفال لا يُضاف ولا يُعدّل ولا يُحذف أي شيء بتاريخ هذا الشهر، لا منك ولا من محاسبك. ما تكتشفه لاحقاً تصححه بقيد جديد.": {
+  "fr": "Après la clôture, rien ne s'ajoute, ne se modifie ni ne se supprime à une date de ce mois, ni par vous ni par votre comptable. Une erreur trouvée plus tard se corrige par une nouvelle écriture.",
+  "en": "Once closed, nothing dated in this month can be added, changed or deleted, by you or by your accountant. A mistake found later is corrected with a new entry."
+ },
+ "لا يوجد شهر منتهٍ ينتظر الإقفال.": {
+  "fr": "Aucun mois terminé n'attend sa clôture.",
+  "en": "No finished month is waiting to be closed."
+ },
+ "أُقفل {{v0}}": {
+  "fr": "{{v0}} est clôturé",
+  "en": "{{v0}} is closed"
+ },
+ "قيمة البضائع الباقية في آخر الشهر": {
+  "fr": "Valeur des marchandises restantes à la fin du mois",
+  "en": "Value of the goods left at the end of the month"
+ },
+ "قيمة المواد الأولية الباقية في آخر الشهر": {
+  "fr": "Valeur des matières premières restantes à la fin du mois",
+  "en": "Value of the raw materials left at the end of the month"
+ },
+ "فواتير الشهر: {{v0}}. كشوف الأجر: {{v1}}.": {
+  "fr": "Factures du mois : {{v0}}. Fiches de paie : {{v1}}.",
+  "en": "Invoices this month: {{v0}}. Payslips: {{v1}}."
+ },
+ "راجع الفواتير": {
+  "fr": "Vérifier les factures",
+  "en": "Check the invoices"
+ },
+ "القيود متوازنة.": {
+  "fr": "Les écritures sont équilibrées.",
+  "en": "The entries balance."
+ },
+ "القيود غير متوازنة. صحّحها قبل الإقفال.": {
+  "fr": "Les écritures ne sont pas équilibrées. Corrigez-les avant de clôturer.",
+  "en": "The entries do not balance. Correct them before closing."
+ },
+ "تصريح G50 مصادق عليه.": {
+  "fr": "Le G50 est validé.",
+  "en": "The G50 is approved."
+ },
+ "تصريح G50 ينتظر موافقة صاحب المؤسسة. لا يُقفل الشهر قبل جوابه.": {
+  "fr": "Le G50 attend l'accord du chef d'entreprise. Le mois ne se clôture pas avant sa réponse.",
+  "en": "The G50 is waiting for the owner's approval. The month cannot be closed before the answer."
+ },
+ "تصريح G50 ما زال مسودة.": {
+  "fr": "Le G50 est encore un brouillon.",
+  "en": "The G50 is still a draft."
+ },
+ "لم يُحضَّر تصريح G50 لهذا الشهر.": {
+  "fr": "Aucun G50 n'a été préparé pour ce mois.",
+  "en": "No G50 has been prepared for this month."
+ },
+ "افتح G50": {
+  "fr": "Ouvrir le G50",
+  "en": "Open the G50"
+ },
+ "تُقفل معه أشهر سابقة ما زالت مفتوحة: {{v0}}.": {
+  "fr": "Des mois antérieurs encore ouverts seront clôturés avec lui : {{v0}}.",
+  "en": "Earlier months still open will be closed with it: {{v0}}."
+ },
+ "جرد المخزون": {
+  "fr": "Inventaire du stock",
+  "en": "Stock count"
+ },
+ "عدّ ما بقي في المخزن واكتب قيمته بسعر الشراء. الباقي من المشتريات يصبح تكلفة ما بعته أو استعملته.": {
+  "fr": "Comptez ce qui reste en stock et inscrivez sa valeur au prix d'achat. Le reste des achats devient le coût de ce que vous avez vendu ou utilisé.",
+  "en": "Count what is left in stock and enter its value at purchase price. The rest of the purchases becomes the cost of what you sold or used."
+ },
+ "اكتب القيمة، ولو كانت 0.": {
+  "fr": "Inscrivez la valeur, même si c'est 0.",
+  "en": "Enter the value, even if it is 0."
+ },
+ "كان عندك {{v0}} دج، واشتريت {{v1}} دج.": {
+  "fr": "Vous aviez {{v0}} DA et vous avez acheté {{v1}} DA.",
+  "en": "You had {{v0}} DZD and bought {{v1}} DZD."
+ },
+ "أقفل {{v0}}": {
+  "fr": "Clôturer {{v0}}",
+  "en": "Close {{v0}}"
+ },
+ "فُتح الشهر من جديد": {
+  "fr": "Le mois est rouvert",
+  "en": "The month is open again"
+ },
+ "أشهر مقفلة": {
+  "fr": "Mois clôturés",
+  "en": "Closed months"
+ },
+ "لم يُقفل أي شهر بعد.": {
+  "fr": "Aucun mois n'est encore clôturé.",
+  "en": "No month is closed yet."
+ },
+ "أقفله صاحب المؤسسة في {{v0}}": {
+  "fr": "Clôturé par le chef d'entreprise le {{v0}}",
+  "en": "Closed by the owner on {{v0}}"
+ },
+ "أقفله المحاسب في {{v0}}": {
+  "fr": "Clôturé par le comptable le {{v0}}",
+  "en": "Closed by the accountant on {{v0}}"
+ },
+ "أعد فتحه": {
+  "fr": "Rouvrir",
+  "en": "Reopen"
+ },
+ "صاحب المؤسسة وحده يعيد فتح شهر مقفل.": {
+  "fr": "Seul le chef d'entreprise rouvre un mois clôturé.",
+  "en": "Only the owner can reopen a closed month."
+ },
+ "من فاتورة": {
+  "fr": "Issue d'une facture",
+  "en": "From an invoice"
+ },
+ "من دفعة": {
+  "fr": "Issue d'un paiement",
+  "en": "From a payment"
+ },
+ "من G50": {
+  "fr": "Issue du G50",
+  "en": "From the G50"
+ },
+ "من جرد المخزون": {
+  "fr": "Issue de l'inventaire",
+  "en": "From the stock count"
+ },
+ "قيد جديد": {
+  "fr": "Nouvelle écriture",
+  "en": "New entry"
+ },
+ "لا توجد قيود في هذه المدة. كل فاتورة أو كشف أجر تحفظه يُكتب قيده هنا وحده.": {
+  "fr": "Aucune écriture sur cette période. Chaque facture ou fiche de paie enregistrée s'inscrit ici toute seule.",
+  "en": "No entries in this period. Every invoice or payslip you save is written here by itself."
+ },
+ "اعرض القيود الباقية ({{v0}})": {
+  "fr": "Afficher les autres écritures ({{v0}})",
+  "en": "Show the other entries ({{v0}})"
+ },
+ "المدة طويلة: تظهر أول 5000 قيد فقط. اختر شهراً لترى قيوده كلها.": {
+  "fr": "Période longue : seules les 5000 premières écritures s'affichent. Choisissez un mois pour les voir toutes.",
+  "en": "Long period: only the first 5000 entries are shown. Choose a month to see all of its entries."
+ },
+ "حُذف القيد": {
+  "fr": "Écriture supprimée",
+  "en": "Entry deleted"
+ },
+ "احذف القيد": {
+  "fr": "Supprimer l'écriture",
+  "en": "Delete the entry"
+ },
+ "اعكس القيد": {
+  "fr": "Contre-passer l'écriture",
+  "en": "Reverse the entry"
+ },
+ "القيد يحتاج سطرين على الأقل.": {
+  "fr": "Une écriture a besoin d'au moins deux lignes.",
+  "en": "An entry needs at least two lines."
+ },
+ "حساب غير موجود في مدونتك. اختره من القائمة أو أضفه من «الحسابات».": {
+  "fr": "Ce compte n'est pas dans votre plan. Choisissez-le dans la liste ou ajoutez-le dans « Comptes ».",
+  "en": "This account is not in your chart. Choose it from the list or add it under “Accounts”."
+ },
+ "القيد غير متوازن: الفرق {{v0}} دج.": {
+  "fr": "Écriture déséquilibrée : écart de {{v0}} DA.",
+  "en": "The entry does not balance: {{v0}} DZD apart."
+ },
+ "اكتب المبالغ.": {
+  "fr": "Saisissez les montants.",
+  "en": "Enter the amounts."
+ },
+ "اكتب وصف القيد.": {
+  "fr": "Décrivez l'écriture.",
+  "en": "Describe the entry."
+ },
+ "سُجّل القيد": {
+  "fr": "Écriture enregistrée",
+  "en": "Entry recorded"
+ },
+ "الحساب، السطر {{v0}}": {
+  "fr": "Compte, ligne {{v0}}",
+  "en": "Account, line {{v0}}"
+ },
+ "البيان، السطر {{v0}}": {
+  "fr": "Libellé, ligne {{v0}}",
+  "en": "Description, line {{v0}}"
+ },
+ "مدين، السطر {{v0}}": {
+  "fr": "Débit, ligne {{v0}}",
+  "en": "Debit, line {{v0}}"
+ },
+ "دائن، السطر {{v0}}": {
+  "fr": "Crédit, ligne {{v0}}",
+  "en": "Credit, line {{v0}}"
+ },
+ "احذف السطر {{v0}}": {
+  "fr": "Supprimer la ligne {{v0}}",
+  "en": "Delete line {{v0}}"
+ },
+ "سجّل القيد": {
+  "fr": "Enregistrer l'écriture",
+  "en": "Record the entry"
+ },
+ "سطر آخر": {
+  "fr": "Autre ligne",
+  "en": "Another line"
+ },
+ "الرصيد قبل المدة": {
+  "fr": "Solde avant la période",
+  "en": "Balance before the period"
+ },
+ "الرصيد في {{v0}}": {
+  "fr": "Solde au {{v0}}",
+  "en": "Balance on {{v0}}"
+ },
+ "رصيد موجب: مدين. رصيد سالب: دائن.": {
+  "fr": "Solde positif : débiteur. Solde négatif : créditeur.",
+  "en": "Positive balance: debit. Negative balance: credit."
+ },
+ "حساب النتائج حسب الطبيعة": {
+  "fr": "Compte de résultat par nature",
+  "en": "Income statement by nature"
+ },
+ "من {{v0}} إلى {{v1}}، بالدينار": {
+  "fr": "Du {{v0}} au {{v1}}, en dinars",
+  "en": "From {{v0}} to {{v1}}, in dinars"
+ },
+ "مشتريات بقيمة {{v0}} دج لم تدخل في تكلفة المبيعات بعد. اكتب قيمة المخزون في «إقفال الشهر» حتى تظهر النتيجة الصحيحة.": {
+  "fr": "Des achats de {{v0}} DA n'entrent pas encore dans le coût des ventes. Inscrivez la valeur du stock dans « Clôture du mois » pour obtenir le vrai résultat.",
+  "en": "Purchases of {{v0}} DZD are not yet part of the cost of sales. Enter the stock value under “Close the month” to see the true result."
+ },
+ "الميزانية المختصرة": {
+  "fr": "Bilan résumé",
+  "en": "Short balance sheet"
+ },
+ "في {{v0}}، بالدينار": {
+  "fr": "Au {{v0}}, en dinars",
+  "en": "On {{v0}}, in dinars"
+ },
+ "الأصول": {
+  "fr": "Actif",
+  "en": "Assets"
+ },
+ "الخصوم": {
+  "fr": "Passif",
+  "en": "Equity and liabilities"
+ },
+ "قراءة سريعة من ميزان المراجعة، لمتابعة المؤسسة خلال السنة. القوائم الرسمية يعدّها المحاسب بعد أعمال نهاية السنة: الاهتلاكات والمؤونات والتسويات.": {
+  "fr": "Lecture rapide de la balance, pour suivre l'entreprise en cours d'année. Les états officiels sont établis par le comptable après les travaux de fin d'année : amortissements, provisions et régularisations.",
+  "en": "A quick reading of the trial balance, to follow the company during the year. The official statements are drawn up by the accountant after the year-end work: depreciation, provisions and adjustments."
+ },
+ "افتح المكتبة القانونية": {
+  "fr": "Ouvrir la bibliothèque juridique",
+  "en": "Open the legal library"
+ },
+ "هنا تجتمع آجال كل زبائنك. يظهر الزبون حين يدعوك من حسابه وتقبل الدعوة.": {
+  "fr": "Ici se réunissent les échéances de tous vos clients. Un client apparaît quand il vous invite depuis son compte et que vous acceptez.",
+  "en": "The deadlines of all your clients come together here. A client appears once they invite you from their account and you accept."
+ },
+ "افتح ملفات الزبائن": {
+  "fr": "Ouvrir les dossiers clients",
+  "en": "Open the client files"
+ },
+ "خلال 10 أيام": {
+  "fr": "Dans les 10 jours",
+  "en": "Within 10 days"
+ },
+ "خلال 30 يوماً": {
+  "fr": "Dans les 30 jours",
+  "en": "Within 30 days"
+ },
+ "{{v0}} ملفات. متأخر: {{v1}}، وخلال 10 أيام: {{v2}}.": {
+  "fr": "{{v0}} dossiers. En retard : {{v1}}. Dans les 10 jours : {{v2}}.",
+  "en": "{{v0}} files. Late: {{v1}}. Within 10 days: {{v2}}."
+ },
+ "كل الزبائن": {
+  "fr": "Tous les clients",
+  "en": "All clients"
+ },
+ "لا أجل خلال 30 يوماً في هذه الملفات.": {
+  "fr": "Aucune échéance dans les 30 jours pour ces dossiers.",
+  "en": "No deadline within 30 days in these files."
+ },
+ "افتح الملف": {
+  "fr": "Ouvrir le dossier",
+  "en": "Open the file"
+ },
+ "تم: {{v0}}، {{v1}}": {
+  "fr": "Fait : {{v0}}, {{v1}}",
+  "en": "Done: {{v0}}, {{v1}}"
+ },
+ "{{v0}} من زبائنك لم يكتبوا نظامهم الجبائي في البطاقة، فلا تظهر آجالهم.": {
+  "fr": "{{v0}} de vos clients n'ont pas indiqué leur régime fiscal sur leur fiche : leurs échéances n'apparaissent pas.",
+  "en": "{{v0}} of your clients have not entered their tax regime on their card, so their deadlines do not appear."
+ },
+ "آجالك تُحسب من شكلك القانوني ونظامك الجبائي وعدد عمالك. اكتبها مرة واحدة في البطاقة.": {
+  "fr": "Vos échéances se calculent d'après votre forme juridique, votre régime fiscal et votre effectif. Inscrivez-les une seule fois sur la fiche.",
+  "en": "Your deadlines are worked out from your legal form, tax regime and number of workers. Enter them once on the card."
+ },
+ "اطلب من زبونك أن يكمل بطاقة مؤسسته.": {
+  "fr": "Demandez à votre client de compléter la fiche de son entreprise.",
+  "en": "Ask your client to complete their company card."
+ },
+ "افتح": {
+  "fr": "Ouvrir",
+  "en": "Open"
+ },
+ "تراجع: {{v0}}": {
+  "fr": "Annuler : {{v0}}",
+  "en": "Undo: {{v0}}"
+ },
+ "تم: {{v0}}": {
+  "fr": "Fait : {{v0}}",
+  "en": "Done: {{v0}}"
+ },
+ "المزيد عن {{v0}}": {
+  "fr": "Plus d'actions : {{v0}}",
+  "en": "More actions: {{v0}}"
+ },
+ "لا يعني مؤسستي، أخفِه دائماً": {
+  "fr": "Ne concerne pas mon entreprise, toujours masquer",
+  "en": "Does not concern my company, always hide"
+ },
+ "العمال: {{v0}}": {
+  "fr": "Effectif : {{v0}}",
+  "en": "Workers: {{v0}}"
+ },
+ "دون عمال": {
+  "fr": "sans salarié",
+  "en": "no workers"
+ },
+ "عدّل البطاقة": {
+  "fr": "Modifier la fiche",
+  "en": "Edit the card"
+ },
+ "أضف آجال السنة إلى تقويم هاتفي": {
+  "fr": "Ajouter les échéances de l'année à mon calendrier",
+  "en": "Add the year's deadlines to my calendar"
+ },
+ "لا شيء متأخر، ولا أجل خلال 10 أيام.": {
+  "fr": "Rien en retard, et aucune échéance dans les 10 jours.",
+  "en": "Nothing late, and no deadline within 10 days."
+ },
+ "اعرض السنة كلها": {
+  "fr": "Afficher toute l'année",
+  "en": "Show the whole year"
+ },
+ "ما أنجزته ({{v0}})": {
+  "fr": "Déjà fait ({{v0}})",
+  "en": "Done ({{v0}})"
+ },
+ "آجال أخفيتها:": {
+  "fr": "Échéances masquées :",
+  "en": "Hidden deadlines:"
+ },
+ "هذه هي الآجال العادية في القانون. تمدّدها المديرية العامة للضرائب أحياناً، فراقب إعلاناتها:": {
+  "fr": "Ce sont les dates ordinaires de la loi. La Direction générale des impôts les proroge parfois : suivez ses communiqués :",
+  "en": "These are the ordinary dates in the law. The tax administration sometimes extends them, so follow its announcements:"
+ },
+ "افتح الملف المحفوظ، ويضيف هاتفك الآجال مع تذكير قبل 3 أيام وقبل يوم.": {
+  "fr": "Ouvrez le fichier enregistré : votre téléphone ajoute les échéances, avec un rappel 3 jours avant et la veille.",
+  "en": "Open the saved file: your phone adds the deadlines, with a reminder 3 days before and the day before."
+ },
+ "تم يوم {{v0}}": {
+  "fr": "Fait le {{v0}}",
+  "en": "Done on {{v0}}"
+ },
+ "متأخر منذ {{v0}} يوماً": {
+  "fr": "En retard de {{v0}} jours",
+  "en": "{{v0}} days late"
+ },
+ "بعد {{v0}} يوماً": {
+  "fr": "Dans {{v0}} jours",
+  "en": "In {{v0}} days"
+ },
+ "{{v0}} يوم راحة، فقدّمه قبله": {
+  "fr": "{{v0}} est un jour de repos : déposez avant",
+  "en": "{{v0}} is a day off: file before it"
+ },
+ "أقرب آجال زبائنك": {
+  "fr": "Prochaines échéances de vos clients",
+  "en": "Your clients' next deadlines"
+ },
+ "أقرب آجالك": {
+  "fr": "Vos prochaines échéances",
+  "en": "Your next deadlines"
+ },
+ "كل الآجال ({{v0}})": {
+  "fr": "Toutes les échéances ({{v0}})",
+  "en": "All deadlines ({{v0}})"
+ },
+ "كل الآجال": {
+  "fr": "Toutes les échéances",
+  "en": "All deadlines"
+ },
+ "اكتب رقم الفاتورة.": {
+  "fr": "Inscrivez le numéro de la facture.",
+  "en": "Enter the invoice number."
+ },
+ "اكتب اسم الزبون.": {
+  "fr": "Inscrivez le nom du client.",
+  "en": "Enter the customer's name."
+ },
+ "اكتب اسم المورّد.": {
+  "fr": "Inscrivez le nom du fournisseur.",
+  "en": "Enter the supplier's name."
+ },
+ "أجل الدفع قبل تاريخ الفاتورة. صحّح أحدهما.": {
+  "fr": "L'échéance est avant la date de la facture. Corrigez l'une des deux.",
+  "en": "The due date is before the invoice date. Correct one of them."
+ },
+ "أضف سطراً واحداً على الأقل، بوصفه وسعره.": {
+  "fr": "Ajoutez au moins une ligne, avec sa description et son prix.",
+  "en": "Add at least one line, with its description and price."
+ },
+ "كل سطر يحتاج وصفاً.": {
+  "fr": "Chaque ligne a besoin d'une description.",
+  "en": "Every line needs a description."
+ },
+ "يأتي بعد آخر رقم. الأرقام متسلسلة ولا تتكرر.": {
+  "fr": "Suit le dernier numéro. La série est continue et sans doublon.",
+  "en": "Follows the last number. The series is continuous, without repeats."
+ },
+ "تاريخ الفاتورة": {
+  "fr": "Date de la facture",
+  "en": "Invoice date"
+ },
+ "أجل الدفع": {
+  "fr": "Échéance de paiement",
+  "en": "Due date"
+ },
+ "نفس اليوم": {
+  "fr": "Le jour même",
+  "en": "Same day"
+ },
+ "طريقة الدفع": {
+  "fr": "Mode de paiement",
+  "en": "Payment method"
+ },
+ "الدفع نقداً يضيف طابع المخالصة (المادة 100 من قانون الطابع).": {
+  "fr": "Le paiement en espèces ajoute le droit de timbre (article 100 du Code du timbre).",
+  "en": "Paying in cash adds the stamp duty (article 100 of the Stamp Code)."
+ },
+ "اسم الزبون": {
+  "fr": "Nom du client",
+  "en": "Customer's name"
+ },
+ "اسم المورّد": {
+  "fr": "Nom du fournisseur",
+  "en": "Supplier's name"
+ },
+ "إذا كان الزبون تاجراً فالقانون يطلب RC وNIS والعنوان. المستهلك العادي: الاسم والعنوان.": {
+  "fr": "Si le client est commerçant, la loi demande son RC, son NIS et son adresse. Pour un consommateur : son nom et son adresse.",
+  "en": "If the customer is a trader, the law asks for their RC, NIS and address. For a consumer: name and address."
+ },
+ "السلع والخدمات": {
+  "fr": "Biens et services",
+  "en": "Goods and services"
+ },
+ "الوصف، السطر {{v0}}": {
+  "fr": "Description, ligne {{v0}}",
+  "en": "Description, item {{v0}}"
+ },
+ "الكمية، السطر {{v0}}": {
+  "fr": "Quantité, ligne {{v0}}",
+  "en": "Quantity, item {{v0}}"
+ },
+ "السعر دون رسم": {
+  "fr": "Prix unitaire HT",
+  "en": "Unit price before tax"
+ },
+ "السعر دون رسم، السطر {{v0}}": {
+  "fr": "Prix unitaire HT, ligne {{v0}}",
+  "en": "Unit price before tax, item {{v0}}"
+ },
+ "TVA، السطر {{v0}}": {
+  "fr": "TVA, ligne {{v0}}",
+  "en": "VAT, item {{v0}}"
+ },
+ "نظامك جزافي: لا تُحسب TVA على مبيعاتك، وتُكتب العبارة القانونية على الفاتورة.": {
+  "fr": "Vous êtes au forfait : aucune TVA sur vos ventes, et la mention légale s'inscrit sur la facture.",
+  "en": "You are on the flat rate: no VAT on your sales, and the legal wording is printed on the invoice."
+ },
+ "المجموع دون الرسم": {
+  "fr": "Total HT",
+  "en": "Total before tax"
+ },
+ "طابع المخالصة": {
+  "fr": "Droit de timbre",
+  "en": "Stamp duty"
+ },
+ "المبلغ الواجب دفعه": {
+  "fr": "Net à payer",
+  "en": "Amount to pay"
+ },
+ "ينقص فاتورتك من بطاقة المؤسسة: {{v0}}.": {
+  "fr": "Il manque à votre facture, sur la fiche de l'entreprise : {{v0}}.",
+  "en": "Missing from your invoice, on the company card: {{v0}}."
+ },
+ "أكمل البطاقة": {
+  "fr": "Compléter la fiche",
+  "en": "Complete the card"
+ },
+ "احفظ التعديل": {
+  "fr": "Enregistrer les modifications",
+  "en": "Save the changes"
+ },
+ "احفظ الفاتورة": {
+  "fr": "Enregistrer la facture",
+  "en": "Save the invoice"
+ },
+ "لم يحن أجله": {
+  "fr": "Pas encore échu",
+  "en": "Not due yet"
+ },
+ "متأخر حتى 30 يوماً": {
+  "fr": "En retard de 30 jours au plus",
+  "en": "Up to 30 days late"
+ },
+ "31 إلى 60 يوماً": {
+  "fr": "31 à 60 jours",
+  "en": "31 to 60 days"
+ },
+ "61 إلى 90 يوماً": {
+  "fr": "61 à 90 jours",
+  "en": "61 to 90 days"
+ },
+ "أكثر من 90 يوماً": {
+  "fr": "Plus de 90 jours",
+  "en": "More than 90 days"
+ },
+ "المبالغ التي لم تُدفع": {
+  "fr": "Montants impayés",
+  "en": "Unpaid amounts"
+ },
+ "لك عند الزبائن": {
+  "fr": "Vos clients vous doivent",
+  "en": "Your customers owe you"
+ },
+ "عليك للموردين": {
+  "fr": "Vous devez à vos fournisseurs",
+  "en": "You owe your suppliers"
+ },
+ "منها {{v0}} دج تجاوز أجلها.": {
+  "fr": "Dont {{v0}} DA dont l'échéance est dépassée.",
+  "en": "Of which {{v0}} DZD is past its due date."
+ },
+ "غير مدفوعة": {
+  "fr": "Impayées",
+  "en": "Unpaid"
+ },
+ "مدفوعة": {
+  "fr": "Payées",
+  "en": "Paid"
+ },
+ "صفّ الفواتير": {
+  "fr": "Filtrer les factures",
+  "en": "Filter the invoices"
+ },
+ "ابحث باسم أو رقم": {
+  "fr": "Chercher par nom ou numéro",
+  "en": "Search by name or number"
+ },
+ "لا توجد فاتورة تطابق هذا البحث.": {
+  "fr": "Aucune facture ne correspond à cette recherche.",
+  "en": "No invoice matches this search."
+ },
+ "الدفعات": {
+  "fr": "Paiements",
+  "en": "Payments"
+ },
+ "رسالة تذكير": {
+  "fr": "Lettre de relance",
+  "en": "Reminder letter"
+ },
+ "عدّل": {
+  "fr": "Modifier",
+  "en": "Edit"
+ },
+ "احذف": {
+  "fr": "Supprimer",
+  "en": "Delete"
+ },
+ "اعرض الباقي ({{v0}})": {
+  "fr": "Afficher le reste ({{v0}})",
+  "en": "Show the rest ({{v0}})"
+ },
+ "حذف الفاتورة {{v0}}؟": {
+  "fr": "Supprimer la facture {{v0}} ?",
+  "en": "Delete invoice {{v0}}?"
+ },
+ "يُحذف معها قيدها المحاسبي و{{v0}} دفعة مسجلة عليها.": {
+  "fr": "Son écriture comptable et {{v0}} paiement(s) enregistré(s) sont supprimés avec elle.",
+  "en": "Its accounting entry and {{v0}} recorded payment(s) are deleted with it."
+ },
+ "يُحذف معها قيدها المحاسبي.": {
+  "fr": "Son écriture comptable est supprimée avec elle.",
+  "en": "Its accounting entry is deleted with it."
+ },
+ "إذا سلّمت الفاتورة للزبون فلا تحذفها: رقمها يبقى ناقصاً في التسلسل.": {
+  "fr": "Si la facture a été remise au client, ne la supprimez pas : son numéro manquerait dans la série.",
+  "en": "If the invoice was given to the customer, do not delete it: its number would be missing from the series."
+ },
+ "أبقِها": {
+  "fr": "La garder",
+  "en": "Keep it"
+ },
+ "احذف الفاتورة": {
+  "fr": "Supprimer la facture",
+  "en": "Delete the invoice"
+ },
+ "متأخرة {{v0}} يوماً، الباقي {{v1}} دج": {
+  "fr": "En retard de {{v0}} jours, reste {{v1}} DA",
+  "en": "{{v0}} days late, {{v1}} DZD left"
+ },
+ "الباقي {{v0}} دج": {
+  "fr": "Reste {{v0}} DA",
+  "en": "{{v0}} DZD left"
+ },
+ "أجلها {{v0}}": {
+  "fr": "Échéance le {{v0}}",
+  "en": "Due on {{v0}}"
+ },
+ "لم تُدفع بعد": {
+  "fr": "Pas encore payée",
+  "en": "Not paid yet"
+ },
+ "سُجّلت الدفعة وقيدها المحاسبي": {
+  "fr": "Paiement enregistré, avec son écriture comptable",
+  "en": "Payment recorded, with its accounting entry"
+ },
+ "حُذفت الدفعة وقيدها": {
+  "fr": "Paiement supprimé, avec son écriture",
+  "en": "Payment deleted, with its entry"
+ },
+ "دفعات الزبون": {
+  "fr": "Paiements du client",
+  "en": "Payments from the customer"
+ },
+ "دفعاتك للمورّد": {
+  "fr": "Vos paiements au fournisseur",
+  "en": "Your payments to the supplier"
+ },
+ "بقي {{v0}} دج من {{v1}} دج.": {
+  "fr": "Il reste {{v0}} DA sur {{v1}} DA.",
+  "en": "{{v0}} DZD left out of {{v1}} DZD."
+ },
+ "مدفوعة كاملة: {{v0}} دج.": {
+  "fr": "Entièrement payée : {{v0}} DA.",
+  "en": "Paid in full: {{v0}} DZD."
+ },
+ "احذف دفعة {{v0}}": {
+  "fr": "Supprimer le paiement du {{v0}}",
+  "en": "Delete the payment of {{v0}}"
+ },
+ "تاريخ الدفع": {
+  "fr": "Date du paiement",
+  "en": "Payment date"
+ },
+ "سجّل الدفعة": {
+  "fr": "Enregistrer le paiement",
+  "en": "Record the payment"
+ },
+ "لم تُنسخ الرسالة. حدّدها وانسخها بيدك.": {
+  "fr": "Le message n'a pas été copié. Sélectionnez-le et copiez-le à la main.",
+  "en": "The message was not copied. Select it and copy it by hand."
+ },
+ "تذكير بالدفع: {{v0}}": {
+  "fr": "Relance de paiement : {{v0}}",
+  "en": "Payment reminder: {{v0}}"
+ },
+ "تأخر {{v0}} يوماً. عدّل الرسالة، ثم أرسلها من بريدك أو انسخها.": {
+  "fr": "{{v0}} jours de retard. Modifiez le message, puis envoyez-le depuis votre messagerie ou copiez-le.",
+  "en": "{{v0}} days late. Edit the message, then send it from your email or copy it."
+ },
+ "لغة الرسالة": {
+  "fr": "Langue du message",
+  "en": "Language of the message"
+ },
+ "الرسالة": {
+  "fr": "Message",
+  "en": "Message"
+ },
+ "افتح في بريدي": {
+  "fr": "Ouvrir dans ma messagerie",
+  "en": "Open in my email"
+ },
+ "الشكل القانوني": {
+  "fr": "Forme juridique",
+  "en": "Legal form"
+ },
+ "طبيعة النشاط": {
+  "fr": "Activité",
+  "en": "Activity"
+ },
+ "رقم السجل التجاري (RC)": {
+  "fr": "Numéro du registre du commerce (RC)",
+  "en": "Trade register number (RC)"
+ },
+ "رقم التعريف الإحصائي (NIS)": {
+  "fr": "Numéro d'identification statistique (NIS)",
+  "en": "Statistical number (NIS)"
+ },
+ "رقم التعريف الجبائي (NIF)": {
+  "fr": "Numéro d'identification fiscale (NIF)",
+  "en": "Tax number (NIF)"
+ },
+ "رأس المال": {
+  "fr": "Capital social",
+  "en": "Share capital"
+ },
+ "التسبيق على الأرباح": {
+  "fr": "Acompte sur bénéfices",
+  "en": "Advance on profit"
+ },
+ "تاريخ الدفع لم يحن بعد. سجّله يوم يصل المال.": {
+  "fr": "Cette date de paiement n'est pas encore arrivée. Enregistrez-le le jour où l'argent arrive.",
+  "en": "This payment date has not come yet. Record it on the day the money arrives."
+ },
+ "الفاتورة غير موجودة": {
+  "fr": "Facture introuvable",
+  "en": "Invoice not found"
+ },
+ "المبلغ أكبر مما بقي على الفاتورة. راجع المبلغ أو الدفعات السابقة.": {
+  "fr": "Le montant dépasse ce qui reste sur la facture. Vérifiez-le, ou les paiements précédents.",
+  "en": "The amount is more than what is left on the invoice. Check it, or the earlier payments."
+ },
+ "هذا الشهر لم ينته بعد. يُقفل ابتداءً من أول الشهر الموالي.": {
+  "fr": "Ce mois n'est pas terminé. Il se clôture à partir du premier jour du mois suivant.",
+  "en": "This month is not over. It can be closed from the first day of the next one."
+ },
+ "تصريح G50 ينتظر موافقة صاحب المؤسسة. يُقفل الشهر بعد جوابه.": {
+  "fr": "Le G50 attend l'accord du chef d'entreprise. Le mois se clôture après sa réponse.",
+  "en": "The G50 is waiting for the owner's approval. The month is closed after the answer."
+ },
+ "هذا الشهر مقفل من قبل": {
+  "fr": "Ce mois est déjà clôturé",
+  "en": "This month is already closed"
+ },
+ "أعد فتح آخر شهر مقفل أولاً، ثم الذي قبله.": {
+  "fr": "Rouvrez d'abord le dernier mois clôturé, puis celui d'avant.",
+  "en": "Reopen the last closed month first, then the one before."
+ },
+ "هذا الحساب موجود في مدونتك": {
+  "fr": "Ce compte est déjà dans votre plan",
+  "en": "This account is already in your chart"
+ },
+ "هذا القيد يتبع فاتورة أو كشفاً أو تصريحاً. غيّر الأصل ويتغيّر معه.": {
+  "fr": "Cette écriture vient d'une facture, d'une fiche ou d'une déclaration. Modifiez l'original et elle suivra.",
+  "en": "This entry comes from an invoice, a payslip or a return. Change the original and it will follow."
+ },
+ "متأخرة أو خلال 10 أيام": {
+  "fr": "en retard ou dans les 10 jours",
+  "en": "late or within 10 days"
+ },
+ "لا شيء خلال 10 أيام": {
+  "fr": "rien dans les 10 jours",
+  "en": "nothing within 10 days"
+ },
+ "مشتريات": {
+  "fr": "Achats",
+  "en": "Purchases"
+ },
+ "مبيعات": {
+  "fr": "Ventes",
+  "en": "Sales"
+ },
+ "محضر الجلسة جاهز": {
+  "fr": "Le procès-verbal est prêt",
+  "en": "The minutes are ready"
+ },
+ "سيولة": {
+  "fr": "Trésorerie",
+  "en": "Cash"
+ },
+ "تحصيل": {
+  "fr": "Recouvrement",
+  "en": "Collection"
+ },
+ "مورد": {
+  "fr": "Fournisseur",
+  "en": "Supplier"
+ },
+ "غير محدد": {
+  "fr": "Non précisé",
+  "en": "Not specified"
+ },
+ "رقم الفاتورة مستعمل من قبل. أرقام فواتير البيع متسلسلة ولا تتكرر.": {
+  "fr": "Ce numéro de facture est déjà utilisé. Les factures de vente suivent une série sans doublon.",
+  "en": "This invoice number is already used. Sales invoices follow a series without repeats."
+ },
+ "حسابات التثبيتات": {
+  "fr": "Comptes d'immobilisations",
+  "en": "Fixed asset accounts"
+ },
+ "حسابات المخزونات والحسابات الجارية": {
+  "fr": "Comptes de stocks et en-cours",
+  "en": "Stock and work-in-progress accounts"
+ },
+ "حسابات الغير": {
+  "fr": "Comptes de tiers",
+  "en": "Third-party accounts"
+ },
+ "الحسابات المالية": {
+  "fr": "Comptes financiers",
+  "en": "Financial accounts"
+ },
+ "حسابات الأعباء": {
+  "fr": "Comptes de charges",
+  "en": "Expense accounts"
+ },
+ "حسابات المنتجات": {
+  "fr": "Comptes de produits",
+  "en": "Income accounts"
+ },
+ "هذا الشهر مقفل في المحاسبة، فلا يتغيّر ما فيه. صاحب الملف يعيد فتحه من صفحة «المحاسبة SCF».": {
+  "fr": "Ce mois est clôturé en comptabilité : son contenu ne change plus. Le titulaire du dossier peut le rouvrir depuis la page « Comptabilité SCF ».",
+  "en": "This month is closed in the books, so nothing in it changes. The owner of the file can reopen it from the “SCF accounting” page."
+ },
+ "شخص طبيعي": {
+  "fr": "Personne physique",
+  "en": "Natural person"
+ },
+ "شكل آخر": {
+  "fr": "Autre forme",
+  "en": "Other form"
+ },
+ "النظام الحقيقي": {
+  "fr": "Régime réel",
+  "en": "Real regime"
+ },
+ "النظام المبسّط للمهن غير التجارية": {
+  "fr": "Régime simplifié des professions non commerciales",
+  "en": "Simplified regime for non-commercial professions"
+ },
+ "الضريبة الجزافية الوحيدة (IFU)": {
+  "fr": "Impôt forfaitaire unique (IFU)",
+  "en": "Single flat-rate tax (IFU)"
+ },
+ "المقاول الذاتي": {
+  "fr": "Auto-entrepreneur",
+  "en": "Self-employed entrepreneur"
+ },
+ "TVA على مبيعاتك، وتصريح G50 كل شهر.": {
+  "fr": "TVA sur vos ventes, et une déclaration G50 chaque mois.",
+  "en": "VAT on your sales, and a G50 return every month."
+ },
+ "للمهن الحرة مثل الطبيب والمحامي: تصريح G50 كل ثلاثة أشهر.": {
+  "fr": "Pour les professions libérales, comme le médecin ou l'avocat : un G50 par trimestre.",
+  "en": "For the liberal professions, such as doctors and lawyers: one G50 per quarter."
+ },
+ "ضريبة واحدة: 5% على البيع والإنتاج و12% على الخدمات، حتى 8 ملايين دج في السنة. فواتيرك دون TVA.": {
+  "fr": "Un seul impôt : 5% sur la vente et la production, 12% sur les services, jusqu'à 8 millions de DA par an. Vos factures sont sans TVA.",
+  "en": "One single tax: 5% on sales and production, 12% on services, up to 8 million DZD a year. Your invoices carry no VAT."
+ },
+ "0,5% من رقم الأعمال، حتى 5 ملايين دج في السنة. فواتيرك دون TVA.": {
+  "fr": "0,5% du chiffre d'affaires, jusqu'à 5 millions de DA par an. Vos factures sont sans TVA.",
+  "en": "0.5% of turnover, up to 5 million DZD a year. Your invoices carry no VAT."
+ },
+ "تصريح G50 للثلاثي {{v0}} من {{v1}}": {
+  "fr": "G50 du trimestre {{v0}} de {{v1}}",
+  "en": "G50 for quarter {{v0}} of {{v1}}"
+ },
+ "التسبيق {{v0}} على IBS لسنة {{v1}}": {
+  "fr": "Acompte {{v0}} de l'IBS {{v1}}",
+  "en": "Advance {{v0}} on the {{v1}} IBS"
+ },
+ "التسبيق {{v0}} على IRG لسنة {{v1}}": {
+  "fr": "Acompte {{v0}} de l'IRG {{v1}}",
+  "en": "Advance {{v0}} on the {{v1}} IRG"
+ },
+ "التصريح السنوي G4 (IBS) لسنة {{v0}}": {
+  "fr": "Déclaration annuelle G4 (IBS) de {{v0}}",
+  "en": "Annual return G4 (IBS) for {{v0}}"
+ },
+ "التصريح السنوي G11 (BIC) لسنة {{v0}}": {
+  "fr": "Déclaration annuelle G11 (BIC) de {{v0}}",
+  "en": "Annual return G11 (BIC) for {{v0}}"
+ },
+ "التصريح السنوي G13 (BNC) لسنة {{v0}}": {
+  "fr": "Déclaration annuelle G13 (BNC) de {{v0}}",
+  "en": "Annual return G13 (BNC) for {{v0}}"
+ },
+ "تصريح الدخل الإجمالي G1 لسنة {{v0}}": {
+  "fr": "Déclaration du revenu global G1 de {{v0}}",
+  "en": "Total income return G1 for {{v0}}"
+ },
+ "رصيد التصفية للضريبة على أرباح {{v0}}": {
+  "fr": "Solde de liquidation de l'impôt sur les bénéfices {{v0}}",
+  "en": "Balance of the tax on {{v0}} profits"
+ },
+ "كشف الأجور السنوي G29 لسنة {{v0}}": {
+  "fr": "État annuel des salaires G29 de {{v0}}",
+  "en": "Annual wage statement G29 for {{v0}}"
+ },
+ "التصريح النهائي G12 bis لسنة {{v0}}": {
+  "fr": "Déclaration définitive G12 bis de {{v0}}",
+  "en": "Final return G12 bis for {{v0}}"
+ },
+ "التصريح التقديري G12 لسنة {{v0}} مع الدفعة الأولى": {
+  "fr": "Déclaration prévisionnelle G12 de {{v0}}, avec le premier versement",
+  "en": "Forecast return G12 for {{v0}}, with the first payment"
+ },
+ "الدفعة الثانية من IFU لسنة {{v0}} (25%)": {
+  "fr": "Deuxième versement de l'IFU {{v0}} (25%)",
+  "en": "Second payment of the {{v0}} IFU (25%)"
+ },
+ "الدفعة الثالثة من IFU لسنة {{v0}} (25%)": {
+  "fr": "Troisième versement de l'IFU {{v0}} (25%)",
+  "en": "Third payment of the {{v0}} IFU (25%)"
+ },
+ "اشتراكات CNAS، {{v0}}": {
+  "fr": "Cotisations CNAS, {{v0}}",
+  "en": "CNAS contributions, {{v0}}"
+ },
+ "القانون 83-14، المادة 21": {
+  "fr": "Loi 83-14, article 21",
+  "en": "Law 83-14, article 21"
+ },
+ "اشتراكات CNAS للثلاثي {{v0}} من {{v1}}": {
+  "fr": "Cotisations CNAS du trimestre {{v0}} de {{v1}}",
+  "en": "CNAS contributions for quarter {{v0}} of {{v1}}"
+ },
+ "التصريح السنوي بالأجور والعمال (DAS) لسنة {{v0}}": {
+  "fr": "Déclaration annuelle des salaires (DAS) de {{v0}}",
+  "en": "Annual wage return (DAS) for {{v0}}"
+ },
+ "القانون 83-14، المادة 14": {
+  "fr": "Loi 83-14, article 14",
+  "en": "Law 83-14, article 14"
+ },
+ "اشتراك CASNOS لسنة {{v0}}": {
+  "fr": "Cotisation CASNOS de {{v0}}",
+  "en": "CASNOS contribution for {{v0}}"
+ },
+ "المرسوم التنفيذي 15-289": {
+  "fr": "Décret exécutif 15-289",
+  "en": "Executive decree 15-289"
+ },
+ "الجمعية العامة للمصادقة على حسابات {{v0}}": {
+  "fr": "Assemblée générale d'approbation des comptes {{v0}}",
+  "en": "General meeting to approve the {{v0}} accounts"
+ },
+ "القانون التجاري 584 و676": {
+  "fr": "Code de commerce, articles 584 et 676",
+  "en": "Commercial Code, articles 584 and 676"
+ },
+ "إيداع حسابات {{v0}} لدى CNRC": {
+  "fr": "Dépôt des comptes {{v0}} au CNRC",
+  "en": "Filing of the {{v0}} accounts at the CNRC"
+ },
+ "القانون التجاري 717": {
+  "fr": "Code de commerce, article 717",
+  "en": "Commercial Code, article 717"
+ },
+ "G50 كل ثلاثة أشهر": {
+  "fr": "G50 trimestriel",
+  "en": "Quarterly G50"
+ },
+ "تسبيقات IBS": {
+  "fr": "Acomptes IBS",
+  "en": "IBS advances"
+ },
+ "تسبيقات IRG": {
+  "fr": "Acomptes IRG",
+  "en": "IRG advances"
+ },
+ "رصيد التصفية": {
+  "fr": "Solde de liquidation",
+  "en": "Balance of the yearly tax"
+ },
+ "الدفعة الثانية من IFU": {
+  "fr": "Deuxième versement de l'IFU",
+  "en": "Second IFU payment"
+ },
+ "الدفعة الثالثة من IFU": {
+  "fr": "Troisième versement de l'IFU",
+  "en": "Third IFU payment"
+ },
+ "الجمعية العامة": {
+  "fr": "Assemblée générale",
+  "en": "General meeting"
+ },
+ "إيداع الحسابات لدى CNRC": {
+  "fr": "Dépôt des comptes au CNRC",
+  "en": "Filing of accounts at the CNRC"
+ },
+ "تحويل": {
+  "fr": "Virement",
+  "en": "Bank transfer"
+ },
+ "صك": {
+  "fr": "Chèque",
+  "en": "Cheque"
+ },
+ "بطاقة": {
+  "fr": "Carte",
+  "en": "Card"
+ },
+ "نقداً": {
+  "fr": "Espèces",
+  "en": "Cash"
+ },
+ "مشتريات الشهر": {
+  "fr": "Achats du mois",
+  "en": "Purchases of the month"
+ },
+ "TVA وG50": {
+  "fr": "TVA et G50",
+  "en": "VAT and G50"
+ },
+ "الضريبة على الأرباح": {
+  "fr": "Impôt sur les bénéfices",
+  "en": "Tax on profit"
+ },
+ "الضريبة الجزافية": {
+  "fr": "Impôt forfaitaire",
+  "en": "Flat-rate tax"
+ },
+ "الأجور والضمان الاجتماعي": {
+  "fr": "Salaires et sécurité sociale",
+  "en": "Wages and social security"
+ },
+ "الفواتير والدفع": {
+  "fr": "Factures et paiements",
+  "en": "Invoices and payments"
+ },
+ "المحاسبة والحسابات السنوية": {
+  "fr": "Comptabilité et comptes annuels",
+  "en": "Accounting and annual accounts"
+ },
+ "نسب TVA واسترجاعها": {
+  "fr": "Taux de TVA et récupération",
+  "en": "VAT rates and recovery"
+ },
+ "النسبة العادية 19% والمخفضة 9%. تدفع الفرق بين TVA مبيعاتك وTVA مشترياتك. إذا كانت المشتريات أكبر، يُرحَّل الرصيد إلى الشهر التالي. الاسترجاع يحتاج فاتورة كاملة البيانات.": {
+  "fr": "Le taux normal est de 19%, le taux réduit de 9%. Vous versez la différence entre la TVA de vos ventes et celle de vos achats. Si les achats l'emportent, le crédit passe au mois suivant. La récupération exige une facture complète.",
+  "en": "The normal rate is 19% and the reduced rate 9%. You pay the difference between the VAT on your sales and on your purchases. If purchases are higher, the credit moves to the next month. Recovery needs a complete invoice."
+ },
+ "CTCA 21، 23، 29، 30": {
+  "fr": "CTCA 21, 23, 29, 30",
+  "en": "CTCA 21, 23, 29, 30"
+ },
+ "متى يُقدَّم تصريح G50": {
+  "fr": "Quand déposer le G50",
+  "en": "When to file the G50"
+ },
+ "كل شهر قبل يوم 20 من الشهر التالي، مع الدفع. النظام المبسّط للمهن غير التجارية، والخاضع للضريبة الجزافية الذي له عمال، يصرّحان كل ثلاثة أشهر: قبل 20 جانفي وأفريل وجويلية وأكتوبر.": {
+  "fr": "Chaque mois, avant le 20 du mois suivant, avec le paiement. Le régime simplifié des professions non commerciales et le contribuable au forfait qui a des salariés déclarent par trimestre : avant le 20 janvier, avril, juillet et octobre.",
+  "en": "Every month, before the 20th of the next month, with the payment. The simplified regime for non-commercial professions and the flat-rate taxpayer who has workers file by quarter: before 20 January, April, July and October."
+ },
+ "CTCA 76، CIDTA 129": {
+  "fr": "CTCA 76, CIDTA 129",
+  "en": "CTCA 76, CIDTA 129"
+ },
+ "نسب الضريبة على أرباح الشركات IBS": {
+  "fr": "Taux de l'impôt sur les bénéfices des sociétés (IBS)",
+  "en": "Rates of the tax on company profits (IBS)"
+ },
+ "19% لإنتاج السلع، و23% للبناء والأشغال العمومية والري والسياحة والحمامات المعدنية ما عدا وكالات الأسفار، و26% لباقي الأنشطة. من يمارس عدة أنشطة يمسك محاسبة تفصل بينها. الحد الأدنى 10 000 دج في السنة، ولو كانت النتيجة خسارة.": {
+  "fr": "19% pour la production de biens, 23% pour le bâtiment, les travaux publics, l'hydraulique, le tourisme et les stations thermales hors agences de voyages, 26% pour les autres activités. Qui exerce plusieurs activités tient une comptabilité qui les sépare. Minimum de 10 000 DA par an, même en cas de perte.",
+  "en": "19% for producing goods, 23% for building, public works, water works, tourism and spas except travel agencies, 26% for other activities. Whoever has several activities keeps accounts that separate them. At least 10 000 DZD a year, even with a loss."
+ },
+ "CIDTA 150، 356": {
+  "fr": "CIDTA 150, 356",
+  "en": "CIDTA 150, 356"
+ },
+ "التسبيقات على الضريبة": {
+  "fr": "Les acomptes sur l'impôt",
+  "en": "Advances on the tax"
+ },
+ "الشركة تدفع ثلاثة تسبيقات، كل واحد 30% من ضريبة آخر سنة مقفلة: قبل 20 مارس و20 جوان و20 نوفمبر. الشركة الجديدة تحسبها على 5% من رأس مالها. الشخص الطبيعي في النظام الحقيقي يدفع تسبيقين على IRG: قبل 20 مارس و20 جوان. الباقي يُدفع بعد التصريح السنوي.": {
+  "fr": "La société verse trois acomptes, chacun de 30% de l'impôt du dernier exercice clos : avant le 20 mars, le 20 juin et le 20 novembre. Une société nouvelle les calcule sur 5% de son capital. La personne physique au réel verse deux acomptes d'IRG : avant le 20 mars et le 20 juin. Le solde se paie après la déclaration annuelle.",
+  "en": "A company pays three advances, each 30% of the tax of the last closed year: before 20 March, 20 June and 20 November. A new company works them out on 5% of its capital. A natural person under the real regime pays two IRG advances: before 20 March and 20 June. The balance is paid after the annual return."
+ },
+ "CIDTA 355، 356": {
+  "fr": "CIDTA 355, 356",
+  "en": "CIDTA 355, 356"
+ },
+ "التصريح السنوي بالأرباح": {
+  "fr": "La déclaration annuelle des bénéfices",
+  "en": "The annual profit return"
+ },
+ "الشركات تقدّم G4 والأشخاص الطبيعيون G11 أو G13 مع G1، قبل 30 أفريل من السنة التالية. تمدّد الإدارة هذا الأجل في أغلب السنوات، فراقب إعلاناتها.": {
+  "fr": "Les sociétés déposent la G4, les personnes physiques la G11 ou la G13 avec la G1, avant le 30 avril de l'année suivante. L'administration proroge cette date presque chaque année : suivez ses communiqués.",
+  "en": "Companies file the G4, natural persons the G11 or G13 with the G1, before 30 April of the next year. The administration extends this date most years, so follow its announcements."
+ },
+ "CIDTA 18، 99، 151": {
+  "fr": "CIDTA 18, 99, 151",
+  "en": "CIDTA 18, 99, 151"
+ },
+ "TAP مُلغى، والرسم المحلي للتضامن": {
+  "fr": "La TAP est supprimée ; la taxe locale de solidarité",
+  "en": "The TAP is abolished; the local solidarity tax"
+ },
+ "أُلغي الرسم على النشاط المهني لكل المكلفين منذ 1 جانفي 2024. بقي الرسم المحلي للتضامن للأنشطة المنجمية (1,5%) ولنقل المحروقات بالأنابيب (3%) فقط.": {
+  "fr": "La taxe sur l'activité professionnelle est supprimée pour tous depuis le 1er janvier 2024. Seule reste la taxe locale de solidarité, pour les activités minières (1,5%) et le transport d'hydrocarbures par canalisation (3%).",
+  "en": "The tax on professional activity has been abolished for everyone since 1 January 2024. Only the local solidarity tax remains, for mining (1.5%) and the transport of hydrocarbons by pipeline (3%)."
+ },
+ "قانون المالية 2024، المادتان 14 و15": {
+  "fr": "Loi de finances 2024, articles 14 et 15",
+  "en": "Finance law 2024, articles 14 and 15"
+ },
+ "الضريبة الجزافية الوحيدة IFU": {
+  "fr": "L'impôt forfaitaire unique (IFU)",
+  "en": "The single flat-rate tax (IFU)"
+ },
+ "للأشخاص الطبيعيين الذين لا يتجاوز رقم أعمالهم 8 000 000 دج في السنة. 5% على الإنتاج والبيع، و12% على باقي الأنشطة، والحد الأدنى 30 000 دج. تعوّض TVA والضريبة على الربح، فلا TVA على الفواتير ولا استرجاع لها.": {
+  "fr": "Pour les personnes physiques dont le chiffre d'affaires ne dépasse pas 8 000 000 DA par an. 5% sur la production et la vente, 12% sur les autres activités, minimum de 30 000 DA. Il remplace la TVA et l'impôt sur le bénéfice : ni TVA sur les factures, ni récupération.",
+  "en": "For natural persons whose turnover does not pass 8 000 000 DZD a year. 5% on production and sales, 12% on other activities, at least 30 000 DZD. It replaces VAT and the tax on profit: no VAT on invoices, and none recovered."
+ },
+ "CIDTA 282 ter، 282 sexies، 365 bis": {
+  "fr": "CIDTA 282 ter, 282 sexies, 365 bis",
+  "en": "CIDTA 282 ter, 282 sexies, 365 bis"
+ },
+ "تصريحا G12 وG12 bis": {
+  "fr": "Les déclarations G12 et G12 bis",
+  "en": "The G12 and G12 bis returns"
+ },
+ "G12 تصريح تقديري قبل 30 جوان، وتدفع معه نصف الضريبة، ثم ربعها بين 1 و15 سبتمبر وربعها بين 1 و15 ديسمبر. G12 bis تصريح برقم الأعمال المحقق قبل 20 جانفي من السنة التالية، وتدفع معه الفرق. من بدأ نشاطه خلال السنة يقدّم G12 bis فقط. التأخر يزيد الضريبة 10% ثم 20% ثم 25%.": {
+  "fr": "La G12 est une prévision, avant le 30 juin, avec la moitié de l'impôt ; un quart suit du 1er au 15 septembre et un quart du 1er au 15 décembre. La G12 bis déclare le chiffre d'affaires réalisé, avant le 20 janvier suivant, avec la différence. Qui commence en cours d'année ne dépose que la G12 bis. Le retard majore l'impôt de 10%, puis 20%, puis 25%.",
+  "en": "The G12 is a forecast, before 30 June, with half of the tax; a quarter follows from 1 to 15 September and a quarter from 1 to 15 December. The G12 bis states the turnover really made, before 20 January of the next year, with the difference. Whoever starts during the year files only the G12 bis. Being late adds 10%, then 20%, then 25%."
+ },
+ "CPF 1، CIDTA 282 quater، 365، 282 nonies": {
+  "fr": "CPF 1, CIDTA 282 quater, 365, 282 nonies",
+  "en": "CPF 1, CIDTA 282 quater, 365, 282 nonies"
+ },
+ "0,5% من رقم الأعمال، والحد الأدنى 10 000 دج، والسقف 5 000 000 دج في السنة. النشاط يجب أن يكون في القائمة الرسمية، ولا يحتاج سجلاً تجارياً.": {
+  "fr": "0,5% du chiffre d'affaires, minimum de 10 000 DA, plafond de 5 000 000 DA par an. L'activité doit figurer sur la liste officielle, et ne demande pas de registre du commerce.",
+  "en": "0.5% of turnover, at least 10 000 DZD, with a ceiling of 5 000 000 DZD a year. The activity must be on the official list, and needs no trade register."
+ },
+ "القانون 22-23، قانون المالية 2024 المادة 18": {
+  "fr": "Loi 22-23, loi de finances 2024 article 18",
+  "en": "Law 22-23, finance law 2024 article 18"
+ },
+ "الأجر الخاضع هو الخام ناقص اشتراك العامل 9%. السلم الشهري: 0% حتى 20 000 دج، 23% حتى 40 000، 27% حتى 80 000، 30% حتى 160 000، 33% حتى 320 000، و35% فوقها. ثم تخفيض 40% من الضريبة، لا يقل عن 1 000 دج ولا يزيد على 1 500 دج. لا ضريبة على أجر خاضع حتى 30 000 دج. وبين 30 001 و35 000 دج تخفيض ثانٍ: IRG بعد التخفيض الأول × 137/51 − 27 925/8.": {
+  "fr": "Le salaire imposable est le brut moins la part salariale de 9%. Barème mensuel : 0% jusqu'à 20 000 DA, 23% jusqu'à 40 000, 27% jusqu'à 80 000, 30% jusqu'à 160 000, 33% jusqu'à 320 000, 35% au-delà. Puis un abattement de 40% de l'impôt, entre 1 000 et 1 500 DA. Aucun impôt sur un salaire imposable jusqu'à 30 000 DA. De 30 001 à 35 000 DA, second abattement : IRG après le premier × 137/51 − 27 925/8.",
+  "en": "The taxable wage is the gross less the worker's 9%. Monthly brackets: 0% up to 20 000 DZD, 23% up to 40 000, 27% up to 80 000, 30% up to 160 000, 33% up to 320 000, 35% above. Then 40% of the tax is taken off, between 1 000 and 1 500 DZD. No tax on a taxable wage up to 30 000 DZD. From 30 001 to 35 000 DZD, a second reduction: IRG after the first × 137/51 − 27 925/8."
+ },
+ "اشتراكات CNAS": {
+  "fr": "Cotisations CNAS",
+  "en": "CNAS contributions"
+ },
+ "35% من الأجر الخام: 26% على صاحب العمل و9% على العامل. تُدفع خلال 30 يوماً بعد نهاية الشهر لمن له 10 عمال فأكثر، وبعد نهاية الثلاثي لمن له أقل. التصريح السنوي بالأجور والعمال DAS خلال 30 يوماً بعد نهاية السنة.": {
+  "fr": "35% du salaire brut : 26% pour l'employeur, 9% pour le salarié. À verser dans les 30 jours qui suivent la fin du mois à partir de 10 salariés, et la fin du trimestre en dessous. La déclaration annuelle des salaires (DAS) se dépose dans les 30 jours qui suivent la fin de l'année.",
+  "en": "35% of the gross wage: 26% for the employer and 9% for the worker. Paid within 30 days after the end of the month from 10 workers up, and after the end of the quarter below that. The annual wage return (DAS) is filed within 30 days after the end of the year."
+ },
+ "القانون 83-14، المادتان 14 و21": {
+  "fr": "Loi 83-14, articles 14 et 21",
+  "en": "Law 83-14, articles 14 and 21"
+ },
+ "اشتراك CASNOS لصاحب النشاط": {
+  "fr": "La cotisation CASNOS de l'exploitant",
+  "en": "The owner's CASNOS contribution"
+ },
+ "15% من الدخل السنوي الخاضع للضريبة، بين حد أدنى وحد أقصى يتبعان الأجر الوطني الأدنى المضمون. يُدفع مرة في السنة قبل 30 جوان.": {
+  "fr": "15% du revenu annuel imposable, entre un minimum et un maximum liés au salaire national minimum garanti. À verser une fois par an, avant le 30 juin.",
+  "en": "15% of the yearly taxable income, between a minimum and a maximum tied to the national minimum wage. Paid once a year, before 30 June."
+ },
+ "ما يجب أن تحمله الفاتورة": {
+  "fr": "Ce que doit porter une facture",
+  "en": "What an invoice must carry"
+ },
+ "البائع: الاسم، الشكل القانوني، النشاط، العنوان، الهاتف، رأس المال، RC وNIS. الزبون: الاسم والعنوان وRC وNIS إن كان تاجراً. ثم الرقم والتاريخ، وطريقة الدفع وأجله، والوصف والكمية والسعر دون رسم، وTVA، والمجموع بالأرقام والحروف، وختم البائع وتوقيعه. الأرقام متسلسلة دون انقطاع.": {
+  "fr": "Le vendeur : nom, forme juridique, activité, adresse, téléphone, capital, RC et NIS. Le client : nom et adresse, avec RC et NIS s'il est commerçant. Puis le numéro et la date, le mode et la date de paiement, la désignation, la quantité et le prix hors taxe, la TVA, le total en chiffres et en lettres, le cachet et la signature du vendeur. Les numéros se suivent sans interruption.",
+  "en": "The seller: name, legal form, activity, address, phone, capital, RC and NIS. The customer: name and address, with RC and NIS for a trader. Then the number and date, how and when it is paid, the description, quantity and price before tax, the VAT, the total in figures and in words, the seller's stamp and signature. The numbers follow each other without a gap."
+ },
+ "القانون 04-02، المرسوم التنفيذي 05-468": {
+  "fr": "Loi 04-02, décret exécutif 05-468",
+  "en": "Law 04-02, executive decree 05-468"
+ },
+ "طابع المخالصة على الدفع نقداً": {
+  "fr": "Le droit de timbre sur les paiements en espèces",
+  "en": "Stamp duty on cash payments"
+ },
+ "لا شيء حتى 300 دج. ثم عن كل 100 دج، ولو لم تكتمل: 1 دج إذا كان المبلغ حتى 30 000 دج، و1,5 دج حتى 100 000 دج، و2 دج فوقها. الحد الأدنى 5 دج. الدفع بالصك أو التحويل أو البطاقة معفى.": {
+  "fr": "Rien jusqu'à 300 DA. Ensuite, par tranche de 100 DA même entamée : 1 DA si le montant ne dépasse pas 30 000 DA, 1,5 DA jusqu'à 100 000 DA, 2 DA au-delà. Minimum 5 DA. Le paiement par chèque, virement ou carte est exonéré.",
+  "en": "Nothing up to 300 DZD. Then, for each 100 DZD, even a started one: 1 DZD if the amount is 30 000 DZD or less, 1.5 DZD up to 100 000 DZD, 2 DZD above. At least 5 DZD. Paying by cheque, transfer or card is exempt."
+ },
+ "قانون الطابع 100، قانون المالية 2025 المادة 46": {
+  "fr": "Code du timbre 100, loi de finances 2025 article 46",
+  "en": "Stamp Code 100, finance law 2025 article 46"
+ },
+ "الدفاتر المحاسبية": {
+  "fr": "Les livres comptables",
+  "en": "The books"
+ },
+ "المخطط المحاسبي SCF فيه سبعة أصناف: 1 رؤوس الأموال، 2 التثبيتات، 3 المخزونات، 4 الغير، 5 المالية، 6 الأعباء، 7 المنتجات. تمسك المؤسسة دفتراً يومياً ودفتراً كبيراً ودفتر جرد، وتحفظها مع وثائقها 10 سنوات.": {
+  "fr": "Le plan comptable SCF a sept classes : 1 capitaux, 2 immobilisations, 3 stocks, 4 tiers, 5 comptes financiers, 6 charges, 7 produits. L'entreprise tient un journal, un grand livre et un livre d'inventaire, et les conserve dix ans avec leurs pièces.",
+  "en": "The SCF chart has seven classes: 1 capital, 2 fixed assets, 3 stock, 4 third parties, 5 financial accounts, 6 expenses, 7 income. The company keeps a journal, a general ledger and an inventory book, and holds them with their papers for 10 years."
+ },
+ "القانون 07-11، القرار المؤرخ في 26 جويلية 2008": {
+  "fr": "Loi 07-11, arrêté du 26 juillet 2008",
+  "en": "Law 07-11, order of 26 July 2008"
+ },
+ "المصادقة على الحسابات وإيداعها": {
+  "fr": "Approbation et dépôt des comptes",
+  "en": "Approving and filing the accounts"
+ },
+ "تصادق الجمعية العامة على حسابات السنة خلال ستة أشهر بعد نهايتها، ثم تودعها الشركة لدى المركز الوطني للسجل التجاري خلال الشهر التالي.": {
+  "fr": "L'assemblée générale approuve les comptes dans les six mois qui suivent la fin de l'exercice, puis la société les dépose au Centre national du registre du commerce dans le mois suivant.",
+  "en": "The general meeting approves the accounts within six months after the year ends, then the company files them at the national trade register within the next month."
+ },
+ "القانون التجاري 584، 676، 717": {
+  "fr": "Code de commerce 584, 676, 717",
+  "en": "Commercial Code 584, 676, 717"
+ },
+ "إنتاج الفترة": {
+  "fr": "Production de la période",
+  "en": "Production of the period"
+ },
+ "استهلاك الفترة": {
+  "fr": "Consommation de la période",
+  "en": "Consumption of the period"
+ },
+ "القيمة المضافة": {
+  "fr": "Valeur ajoutée",
+  "en": "Value added"
+ },
+ "أعباء المستخدمين": {
+  "fr": "Charges de personnel",
+  "en": "Staff costs"
+ },
+ "الضرائب والرسوم": {
+  "fr": "Impôts et taxes",
+  "en": "Taxes and duties"
+ },
+ "إجمالي فائض الاستغلال": {
+  "fr": "Excédent brut d'exploitation",
+  "en": "Gross operating surplus"
+ },
+ "منتجات عملياتية أخرى واسترجاعات": {
+  "fr": "Autres produits opérationnels et reprises",
+  "en": "Other operating income and reversals"
+ },
+ "أعباء عملياتية أخرى واهتلاكات": {
+  "fr": "Autres charges opérationnelles et dotations",
+  "en": "Other operating expenses and depreciation"
+ },
+ "النتيجة العملياتية": {
+  "fr": "Résultat opérationnel",
+  "en": "Operating result"
+ },
+ "النتيجة المالية": {
+  "fr": "Résultat financier",
+  "en": "Financial result"
+ },
+ "النتيجة العادية قبل الضرائب": {
+  "fr": "Résultat ordinaire avant impôts",
+  "en": "Ordinary result before tax"
+ },
+ "الضرائب على النتيجة": {
+  "fr": "Impôts sur le résultat",
+  "en": "Tax on the result"
+ },
+ "النتيجة غير العادية": {
+  "fr": "Résultat extraordinaire",
+  "en": "Extraordinary result"
+ },
+ "صافي نتيجة الفترة": {
+  "fr": "Résultat net de la période",
+  "en": "Net result of the period"
+ },
+ "التثبيتات": {
+  "fr": "Immobilisations",
+  "en": "Fixed assets"
+ },
+ "المخزونات": {
+  "fr": "Stocks",
+  "en": "Stock"
+ },
+ "الحسابات الدائنة للغير": {
+  "fr": "Créances sur les tiers",
+  "en": "Receivables"
+ },
+ "رؤوس الأموال": {
+  "fr": "Capitaux propres",
+  "en": "Equity"
+ },
+ "نتيجة الفترة": {
+  "fr": "Résultat de la période",
+  "en": "Result of the period"
+ },
+ "ديون الغير": {
+  "fr": "Dettes envers les tiers",
+  "en": "Payables"
+ },
+ "خزينة الخصوم": {
+  "fr": "Trésorerie passive",
+  "en": "Bank overdrafts"
+ },
+ "قيمة المخزون أكبر مما اشتريته وما كان عندك. راجع قيمة الجرد أو فواتير الشراء.": {
+  "fr": "La valeur du stock dépasse vos achats et ce que vous aviez. Vérifiez l'inventaire ou les factures d'achat.",
+  "en": "The stock value is more than what you bought and already had. Check the count or the purchase invoices."
+ },
+ "الضريبة السنوية على الربح": {
+  "fr": "Impôt annuel sur le bénéfice",
+  "en": "Annual tax on profit"
+ },
+ "الضريبة الجزافية IFU": {
+  "fr": "Impôt forfaitaire IFU",
+  "en": "Flat-rate tax IFU"
+ },
+ "الآجال (وآجال الزبائن للمحاسب)": {
+  "fr": "Échéances (et celles des clients pour le comptable)",
+  "en": "Deadlines (and the clients' ones for the accountant)"
+ },
+ "الضريبة السنوية — AuditNova": {
+  "fr": "Impôt annuel — AuditNova",
+  "en": "Annual tax — AuditNova"
+ },
+ "من نتيجة محاسبتك إلى الضريبة على الربح وما بقي منها.": {
+  "fr": "Du résultat de votre comptabilité à l'impôt sur le bénéfice et à ce qu'il en reste.",
+  "en": "From the result of your books to the tax on profit and what is left of it."
+ },
+ "نتيجة المحاسبة قبل الضريبة": {
+  "fr": "Résultat comptable avant impôt",
+  "en": "Book result before tax"
+ },
+ "أعباء غير مقبولة، تُضاف": {
+  "fr": "Charges non admises, réintégrées",
+  "en": "Refused expenses, added back"
+ },
+ "إيرادات معفاة، تُخصم": {
+  "fr": "Produits exonérés, déduits",
+  "en": "Exempt income, taken out"
+ },
+ "خسائر سابقة مستعملة": {
+  "fr": "Déficits antérieurs utilisés",
+  "en": "Earlier losses used"
+ },
+ "الربح الخاضع للضريبة": {
+  "fr": "Bénéfice imposable",
+  "en": "Taxable profit"
+ },
+ "{{v0}} السنة": {
+  "fr": "{{v0}} de l'année",
+  "en": "{{v0}} for the year"
+ },
+ "الحد الأدنى: {{v0}} دج، ولو في سنة خسارة": {
+  "fr": "Minimum : {{v0}} DA, même en cas de perte",
+  "en": "Minimum: {{v0}} DZD, even in a year of loss"
+ },
+ "التسبيقات المدفوعة": {
+  "fr": "Acomptes versés",
+  "en": "Advances paid"
+ },
+ "الباقي": {
+  "fr": "Reste",
+  "en": "Left to pay"
+ },
+ "مدفوع زيادة": {
+  "fr": "Trop versé",
+  "en": "Paid too much"
+ },
+ "1. النتيجة": {
+  "fr": "1. Le résultat",
+  "en": "1. The result"
+ },
+ "خسارة سنة {{v0}} (دج)": {
+  "fr": "Perte de {{v0}} (DA)",
+  "en": "Loss of {{v0}} (DZD)"
+ },
+ "ربح سنة {{v0}} قبل الضريبة (دج)": {
+  "fr": "Bénéfice de {{v0}} avant impôt (DA)",
+  "en": "Profit of {{v0}} before tax (DZD)"
+ },
+ "من قيودك في المحاسبة: {{v0}} دج. صحّحه إن أكمل محاسبك أعمال نهاية السنة.": {
+  "fr": "D'après vos écritures : {{v0}} DA. Corrigez-le si votre comptable a terminé les travaux de fin d'année.",
+  "en": "From your entries: {{v0}} DZD. Correct it if your accountant has finished the year-end work."
+ },
+ "لا قيود في هذه السنة. اكتب النتيجة من ميزانيتك.": {
+  "fr": "Aucune écriture cette année. Inscrivez le résultat de votre bilan.",
+  "en": "No entries this year. Enter the result from your balance sheet."
+ },
+ "ربح": {
+  "fr": "Bénéfice",
+  "en": "Profit"
+ },
+ "خسارة": {
+  "fr": "Perte",
+  "en": "Loss"
+ },
+ "مشتريات بقيمة {{v0}} دج لم تدخل في التكلفة بعد. أقفل شهر ديسمبر مع قيمة المخزون أولاً.": {
+  "fr": "Des achats de {{v0}} DA n'entrent pas encore dans le coût. Clôturez d'abord décembre avec la valeur du stock.",
+  "en": "Purchases of {{v0}} DZD are not yet in the cost. Close December first, with the stock value."
+ },
+ "افتح المحاسبة": {
+  "fr": "Ouvrir la comptabilité",
+  "en": "Open the books"
+ },
+ "2. ما يغيّره قانون الضرائب": {
+  "fr": "2. Ce que la loi fiscale change",
+  "en": "2. What tax law changes"
+ },
+ "أعباء غير مقبولة (دج)": {
+  "fr": "Charges non admises (DA)",
+  "en": "Refused expenses (DZD)"
+ },
+ "مثل الغرامات، والمصاريف الشخصية، والأعباء دون وثيقة.": {
+  "fr": "Par exemple les amendes, les dépenses personnelles, les charges sans pièce.",
+  "en": "Such as fines, personal spending, expenses without a document."
+ },
+ "إيرادات معفاة (دج)": {
+  "fr": "Produits exonérés (DA)",
+  "en": "Exempt income (DZD)"
+ },
+ "مثل أرباح خضعت للضريبة من قبل، أو نشاط معفى.": {
+  "fr": "Par exemple des bénéfices déjà imposés, ou une activité exonérée.",
+  "en": "Such as profits already taxed, or an exempt activity."
+ },
+ "خسائر السنوات السابقة (دج)": {
+  "fr": "Déficits des années précédentes (DA)",
+  "en": "Losses of earlier years (DZD)"
+ },
+ "تُستعمل خلال 4 سنوات بعد سنة الخسارة (CIDTA 147).": {
+  "fr": "Utilisables pendant les 4 années qui suivent la perte (CIDTA 147).",
+  "en": "Usable during the 4 years after the loss (CIDTA 147)."
+ },
+ "3. الضريبة": {
+  "fr": "3. L'impôt",
+  "en": "3. The tax"
+ },
+ "الشخص الطبيعي يدفع IRG بالسلم السنوي على كل دخله. الحساب هنا على هذا الربح وحده.": {
+  "fr": "La personne physique paie l'IRG selon le barème annuel sur tout son revenu. Le calcul porte ici sur ce seul bénéfice.",
+  "en": "A natural person pays IRG by the yearly brackets on all income. Here it is worked out on this profit alone."
+ },
+ "نسبة IBS": {
+  "fr": "Taux d'IBS",
+  "en": "IBS rate"
+ },
+ "التسبيقات المدفوعة خلال السنة (دج)": {
+  "fr": "Acomptes versés pendant l'année (DA)",
+  "en": "Advances paid during the year (DZD)"
+ },
+ "يبقى أن تدفع، قبل 20 ماي {{v0}}": {
+  "fr": "Il vous reste à payer, avant le 20 mai {{v0}}",
+  "en": "Left to pay, before 20 May {{v0}}"
+ },
+ "دفعت زيادة، تُخصم من التسبيقات القادمة": {
+  "fr": "Vous avez trop versé : à déduire des prochains acomptes",
+  "en": "You paid too much: take it off the next advances"
+ },
+ "كل تسبيق في {{v0}}: {{v1}} دج، قبل 20 مارس و20 جوان.": {
+  "fr": "Chaque acompte de {{v0}} : {{v1}} DA, avant le 20 mars et le 20 juin.",
+  "en": "Each advance in {{v0}}: {{v1}} DZD, before 20 March and 20 June."
+ },
+ "كل تسبيق على أساس هذه السنة: {{v0}} دج، قبل 20 جوان و20 نوفمبر {{v1}}، ثم 20 مارس {{v2}}.": {
+  "fr": "Chaque acompte sur la base de cette année : {{v0}} DA, avant le 20 juin et le 20 novembre {{v1}}, puis le 20 mars {{v2}}.",
+  "en": "Each advance based on this year: {{v0}} DZD, before 20 June and 20 November {{v1}}, then 20 March {{v2}}."
+ },
+ "خسائر تنتظر أرباحاً قادمة: {{v0}} دج.": {
+  "fr": "Déficits en attente de bénéfices futurs : {{v0}} DA.",
+  "en": "Losses waiting for future profits: {{v0}} DZD."
+ },
+ "اطبع ورقة التحضير": {
+  "fr": "Imprimer la feuille de préparation",
+  "en": "Print the preparation sheet"
+ },
+ "تساعدك هذه الورقة على ملء التصريح السنوي قبل 30 أفريل، ويراجعها محاسبك.": {
+  "fr": "Cette feuille vous aide à remplir la déclaration annuelle avant le 30 avril. Votre comptable la vérifie.",
+  "en": "This sheet helps you fill in the annual return before 30 April. Your accountant checks it."
+ },
+ "حُفظت البطاقة": {
+  "fr": "Fiche enregistrée",
+  "en": "Card saved"
+ },
+ "اكتب الاسم كما هو في السجل التجاري.": {
+  "fr": "Inscrivez le nom tel qu'il figure au registre du commerce.",
+  "en": "Enter the name as it appears in the trade register."
+ },
+ "تُكتب مرة واحدة: تملأ فواتيرك وتصاريحك، وتحدّد آجالك الجبائية.": {
+  "fr": "À remplir une seule fois : elle complète vos factures et déclarations, et fixe vos échéances fiscales.",
+  "en": "Filled in once: it completes your invoices and returns, and sets your tax deadlines."
+ },
+ "الاسم القانوني": {
+  "fr": "Raison sociale",
+  "en": "Legal name"
+ },
+ "رأس المال (دج)": {
+  "fr": "Capital social (DA)",
+  "en": "Share capital (DZD)"
+ },
+ "يُكتب على فواتير الشركات.": {
+  "fr": "Il figure sur les factures des sociétés.",
+  "en": "Printed on companies' invoices."
+ },
+ "الاسم التجاري (اختياري)": {
+  "fr": "Nom commercial (facultatif)",
+  "en": "Trade name (optional)"
+ },
+ "الضرائب والعمال": {
+  "fr": "Impôts et salariés",
+  "en": "Tax and workers"
+ },
+ "النظام الجبائي": {
+  "fr": "Régime fiscal",
+  "en": "Tax regime"
+ },
+ "هذا النظام للأشخاص الطبيعيين. الشركات تخضع للنظام الحقيقي، فتأكد من محاسبك.": {
+  "fr": "Ce régime est réservé aux personnes physiques. Les sociétés relèvent du réel : vérifiez avec votre comptable.",
+  "en": "This regime is for natural persons. Companies are under the real regime: check with your accountant."
+ },
+ "مكتوب في وثائقك الجبائية. منه نحسب تصاريحك وآجالها.": {
+  "fr": "Il figure sur vos documents fiscaux. Il sert à calculer vos déclarations et leurs dates.",
+  "en": "Written on your tax papers. Your returns and their dates are worked out from it."
+ },
+ "عدد العمال المصرّح بهم": {
+  "fr": "Nombre de salariés déclarés",
+  "en": "Number of declared workers"
+ },
+ "من 10 عمال فأكثر، اشتراكات CNAS شهرية. وأقل من ذلك، كل ثلاثة أشهر.": {
+  "fr": "À partir de 10 salariés, les cotisations CNAS sont mensuelles. En dessous, trimestrielles.",
+  "en": "From 10 workers up, CNAS contributions are monthly. Below that, quarterly."
+ },
+ "الأرقام الرسمية": {
+  "fr": "Numéros officiels",
+  "en": "Official numbers"
+ },
+ "السجل التجاري (RC)": {
+  "fr": "Registre du commerce (RC)",
+  "en": "Trade register (RC)"
+ },
+ "رقم المادة الجبائية (AI)": {
+  "fr": "Article d'imposition (AI)",
+  "en": "Tax article (AI)"
+ },
+ "العنوان والاتصال": {
+  "fr": "Adresse et contact",
+  "en": "Address and contact"
+ },
+ "الموقع الإلكتروني (اختياري)": {
+  "fr": "Site web (facultatif)",
+  "en": "Website (optional)"
+ },
+ "عن المؤسسة": {
+  "fr": "À propos de l'entreprise",
+  "en": "About the company"
+ },
+ "مثال: انطلاق، نمو، توسّع.": {
+  "fr": "Exemple : lancement, croissance, expansion.",
+  "en": "Example: launch, growth, expansion."
+ },
+ "وصف قصير": {
+  "fr": "Courte description",
+  "en": "Short description"
+ },
+ "لتكون فواتيرك كاملة حسب المرسوم التنفيذي 05-468 ينقص: {{v0}}.": {
+  "fr": "Pour des factures complètes selon le décret exécutif 05-468, il manque : {{v0}}.",
+  "en": "For complete invoices under executive decree 05-468, still missing: {{v0}}."
+ },
+ "احفظ البطاقة": {
+  "fr": "Enregistrer la fiche",
+  "en": "Save the card"
+ },
+ "الآجال — AuditNova": {
+  "fr": "Échéances — AuditNova",
+  "en": "Deadlines — AuditNova"
+ },
+ "آجال الزبائن": {
+  "fr": "Échéances des clients",
+  "en": "Clients' deadlines"
+ },
+ "الآجال": {
+  "fr": "Échéances",
+  "en": "Deadlines"
+ },
+ "كل ملفاتك في قائمة واحدة، والأقرب أولاً.": {
+  "fr": "Tous vos dossiers dans une seule liste, les plus proches d'abord.",
+  "en": "All your files in one list, the nearest first."
+ },
+ "ما يجب التصريح به ودفعه، ومتى، حسب بطاقة المؤسسة.": {
+  "fr": "Ce qu'il faut déclarer et payer, et quand, d'après la fiche de l'entreprise.",
+  "en": "What to file and pay, and when, from the company card."
+ },
+ "تصريح G50 كل ثلاثة أشهر": {
+  "fr": "Déclaration G50 trimestrielle",
+  "en": "Quarterly G50 return"
+ },
+ "يتعبّى من فواتير وأجور الثلاثي حسب نظامك في بطاقة المؤسسة.": {
+  "fr": "Remplie à partir des factures et salaires du trimestre, selon le régime de votre fiche.",
+  "en": "Filled from the quarter's invoices and wages, following the regime on your card."
+ },
+ "تسبيق IRG على الأرباح": {
+  "fr": "Acompte IRG sur bénéfices",
+  "en": "IRG advance on profit"
+ },
+ "التسبيق {{v0}} على IBS": {
+  "fr": "Acompte {{v0}} de l'IBS",
+  "en": "IBS advance {{v0}}"
+ },
+ "الثلاثي": {
+  "fr": "Trimestre",
+  "en": "Quarter"
+ },
+ "الثلاثي {{v0}}": {
+  "fr": "Trimestre {{v0}}",
+  "en": "Quarter {{v0}}"
+ },
+ "نظامك جزافي: لا TVA في هذا التصريح، بل IRG المقتطع من الأجور فقط. ضريبتك على رقم الأعمال في صفحة IFU.": {
+  "fr": "Vous êtes au forfait : pas de TVA dans cette déclaration, seulement l'IRG retenu sur les salaires. Votre impôt sur le chiffre d'affaires est sur la page IFU.",
+  "en": "You are on the flat rate: no VAT in this return, only the IRG withheld on wages. Your tax on turnover is on the IFU page."
+ },
+ "افتح صفحة IFU": {
+  "fr": "Ouvrir la page IFU",
+  "en": "Open the IFU page"
+ },
+ "قبضت من زبائنك نقداً {{v0}} دج كطابع مخالصة. يُدفع للضرائب في خانته الخاصة، وهو غير محسوب في المجموع أعلاه.": {
+  "fr": "Vous avez encaissé {{v0}} DA de droit de timbre auprès de vos clients payant en espèces. Il se verse aux impôts dans sa propre case et n'est pas compris dans le total ci-dessus.",
+  "en": "You collected {{v0}} DZD of stamp duty from customers who paid in cash. It is paid to the tax office in its own box and is not included in the total above."
+ },
+ "النشاط": {
+  "fr": "Activité exercée",
+  "en": "Business activity"
+ },
+ "يخص الأنشطة المنجمية ونقل المحروقات بالأنابيب فقط (CIDTA 231 مكرر).": {
+  "fr": "Concerne seulement les activités minières et le transport d'hydrocarbures par canalisation (CIDTA 231 bis).",
+  "en": "Only concerns mining and the transport of hydrocarbons by pipeline (CIDTA 231 bis)."
+ },
+ "رقم الأعمال خارج الرسم (دج)": {
+  "fr": "Chiffre d'affaires hors taxe (DA)",
+  "en": "Turnover before tax (DZD)"
+ },
+ "لا يدخل في تصريح الثلاثي. يُدفع قبل 20 مارس وقبل 20 جوان.": {
+  "fr": "Il n'entre pas dans la déclaration trimestrielle. À verser avant le 20 mars et avant le 20 juin.",
+  "en": "Not part of the quarterly return. Paid before 20 March and before 20 June."
+ },
+ "لا شيء هذا الشهر. تسبيقان في السنة، مع تصريحَي فيفري وماي.": {
+  "fr": "Rien ce mois-ci. Deux acomptes par an, avec les déclarations de février et de mai.",
+  "en": "Nothing this month. Two advances a year, with the February and May returns."
+ },
+ "لا شيء هذا الشهر. ثلاثة في السنة، مع تصاريح فيفري وماي وأكتوبر.": {
+  "fr": "Rien ce mois-ci. Trois par an, avec les déclarations de février, mai et octobre.",
+  "en": "Nothing this month. Three a year, with the February, May and October returns."
+ },
+ "التسبيق {{v0}} من 2: 30% من ضريبة سنة {{v1}} (CIDTA 355).": {
+  "fr": "Acompte {{v0}} sur 2 : 30% de l'impôt de {{v1}} (CIDTA 355).",
+  "en": "Advance {{v0}} of 2: 30% of the {{v1}} tax (CIDTA 355)."
+ },
+ "التسبيق {{v0}} من 3: 30% من ضريبة سنة {{v1}} (CIDTA 356).": {
+  "fr": "Acompte {{v0}} sur 3 : 30% de l'impôt de {{v1}} (CIDTA 356).",
+  "en": "Advance {{v0}} of 3: 30% of the {{v1}} tax (CIDTA 356)."
+ },
+ "IRG على أرباح سنة {{v0}} (دج)": {
+  "fr": "IRG sur les bénéfices de {{v0}} (DA)",
+  "en": "IRG on {{v0}} profits (DZD)"
+ },
+ "IBS سنة {{v0}} (دج)": {
+  "fr": "IBS de {{v0}} (DA)",
+  "en": "IBS for {{v0}} (DZD)"
+ },
+ "ضريبة السنة الماضية لم تُصرَّح بعد. يُسوَّى الفرق مع التسبيق الثاني.": {
+  "fr": "L'impôt de l'an dernier n'est pas encore déclaré. La différence se règle avec le deuxième acompte.",
+  "en": "Last year's tax is not filed yet. The difference is settled with the second advance."
+ },
+ "مؤسسة دون سنة مقفلة: الضريبة تُحسب على 5% من رأس المال.": {
+  "fr": "Société sans exercice clos : l'impôt se calcule sur 5% du capital.",
+  "en": "A company without a closed year: the tax is worked out on 5% of the capital."
+ },
+ "مؤسسة جديدة: لا سنة مقفلة بعد": {
+  "fr": "Société nouvelle : aucun exercice clos",
+  "en": "New company: no closed year yet"
+ },
+ "الضريبة الجزافية IFU — AuditNova": {
+  "fr": "Impôt forfaitaire IFU — AuditNova",
+  "en": "Flat-rate tax IFU — AuditNova"
+ },
+ "ضريبة واحدة على رقم الأعمال، تعوّض TVA والضريبة على الربح.": {
+  "fr": "Un seul impôt sur le chiffre d'affaires, à la place de la TVA et de l'impôt sur le bénéfice.",
+  "en": "One tax on turnover, in place of VAT and the tax on profit."
+ },
+ "نظامك في البطاقة هو النظام الحقيقي، فضريبتك على الربح لا على رقم الأعمال. هنا يمكنك أن تجرّب الحساب فقط.": {
+  "fr": "Votre fiche indique le régime réel : votre impôt porte sur le bénéfice, pas sur le chiffre d'affaires. Ici, vous pouvez seulement essayer le calcul.",
+  "en": "Your card says real regime: your tax is on profit, not on turnover. Here you can only try the calculation."
+ },
+ "لم تكتب نظامك الجبائي في البطاقة بعد. الحساب هنا للأشخاص الطبيعيين حتى 8 ملايين دج في السنة.": {
+  "fr": "Votre régime fiscal n'est pas encore sur votre fiche. Le calcul vaut ici pour une personne physique, jusqu'à 8 millions de DA par an.",
+  "en": "Your tax regime is not on your card yet. The calculation here is for a natural person, up to 8 million DZD a year."
+ },
+ "افتح الضريبة السنوية على الربح": {
+  "fr": "Ouvrir l'impôt annuel sur le bénéfice",
+  "en": "Open the annual tax on profit"
+ },
+ "حُفظت أرقام سنة {{v0}}": {
+  "fr": "Chiffres de {{v0}} enregistrés",
+  "en": "{{v0}} figures saved"
+ },
+ "مع G12، قبل 30 جوان {{v0}}": {
+  "fr": "Avec la G12, avant le 30 juin {{v0}}",
+  "en": "With the G12, before 30 June {{v0}}"
+ },
+ "من 1 إلى 15 سبتمبر {{v0}}": {
+  "fr": "Du 1er au 15 septembre {{v0}}",
+  "en": "From 1 to 15 September {{v0}}"
+ },
+ "من 1 إلى 15 ديسمبر {{v0}}": {
+  "fr": "Du 1er au 15 décembre {{v0}}",
+  "en": "From 1 to 15 December {{v0}}"
+ },
+ "بيع وإنتاج: {{v0}}%": {
+  "fr": "Vente et production : {{v0}}%",
+  "en": "Sales and production: {{v0}}%"
+ },
+ "خدمات وغيرها: {{v0}}%": {
+  "fr": "Services et autres : {{v0}}%",
+  "en": "Services and other: {{v0}}%"
+ },
+ "ضريبة السنة": {
+  "fr": "Impôt de l'année",
+  "en": "Tax for the year"
+ },
+ "الحد الأدنى: {{v0}} دج": {
+  "fr": "Minimum : {{v0}} DA",
+  "en": "Minimum: {{v0}} DZD"
+ },
+ "ما وصلت إليه في {{v0}}": {
+  "fr": "Où vous en êtes en {{v0}}",
+  "en": "Where you stand in {{v0}}"
+ },
+ "فواتير البيع المسجلة هنا: {{v0}} دج من السلع، و{{v1}} دج من الخدمات.": {
+  "fr": "Factures de vente enregistrées ici : {{v0}} DA de biens et {{v1}} DA de services.",
+  "en": "Sales invoices recorded here: {{v0}} DZD of goods and {{v1}} DZD of services."
+ },
+ "نسبة ما بلغته من السقف": {
+  "fr": "Part du plafond atteinte",
+  "en": "Share of the ceiling reached"
+ },
+ "تجاوزت سقف {{v0}} دج. النظام الجزافي ينتهي: اتصل بمحاسبك لتنتقل إلى النظام الحقيقي.": {
+  "fr": "Vous avez dépassé le plafond de {{v0}} DA. Le forfait prend fin : contactez votre comptable pour passer au réel.",
+  "en": "You have passed the ceiling of {{v0}} DZD. The flat rate ends: contact your accountant to move to the real regime."
+ },
+ "{{v0}}% من السقف، وهو {{v1}} دج في السنة.": {
+  "fr": "{{v0}}% du plafond, qui est de {{v1}} DA par an.",
+  "en": "{{v0}}% of the ceiling, which is {{v1}} DZD a year."
+ },
+ "سجلّا المشتريات والمبيعات Excel": {
+  "fr": "Registres des achats et des ventes (Excel)",
+  "en": "Purchase and sales registers (Excel)"
+ },
+ "G12: ما تتوقعه": {
+  "fr": "G12 : ce que vous prévoyez",
+  "en": "G12: what you expect"
+ },
+ "يُقدَّم قبل 30 جوان {{v0}}. إذا بدأت نشاطك هذه السنة فلا تقدّمه، بل G12 bis فقط.": {
+  "fr": "À déposer avant le 30 juin {{v0}}. Si vous avez commencé cette année, ne la déposez pas : seulement la G12 bis.",
+  "en": "Filed before 30 June {{v0}}. If you started this year, do not file it: only the G12 bis."
+ },
+ "رقم أعمال البيع والإنتاج (دج)": {
+  "fr": "Chiffre d'affaires, vente et production (DA)",
+  "en": "Turnover, sales and production (DZD)"
+ },
+ "رقم أعمال الخدمات وغيرها (دج)": {
+  "fr": "Chiffre d'affaires, services et autres (DA)",
+  "en": "Turnover, services and other (DZD)"
+ },
+ "هذا فوق سقف النظام الجزافي، وهو {{v0}} دج.": {
+  "fr": "Cela dépasse le plafond du forfait, qui est de {{v0}} DA.",
+  "en": "This is over the flat-rate ceiling, which is {{v0}} DZD."
+ },
+ "متى تدفع": {
+  "fr": "Quand payer",
+  "en": "When you pay"
+ },
+ "G12 bis: ما حققته": {
+  "fr": "G12 bis : ce que vous avez réalisé",
+  "en": "G12 bis: what you made"
+ },
+ "يُقدَّم قبل 20 جانفي {{v0}}، وتدفع معه الفرق إن وُجد.": {
+  "fr": "À déposer avant le 20 janvier {{v0}}, avec la différence s'il y en a une.",
+  "en": "Filed before 20 January {{v0}}, with the difference if there is one."
+ },
+ "ضمّ المبيعات اليومية التي لم تكتب لها فاتورة.": {
+  "fr": "Ajoutez les ventes quotidiennes sans facture.",
+  "en": "Include daily sales made without an invoice."
+ },
+ "خذها من فواتيري": {
+  "fr": "Reprendre mes factures",
+  "en": "Take them from my invoices"
+ },
+ "ما دفعته حسب G12": {
+  "fr": "Déjà versé selon la G12",
+  "en": "Paid under the G12"
+ },
+ "الفرق الذي تدفعه مع G12 bis": {
+  "fr": "Différence à verser avec la G12 bis",
+  "en": "Difference to pay with the G12 bis"
+ },
+ "دفعت أكثر من ضريبة ما حققته. اسأل مفتشية الضرائب كيف يُخصم الفرق أو يُسترجع.": {
+  "fr": "Vous avez versé plus que l'impôt dû. Demandez à l'inspection des impôts comment la différence se déduit ou se rembourse.",
+  "en": "You paid more than the tax due. Ask the tax office how the difference is taken off or refunded."
+ },
+ "احفظ أرقام {{v0}}": {
+  "fr": "Enregistrer les chiffres de {{v0}}",
+  "en": "Save the {{v0}} figures"
+ },
+ "النسب والحدود من CIDTA 282 sexies و365 و365 bis. الورقة تساعدك على ملء G12 وG12 bis، وليست الاستمارة الرسمية.": {
+  "fr": "Taux et limites : CIDTA 282 sexies, 365 et 365 bis. La feuille vous aide à remplir la G12 et la G12 bis, ce n'est pas le formulaire officiel.",
+  "en": "Rates and limits from CIDTA 282 sexies, 365 and 365 bis. The sheet helps you fill in the G12 and G12 bis; it is not the official form."
+ },
+ "آجال قريبة أو متأخرة": {
+  "fr": "Échéances proches ou dépassées",
+  "en": "Deadlines near or missed"
+ },
+ "المخاطر، المؤشرات والرقابة الداخلية.": {
+  "fr": "Risques, indicateurs et contrôle interne.",
+  "en": "Risks, indicators and internal control."
+ },
+ "الفواتير — AuditNova": {
+  "fr": "Factures — AuditNova",
+  "en": "Invoices — AuditNova"
+ },
+ "بيع وشراء، ومن دفع ومن تأخر. كل فاتورة تكتب قيدها وتدخل في G50 شهرها.": {
+  "fr": "Ventes et achats, qui a payé et qui tarde. Chaque facture écrit son écriture et entre dans le G50 de son mois.",
+  "en": "Sales and purchases, who has paid and who is late. Every invoice writes its entry and goes into that month's G50."
+ },
+ "جرّب بمثال": {
+  "fr": "Essayer avec un exemple",
+  "en": "Try an example"
+ },
+ "تظهر آخر 500 فاتورة. الأقدم منها في المحاسبة، حسب السنة.": {
+  "fr": "Les 500 dernières factures s'affichent. Les plus anciennes sont en comptabilité, par année.",
+  "en": "The last 500 invoices are shown. Older ones are in the books, by year."
+ },
+ "نُسخت {{v0}} كشوف. راجع الأجور إن تغيّر شيء.": {
+  "fr": "{{v0}} fiche(s) copiée(s). Vérifiez les salaires si quelque chose a changé.",
+  "en": "{{v0}} payslip(s) copied. Check the wages if anything has changed."
+ },
+ "حُذف الكشف وحُدّث قيد أجور الشهر": {
+  "fr": "Fiche supprimée, écriture de paie du mois mise à jour",
+  "en": "Payslip deleted, the month's wage entry updated"
+ },
+ "CNAS وIRG محسوبان، والمجموع يدخل وحده في G50 الشهر وفي المحاسبة.": {
+  "fr": "CNAS et IRG calculés ; le total entre seul dans le G50 du mois et en comptabilité.",
+  "en": "CNAS and IRG worked out; the total goes by itself into the month's G50 and the books."
+ },
+ "كشف جديد": {
+  "fr": "Nouvelle fiche",
+  "en": "New payslip"
+ },
+ "انسخ {{v0}} كشوف من {{v1}}": {
+  "fr": "Copier {{v0}} fiche(s) de {{v1}}",
+  "en": "Copy {{v0}} payslip(s) from {{v1}}"
+ },
+ "دفتر الأجور Excel": {
+  "fr": "Livre de paie Excel",
+  "en": "Pay register (Excel)"
+ },
+ "لا كشوف في {{v0}}.": {
+  "fr": "Aucune fiche en {{v0}}.",
+  "en": "No payslips in {{v0}}."
+ },
+ "الخام": {
+  "fr": "Brut",
+  "en": "Gross"
+ },
+ "إجراءات": {
+  "fr": "Actions",
+  "en": "Actions"
+ },
+ "اطبع كشف {{v0}}": {
+  "fr": "Imprimer la fiche de {{v0}}",
+  "en": "Print the payslip of {{v0}}"
+ },
+ "عدّل كشف {{v0}}": {
+  "fr": "Modifier la fiche de {{v0}}",
+  "en": "Edit the payslip of {{v0}}"
+ },
+ "احذف كشف {{v0}}": {
+  "fr": "Supprimer la fiche de {{v0}}",
+  "en": "Delete the payslip of {{v0}}"
+ },
+ "تدفع هذا الشهر: {{v0}} دج للعمال، و{{v1}} دج لصندوق CNAS، و{{v2}} دج IRG مع G50. كلفة الأجور كلها {{v3}} دج.": {
+  "fr": "À payer ce mois-ci : {{v0}} DA aux salariés, {{v1}} DA à la CNAS et {{v2}} DA d'IRG avec le G50. Coût total des salaires : {{v3}} DA.",
+  "en": "To pay this month: {{v0}} DZD to the workers, {{v1}} DZD to CNAS and {{v2}} DZD of IRG with the G50. Total cost of wages: {{v3}} DZD."
+ },
+ "حذف كشف {{v0}}؟": {
+  "fr": "Supprimer la fiche de {{v0}} ?",
+  "en": "Delete the payslip of {{v0}}?"
+ },
+ "يُعاد حساب قيد أجور {{v0}} دونه.": {
+  "fr": "L'écriture de paie de {{v0}} est recalculée sans elle.",
+  "en": "The wage entry of {{v0}} is worked out again without it."
+ },
+ "أبقِه": {
+  "fr": "La garder",
+  "en": "Keep it"
+ },
+ "احذف الكشف": {
+  "fr": "Supprimer la fiche",
+  "en": "Delete the payslip"
+ },
+ "اكتب اسم العامل.": {
+  "fr": "Inscrivez le nom du salarié.",
+  "en": "Enter the worker's name."
+ },
+ "لهذا العامل كشف في هذا الشهر. عدّله بدل أن تضيف آخر.": {
+  "fr": "Ce salarié a déjà une fiche ce mois-ci. Modifiez-la au lieu d'en ajouter une autre.",
+  "en": "This worker already has a payslip this month. Edit it instead of adding another."
+ },
+ "اكتب الأجر الخام.": {
+  "fr": "Inscrivez le salaire brut.",
+  "en": "Enter the gross wage."
+ },
+ "كشف {{v0}}، {{v1}}": {
+  "fr": "Fiche de {{v0}}, {{v1}}",
+  "en": "Payslip of {{v0}}, {{v1}}"
+ },
+ "كشف جديد لشهر {{v0}}": {
+  "fr": "Nouvelle fiche pour {{v0}}",
+  "en": "New payslip for {{v0}}"
+ },
+ "اسم العامل": {
+  "fr": "Nom du salarié",
+  "en": "Worker's name"
+ },
+ "الأجر الخام (دج)": {
+  "fr": "Salaire brut (DA)",
+  "en": "Gross wage (DZD)"
+ },
+ "أيام العمل": {
+  "fr": "Jours travaillés",
+  "en": "Days worked"
+ },
+ "تاريخ التوظيف": {
+  "fr": "Date de recrutement",
+  "en": "Hiring date"
+ },
+ "CNAS {{v0}} دج، وIRG {{v1}} دج، والصافي": {
+  "fr": "CNAS {{v0}} DA, IRG {{v1}} DA, net",
+  "en": "CNAS {{v0}} DZD, IRG {{v1}} DZD, net"
+ },
+ "احفظ الكشف": {
+  "fr": "Enregistrer la fiche",
+  "en": "Save the payslip"
+ },
+ "المحاسبة SCF — AuditNova": {
+  "fr": "Comptabilité SCF — AuditNova",
+  "en": "SCF accounting — AuditNova"
+ },
+ "كُتبت قيود {{v0}} فاتورة و{{v1}} شهر أجور و{{v2}} تصريح G50": {
+  "fr": "Écritures passées : {{v0}} facture(s), {{v1}} mois de paie, {{v2}} G50",
+  "en": "Entries written: {{v0}} invoice(s), {{v1}} month(s) of wages, {{v2}} G50"
+ },
+ "لم يُنشأ الملف. حاول مرة أخرى.": {
+  "fr": "Le fichier n'a pas été créé. Réessayez.",
+  "en": "The file was not created. Try again."
+ },
+ "دفتر الأستاذ": {
+  "fr": "Grand livre",
+  "en": "Ledger"
+ },
+ "النتيجة والميزانية": {
+  "fr": "Résultat et bilan",
+  "en": "Result and balance sheet"
+ },
+ "إقفال الشهر": {
+  "fr": "Clôture du mois",
+  "en": "Close the month"
+ },
+ "الحسابات": {
+  "fr": "Comptes",
+  "en": "Accounts"
+ },
+ "الفواتير والدفعات والأجور وتصاريح G50 تُسجَّل هنا وحدها.": {
+  "fr": "Factures, paiements, salaires et G50 s'inscrivent ici tout seuls.",
+  "en": "Invoices, payments, wages and G50 returns are written here by themselves."
+ },
+ "السنة كاملة": {
+  "fr": "Année entière",
+  "en": "Whole year"
+ },
+ "صدّر الدفاتر (Excel)": {
+  "fr": "Exporter les livres (Excel)",
+  "en": "Export the books (Excel)"
+ },
+ "فاتورة أو كشف قديم لا يظهر قيده؟": {
+  "fr": "Une ancienne facture ou fiche sans écriture ?",
+  "en": "An older invoice or payslip without its entry?"
+ },
+ "أعد كتابة القيود الآلية": {
+  "fr": "Réécrire les écritures automatiques",
+  "en": "Write the automatic entries again"
+ },
+ "بكل بيانات المرسوم 05-468، مع من دفع ومن تأخر ورسالة التذكير. قيدها يُكتب وحده.": {
+  "fr": "Toutes les mentions du décret 05-468, qui a payé et qui tarde, et la lettre de relance. L'écriture se passe toute seule.",
+  "en": "Every detail asked by decree 05-468, who has paid and who is late, and the reminder letter. The entry is written by itself."
+ },
+ "CNAS وIRG حسب السلم الحالي. تُنسخ من شهر إلى شهر، ومعها دفتر الأجور Excel.": {
+  "fr": "CNAS et IRG selon le barème en vigueur. Les fiches se copient d'un mois à l'autre, avec le livre de paie Excel.",
+  "en": "CNAS and IRG with the current brackets. Payslips are copied from one month to the next, with the pay register in Excel."
+ },
+ "كل شهر أو كل ثلاثة أشهر حسب نظامك، ومعه تسبيقات IBS في وقتها. ما يحضّره المحاسب ينتظر موافقتك.": {
+  "fr": "Mensuel ou trimestriel selon votre régime, avec les acomptes IBS à leur date. Ce que prépare le comptable attend votre accord.",
+  "en": "Monthly or quarterly according to your regime, with the IBS advances at their dates. What the accountant prepares waits for your approval."
+ },
+ "اليومية ودفتر الأستاذ والميزان والنتيجة والميزانية، وإقفال كل شهر، وتصدير Excel.": {
+  "fr": "Journal, grand livre, balance, résultat et bilan, clôture de chaque mois et export Excel.",
+  "en": "Journal, ledger, trial balance, result and balance sheet, monthly closing and Excel export."
+ },
+ "الضريبة السنوية": {
+  "fr": "Impôt annuel",
+  "en": "Annual tax"
+ },
+ "من نتيجة المحاسبة إلى الربح الخاضع، وIBS، وما بقي منها.": {
+  "fr": "Du résultat comptable au bénéfice imposable, à l'IBS et au solde à payer.",
+  "en": "From the book result to the taxable profit, the IBS and what is left to pay."
+ },
+ "رقم أعمالك أمام السقف، وحساب G12 وG12 bis، وسجلّا المشتريات والمبيعات.": {
+  "fr": "Votre chiffre d'affaires face au plafond, le calcul des G12 et G12 bis, et les registres des achats et des ventes.",
+  "en": "Your turnover against the ceiling, the G12 and G12 bis worked out, and the purchase and sales registers."
+ },
+ "ما يجب التصريح به ومتى، حسب بطاقة مؤسستك. وتضيفها إلى تقويم هاتفك.": {
+  "fr": "Ce qu'il faut déclarer et quand, d'après la fiche de votre entreprise, à ajouter au calendrier de votre téléphone.",
+  "en": "What to file and when, from your company card, ready to add to your phone's calendar."
+ },
+ "ملف كل زبون من حسابه، وآجال كل زبائنه في قائمة واحدة. والزبون يرى كل تغيير ويوافق على كل تصريح.": {
+  "fr": "Le dossier de chaque client depuis son compte, et toutes les échéances dans une seule liste. Le client voit chaque modification et approuve chaque déclaration.",
+  "en": "Each client's file from the accountant's own account, and all deadlines in one list. The client sees every change and approves every return."
+ },
+ "قواعد 2026 بكلمات بسيطة، ومرجع كل قاعدة تحتها.": {
+  "fr": "Les règles de 2026 en mots simples, avec leur référence.",
+  "en": "The rules of 2026 in plain words, each with its reference."
+ },
+ "المكتبة القانونية — AuditNova": {
+  "fr": "Bibliothèque juridique — AuditNova",
+  "en": "Legal library — AuditNova"
+ },
+ "القواعد التي تحسب بها أدواتك، بكلمات بسيطة، ومرجع كل واحدة تحتها.": {
+  "fr": "Les règles que vos outils appliquent, en mots simples, avec la référence de chacune.",
+  "en": "The rules your tools apply, in plain words, with the reference of each one."
+ },
+ "ابحث في القواعد": {
+  "fr": "Chercher dans les règles",
+  "en": "Search the rules"
+ },
+ "مثال: تسبيق، IFU، timbre": {
+  "fr": "Exemple : acompte, IFU, timbre",
+  "en": "Example: advance, IFU, timbre"
+ },
+ "ملخص راجعناه في {{v0}}. قانون المالية 2027 وُقّع في 20 ديسمبر 2026، ونراجع القواعد عليه بعد نشره في الجريدة الرسمية. النص الرسمي هو الحَكَم دائماً.": {
+  "fr": "Résumé revu en {{v0}}. La loi de finances 2027 a été signée le 20 décembre 2026 : nous reverrons ces règles après sa parution au Journal officiel. Le texte officiel fait toujours foi.",
+  "en": "Summary reviewed in {{v0}}. The 2027 finance law was signed on 20 December 2026: we will review these rules once it is published in the Journal officiel. The official text always prevails."
+ },
+ "لا قاعدة بهذه الكلمات. جرّب كلمة واحدة، أو اسأل المساعد الذكي.": {
+  "fr": "Aucune règle avec ces mots. Essayez un seul mot, ou demandez à l'assistant.",
+  "en": "No rule with these words. Try a single word, or ask the assistant."
+ },
+ "نصوص أضافتها الإدارة": {
+  "fr": "Textes ajoutés par l'administration",
+  "en": "Texts added by the administration"
+ },
+ "مشتريات مواد مستهلكة (19%)": {
+  "fr": "Achats de consommables (19%)",
+  "en": "Purchases of consumables (19%)"
+ },
+ "الخام {{v0}} دج": {
+  "fr": "Brut {{v0}} DA",
+  "en": "Gross {{v0}} DZD"
+ },
+ "الصافي {{v0}} دج": {
+  "fr": "Net {{v0}} DA",
+  "en": "Net {{v0}} DZD"
+ },
+ "آجالك وضريبتك السنوية، والمؤشرات والمخاطر والرقابة": {
+  "fr": "Vos échéances et votre impôt annuel, vos indicateurs, risques et contrôles",
+  "en": "Your deadlines and annual tax, your indicators, risks and controls"
+ },
+ "ملفات زبائن دون حد، وآجالها كلها في قائمة واحدة": {
+  "fr": "Dossiers clients illimités, avec toutes leurs échéances dans une seule liste",
+  "en": "Unlimited client files, with all their deadlines in one list"
+ },
+ "اجرد المخزون وأقفل الشهر": {
+  "fr": "Comptez le stock et clôturez le mois",
+  "en": "Count the stock and close the month"
+ },
+ "في 31 مارس بقيت في المخزن {{v0}} كرتونة من الأواني، اشتريت الواحدة بـ {{v1}} دج. اكتب قيمتها في «إقفال الشهر» ثم أقفل مارس: تصبح بقية المشتريات تكلفة ما بعته.": {
+  "fr": "Au 31 mars, il reste en stock {{v0}} cartons de vaisselle, achetés {{v1}} DA l'unité. Inscrivez leur valeur dans « Clôture du mois », puis clôturez mars : le reste des achats devient le coût de ce que vous avez vendu.",
+  "en": "On 31 March, {{v0}} boxes of tableware are left in stock, bought at {{v1}} DZD each. Enter their value under “Close the month”, then close March: the rest of the purchases becomes the cost of what you sold."
+ },
+ "النتيجة قبل الضريبة في «النتيجة والميزانية»: {{v0}} دج.": {
+  "fr": "Résultat avant impôt, dans « Résultat et bilan » : {{v0}} DA.",
+  "en": "Result before tax, under “Result and balance sheet”: {{v0}} DZD."
+ },
+ "قيمة المخزون لا تطابق الجرد. أعد فتح الشهر من «إقفال الشهر» ثم صحّحها.": {
+  "fr": "La valeur du stock ne correspond pas à l'inventaire. Rouvrez le mois dans « Clôture du mois », puis corrigez-la.",
+  "en": "The stock value does not match the count. Reopen the month under “Close the month”, then correct it."
+ },
+ "توزيع الأواني المنزلية": {
+  "fr": "Distribution d'articles ménagers",
+  "en": "Household goods distribution"
+ },
+ "حي الواحة، بسكرة": {
+  "fr": "Cité El Waha, Biskra",
+  "en": "Cité El Waha, Biskra"
  }
 }

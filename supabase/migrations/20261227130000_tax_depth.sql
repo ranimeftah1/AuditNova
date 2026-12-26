@@ -377,3 +377,35 @@ REVOKE EXECUTE ON FUNCTION public.account_totals(UUID, DATE, DATE) FROM PUBLIC, 
 REVOKE EXECUTE ON FUNCTION public.open_months(UUID, DATE) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.account_totals(UUID, DATE, DATE) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.open_months(UUID, DATE) TO authenticated, service_role;
+
+-- 9. The eleven new wilayas ----------------------------------------------------------
+-- Law 26-06 of 4 April 2026; numbers set in the Journal officiel no 40 of 2026.
+INSERT INTO public.wilayas (code, name_ar, name_fr, name_en) VALUES
+  (59, 'أفلو', 'Aflou', 'Aflou'),
+  (60, 'بريكة', 'Barika', 'Barika'),
+  (61, 'القنطرة', 'El Kantara', 'El Kantara'),
+  (62, 'بئر العاتر', 'Bir El Ater', 'Bir El Ater'),
+  (63, 'العريشة', 'El Aricha', 'El Aricha'),
+  (64, 'قصر الشلالة', 'Ksar Chellala', 'Ksar Chellala'),
+  (65, 'عين وسارة', 'Aïn Oussera', 'Ain Oussera'),
+  (66, 'مسعد', 'Messaad', 'Messaad'),
+  (67, 'قصر البخاري', 'Ksar El Boukhari', 'Ksar El Boukhari'),
+  (68, 'بوسعادة', 'Bou Saâda', 'Bou Saada'),
+  (69, 'الأبيض سيدي الشيخ', 'El Abiodh Sidi Cheikh', 'El Abiodh Sidi Cheikh')
+ON CONFLICT (code) DO NOTHING;
+
+-- 10. Texts replaced by the rules written in the application -------------------------
+-- Seven short sample texts from the first version, three of them wrong (monthly IBS
+-- instalments, old IRG brackets, wrong classes of the SCF). Kept, no longer shown.
+UPDATE public.tax_legal_documents SET is_published = false
+WHERE title IN (
+  'TVA — Loi de finances 2024',
+  'IRG salaires — Barème 2024',
+  'IRG salaires — Barème (art. 104 CIDTA)',
+  'IBS — Taux sociétés',
+  'TAP — Taxe activité professionnelle',
+  'TAP supprimée — Taxe locale de solidarité',
+  'CNAS — Cotisations',
+  'Code de commerce — Dispositions générales',
+  'SCF — Plan comptable'
+);
