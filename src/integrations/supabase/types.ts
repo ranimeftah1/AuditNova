@@ -383,8 +383,10 @@ export type Database = {
       };
       companies: {
         Row: {
+          activity: string | null;
           address: string | null;
           ai: string | null;
+          capital_dzd: number | null;
           contact_email: string | null;
           contact_phone: string | null;
           created_at: string;
@@ -392,6 +394,7 @@ export type Database = {
           employees_count: number | null;
           founded_year: number | null;
           id: string;
+          legal_form: string | null;
           legal_name: string;
           logo_url: string | null;
           nif: string | null;
@@ -399,6 +402,7 @@ export type Database = {
           rc: string | null;
           sector: string | null;
           stage: string | null;
+          tax_regime: string | null;
           trade_name: string | null;
           updated_at: string;
           user_id: string;
@@ -406,8 +410,10 @@ export type Database = {
           wilaya_code: number | null;
         };
         Insert: {
+          activity?: string | null;
           address?: string | null;
           ai?: string | null;
+          capital_dzd?: number | null;
           contact_email?: string | null;
           contact_phone?: string | null;
           created_at?: string;
@@ -415,6 +421,7 @@ export type Database = {
           employees_count?: number | null;
           founded_year?: number | null;
           id?: string;
+          legal_form?: string | null;
           legal_name: string;
           logo_url?: string | null;
           nif?: string | null;
@@ -422,6 +429,7 @@ export type Database = {
           rc?: string | null;
           sector?: string | null;
           stage?: string | null;
+          tax_regime?: string | null;
           trade_name?: string | null;
           updated_at?: string;
           user_id: string;
@@ -429,8 +437,10 @@ export type Database = {
           wilaya_code?: number | null;
         };
         Update: {
+          activity?: string | null;
           address?: string | null;
           ai?: string | null;
+          capital_dzd?: number | null;
           contact_email?: string | null;
           contact_phone?: string | null;
           created_at?: string;
@@ -438,6 +448,7 @@ export type Database = {
           employees_count?: number | null;
           founded_year?: number | null;
           id?: string;
+          legal_form?: string | null;
           legal_name?: string;
           logo_url?: string | null;
           nif?: string | null;
@@ -445,6 +456,7 @@ export type Database = {
           rc?: string | null;
           sector?: string | null;
           stage?: string | null;
+          tax_regime?: string | null;
           trade_name?: string | null;
           updated_at?: string;
           user_id?: string;
@@ -624,6 +636,30 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      deadline_marks: {
+        Row: {
+          created_at: string;
+          done_by: string | null;
+          done_on: string;
+          key: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          done_by?: string | null;
+          done_on: string;
+          key: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          done_by?: string | null;
+          done_on?: string;
+          key?: string;
+          user_id?: string;
+        };
+        Relationships: [];
       };
       direct_messages: {
         Row: {
@@ -960,6 +996,36 @@ export type Database = {
         };
         Relationships: [];
       };
+      ifu_years: {
+        Row: {
+          goods_expected: number;
+          goods_made: number | null;
+          services_expected: number;
+          services_made: number | null;
+          updated_at: string;
+          user_id: string;
+          year: number;
+        };
+        Insert: {
+          goods_expected?: number;
+          goods_made?: number | null;
+          services_expected?: number;
+          services_made?: number | null;
+          updated_at?: string;
+          user_id: string;
+          year: number;
+        };
+        Update: {
+          goods_expected?: number;
+          goods_made?: number | null;
+          services_expected?: number;
+          services_made?: number | null;
+          updated_at?: string;
+          user_id?: string;
+          year?: number;
+        };
+        Relationships: [];
+      };
       investment_opportunities: {
         Row: {
           company_name: string;
@@ -1093,6 +1159,50 @@ export type Database = {
           user_id?: string;
         };
         Relationships: [];
+      };
+      invoice_payments: {
+        Row: {
+          amount_dzd: number;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          invoice_id: string;
+          method: string;
+          note: string | null;
+          paid_on: string;
+          user_id: string;
+        };
+        Insert: {
+          amount_dzd: number;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          invoice_id: string;
+          method: string;
+          note?: string | null;
+          paid_on: string;
+          user_id: string;
+        };
+        Update: {
+          amount_dzd?: number;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          invoice_id?: string;
+          method?: string;
+          note?: string | null;
+          paid_on?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "invoice_payments_invoice_id_fkey";
+            columns: ["invoice_id"];
+            isOneToOne: false;
+            referencedRelation: "tax_invoices";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       lms_certificates: {
         Row: {
@@ -1645,6 +1755,42 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      month_closings: {
+        Row: {
+          closed_at: string;
+          closed_by: string | null;
+          id: string;
+          period_month: number;
+          period_year: number;
+          stock_goods: number;
+          stock_materials: number;
+          totals: Json;
+          user_id: string;
+        };
+        Insert: {
+          closed_at?: string;
+          closed_by?: string | null;
+          id?: string;
+          period_month: number;
+          period_year: number;
+          stock_goods?: number;
+          stock_materials?: number;
+          totals?: Json;
+          user_id: string;
+        };
+        Update: {
+          closed_at?: string;
+          closed_by?: string | null;
+          id?: string;
+          period_month?: number;
+          period_year?: number;
+          stock_goods?: number;
+          stock_materials?: number;
+          totals?: Json;
+          user_id?: string;
+        };
+        Relationships: [];
       };
       notifications: {
         Row: {
@@ -2973,7 +3119,10 @@ export type Database = {
           buyer_address: string | null;
           buyer_name: string;
           buyer_nif: string | null;
+          buyer_nis: string | null;
+          buyer_rc: string | null;
           created_at: string;
+          due_date: string | null;
           id: string;
           invoice_date: string;
           invoice_number: string;
@@ -2981,6 +3130,7 @@ export type Database = {
           lines: Json;
           nature: string;
           notes: string | null;
+          payment_method: string | null;
           seller_address: string | null;
           seller_ai: string | null;
           seller_name: string;
@@ -2995,7 +3145,10 @@ export type Database = {
           buyer_address?: string | null;
           buyer_name: string;
           buyer_nif?: string | null;
+          buyer_nis?: string | null;
+          buyer_rc?: string | null;
           created_at?: string;
+          due_date?: string | null;
           id?: string;
           invoice_date?: string;
           invoice_number: string;
@@ -3003,6 +3156,7 @@ export type Database = {
           lines?: Json;
           nature?: string;
           notes?: string | null;
+          payment_method?: string | null;
           seller_address?: string | null;
           seller_ai?: string | null;
           seller_name: string;
@@ -3017,7 +3171,10 @@ export type Database = {
           buyer_address?: string | null;
           buyer_name?: string;
           buyer_nif?: string | null;
+          buyer_nis?: string | null;
+          buyer_rc?: string | null;
           created_at?: string;
+          due_date?: string | null;
           id?: string;
           invoice_date?: string;
           invoice_number?: string;
@@ -3025,6 +3182,7 @@ export type Database = {
           lines?: Json;
           nature?: string;
           notes?: string | null;
+          payment_method?: string | null;
           seller_address?: string | null;
           seller_ai?: string | null;
           seller_name?: string;

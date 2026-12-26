@@ -1,4 +1,5 @@
-import { calcAnnualDepreciation, calcIfu, type IfuActivity } from "@/lib/student/rules";
+import { calcAnnualDepreciation } from "@/lib/student/rules";
+import { calcIfu, type IfuActivity } from "@/lib/tax/ifu";
 import {
   calcG50,
   calcInvoiceTotals,
