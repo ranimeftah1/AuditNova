@@ -1,6 +1,6 @@
 -- AuditNova: full database setup for a NEW, EMPTY Supabase project.
 -- Supabase dashboard > SQL Editor > New query > paste this whole file > Run.
--- Generated from supabase/migrations (39 files). Run it once only.
+-- Generated from supabase/migrations (40 files). Run it once only.
 
 -- ===== 20260606173954_a8bdf257-4ad1-48b3-870b-bd7ad29fae0d.sql =====
 
@@ -3543,6 +3543,30 @@ GRANT EXECUTE ON FUNCTION public.voice_leave(UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.voice_present(UUID) TO authenticated;
 commit;
 
+-- ===== 20261226190000_contact_messages.sql =====
+-- Messages written on the public contact page. Until now the page said "sent"
+-- and threw the text away. Only the server writes and reads this table.
+-- Only adds a table; no existing row is changed.
+
+CREATE TABLE IF NOT EXISTS public.contact_messages (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL CHECK (char_length(name) BETWEEN 2 AND 100),
+  email TEXT NOT NULL CHECK (char_length(email) BETWEEN 3 AND 255),
+  message TEXT NOT NULL CHECK (char_length(message) BETWEEN 10 AND 2000),
+  -- The language of the page, so the answer is written in the same one.
+  locale TEXT NOT NULL DEFAULT 'ar' CHECK (locale IN ('ar', 'fr', 'en')),
+  handled_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_contact_messages_created ON public.contact_messages(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_contact_messages_email ON public.contact_messages(email, created_at DESC);
+
+-- No policy on purpose: nobody reaches this table from the browser.
+ALTER TABLE public.contact_messages ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.contact_messages FROM PUBLIC, anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.contact_messages TO service_role;
+commit;
+
 -- ===== Migration history (lets `supabase db push` know these are applied) =====
 create schema if not exists supabase_migrations;
 create table if not exists supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
@@ -3585,5 +3609,6 @@ insert into supabase_migrations.schema_migrations (version, name) values
   ('20261213140000', 'client_access'),
   ('20261213160000', 'single_source'),
   ('20261223200000', 'community_rooms'),
-  ('20261224210000', 'room_voice')
+  ('20261224210000', 'room_voice'),
+  ('20261226190000', 'contact_messages')
 on conflict (version) do nothing;

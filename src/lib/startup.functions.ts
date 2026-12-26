@@ -301,7 +301,23 @@ export const runReadinessAssessment = createServerFn({ method: "POST" })
     const baseScore = Math.round((avg / 5) * 100);
     const { company } = await loadContext(supabase, userId);
 
-    let report: Record<string, unknown> = {
+    const { askAssistant } = await import("@/lib/assistant.server");
+    const answer = await askAssistant(
+      "startup readiness",
+      z.object({
+        diagnosis: z.string(),
+        actionPlan: z.array(z.string()).min(3).max(8),
+        strengths: z.array(z.string()).max(5),
+        weaknesses: z.array(z.string()).max(5),
+      }),
+      `أنت مستشار للمؤسسات الناشئة في الجزائر. قيّم جاهزية startup بناءً على:
+الإدارة ${data.management}/5، المالية ${data.finance}/5، الحوكمة ${data.governance}/5، القانونية ${data.legal}/5، المخاطر ${data.risk}/5.
+مؤسسة: ${company?.legal_name ?? "غير محددة"}، قطاع: ${company?.sector ?? "—"}.
+ملاحظات: ${data.notes ?? "لا توجد"}.
+أعطِ تشخيصاً وخطة تطوير عملية بالعربية.`,
+    );
+    // The score is the member's own marks added up, so it stands without the assistant.
+    const report = {
       dimensions: [
         { key: "management", score: data.management * 20, label: "الإدارة" },
         { key: "finance", score: data.finance * 20, label: "المالية" },
@@ -309,40 +325,9 @@ export const runReadinessAssessment = createServerFn({ method: "POST" })
         { key: "legal", score: data.legal * 20, label: "القانونية" },
         { key: "risk", score: data.risk * 20, label: "المخاطر" },
       ],
-      diagnosis: "",
-      actionPlan: [] as string[],
+      assistantAnswered: answer !== null,
+      ...answer,
     };
-
-    try {
-      const { generateObject } = await import("ai");
-      const { resolveChatModel } = await import("@/lib/ai-model.server");
-      const { model } = resolveChatModel();
-      const { object } = await generateObject({
-        model,
-        schema: z.object({
-          diagnosis: z.string(),
-          actionPlan: z.array(z.string()).min(3).max(8),
-          strengths: z.array(z.string()).max(5),
-          weaknesses: z.array(z.string()).max(5),
-        }),
-        prompt: `أنت مستشار للمؤسسات الناشئة في الجزائر. قيّم جاهزية startup بناءً على:
-الإدارة ${data.management}/5، المالية ${data.finance}/5، الحوكمة ${data.governance}/5، القانونية ${data.legal}/5، المخاطر ${data.risk}/5.
-مؤسسة: ${company?.legal_name ?? "غير محددة"}، قطاع: ${company?.sector ?? "—"}.
-ملاحظات: ${data.notes ?? "لا توجد"}.
-أعطِ تشخيصاً وخطة تطوير عملية بالعربية.`,
-      });
-      report = { ...report, ...object };
-    } catch {
-      report.diagnosis =
-        baseScore >= 70
-          ? "مؤسستك تظهر جاهزية جيدة مع بعض الفجوات القابلة للمعالجة."
-          : "هناك فجوات تنظيمية يجب معالجتها قبل التوسع أو جذب الاستثمار.";
-      report.actionPlan = [
-        "أكمل الوثائق القانونية في بطاقة المؤسسة",
-        "وثّق إجراءات الموافقة والصلاحيات",
-        "أدخل فترة مالية ربع سنوية لمتابعة الـ Runway",
-      ];
-    }
 
     const { data: row, error } = await supabase
       .from("startup_assessments")
@@ -374,26 +359,21 @@ export const runInvestorReadiness = createServerFn({ method: "POST" })
     const { company, periods } = await loadContext(supabase, userId);
     const growth = computeGrowthMetrics(periods);
 
-    let report: Record<string, unknown> = { feedback: [], score: 50, summary: "" };
-
-    try {
-      const { generateObject } = await import("ai");
-      const { resolveChatModel } = await import("@/lib/ai-model.server");
-      const { model } = resolveChatModel();
-      const { object } = await generateObject({
-        model,
-        schema: z.object({
-          score: z.number().int().min(0).max(100),
-          summary: z.string(),
-          feedback: z.array(
-            z.object({
-              area: z.string(),
-              rating: z.enum(["strong", "needs_work", "critical"]),
-              comment: z.string(),
-            }),
-          ),
-        }),
-        prompt: `حلّل جاهزية مستثمر لـ startup جزائرية:
+    const { askAssistant, NOTHING_SAVED } = await import("@/lib/assistant.server");
+    const report = await askAssistant(
+      "investor readiness",
+      z.object({
+        score: z.number().int().min(0).max(100),
+        summary: z.string(),
+        feedback: z.array(
+          z.object({
+            area: z.string(),
+            rating: z.enum(["strong", "needs_work", "critical"]),
+            comment: z.string(),
+          }),
+        ),
+      }),
+      `حلّل جاهزية مستثمر لـ startup جزائرية:
 Pitch: ${data.pitchSummary}
 نموذج العمل: ${data.businessModel}
 نموذج الإيرادات: ${data.revenueModel}
@@ -401,33 +381,15 @@ Pitch: ${data.pitchSummary}
 بيانات فعلية: MRR≈${growth.mrr ?? "غير متوفر"}, Runway=${growth.runwayMonths ?? "—"} شهر.
 الشركة: ${company?.legal_name ?? "—"}, مرحلة: ${company?.stage ?? "—"}.
 أجب بالعربية.`,
-      });
-      report = object;
-    } catch {
-      report = {
-        score: 55,
-        summary: "تحتاج لتوضيح نموذج الإيرادات والتوقعات المالية قبل مقابلة المستثمرين.",
-        feedback: [
-          {
-            area: "Pitch Deck",
-            rating: "needs_work",
-            comment: "أضف قيمة مضافة واضحة ومؤشرات نمو.",
-          },
-          {
-            area: "النموذج المالي",
-            rating: "needs_work",
-            comment: "اربط التوقعات ببيانات KPI الفعلية.",
-          },
-        ],
-      };
-    }
+    );
+    if (!report) throw new Error(NOTHING_SAVED);
 
     const { data: row, error } = await supabase
       .from("startup_assessments")
       .insert({
         user_id: userId,
         kind: "investor",
-        score: (report as { score: number }).score,
+        score: report.score,
         payload: data,
         report: report as Json,
       })
@@ -462,7 +424,21 @@ export const runLabel1275Assessment = createServerFn({ method: "POST" })
 
     const recommendedPath = data.isInnovative || data.hasTechComponent ? "incubator_1275" : "cde";
 
-    let report: Record<string, unknown> = {
+    const { askAssistant } = await import("@/lib/assistant.server");
+    const answer = await askAssistant(
+      "label 1275",
+      z.object({
+        advice: z.string(),
+        gaps: z.array(z.string()).max(8),
+        recommendedPath: z.enum(["cde", "incubator_1275", "both_review"]),
+      }),
+      `قيّم توافق مشروع مع مسار CDE أو حاضنة 1275:
+${JSON.stringify(data)}
+وصف المشروع: ${data.projectDescription}
+أجب بالعربية.`,
+    );
+    // The score and the first path come from the boxes the member ticked.
+    const report = {
       recommendedPath,
       compatibilityScore: points,
       cdeChecklist: [
@@ -481,33 +457,9 @@ export const runLabel1275Assessment = createServerFn({ method: "POST" })
         "نموذج العمل التجاري BMC",
         "الجوانب المالية للمشروع",
       ],
-      advice: "",
+      assistantAnswered: answer !== null,
+      ...answer,
     };
-
-    try {
-      const { generateObject } = await import("ai");
-      const { resolveChatModel } = await import("@/lib/ai-model.server");
-      const { model } = resolveChatModel();
-      const { object } = await generateObject({
-        model,
-        schema: z.object({
-          advice: z.string(),
-          gaps: z.array(z.string()).max(8),
-          recommendedPath: z.enum(["cde", "incubator_1275", "both_review"]),
-        }),
-        prompt: `قيّم توافق مشروع مع مسار CDE أو حاضنة 1275:
-${JSON.stringify(data)}
-وصف المشروع: ${data.projectDescription}
-أجب بالعربية.`,
-      });
-      report = { ...report, ...object };
-    } catch {
-      report.advice =
-        recommendedPath === "incubator_1275"
-          ? "مشروعك يميل لمسار الحاضنة 1275 — ركّز على الابتكار وPitch Deck ومؤشرات النمو."
-          : "مشروعك يميل لمسار CDE — ركّز على دراسة السوق والجدوى الاقتصادية.";
-      report.gaps = data.hasPitchDeck ? [] : ["إعداد Pitch Deck", "توثيق مؤشرات النمو"];
-    }
 
     const { data: row, error } = await supabase
       .from("startup_assessments")

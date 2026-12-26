@@ -27,6 +27,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
+import { RunError } from "@/components/RunError";
 import { tr } from "@/lib/tr";
 
 type ServiceId = (typeof smeServiceIds)[number];
@@ -87,7 +88,6 @@ function AiAuditPanel() {
       qc.invalidateQueries({ queryKey: ["sme-audits"] });
       qc.invalidateQueries({ queryKey: ["sme-overview"] });
     },
-    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   return (
@@ -118,6 +118,7 @@ function AiAuditPanel() {
             {run.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
             {t("sme.audit.run")}
           </Button>
+          <RunError error={run.error} />
         </CardContent>
       </Card>
 

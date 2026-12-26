@@ -371,35 +371,19 @@ export const runAiAudit = createServerFn({ method: "POST" })
       recommendations: z.array(z.string()).min(2).max(10),
     });
 
-    let report: z.infer<typeof auditSchema>;
-    try {
-      const { generateObject } = await import("ai");
-      const { resolveChatModel } = await import("@/lib/ai-model.server");
-      const { model } = resolveChatModel();
-      const { object } = await generateObject({
-        model,
-        schema: auditSchema,
-        prompt: `أنت مدقق محاسبي خبير في الجزائر. حلّل الوثائق المحاسبية التالية لمؤسسة SME:
+    const { askAssistant, NOTHING_SAVED } = await import("@/lib/assistant.server");
+    const report = await askAssistant(
+      "sme audit",
+      auditSchema,
+      `أنت مدقق محاسبي خبير في الجزائر. حلّل الوثائق المحاسبية التالية لمؤسسة SME:
 الاسم: ${company?.legal_name ?? "غير محدد"}، القطاع: ${company?.sector ?? "—"}، الفترة: ${data.periodLabel ?? "غير محددة"}.
 
 الوثائق:
 ${data.documentContent.slice(0, 12000)}
 
 اكتشف الأخطاء والمخاطر المحاسبية والجبائية. أعطِ ملخصاً ودرجة من 100 وملاحظات وتوصيات بالعربية.`,
-      });
-      report = object;
-    } catch {
-      report = {
-        summary: "تعذّر الاتصال بنموذج الذكاء الاصطناعي. راجع الوثائق يدوياً أو أعد المحاولة.",
-        score: 50,
-        findings: [
-          { severity: "warning", text: "لم يكتمل التحليل الآلي — تحقق من اتصال AI." },
-          { severity: "info", text: "راجع التوازنات والقيود اليومية يدوياً." },
-        ],
-        risks: ["عدم اكتمال التدقيق الآلي"],
-        recommendations: ["أعد المحاولة لاحقاً", "استشر محاسباً معتمداً"],
-      };
-    }
+    );
+    if (!report) throw new Error(NOTHING_SAVED);
 
     const title =
       data.title ?? `تدقيق ذكي — ${data.periodLabel ?? new Date().toISOString().slice(0, 10)}`;

@@ -25,6 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
 import { StartupCanvas, StartupFinancialPlan } from "@/components/memo/StartupTools";
+import { RunError } from "@/components/RunError";
 import { tr } from "@/lib/tr";
 
 const VALID = [
@@ -81,6 +82,22 @@ function StartupServicePage() {
   );
 }
 
+/** The score was saved, but the assistant wrote nothing about it. */
+function assistantSilent(report: unknown) {
+  return (
+    (report as { assistantAnswered?: boolean } | null | undefined)?.assistantAnswered === false
+  );
+}
+
+function NoAnswer() {
+  const { t } = useTranslation();
+  return (
+    <p role="status" className="rounded-lg border border-warning/50 bg-warning/10 p-3">
+      {t("startup.noAnswer")}
+    </p>
+  );
+}
+
 function ReadinessPanel() {
   const { t } = useTranslation();
   const qc = useQueryClient();
@@ -101,8 +118,9 @@ function ReadinessPanel() {
 
   const run = useMutation({
     mutationFn: () => runFn({ ...scores, notes: notes || undefined }),
-    onSuccess: () => {
-      toast.success(t("startup.runDone"));
+    onSuccess: (res) => {
+      if (assistantSilent(res.assessment?.report)) toast.warning(t("startup.noAnswer"));
+      else toast.success(t("startup.runDone"));
       qc.invalidateQueries({ queryKey: ["startup-assessment", "readiness"] });
       qc.invalidateQueries({ queryKey: ["startup-overview"] });
     },
@@ -148,6 +166,7 @@ function ReadinessPanel() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
+            {assistantSilent(report) && <NoAnswer />}
             {typeof report?.diagnosis === "string" && <p>{report.diagnosis}</p>}
             {Array.isArray(report?.actionPlan) && (
               <ul className="list-disc list-inside space-y-1 text-muted-foreground">
@@ -183,7 +202,6 @@ function InvestorPanel() {
       toast.success(t("startup.runDone"));
       qc.invalidateQueries({ queryKey: ["startup-assessment", "investor"] });
     },
-    onError: (e: Error) => toast.error(tr(e.message)),
   });
 
   const report = latest?.assessment?.report as Record<string, unknown> | undefined;
@@ -209,8 +227,10 @@ function InvestorPanel() {
             <Textarea value={projections} onChange={(e) => setProj(e.target.value)} rows={3} />
           </div>
           <Button onClick={() => run.mutate()} disabled={run.isPending}>
+            {run.isPending && <Loader2 className="animate-spin" aria-hidden />}
             {t("startup.investor.run")}
           </Button>
+          <RunError error={run.error} />
         </CardContent>
       </Card>
       {latest?.assessment && (
@@ -412,8 +432,9 @@ function Label1275Panel() {
 
   const run = useMutation({
     mutationFn: () => runFn({ ...flags, projectDescription }),
-    onSuccess: () => {
-      toast.success(t("startup.runDone"));
+    onSuccess: (res) => {
+      if (assistantSilent(res.assessment?.report)) toast.warning(t("startup.noAnswer"));
+      else toast.success(t("startup.runDone"));
       qc.invalidateQueries({ queryKey: ["startup-assessment", "label1275"] });
     },
     onError: (e: Error) => toast.error(tr(e.message)),
@@ -457,6 +478,7 @@ function Label1275Panel() {
             </CardTitle>
           </CardHeader>
           <CardContent className="text-sm space-y-2">
+            {assistantSilent(report) && <NoAnswer />}
             {typeof report?.advice === "string" && <p>{report.advice}</p>}
             {Array.isArray(report?.gaps) && (
               <ul className="list-disc list-inside text-muted-foreground">

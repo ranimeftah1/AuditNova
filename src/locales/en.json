@@ -241,12 +241,21 @@
   },
   "contact": {
     "title": "Contact us",
-    "subtitle": "We're here to help.",
+    "subtitle": "Write your question or request, and we answer by email.",
     "name": "Full name",
     "email": "Email",
     "message": "Your message",
-    "send": "Send",
-    "sent": "Thanks, we received your message."
+    "send": "Send message",
+    "sending": "Sending…",
+    "nameError": "Enter your name (at least 2 characters).",
+    "emailError": "Enter your full address, for example: name@example.dz",
+    "messageError": "Write a message of 10 to 2000 characters.",
+    "privacy": "We use your name and email only to answer you, and erase the message after 12 months.",
+    "privacyLink": "Privacy policy",
+    "notSent": "Your message was not sent",
+    "sent": "We received your message",
+    "sentBody": "We will answer at {{email}}. Check that the address is right, and look in your spam folder.",
+    "again": "Write another message"
   },
   "auth": {
     "welcome": "Welcome back",
@@ -564,7 +573,8 @@
       ],
       "conclusion": "Traditional business project → CDE. Innovative/tech startup → Incubator 1275.",
       "cta": "Assess your project path now"
-    }
+    },
+    "noAnswer": "The score comes only from your answers. The assistant did not answer, so there is no written analysis: run the assessment again in a moment to get it."
   },
   "sme": {
     "hub": {

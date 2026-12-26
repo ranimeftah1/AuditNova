@@ -241,12 +241,21 @@
   },
   "contact": {
     "title": "Contactez-nous",
-    "subtitle": "Nous sommes là pour vous accompagner.",
+    "subtitle": "Écrivez votre question ou votre demande : nous répondons par e-mail.",
     "name": "Nom complet",
     "email": "E-mail",
     "message": "Votre message",
-    "send": "Envoyer",
-    "sent": "Merci, votre message est bien reçu."
+    "send": "Envoyer le message",
+    "sending": "Envoi en cours…",
+    "nameError": "Écrivez votre nom (2 caractères au moins).",
+    "emailError": "Écrivez votre adresse complète, par exemple : nom@exemple.dz",
+    "messageError": "Écrivez un message de 10 à 2000 caractères.",
+    "privacy": "Votre nom et votre e-mail servent uniquement à vous répondre. Le message est effacé après 12 mois.",
+    "privacyLink": "Politique de confidentialité",
+    "notSent": "Votre message n'est pas parti",
+    "sent": "Votre message est bien arrivé",
+    "sentBody": "Nous répondrons à {{email}}. Vérifiez l'adresse, et pensez à regarder vos courriers indésirables.",
+    "again": "Écrire un autre message"
   },
   "auth": {
     "welcome": "Bon retour",
@@ -564,7 +573,8 @@
       ],
       "conclusion": "Projet traditionnel → CDE. Projet innovant/tech → Incubateur 1275.",
       "cta": "Évaluez votre parcours maintenant"
-    }
+    },
+    "noAnswer": "Le score vient uniquement de vos réponses. L'assistant n'a pas répondu, il n'y a donc pas d'analyse écrite : relancez l'évaluation dans un moment pour l'obtenir."
   },
   "sme": {
     "hub": {
