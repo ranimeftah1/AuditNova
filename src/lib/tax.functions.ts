@@ -297,6 +297,8 @@ export async function saveInvoiceFor(context: Ctx, data: z.output<typeof Invoice
     if (error) throw new Error(error.message);
     row = updated;
   } else {
+    const { assertRoom } = await import("@/lib/plans.server");
+    await assertRoom("invoices", owner, context.userId);
     const { data: inserted, error } = await context.supabase
       .from("tax_invoices")
       .insert(payload)
@@ -404,6 +406,8 @@ export const upsertPayrollSlip = createServerFn({ method: "POST" })
       if (error) throw new Error(error.message);
       row = updated;
     } else {
+      const { assertRoom } = await import("@/lib/plans.server");
+      await assertRoom("payslips", owner, context.userId);
       const { data: inserted, error } = await context.supabase
         .from("payroll_slips")
         .insert(payload)

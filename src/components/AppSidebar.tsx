@@ -50,6 +50,7 @@ import {
   Target,
   Store,
   MessageSquareText,
+  CreditCard,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import type { LucideIcon } from "lucide-react";
@@ -303,6 +304,14 @@ export function AppSidebar({
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild isActive={path === "/dashboard/subscription"}>
+              <Link to="/dashboard/subscription">
+                <CreditCard className="h-4 w-4" />
+                <span>{tr("اشتراكي")}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={path === "/dashboard/privacy"}>
               <Link to="/dashboard/privacy">

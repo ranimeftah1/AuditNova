@@ -27,6 +27,7 @@ import { Route as AuthenticatedDashboardWorkspaceRouteImport } from './routes/_a
 import { Route as AuthenticatedDashboardTrainingRouteImport } from './routes/_authenticated/dashboard.training'
 import { Route as AuthenticatedDashboardTeachingRouteImport } from './routes/_authenticated/dashboard.teaching'
 import { Route as AuthenticatedDashboardSupervisionRouteImport } from './routes/_authenticated/dashboard.supervision'
+import { Route as AuthenticatedDashboardSubscriptionRouteImport } from './routes/_authenticated/dashboard.subscription'
 import { Route as AuthenticatedDashboardStartupRouteImport } from './routes/_authenticated/dashboard.startup'
 import { Route as AuthenticatedDashboardSmeRouteImport } from './routes/_authenticated/dashboard.sme'
 import { Route as AuthenticatedDashboardSchemaRouteImport } from './routes/_authenticated/dashboard.schema'
@@ -83,6 +84,7 @@ import { Route as AuthenticatedDashboardCoursesSlugRouteImport } from './routes/
 import { Route as AuthenticatedDashboardCdeModuleRouteImport } from './routes/_authenticated/dashboard.cde.$module'
 import { Route as AuthenticatedDashboardAiChatThreadIdRouteImport } from './routes/_authenticated/dashboard.ai-chat.$threadId'
 import { Route as AuthenticatedDashboardAdminUsersRouteImport } from './routes/_authenticated/dashboard.admin.users'
+import { Route as AuthenticatedDashboardAdminSubscriptionsRouteImport } from './routes/_authenticated/dashboard.admin.subscriptions'
 import { Route as AuthenticatedDashboardAdminPagesRouteImport } from './routes/_authenticated/dashboard.admin.pages'
 import { Route as AuthenticatedDashboardAdminNotificationsRouteImport } from './routes/_authenticated/dashboard.admin.notifications'
 import { Route as AuthenticatedDashboardAdminMessagesRouteImport } from './routes/_authenticated/dashboard.admin.messages'
@@ -181,6 +183,12 @@ const AuthenticatedDashboardSupervisionRoute =
   AuthenticatedDashboardSupervisionRouteImport.update({
     id: '/supervision',
     path: '/supervision',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardSubscriptionRoute =
+  AuthenticatedDashboardSubscriptionRouteImport.update({
+    id: '/subscription',
+    path: '/subscription',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardStartupRoute =
@@ -519,6 +527,12 @@ const AuthenticatedDashboardAdminUsersRoute =
     path: '/users',
     getParentRoute: () => AuthenticatedDashboardAdminRoute,
   } as any)
+const AuthenticatedDashboardAdminSubscriptionsRoute =
+  AuthenticatedDashboardAdminSubscriptionsRouteImport.update({
+    id: '/subscriptions',
+    path: '/subscriptions',
+    getParentRoute: () => AuthenticatedDashboardAdminRoute,
+  } as any)
 const AuthenticatedDashboardAdminPagesRoute =
   AuthenticatedDashboardAdminPagesRouteImport.update({
     id: '/pages',
@@ -606,6 +620,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/schema': typeof AuthenticatedDashboardSchemaRoute
   '/dashboard/sme': typeof AuthenticatedDashboardSmeRouteWithChildren
   '/dashboard/startup': typeof AuthenticatedDashboardStartupRouteWithChildren
+  '/dashboard/subscription': typeof AuthenticatedDashboardSubscriptionRoute
   '/dashboard/supervision': typeof AuthenticatedDashboardSupervisionRouteWithChildren
   '/dashboard/teaching': typeof AuthenticatedDashboardTeachingRoute
   '/dashboard/training': typeof AuthenticatedDashboardTrainingRoute
@@ -616,6 +631,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/admin/messages': typeof AuthenticatedDashboardAdminMessagesRoute
   '/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
   '/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
+  '/dashboard/admin/subscriptions': typeof AuthenticatedDashboardAdminSubscriptionsRoute
   '/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
   '/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
@@ -683,6 +699,7 @@ export interface FileRoutesByTo {
   '/dashboard/schema': typeof AuthenticatedDashboardSchemaRoute
   '/dashboard/sme': typeof AuthenticatedDashboardSmeRouteWithChildren
   '/dashboard/startup': typeof AuthenticatedDashboardStartupRouteWithChildren
+  '/dashboard/subscription': typeof AuthenticatedDashboardSubscriptionRoute
   '/dashboard/supervision': typeof AuthenticatedDashboardSupervisionRouteWithChildren
   '/dashboard/teaching': typeof AuthenticatedDashboardTeachingRoute
   '/dashboard/training': typeof AuthenticatedDashboardTrainingRoute
@@ -693,6 +710,7 @@ export interface FileRoutesByTo {
   '/dashboard/admin/messages': typeof AuthenticatedDashboardAdminMessagesRoute
   '/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
   '/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
+  '/dashboard/admin/subscriptions': typeof AuthenticatedDashboardAdminSubscriptionsRoute
   '/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
   '/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
@@ -765,6 +783,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/schema': typeof AuthenticatedDashboardSchemaRoute
   '/_authenticated/dashboard/sme': typeof AuthenticatedDashboardSmeRouteWithChildren
   '/_authenticated/dashboard/startup': typeof AuthenticatedDashboardStartupRouteWithChildren
+  '/_authenticated/dashboard/subscription': typeof AuthenticatedDashboardSubscriptionRoute
   '/_authenticated/dashboard/supervision': typeof AuthenticatedDashboardSupervisionRouteWithChildren
   '/_authenticated/dashboard/teaching': typeof AuthenticatedDashboardTeachingRoute
   '/_authenticated/dashboard/training': typeof AuthenticatedDashboardTrainingRoute
@@ -775,6 +794,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/admin/messages': typeof AuthenticatedDashboardAdminMessagesRoute
   '/_authenticated/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
   '/_authenticated/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
+  '/_authenticated/dashboard/admin/subscriptions': typeof AuthenticatedDashboardAdminSubscriptionsRoute
   '/_authenticated/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
   '/_authenticated/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/_authenticated/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
@@ -847,6 +867,7 @@ export interface FileRouteTypes {
     | '/dashboard/schema'
     | '/dashboard/sme'
     | '/dashboard/startup'
+    | '/dashboard/subscription'
     | '/dashboard/supervision'
     | '/dashboard/teaching'
     | '/dashboard/training'
@@ -857,6 +878,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin/messages'
     | '/dashboard/admin/notifications'
     | '/dashboard/admin/pages'
+    | '/dashboard/admin/subscriptions'
     | '/dashboard/admin/users'
     | '/dashboard/ai-chat/$threadId'
     | '/dashboard/cde/$module'
@@ -924,6 +946,7 @@ export interface FileRouteTypes {
     | '/dashboard/schema'
     | '/dashboard/sme'
     | '/dashboard/startup'
+    | '/dashboard/subscription'
     | '/dashboard/supervision'
     | '/dashboard/teaching'
     | '/dashboard/training'
@@ -934,6 +957,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin/messages'
     | '/dashboard/admin/notifications'
     | '/dashboard/admin/pages'
+    | '/dashboard/admin/subscriptions'
     | '/dashboard/admin/users'
     | '/dashboard/ai-chat/$threadId'
     | '/dashboard/cde/$module'
@@ -1005,6 +1029,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/schema'
     | '/_authenticated/dashboard/sme'
     | '/_authenticated/dashboard/startup'
+    | '/_authenticated/dashboard/subscription'
     | '/_authenticated/dashboard/supervision'
     | '/_authenticated/dashboard/teaching'
     | '/_authenticated/dashboard/training'
@@ -1015,6 +1040,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/admin/messages'
     | '/_authenticated/dashboard/admin/notifications'
     | '/_authenticated/dashboard/admin/pages'
+    | '/_authenticated/dashboard/admin/subscriptions'
     | '/_authenticated/dashboard/admin/users'
     | '/_authenticated/dashboard/ai-chat/$threadId'
     | '/_authenticated/dashboard/cde/$module'
@@ -1172,6 +1198,13 @@ declare module '@tanstack/react-router' {
       path: '/supervision'
       fullPath: '/dashboard/supervision'
       preLoaderRoute: typeof AuthenticatedDashboardSupervisionRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/subscription': {
+      id: '/_authenticated/dashboard/subscription'
+      path: '/subscription'
+      fullPath: '/dashboard/subscription'
+      preLoaderRoute: typeof AuthenticatedDashboardSubscriptionRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/startup': {
@@ -1566,6 +1599,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardAdminUsersRouteImport
       parentRoute: typeof AuthenticatedDashboardAdminRoute
     }
+    '/_authenticated/dashboard/admin/subscriptions': {
+      id: '/_authenticated/dashboard/admin/subscriptions'
+      path: '/subscriptions'
+      fullPath: '/dashboard/admin/subscriptions'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminSubscriptionsRouteImport
+      parentRoute: typeof AuthenticatedDashboardAdminRoute
+    }
     '/_authenticated/dashboard/admin/pages': {
       id: '/_authenticated/dashboard/admin/pages'
       path: '/pages'
@@ -1610,6 +1650,7 @@ interface AuthenticatedDashboardAdminRouteChildren {
   AuthenticatedDashboardAdminMessagesRoute: typeof AuthenticatedDashboardAdminMessagesRoute
   AuthenticatedDashboardAdminNotificationsRoute: typeof AuthenticatedDashboardAdminNotificationsRoute
   AuthenticatedDashboardAdminPagesRoute: typeof AuthenticatedDashboardAdminPagesRoute
+  AuthenticatedDashboardAdminSubscriptionsRoute: typeof AuthenticatedDashboardAdminSubscriptionsRoute
   AuthenticatedDashboardAdminUsersRoute: typeof AuthenticatedDashboardAdminUsersRoute
   AuthenticatedDashboardAdminIndexRoute: typeof AuthenticatedDashboardAdminIndexRoute
 }
@@ -1626,6 +1667,8 @@ const AuthenticatedDashboardAdminRouteChildren: AuthenticatedDashboardAdminRoute
       AuthenticatedDashboardAdminNotificationsRoute,
     AuthenticatedDashboardAdminPagesRoute:
       AuthenticatedDashboardAdminPagesRoute,
+    AuthenticatedDashboardAdminSubscriptionsRoute:
+      AuthenticatedDashboardAdminSubscriptionsRoute,
     AuthenticatedDashboardAdminUsersRoute:
       AuthenticatedDashboardAdminUsersRoute,
     AuthenticatedDashboardAdminIndexRoute:
@@ -1788,6 +1831,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardSchemaRoute: typeof AuthenticatedDashboardSchemaRoute
   AuthenticatedDashboardSmeRoute: typeof AuthenticatedDashboardSmeRouteWithChildren
   AuthenticatedDashboardStartupRoute: typeof AuthenticatedDashboardStartupRouteWithChildren
+  AuthenticatedDashboardSubscriptionRoute: typeof AuthenticatedDashboardSubscriptionRoute
   AuthenticatedDashboardSupervisionRoute: typeof AuthenticatedDashboardSupervisionRouteWithChildren
   AuthenticatedDashboardTeachingRoute: typeof AuthenticatedDashboardTeachingRoute
   AuthenticatedDashboardTrainingRoute: typeof AuthenticatedDashboardTrainingRoute
@@ -1858,6 +1902,8 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
     AuthenticatedDashboardSmeRoute: AuthenticatedDashboardSmeRouteWithChildren,
     AuthenticatedDashboardStartupRoute:
       AuthenticatedDashboardStartupRouteWithChildren,
+    AuthenticatedDashboardSubscriptionRoute:
+      AuthenticatedDashboardSubscriptionRoute,
     AuthenticatedDashboardSupervisionRoute:
       AuthenticatedDashboardSupervisionRouteWithChildren,
     AuthenticatedDashboardTeachingRoute: AuthenticatedDashboardTeachingRoute,

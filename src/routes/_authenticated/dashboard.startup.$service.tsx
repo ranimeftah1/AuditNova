@@ -27,6 +27,7 @@ import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
 import { StartupCanvas, StartupFinancialPlan } from "@/components/memo/StartupTools";
 import { RunError } from "@/components/RunError";
 import { tr } from "@/lib/tr";
+import { SCALE_HINT, ScoreScale } from "@/components/ScoreScale";
 
 const VALID = [
   "readiness",
@@ -82,6 +83,8 @@ function StartupServicePage() {
   );
 }
 
+const READINESS = ["management", "finance", "governance", "legal", "risk"] as const;
+
 /** The score was saved, but the assistant wrote nothing about it. */
 function assistantSilent(report: unknown) {
   return (
@@ -107,17 +110,13 @@ function ReadinessPanel() {
     queryKey: ["startup-assessment", "readiness"],
     queryFn: () => latestFn({ kind: "readiness" }),
   });
-  const [scores, setScores] = useState({
-    management: 3,
-    finance: 3,
-    governance: 3,
-    legal: 3,
-    risk: 3,
-  });
+  const [scores, setScores] = useState<Partial<Record<(typeof READINESS)[number], number>>>({});
+  const [asked, setAsked] = useState(false);
+  const missing = READINESS.filter((k) => !scores[k]);
   const [notes, setNotes] = useState("");
 
   const run = useMutation({
-    mutationFn: () => runFn({ ...scores, notes: notes || undefined }),
+    mutationFn: () => runFn({ ...scores, notes: notes || undefined } as never),
     onSuccess: (res) => {
       if (assistantSilent(res.assessment?.report)) toast.warning(t("startup.noAnswer"));
       else toast.success(t("startup.runDone"));
@@ -136,23 +135,29 @@ function ReadinessPanel() {
           <CardTitle className="text-base">{t("startup.readiness.formTitle")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {(["management", "finance", "governance", "legal", "risk"] as const).map((k) => (
-            <div key={k} className="space-y-1">
-              <Label>{t(`startup.readiness.${k}`)} (1-5)</Label>
-              <Input
-                type="number"
-                min={1}
-                max={5}
-                value={scores[k]}
-                onChange={(e) => setScores((s) => ({ ...s, [k]: Number(e.target.value) }))}
-              />
-            </div>
+          <p className="text-sm text-muted-foreground">{tr(SCALE_HINT)}</p>
+          {READINESS.map((k) => (
+            <ScoreScale
+              key={k}
+              name={k}
+              label={t(`startup.readiness.${k}`)}
+              value={scores[k]}
+              onChange={(n) => setScores((s) => ({ ...s, [k]: n }))}
+              missing={asked && !scores[k]}
+            />
           ))}
           <div className="space-y-1">
             <Label>{t("startup.readiness.notes")}</Label>
             <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
           </div>
-          <Button onClick={() => run.mutate()} disabled={run.isPending}>
+          <Button
+            onClick={() => {
+              setAsked(true);
+              if (missing.length) document.getElementsByName(missing[0])[0]?.focus();
+              else run.mutate();
+            }}
+            disabled={run.isPending}
+          >
             {run.isPending && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
             {t("startup.readiness.run")}
           </Button>

@@ -29,6 +29,7 @@ import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
 import { RunError } from "@/components/RunError";
 import { tr } from "@/lib/tr";
+import { SCALE_HINT, ScoreScale } from "@/components/ScoreScale";
 
 type ServiceId = (typeof smeServiceIds)[number];
 
@@ -391,11 +392,8 @@ function InternalControlPanel() {
   const [scores, setScores] = useState<Record<string, number>>({});
   const [notes, setNotes] = useState("");
 
-  useEffect(() => {
-    const init: Record<string, number> = {};
-    for (const id of CONTROL_QUESTION_IDS) init[id] = 3;
-    setScores(init);
-  }, []);
+  const [asked, setAsked] = useState(false);
+  const missing = CONTROL_QUESTION_IDS.filter((id) => !scores[id]);
 
   const run = useMutation({
     mutationFn: () => runFn({ scores, notes: notes || undefined }),
@@ -426,29 +424,29 @@ function InternalControlPanel() {
           <CardTitle className="text-base">{t("sme.control.formTitle")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          <p className="text-sm text-muted-foreground">{tr(SCALE_HINT)}</p>
           {CONTROL_QUESTION_IDS.map((id) => (
-            <div key={id} className="space-y-2">
-              <Label>{t(`sme.control.questions.${id}`)}</Label>
-              <div className="flex gap-2">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <Button
-                    key={n}
-                    type="button"
-                    size="sm"
-                    variant={scores[id] === n ? "default" : "outline"}
-                    onClick={() => setScores((s) => ({ ...s, [id]: n }))}
-                  >
-                    {n}
-                  </Button>
-                ))}
-              </div>
-            </div>
+            <ScoreScale
+              key={id}
+              name={id}
+              label={t(`sme.control.questions.${id}`)}
+              value={scores[id]}
+              onChange={(n) => setScores((s) => ({ ...s, [id]: n }))}
+              missing={asked && !scores[id]}
+            />
           ))}
           <div>
             <Label>{t("sme.control.notes")}</Label>
             <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
           </div>
-          <Button onClick={() => run.mutate()} disabled={run.isPending}>
+          <Button
+            onClick={() => {
+              setAsked(true);
+              if (missing.length) document.getElementsByName(missing[0])[0]?.focus();
+              else run.mutate();
+            }}
+            disabled={run.isPending}
+          >
             {run.isPending && <Loader2 className="h-4 w-4 animate-spin me-2" />}
             {t("sme.control.run")}
           </Button>
@@ -466,6 +464,9 @@ function InternalControlPanel() {
               <p className="text-3xl font-bold">{totalScore}/100</p>
               <Progress value={totalScore} className="mt-2" />
             </div>
+            {(report as { assistantAnswered?: boolean } | null)?.assistantAnswered === false && (
+              <p className="text-sm text-muted-foreground">{t("startup.noAnswer")}</p>
+            )}
             {report?.diagnosis && <p className="text-sm">{report.diagnosis}</p>}
             {report?.strengths && (
               <div>

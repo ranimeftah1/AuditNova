@@ -122,29 +122,20 @@ export const generateFinancialPlanDraft = createServerFn({ method: "POST" })
       })
       .parse(d),
   )
-  .handler(async ({ data }) => {
-    let draft: FinancialPlanInput | null = null;
-
-    try {
-      const { generateObject } = await import("ai");
-      const { resolveChatModel } = await import("@/lib/ai-model.server");
-      const { model } = resolveChatModel();
-      const { object } = await generateObject({
-        model,
-        schema: aiPlanSchema,
-        prompt: `أنشئ مسودة خطة مالية لمشروع جزائري بناءً على قالب Business Plan وزارة Startup ونقطة التعادل.
+  .handler(async ({ data, context }) => {
+    const { askAssistant, SILENT } = await import("@/lib/assistant.server");
+    const answer = await askAssistant(
+      context.userId,
+      "five-year plan",
+      aiPlanSchema,
+      `أنشئ مسودة خطة مالية لمشروع جزائري بناءً على قالب Business Plan وزارة Startup ونقطة التعادل.
 المشروع: ${data.projectTitle}
 الوصف: ${data.projectSummary}
 املأ: تكاليف متغيرة (CV)، تكاليف ثابتة (CF)، منتج واحد على الأقل بكميات 5 سنوات، مشتريات مباشرة، مسير/عامل واحد على الأقل، مصاريف كراء/صيانة، استثمار معدات.
 استخدم أرقام واقعية بالدينار الجزائري.`,
-      });
-      draft = withIds(object);
-    } catch (e) {
-      console.error("[plan] suggestion failed:", e instanceof Error ? e.message : e);
-    }
-    if (!draft) {
-      throw new Error("لم يجب المساعد الآن. ما كتبته محفوظ: أكمل بيدك أو حاول بعد قليل.");
-    }
+    );
+    if (!answer) throw new Error(SILENT);
+    const draft = withIds(answer);
 
     draft.projectTitle = data.projectTitle;
     // Not saved here: the page fills the empty tables, and the member keeps what they typed.

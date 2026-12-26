@@ -1,6 +1,5 @@
-import { generateObject } from "ai";
 import { z } from "zod";
-import { resolveChatModel } from "@/lib/ai-model.server";
+import { askAssistant, SILENT } from "@/lib/assistant.server";
 import { bmcBlockIds } from "@/lib/bmc";
 import { memoSchemas, type MemoContent, type MemoPart } from "@/lib/memo/content";
 
@@ -63,17 +62,17 @@ const clip = (value: unknown): unknown =>
         : value;
 
 export async function suggestPart<K extends MemoPart>(
+  userId: string,
   part: K,
   project: { title: string; summary: string },
   /** What the other parts already say, so the memo agrees with itself. */
   known: Record<string, unknown> = {},
 ): Promise<MemoContent[K]> {
-  const { model } = resolveChatModel();
-  const { object } = await generateObject({
-    model,
-    schema: answers[part] as z.ZodType,
-    abortSignal: AbortSignal.timeout(45_000),
-    prompt: `أنت مرافق مشاريع في الجزائر تساعد حامل مشروع على كتابة مذكرته.
+  const answer = await askAssistant(
+    userId,
+    `memo ${part}`,
+    answers[part] as z.ZodType,
+    `أنت مرافق مشاريع في الجزائر تساعد حامل مشروع على كتابة مذكرته.
 ${TASKS[part]}
 
 عنوان المشروع: ${project.title}
@@ -85,6 +84,7 @@ ${TASKS[part]}
 - المبالغ بالدينار الجزائري، وهي تقديرات.
 - لا تخترع إحصاءات رسمية ولا أسماء شركات. إذا احتاج الأمر رقماً لا تعرفه، فاكتب أين يبحث عنه صاحب المشروع (الديوان الوطني للإحصائيات، المركز الوطني للسجل التجاري، غرفة التجارة، استبيان).
 - لا تستعمل رموز التنسيق مثل النجوم أو الشرطات.`,
-  });
-  return memoSchemas[part].parse(clip(object)) as MemoContent[K];
+  );
+  if (!answer) throw new Error(SILENT);
+  return memoSchemas[part].parse(clip(answer)) as MemoContent[K];
 }

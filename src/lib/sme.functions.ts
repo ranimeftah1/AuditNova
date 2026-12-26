@@ -373,6 +373,7 @@ export const runAiAudit = createServerFn({ method: "POST" })
 
     const { askAssistant, NOTHING_SAVED } = await import("@/lib/assistant.server");
     const report = await askAssistant(
+      userId,
       "sme audit",
       auditSchema,
       `أنت مدقق محاسبي خبير في الجزائر. حلّل الوثائق المحاسبية التالية لمؤسسة SME:
@@ -452,7 +453,11 @@ export const runInternalControlAssessment = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { company } = await loadContext(supabase, userId);
-    const values = CONTROL_QUESTION_IDS.map((id) => data.scores[id] ?? 3);
+    // Every question answered by the member: a missing one is never filled in for them.
+    if (CONTROL_QUESTION_IDS.some((id) => !data.scores[id])) {
+      throw new Error("أجب عن كل الأسئلة أولاً: الدرجة تُحسب من إجاباتك فقط");
+    }
+    const values = CONTROL_QUESTION_IDS.map((id) => data.scores[id]);
     const avg = values.reduce((a, b) => a + b, 0) / values.length;
     const totalScore = Math.round((avg / 5) * 100);
 
@@ -463,42 +468,25 @@ export const runInternalControlAssessment = createServerFn({ method: "POST" })
       actionPlan: z.array(z.string()).min(3).max(8),
     });
 
-    let report: z.infer<typeof reportSchema> & {
-      dimensions?: Array<{ id: string; score: number }>;
-    };
     const dimensions = CONTROL_QUESTION_IDS.map((id, i) => ({
       id,
       score: values[i] * 20,
     }));
-
-    try {
-      const { generateObject } = await import("ai");
-      const { resolveChatModel } = await import("@/lib/ai-model.server");
-      const { model } = resolveChatModel();
-      const scoresText = CONTROL_QUESTION_IDS.map((id, i) => `${id}: ${values[i]}/5`).join("، ");
-      const { object } = await generateObject({
-        model,
-        schema: reportSchema,
-        prompt: `أنت خبير رقابة داخلية لمؤسسة SME جزائرية.
+    const scoresText = CONTROL_QUESTION_IDS.map((id, i) => `${id}: ${values[i]}/5`).join("، ");
+    const { askAssistant } = await import("@/lib/assistant.server");
+    const answer = await askAssistant(
+      userId,
+      "internal control",
+      reportSchema,
+      `أنت خبير رقابة داخلية لمؤسسة SME جزائرية.
 الدرجات (1-5): ${scoresText}.
 المؤسسة: ${company?.legal_name ?? "—"}، الموظفون: ${company?.employees_count ?? "—"}.
 ملاحظات: ${data.notes ?? "لا توجد"}.
 قيّم الرقابة الداخلية واستخرج نقاط القوة والضعف وخطة تحسين بالعربية.`,
-      });
-      report = { ...object, dimensions };
-    } catch {
-      report = {
-        diagnosis: `درجة الرقابة الداخلية ${totalScore}/100 — ${totalScore >= 70 ? "مستوى مقبول" : "يحتاج تحسين"}.`,
-        strengths: ["وجود إجراءات أساسية", "وعي إداري بالرقابة"],
-        weaknesses: ["فصل المهام غير مكتمل", "توثيق الإجراءات ضعيف"],
-        actionPlan: [
-          "توثيق مصفوفة الصلاحيات",
-          "مراجعة دورية للمخزون والبنك",
-          "تدريب الموظفين على الإجراءات",
-        ],
-        dimensions,
-      };
-    }
+      { optional: true },
+    );
+    // The score is the member's own marks added up, so it stands without the assistant.
+    const report = { dimensions, assistantAnswered: answer !== null, ...answer };
 
     const { data: row, error } = await supabase
       .from("sme_control_assessments")
@@ -598,24 +586,17 @@ Runway: ${kpis.liquidity?.runwayMonths ?? "—"} شهر
 تنبيهات مخاطر: ${alerts.length}
 `;
 
-    try {
-      const { generateText } = await import("ai");
-      const { resolveChatModel } = await import("@/lib/ai-model.server");
-      const { model } = resolveChatModel();
-      const { text } = await generateText({
-        model,
-        prompt: `أنت مساعد ذكي للمسير (SME) في الجزائر. أجب بالعربية بشكل عملي ومختصر.
+    const { askForText } = await import("@/lib/assistant.server");
+    return {
+      answer: await askForText(
+        context.userId,
+        "sme question",
+        `أنت مساعد ذكي للمسير (SME) في الجزائر. أجب بالعربية بشكل عملي ومختصر.
 ${contextBlock}
 
 سؤال المسير: ${data.question}
 
 اشرح المؤشرات إن لزم واقترح حلولاً لتحسين الأداء وتقليل المخاطر.`,
-      });
-      return { answer: text };
-    } catch {
-      return {
-        answer:
-          "تعذّر الاتصال بالمساعد الذكي. تحقق من إعدادات AI أو أعد المحاولة. يمكنك مراجعة لوحة KPI والمخاطر يدوياً.",
-      };
-    }
+      ),
+    };
   });

@@ -272,6 +272,10 @@ export const respondToInvitation = createServerFn({ method: "POST" })
     if (!row || row.invite_email.toLowerCase() !== email || row.status !== "pending") {
       throw new Error("هذه الدعوة غير متاحة");
     }
+    if (data.accept) {
+      const { assertRoom } = await import("@/lib/plans.server");
+      await assertRoom("clients", userId, userId);
+    }
     const { error: upErr } = await db
       .from("client_access")
       .update(

@@ -119,7 +119,7 @@ export const suggestStudentWork = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { works, memo } = await readStudentFile(context.supabase, context.userId);
     const { suggestWork } = await import("@/lib/student/suggest.server");
-    return { content: await suggestWork(data.tool, works, memo) };
+    return { content: await suggestWork(context.userId, data.tool, works, memo) };
   });
 
 /**

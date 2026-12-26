@@ -303,6 +303,7 @@ export const runReadinessAssessment = createServerFn({ method: "POST" })
 
     const { askAssistant } = await import("@/lib/assistant.server");
     const answer = await askAssistant(
+      userId,
       "startup readiness",
       z.object({
         diagnosis: z.string(),
@@ -315,6 +316,7 @@ export const runReadinessAssessment = createServerFn({ method: "POST" })
 مؤسسة: ${company?.legal_name ?? "غير محددة"}، قطاع: ${company?.sector ?? "—"}.
 ملاحظات: ${data.notes ?? "لا توجد"}.
 أعطِ تشخيصاً وخطة تطوير عملية بالعربية.`,
+      { optional: true },
     );
     // The score is the member's own marks added up, so it stands without the assistant.
     const report = {
@@ -361,6 +363,7 @@ export const runInvestorReadiness = createServerFn({ method: "POST" })
 
     const { askAssistant, NOTHING_SAVED } = await import("@/lib/assistant.server");
     const report = await askAssistant(
+      userId,
       "investor readiness",
       z.object({
         score: z.number().int().min(0).max(100),
@@ -426,6 +429,7 @@ export const runLabel1275Assessment = createServerFn({ method: "POST" })
 
     const { askAssistant } = await import("@/lib/assistant.server");
     const answer = await askAssistant(
+      userId,
       "label 1275",
       z.object({
         advice: z.string(),
@@ -436,6 +440,7 @@ export const runLabel1275Assessment = createServerFn({ method: "POST" })
 ${JSON.stringify(data)}
 وصف المشروع: ${data.projectDescription}
 أجب بالعربية.`,
+      { optional: true },
     );
     // The score and the first path come from the boxes the member ticked.
     const report = {
@@ -564,16 +569,11 @@ export const suggestStartupCanvas = createServerFn({ method: "POST" })
       throw new Error("اكتب عنوان المشروع وفكرته أولاً (سطران يكفيان)");
     }
     const growth = computeGrowthMetrics(periods);
-    try {
-      const { suggestPart } = await import("@/lib/memo/suggest.server");
-      const content = await suggestPart("bmc", project, {
-        sector: company?.sector ?? null,
-        monthlyRevenueDzd: growth.mrr,
-        cashMonthsLeft: growth.runwayMonths,
-      });
-      return { content };
-    } catch (e) {
-      console.error("[startup] canvas suggestion failed:", e instanceof Error ? e.message : e);
-      throw new Error("لم يجب المساعد الآن. ما كتبته محفوظ: أكمل بيدك أو حاول بعد قليل.");
-    }
+    const { suggestPart } = await import("@/lib/memo/suggest.server");
+    const content = await suggestPart(userId, "bmc", project, {
+      sector: company?.sector ?? null,
+      monthlyRevenueDzd: growth.mrr,
+      cashMonthsLeft: growth.runwayMonths,
+    });
+    return { content };
   });

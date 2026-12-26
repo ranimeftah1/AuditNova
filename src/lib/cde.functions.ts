@@ -153,11 +153,9 @@ export const suggestMemoPart = createServerFn({ method: "POST" })
       throw new Error("اكتب عنوان المشروع وفكرته أولاً (سطران يكفيان)");
     }
     const { [data.part]: _mine, ...others } = parts;
-    try {
-      const { suggestPart } = await import("@/lib/memo/suggest.server");
-      return { part: data.part, content: await suggestPart(data.part, project, others) };
-    } catch (e) {
-      console.error("[memo] suggestion failed:", e instanceof Error ? e.message : e);
-      throw new Error("لم يجب المساعد الآن. ما كتبته محفوظ: أكمل بيدك أو حاول بعد قليل.");
-    }
+    const { suggestPart } = await import("@/lib/memo/suggest.server");
+    return {
+      part: data.part,
+      content: await suggestPart(context.userId, data.part, project, others),
+    };
   });

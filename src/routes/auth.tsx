@@ -20,7 +20,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ACCOUNT_TYPES, SUBTYPES } from "@/lib/account-types";
+import { AccountChooser } from "@/components/plans/AccountChooser";
+import { ACCOUNT_TYPES, SUBTYPES, type AccountType } from "@/lib/account-types";
 import { tr } from "@/lib/tr";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LEGAL_VERSION } from "@/lib/legal-content";
@@ -28,13 +29,14 @@ import { setActingClient } from "@/lib/acting-client";
 
 type Mode = "signin" | "signup";
 
-type AuthSearch = { mode?: "signin" | "signup" };
+type AuthSearch = { mode?: "signin" | "signup"; as?: AccountType };
 
 type Wilaya = { code: number; name_ar: string; name_fr: string; name_en: string };
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>): AuthSearch => ({
     mode: search.mode === "signup" ? "signup" : "signin",
+    as: ACCOUNT_TYPES.find((a) => a === search.as),
   }),
   head: () => ({
     meta: [
@@ -49,7 +51,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { mode: initialMode = "signin" } = Route.useSearch();
+  const { mode: initialMode = "signin", as = "enterprise" } = Route.useSearch();
   const [mode, setMode] = useState<Mode>(initialMode);
   const [wilayas, setWilayas] = useState<Wilaya[]>([]);
 
@@ -118,7 +120,7 @@ function AuthPage() {
                 </TabsContent>
 
                 <TabsContent value="signup" className="mt-6">
-                  <SignUpForm wilayas={wilayas} locale={i18n.resolvedLanguage ?? "ar"} />
+                  <SignUpForm wilayas={wilayas} locale={i18n.resolvedLanguage ?? "ar"} as={as} />
                 </TabsContent>
               </Tabs>
 
@@ -246,12 +248,20 @@ const signupSchema = z
   })
   .refine((d) => d.password === d.confirm, { path: ["confirm"], message: "auth.passwordMismatch" });
 
-function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) {
+function SignUpForm({
+  wilayas,
+  locale,
+  as,
+}: {
+  wilayas: Wilaya[];
+  locale: string;
+  as: AccountType;
+}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const [accountType, setAccountType] = useState<(typeof ACCOUNT_TYPES)[number]>("enterprise");
-  const [subtype, setSubtype] = useState<string>(SUBTYPES.enterprise[0]);
+  const [accountType, setAccountType] = useState<AccountType>(as);
+  const [subtype, setSubtype] = useState<string>(SUBTYPES[as][0]);
   const [wilayaCode, setWilayaCode] = useState<string>("");
   const [accepted, setAccepted] = useState(false);
 
@@ -358,45 +368,14 @@ function SignUpForm({ wilayas, locale }: { wilayas: Wilaya[]; locale: string }) 
           </Select>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <Label>{t("auth.accountType")}</Label>
-          <Select
-            value={accountType}
-            onValueChange={(v) => {
-              const at = v as (typeof ACCOUNT_TYPES)[number];
-              setAccountType(at);
-              setSubtype(SUBTYPES[at][0]);
-            }}
-          >
-            <SelectTrigger className="mt-1">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {ACCOUNT_TYPES.map((a) => (
-                <SelectItem key={a} value={a}>
-                  {t(`accounts.${a}.title`)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <Label>{t("auth.accountSubtype")}</Label>
-          <Select value={subtype} onValueChange={setSubtype}>
-            <SelectTrigger className="mt-1">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {SUBTYPES[accountType].map((s) => (
-                <SelectItem key={s} value={s}>
-                  {t(`accounts.subtypes.${s}`, { defaultValue: s })}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
+      <AccountChooser
+        type={accountType}
+        subtype={subtype}
+        onChange={(type, kind) => {
+          setAccountType(type);
+          setSubtype(kind);
+        }}
+      />
       <div className="grid grid-cols-2 gap-3">
         <div>
           <Label htmlFor="su-pw">{t("auth.password")}</Label>
