@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { memoProgress, readMemo } from "@/lib/cde.functions";
 import { isMicroEnterprise, isSme, isStartup } from "@/lib/enterprise-access";
 import { smeFigures } from "@/lib/sme.functions";
 import { startupFigures } from "@/lib/startup.functions";
@@ -300,19 +301,9 @@ export const getDashboardStats = createServerFn({ method: "GET" })
     const score = maturityScore(latest, !!company);
 
     if (isMicroEnterprise(subtype)) {
-      const [{ data: works }, { count: plans }] = await Promise.all([
-        supabase
-          .from("cde_works")
-          .select("module")
-          .eq("user_id", userId)
-          .neq("module", "financial"),
-        supabase
-          .from("financial_plans")
-          .select("user_id", { count: "exact", head: true })
-          .eq("user_id", userId),
-      ]);
-      // The financial part of the memo is kept with the financial plans.
-      const drafts = (works?.length ?? 0) + (plans ? 1 : 0);
+      // A chapter counts once something is written in it, not when its row exists.
+      const progress = memoProgress(await readMemo(supabase, userId));
+      const drafts = Object.values(progress).filter((p) => p.done > 0).length;
       const reportsCount = reports?.length ?? 0;
       return {
         stats: [

@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requireStartupAccount } from "@/lib/enterprise-access";
 import { z } from "zod";
-import { BMC_GENERATION_PROMPT, bmcBlocksSchema } from "@/lib/bmc";
+import { projectSchema } from "@/lib/cde.functions";
+import { memoSchemas, readContent } from "@/lib/memo/content";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
 
@@ -21,15 +22,6 @@ function throwIfStartupDbError(error: { message: string } | null): void {
   }
   throw new Error(error.message);
 }
-
-export const startupWorkModuleIds = ["bmc"] as const;
-export type StartupWorkModuleId = (typeof startupWorkModuleIds)[number];
-
-const startupWorkModuleSchema = z.enum(startupWorkModuleIds);
-
-const STARTUP_WORK_PROMPTS: Record<StartupWorkModuleId, string> = {
-  bmc: BMC_GENERATION_PROMPT,
-};
 
 async function loadContext(supabase: { from: (t: string) => any }, userId: string) {
   const [{ data: company }, { data: periods }, { data: risks }] = await Promise.all([
@@ -549,124 +541,87 @@ export const getLatestAssessment = createServerFn({ method: "POST" })
     return { assessment: row };
   });
 
-export const listStartupWorks = createServerFn({ method: "GET" })
+/** The business model canvas of a startup, with the title and idea of its project. */
+async function readCanvas(supabase: SupabaseClient<Database>, userId: string) {
+  const { data: row, error } = await supabase
+    .from("startup_works")
+    .select("project_title,payload,report")
+    .eq("user_id", userId)
+    .eq("module", "bmc")
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  const typed = (row?.payload ?? {}) as Record<string, string | undefined>;
+  return {
+    project: { title: row?.project_title ?? "", summary: typed.projectSummary ?? "" },
+    typed,
+    content: readContent("bmc", row?.report, [typed.projectSummary ?? "", typed.extraNotes ?? ""]),
+  };
+}
+
+export const getStartupCanvas = createServerFn({ method: "GET" })
   .middleware([...startupAuth])
   .handler(async ({ context }) => {
-    const { data, error } = await context.supabase
-      .from("startup_works")
-      .select("module,project_title,updated_at")
-      .eq("user_id", context.userId);
-    if (error?.message.includes("startup_works")) return { works: [] };
-    if (error) throw new Error(error.message);
-    return { works: data ?? [] };
+    const { project, content } = await readCanvas(context.supabase, context.userId);
+    return { project, content };
   });
 
-export const getStartupWork = createServerFn({ method: "POST" })
+export const saveStartupProject = createServerFn({ method: "POST" })
   .middleware([...startupAuth])
-  .inputValidator((d) => z.object({ module: startupWorkModuleSchema }).parse(d))
+  .inputValidator((d: unknown) => projectSchema.parse(d))
   .handler(async ({ data, context }) => {
-    const { data: row, error } = await context.supabase
-      .from("startup_works")
-      .select("*")
-      .eq("user_id", context.userId)
-      .eq("module", data.module)
-      .maybeSingle();
-    if (error?.message.includes("startup_works")) return { work: null };
+    const { typed } = await readCanvas(context.supabase, context.userId);
+    const { error } = await context.supabase.from("startup_works").upsert(
+      {
+        user_id: context.userId,
+        module: "bmc",
+        project_title: data.title,
+        payload: { ...typed, projectTitle: data.title, projectSummary: data.summary } as Json,
+      },
+      { onConflict: "user_id,module" },
+    );
     if (error) throw new Error(error.message);
-    return { work: row };
+    return { project: data };
   });
 
-export const generateStartupWork = createServerFn({ method: "POST" })
+export const saveStartupCanvas = createServerFn({ method: "POST" })
   .middleware([...startupAuth])
-  .inputValidator((d) =>
-    z
-      .object({
-        module: startupWorkModuleSchema,
-        projectTitle: z.string().min(2).max(200),
-        projectSummary: z.string().min(20).max(8000),
-        extraNotes: z.string().max(4000).optional(),
-      })
-      .parse(d),
-  )
+  .inputValidator((d: unknown) => z.object({ content: memoSchemas.bmc }).parse(d))
   .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from("startup_works").upsert(
+      {
+        user_id: context.userId,
+        module: "bmc",
+        report: { v: 2, content: data.content } as unknown as Json,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "user_id,module" },
+    );
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const suggestStartupCanvas = createServerFn({ method: "POST" })
+  .middleware([...startupAuth])
+  .handler(async ({ context }) => {
     const { supabase, userId } = context;
-    const { company, periods } = await loadContext(supabase, userId);
-    const growth = computeGrowthMetrics(periods);
-    const payload = {
-      projectTitle: data.projectTitle,
-      projectSummary: data.projectSummary,
-      extraNotes: data.extraNotes ?? "",
-    };
-
-    let report: Record<string, unknown> = {
-      sections: [
-        {
-          title: "ملخص",
-          content: `مسودة ${data.module} لمشروع «${data.projectTitle}». أكمل التفاصيل واربطها بمؤشراتك الفعلية.`,
-        },
-      ],
-    };
-
-    try {
-      const { generateObject } = await import("ai");
-      const { resolveChatModel } = await import("@/lib/ai-model.server");
-      const { model } = resolveChatModel();
-      const basePrompt = `${STARTUP_WORK_PROMPTS[data.module]}
-عنوان المشروع: ${data.projectTitle}
-وصف المشروع: ${data.projectSummary}
-ملاحظات: ${data.extraNotes ?? "لا توجد"}
-مؤسسة: ${company?.legal_name ?? "غير محددة"}، قطاع: ${company?.sector ?? "—"}
-بيانات مالية: MRR≈${growth.mrr ?? "غير متوفر"}, Runway=${growth.runwayMonths ?? "—"} شهر.
-أجب بالعربية بصيغة مناسبة لمؤسسة ناشئة تستهدف النمو والاستثمار.`;
-
-      if (data.module === "bmc") {
-        const { object } = await generateObject({
-          model,
-          schema: z.object({
-            blocks: bmcBlocksSchema,
-            checklist: z.array(z.string()).max(10).optional(),
-          }),
-          prompt: basePrompt,
-        });
-        report = object;
-      } else {
-        const { object } = await generateObject({
-          model,
-          schema: z.object({
-            sections: z
-              .array(z.object({ title: z.string(), content: z.string() }))
-              .min(3)
-              .max(12),
-            checklist: z.array(z.string()).max(10).optional(),
-          }),
-          prompt: basePrompt,
-        });
-        report = object;
-      }
-    } catch {
-      report = {
-        sections: [
-          { title: "مقدمة", content: data.projectSummary },
-          { title: "ملاحظات", content: data.extraNotes || "—" },
-        ],
-      };
+    const [{ project }, { company, periods }] = await Promise.all([
+      readCanvas(supabase, userId),
+      loadContext(supabase, userId),
+    ]);
+    if (project.title.length < 2 || project.summary.length < 20) {
+      throw new Error("اكتب عنوان المشروع وفكرته أولاً (سطران يكفيان)");
     }
-
-    const { data: row, error } = await supabase
-      .from("startup_works")
-      .upsert(
-        {
-          user_id: userId,
-          module: data.module,
-          project_title: data.projectTitle,
-          payload,
-          report: report as Json,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "user_id,module" },
-      )
-      .select("*")
-      .single();
-    throwIfStartupDbError(error);
-    return { work: row };
+    const growth = computeGrowthMetrics(periods);
+    try {
+      const { suggestPart } = await import("@/lib/memo/suggest.server");
+      const content = await suggestPart("bmc", project, {
+        sector: company?.sector ?? null,
+        monthlyRevenueDzd: growth.mrr,
+        cashMonthsLeft: growth.runwayMonths,
+      });
+      return { content };
+    } catch (e) {
+      console.error("[startup] canvas suggestion failed:", e instanceof Error ? e.message : e);
+      throw new Error("لم يجب المساعد الآن. ما كتبته محفوظ: أكمل بيدك أو حاول بعد قليل.");
+    }
   });

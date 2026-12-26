@@ -530,14 +530,6 @@
       "noData": "Ajoutez une période financière dans KPI pour voir burn rate et runway",
       "addData": "Ajouter des données"
     },
-    "work": {
-      "saved": "Brouillon enregistré",
-      "formTitle": "Détails du projet",
-      "projectTitle": "Titre du projet *",
-      "projectSummary": "Description du projet *",
-      "extraNotes": "Notes supplémentaires (optionnel)",
-      "generate": "Générer le brouillon"
-    },
     "label1275": {
       "isInnovative": "Projet innovant",
       "hasTechComponent": "Composante technique",
@@ -705,58 +697,40 @@
     }
   },
   "cde": {
-    "saved": "Brouillon enregistré",
-    "result": "Brouillon généré",
-    "hub": {
-      "title": "Mémoire CDE",
-      "subtitle": "Outils pour le mémoire CDE — de l'étude de marché aux aspects financiers",
-      "badge": "Parcours CDE",
-      "start": "Commencer",
-      "edit": "Modifier le brouillon",
-      "back": "Retour"
-    },
-    "form": {
-      "title": "Détails du projet",
-      "projectTitle": "Titre du projet *",
-      "projectSummary": "Description du projet *",
-      "extraNotes": "Notes supplémentaires (optionnel)",
-      "generate": "Générer le brouillon"
-    },
     "modules": {
       "market": {
         "title": "Étude de marché",
         "desc": "Taille du marché, concurrents, clients cibles.",
-        "longDesc": "Étude de marché complète pour mémoire CDE."
+        "longDesc": "Qui achètera, combien, et qui lui vend aujourd'hui."
       },
       "swot": {
         "title": "Analyse SWOT",
         "desc": "Forces, faiblesses, opportunités, menaces.",
-        "longDesc": "SWOT stratégique pour votre projet."
+        "longDesc": "Ce qui aide le projet et ce qui le freine, de l'intérieur et de l'extérieur."
       },
       "bmc": {
         "title": "Business Model Canvas",
         "desc": "Proposition de valeur, segments, canaux, coûts et revenus.",
-        "longDesc": "BMC complet pour votre projet."
+        "longDesc": "Tout le fonctionnement du projet sur une page. Commencez par la case 1."
       },
       "technical": {
         "title": "Étude technique",
         "desc": "Ressources, équipements, processus, planning.",
-        "longDesc": "Étude technique et opérationnelle."
+        "longDesc": "Comment vous produirez : personnes, matériel, étapes, lieu et calendrier."
       },
       "costs": {
         "title": "Coûts et revenus",
         "desc": "Estimation des investissements et charges d'exploitation.",
-        "longDesc": "Tableaux de coûts et revenus."
+        "longDesc": "Ce qu'il faut pour démarrer, ce qui sort et ce qui rentre chaque mois."
       },
       "financial": {
         "title": "Aspects financiers",
         "desc": "Seuil de rentabilité, rentabilité, trésorerie.",
-        "longDesc": "Analyse de faisabilité financière."
+        "longDesc": "Cinq ans de recettes et de dépenses, et le moment où le bénéfice commence."
       }
     }
   },
   "bmc": {
-    "title": "Business Model Canvas",
     "blocks": {
       "customerSegments": "Segments clients",
       "valuePropositions": "Propositions de valeur",
@@ -770,22 +744,8 @@
     }
   },
   "financialPlan": {
-    "title": "Plan financier du projet",
-    "subtitle": "Basé sur le BP Ministère Startup et le modèle point mort",
-    "back": "Retour",
-    "projectTitle": "Titre du projet",
-    "projectSummary": "Description (pour brouillon IA)",
     "depreciationYears": "Durée d'amortissement (ans)",
-    "save": "Enregistrer",
-    "generateAi": "Générer brouillon IA",
-    "saved": "Plan enregistré",
-    "draftReady": "Brouillon généré",
-    "addRow": "Ajouter ligne",
-    "label": "Libellé",
     "designation": "Désignation",
-    "functionality": "Fonction",
-    "unitPrice": "Prix",
-    "total": "Total",
     "tabs": {
       "breakEven": "Point mort",
       "revenue": "Chiffre d'affaires",
@@ -796,14 +756,8 @@
       "pl": "Comptes & résultats"
     },
     "be": {
-      "variable": "Coûts variables (CV) — par unité",
-      "fixed": "Coûts fixes (CF) — annuel",
       "sellingPrice": "Prix de vente unitaire",
-      "expectedQty": "Quantité annuelle prévue",
-      "unitCost": "Coût unitaire",
-      "breakEven": "Point mort (qté)",
-      "revenue": "CA annuel",
-      "funding": "Besoin financement — An 1"
+      "expectedQty": "Quantité annuelle prévue"
     },
     "pl": {
       "line": "Poste",
@@ -814,14 +768,10 @@
       "payroll": "Salaires & charges",
       "ebitda": "EBITDA",
       "depreciation": "Amortissements",
-      "net": "Résultat net",
+      "net": "Résultat avant impôt",
       "grossRate": "Tx marge brute",
       "ebitdaRate": "Tx EBITDA"
-    },
-    "synthesis": "Synthèse financement",
-    "synthesis.investment": "Investissement total",
-    "synthesis.payroll": "Masse salariale — An 1",
-    "synthesis.external": "Charges externes — An 1"
+    }
   },
   "home": {
     "hero": {
