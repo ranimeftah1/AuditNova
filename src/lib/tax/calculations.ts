@@ -101,7 +101,15 @@ export type InvoiceTotals = {
   totalHt: number;
   totalTva: number;
   totalTtc: number;
+  /** Cash only. Invoices saved before it existed do not have it. */
+  stampDuty?: number;
+  /** What is really paid: total with tax, plus the stamp duty. */
+  totalToPay?: number;
 };
+
+/** What an invoice asks for, whenever it was saved. */
+export const toPay = (t: Partial<InvoiceTotals> | null | undefined): number =>
+  Number(t?.totalToPay ?? t?.totalTtc ?? 0) || 0;
 
 export function roundDzd(n: number): number {
   return Math.round(n * 100) / 100;
@@ -244,17 +252,32 @@ export function calcG50(input: G50Input): G50Result {
   };
 }
 
-export function calcInvoiceTotals(lines: InvoiceLineInput[]): InvoiceTotals {
+/**
+ * Stamp duty on a sum paid in cash (Code du timbre, art. 100, amended by the
+ * finance law for 2025, art. 46): nothing up to 300 DA, then 1, 1.50 or 2 DA for
+ * each 100 DA, a started 100 counting as whole, on the full amount. At least 5 DA.
+ */
+export function stampDuty(amount: number): number {
+  if (amount <= 300) return 0;
+  const perHundred = amount <= 30_000 ? 1 : amount <= 100_000 ? 1.5 : 2;
+  return Math.max(5, roundDzd(Math.ceil(amount / 100) * perHundred));
+}
+
+export function calcInvoiceTotals(lines: InvoiceLineInput[], cash = false): InvoiceTotals {
   const computed = lines.map((line) => {
     const rate = TVA_RATES[line.tvaRateKey];
     const ht = roundDzd(line.quantity * line.unitPrice);
     const tva = roundDzd(ht * rate);
     return { ...line, ht, tva, ttc: roundDzd(ht + tva), rate };
   });
+  const totalTtc = roundDzd(computed.reduce((s, l) => s + l.ttc, 0));
+  const stamp = cash ? stampDuty(totalTtc) : 0;
   return {
     lines: computed,
     totalHt: roundDzd(computed.reduce((s, l) => s + l.ht, 0)),
     totalTva: roundDzd(computed.reduce((s, l) => s + l.tva, 0)),
-    totalTtc: roundDzd(computed.reduce((s, l) => s + l.ttc, 0)),
+    totalTtc,
+    stampDuty: stamp,
+    totalToPay: roundDzd(totalTtc + stamp),
   };
 }

@@ -18,17 +18,6 @@ export const METHOD_FR: Record<PaymentMethod, string> = {
 };
 
 /**
- * Stamp duty on a sum paid in cash (Code du timbre, art. 100, amended by the
- * finance law for 2025, art. 46): nothing up to 300 DA, then 1, 1.50 or 2 DA for
- * each 100 DA, a started 100 counting as whole, on the full amount. At least 5 DA.
- */
-export function stampDuty(amount: number): number {
-  if (amount <= 300) return 0;
-  const perHundred = amount <= 30_000 ? 1 : amount <= 100_000 ? 1.5 : 2;
-  return Math.max(5, roundDzd(Math.ceil(amount / 100) * perHundred));
-}
-
-/**
  * The number after the last one. The decree asks for a continuous series, so the
  * end is counted up and its zeros are kept; a series that carries the year
  * starts again with the new one.

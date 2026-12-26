@@ -3275,6 +3275,14 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      account_totals: {
+        Args: { p_from: string; p_owner: string; p_to: string };
+        Returns: {
+          account_code: string;
+          credit: number;
+          debit: number;
+        }[];
+      };
       can_write_room: {
         Args: { _assignee?: string; _room: string };
         Returns: boolean;
@@ -3333,6 +3341,13 @@ export type Database = {
           p_user_id: string;
         };
         Returns: string;
+      };
+      open_months: {
+        Args: { p_owner: string; p_to: string };
+        Returns: {
+          period_month: number;
+          period_year: number;
+        }[];
       };
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number };

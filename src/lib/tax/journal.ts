@@ -5,12 +5,14 @@
  */
 import {
   roundDzd,
+  toPay,
   type G50Result,
   type InvoiceTotals,
   type PayrollInput,
   type TvaLineInput,
 } from "./calculations";
 import { INVOICE_ACCOUNTS, TVA_RATES, type InvoiceNature, type TvaRateKey } from "./constants";
+import type { PaymentMethod } from "./invoicing";
 
 export type EntryLine = { account_code: string; label: string; debit: number; credit: number };
 
@@ -62,25 +64,53 @@ export type InvoiceForEntry = {
 };
 
 export function buildInvoiceEntry(inv: InvoiceForEntry): BuiltEntry {
-  const { totalHt, totalTva, totalTtc } = inv.totals;
+  const { totalHt, totalTva } = inv.totals;
+  const stamp = inv.totals.stampDuty ?? 0;
+  const total = toPay(inv.totals);
   const account = INVOICE_ACCOUNTS[inv.invoice_type][inv.nature];
   const lines =
     inv.invoice_type === "sale"
       ? [
-          debit("411", inv.counterparty, totalTtc),
+          debit("411", inv.counterparty, total),
           credit(account, `Vente ${inv.invoice_number}`, totalHt),
           credit("4457", "TVA collectée", totalTva),
+          credit("447", "Droit de timbre", stamp),
         ]
       : [
           debit(account, `Achat ${inv.invoice_number}`, totalHt),
           debit("4456", "TVA récupérable", totalTva),
-          credit("401", inv.counterparty, totalTtc),
+          debit("645", "Droit de timbre", stamp),
+          credit("401", inv.counterparty, total),
         ];
   return {
     entry_date: inv.invoice_date,
     reference: inv.invoice_number,
     description: `${inv.invoice_type === "sale" ? "Facture de vente" : "Facture d'achat"} ${inv.invoice_number} — ${inv.counterparty}`,
     lines: nonZero(lines),
+  };
+}
+
+export type PaymentForEntry = {
+  paid_on: string;
+  amount: number;
+  method: PaymentMethod;
+  invoice_type: "sale" | "purchase";
+  invoice_number: string;
+  counterparty: string;
+};
+
+/** A payment closes the customer's or the supplier's account, against the bank or the till. */
+export function buildPaymentEntry(p: PaymentForEntry): BuiltEntry {
+  const [account, name] = p.method === "cash" ? ["53", "Caisse"] : ["512", "Banque"];
+  const lines =
+    p.invoice_type === "sale"
+      ? [debit(account, name, p.amount), credit("411", p.counterparty, p.amount)]
+      : [debit("401", p.counterparty, p.amount), credit(account, name, p.amount)];
+  return {
+    entry_date: p.paid_on,
+    reference: p.invoice_number,
+    description: `${p.invoice_type === "sale" ? "Encaissement" : "Règlement"} ${p.invoice_number} — ${p.counterparty}`,
+    lines,
   };
 }
 

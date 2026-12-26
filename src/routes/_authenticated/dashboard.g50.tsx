@@ -229,8 +229,7 @@ function G50Page() {
       );
       qc.invalidateQueries({ queryKey: ["g50-list"] });
       qc.invalidateQueries({ queryKey: ["g50-month"] });
-      qc.invalidateQueries({ queryKey: ["scf-entries"] });
-      qc.invalidateQueries({ queryKey: ["scf-balance"] });
+      qc.invalidateQueries({ queryKey: ["scf-books"] });
     },
     onError: (e: Error) => toast.error(tr(e.message)),
   });

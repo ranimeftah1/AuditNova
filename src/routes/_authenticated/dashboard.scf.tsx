@@ -1,372 +1,213 @@
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState, useRef } from "react";
 import { toast } from "sonner";
-import {
-  BookOpen,
-  CheckCircle2,
-  Loader2,
-  Plus,
-  RefreshCw,
-  Save,
-  TriangleAlert,
-} from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { FileSpreadsheet, Loader2, RefreshCw } from "lucide-react";
+import { AccountsTab } from "@/components/books/AccountsTab";
+import { BalanceTab } from "@/components/books/BalanceTab";
+import { ClosingTab } from "@/components/books/ClosingTab";
+import { exportBooks } from "@/components/books/export-books";
+import { JournalTab } from "@/components/books/JournalTab";
+import { LedgerTab } from "@/components/books/LedgerTab";
+import { StatementsTab } from "@/components/books/StatementsTab";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { EntryLines } from "@/components/EntryLines";
-import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import {
-  generateEntriesFromData,
-  getScfBalance,
-  initScfAccounts,
-  listJournalEntries,
-  listScfAccounts,
-  upsertJournalEntry,
-} from "@/lib/tax.functions";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useOwnerArg } from "@/lib/acting-client";
-import { dateLocale, tr } from "@/lib/tr";
+import { readBooks } from "@/lib/books.functions";
+import { getCompany } from "@/lib/enterprise.functions";
+import { fmtMonth } from "@/lib/format-time";
+import { generateEntriesFromData, initScfAccounts } from "@/lib/tax.functions";
+import { tr } from "@/lib/tr";
+import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 
 export const Route = createFileRoute("/_authenticated/dashboard/scf")({
-  head: () => ({ meta: [{ title: "SCF — AuditNova" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: tr("المحاسبة SCF — AuditNova") }, { name: "robots", content: "noindex" }],
+  }),
   component: ScfPage,
 });
 
-const fmt = (n: number) =>
-  new Intl.NumberFormat(dateLocale(), { minimumFractionDigits: 2 }).format(n);
-
-const SOURCE_LABELS: Record<string, string> = {
-  invoice: "آلي — من فاتورة",
-  payroll: "آلي — من الأجور",
-  g50: "آلي — تسوية G50",
-};
-
-type EntryRow = {
-  id: string;
-  entry_date: string;
-  description: string;
-  reference: string | null;
-  source_type: string | null;
-  scf_journal_lines?: {
-    account_code: string;
-    label: string | null;
-    debit: number;
-    credit: number;
-    position: number;
-  }[];
-};
+const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 function ScfPage() {
   const qc = useQueryClient();
   const ownerArg = useOwnerArg();
+  const thisYear = new Date().getFullYear();
+  const [year, setYear] = useState(thisYear);
+  const [month, setMonth] = useState(0);
+  const readFn = useTypedServerFn(readBooks);
+  const companyFn = useTypedServerFn(getCompany);
   const initFn = useTypedServerFn(initScfAccounts);
-  const accFn = useTypedServerFn(listScfAccounts);
-  const entriesFn = useTypedServerFn(listJournalEntries);
-  const balanceFn = useTypedServerFn(getScfBalance);
-  const saveEntryFn = useTypedServerFn(upsertJournalEntry);
   const generateFn = useTypedServerFn(generateEntriesFromData);
+  const owner = ownerArg.ownerId ?? "me";
 
-  const generateMut = useMutation({
+  const { data: books, error } = useQuery({
+    queryKey: ["scf-books", owner, year, month],
+    queryFn: () => readFn({ year, month, ...ownerArg }),
+  });
+  const company = useQuery({
+    queryKey: ["company", owner],
+    queryFn: () => companyFn(ownerArg),
+  }).data?.company;
+  const refresh = () => {
+    void qc.invalidateQueries({ queryKey: ["scf-books"] });
+    void qc.invalidateQueries({ queryKey: ["closing-check"] });
+  };
+
+  const init = useMutation({ mutationFn: () => initFn(ownerArg), onSuccess: refresh });
+  // Once per file: a failed start must not ask again on every reading.
+  const started = useRef<string | null>(null);
+  const { mutate: start } = init;
+  useEffect(() => {
+    if (!books || books.accounts.length > 0 || started.current === owner) return;
+    started.current = owner;
+    start();
+  }, [books, owner, start]);
+
+  const generate = useMutation({
     mutationFn: () => generateFn(ownerArg),
     onSuccess: (d) => {
       toast.success(
-        tr("سُجّلت قيود {{v0}} فاتورة و{{v1}} شهر أجور و{{v2}} تصريح G50", {
+        tr("كُتبت قيود {{v0}} فاتورة و{{v1}} شهر أجور و{{v2}} تصريح G50", {
           v0: d.invoices,
           v1: d.payrollMonths,
           v2: d.declarations,
         }),
       );
-      qc.invalidateQueries({ queryKey: ["scf-entries"] });
-      qc.invalidateQueries({ queryKey: ["scf-balance"] });
+      refresh();
     },
     onError: (e: Error) => toast.error(tr(e.message)),
   });
-
-  const initMut = useMutation({
-    mutationFn: () => initFn(ownerArg),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["scf-accounts"] });
-      toast.success(tr("تم تهيئة المخطط المحاسبي"));
-    },
-  });
-  const { data: accData, isLoading: accLoading } = useQuery({
-    queryKey: ["scf-accounts", ownerArg.ownerId ?? "me"],
-    queryFn: () => accFn(ownerArg),
-  });
-  const { data: entriesData } = useQuery({
-    queryKey: ["scf-entries", ownerArg.ownerId ?? "me"],
-    queryFn: () => entriesFn(ownerArg),
-  });
-  const { data: balanceData } = useQuery({
-    queryKey: ["scf-balance", ownerArg.ownerId ?? "me"],
-    queryFn: () => balanceFn(ownerArg),
+  const save = useMutation({
+    mutationFn: () => exportBooks(books!, company?.legal_name ?? ""),
+    onError: () => toast.error(tr("لم يُنشأ الملف. حاول مرة أخرى.")),
   });
 
-  // Seed the chart of accounts once. Without this guard a failed or empty seed
-  // re-triggers itself on every refetch (endless requests and toasts).
-  const initTried = useRef(false);
-  const { mutate: initAccounts } = initMut;
-  useEffect(() => {
-    if (initTried.current || accLoading || (accData?.accounts?.length ?? 0) > 0) return;
-    initTried.current = true;
-    initAccounts();
-  }, [accLoading, accData?.accounts?.length, initAccounts]);
-
-  const [entry, setEntry] = useState({
-    entry_date: new Date().toISOString().slice(0, 10),
-    reference: "",
-    description: "",
-    lines: [
-      { account_code: "411", label: "Client", debit: 0, credit: 0 },
-      { account_code: "700", label: "Vente", debit: 0, credit: 0 },
-    ],
-  });
-
-  const saveMut = useMutation({
-    mutationFn: () => saveEntryFn({ ...entry, ...ownerArg } as never),
-    onSuccess: () => {
-      toast.success(tr("تم تسجيل القيد"));
-      qc.invalidateQueries({ queryKey: ["scf-entries"] });
-      qc.invalidateQueries({ queryKey: ["scf-balance"] });
-    },
-    onError: (e: Error) => toast.error(tr(e.message)),
-  });
+  const tabs = [
+    ["journal", tr("اليومية")],
+    ["ledger", tr("دفتر الأستاذ")],
+    ["balance", tr("ميزان المراجعة")],
+    ["statements", tr("النتيجة والميزانية")],
+    ["closing", tr("إقفال الشهر")],
+    ["accounts", tr("الحسابات")],
+  ] as const;
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="mx-auto max-w-6xl space-y-6 p-4 md:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <BookOpen className="h-7 w-7 text-primary" /> {tr("المحاسبة SCF")}
-          </h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            {tr("الفواتير والأجور والتصاريح المصادق عليها تُسجَّل هنا تلقائياً.")}
+          <h1 className="text-2xl font-bold">{tr("المحاسبة SCF")}</h1>
+          <p className="text-muted-foreground">
+            {tr("الفواتير والدفعات والأجور وتصاريح G50 تُسجَّل هنا وحدها.")}
           </p>
         </div>
-        <Button
-          variant="outline"
-          onClick={() => generateMut.mutate()}
-          disabled={generateMut.isPending}
-        >
-          {generateMut.isPending ? (
-            <Loader2 className="h-4 w-4 me-1 animate-spin" />
-          ) : (
-            <RefreshCw className="h-4 w-4 me-1" />
-          )}
-          {tr("إعادة توليد القيود من البيانات المحفوظة")}
-        </Button>
+        <div className="flex flex-wrap items-end gap-3">
+          <div className="w-28 space-y-1.5">
+            <Label htmlFor="books-year">{tr("السنة")}</Label>
+            <Select value={String(year)} onValueChange={(v) => v && setYear(Number(v))}>
+              <SelectTrigger id="books-year">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {[0, 1, 2, 3, 4].map((n) => (
+                  <SelectItem key={n} value={String(thisYear - n)}>
+                    {thisYear - n}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="w-44 space-y-1.5">
+            <Label htmlFor="books-month">{tr("المدة")}</Label>
+            <Select value={String(month)} onValueChange={(v) => v && setMonth(Number(v))}>
+              <SelectTrigger id="books-month">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="0">{tr("السنة كاملة")}</SelectItem>
+                {MONTHS.map((m) => (
+                  <SelectItem key={m} value={String(m)}>
+                    {fmtMonth(year, m)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <Button
+            variant="outline"
+            disabled={!books?.entries.length || save.isPending}
+            onClick={() => save.mutate()}
+          >
+            {save.isPending ? (
+              <Loader2 className="animate-spin" aria-hidden />
+            ) : (
+              <FileSpreadsheet aria-hidden />
+            )}
+            {tr("صدّر الدفاتر (Excel)")}
+          </Button>
+        </div>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            {tr("المخطط المحاسبي ({{v0}} حساب)", { v0: accData?.accounts?.length ?? 0 })}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="max-h-48 overflow-auto text-sm space-y-1">
-          {(accData?.accounts ?? []).map(
-            (a: { code: string; label: string; class_num: number }) => (
-              <div key={a.code} className="flex justify-between border-b py-1">
-                <span>
-                  {a.code} — {a.label}
-                </span>
-                <span className="text-muted-foreground">
-                  {tr("الصنف")} {a.class_num}
-                </span>
-              </div>
-            ),
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{tr("قيد يومية جديد")}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid md:grid-cols-3 gap-4">
-            <div>
-              <Label>{tr("التاريخ")}</Label>
-              <Input
-                type="date"
-                value={entry.entry_date}
-                onChange={(e) => setEntry({ ...entry, entry_date: e.target.value })}
-                className="mt-1"
-              />
+      {error && (
+        <p role="alert" className="text-destructive">
+          {tr((error as Error).message)}
+        </p>
+      )}
+      {!books && !error && <Skeleton className="h-96 w-full rounded-xl" />}
+      {books && (
+        <Tabs defaultValue="journal">
+          <TabsList className="h-auto flex-wrap justify-start">
+            {tabs.map(([id, name]) => (
+              <TabsTrigger key={id} value={id}>
+                {name}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          <TabsContent value="journal" className="mt-4 space-y-6">
+            <JournalTab books={books} refresh={refresh} />
+            <div className="flex flex-wrap items-center gap-3 border-t pt-4 text-sm text-muted-foreground">
+              <span>{tr("فاتورة أو كشف قديم لا يظهر قيده؟")}</span>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={generate.isPending}
+                onClick={() => generate.mutate()}
+              >
+                {generate.isPending ? (
+                  <Loader2 className="animate-spin" aria-hidden />
+                ) : (
+                  <RefreshCw aria-hidden />
+                )}
+                {tr("أعد كتابة القيود الآلية")}
+              </Button>
             </div>
-            <div>
-              <Label>{tr("المرجع")}</Label>
-              <Input
-                value={entry.reference}
-                onChange={(e) => setEntry({ ...entry, reference: e.target.value })}
-                className="mt-1"
-              />
-            </div>
-            <div>
-              <Label>{tr("الوصف")}</Label>
-              <Input
-                value={entry.description}
-                onChange={(e) => setEntry({ ...entry, description: e.target.value })}
-                className="mt-1"
-              />
-            </div>
-          </div>
-          {entry.lines.map((l, i) => (
-            <div key={i} className="grid grid-cols-4 gap-2">
-              <Input
-                placeholder={tr("الحساب")}
-                value={l.account_code}
-                onChange={(e) => {
-                  const n = [...entry.lines];
-                  n[i] = { ...l, account_code: e.target.value };
-                  setEntry({ ...entry, lines: n });
-                }}
-              />
-              <Input
-                placeholder={tr("البيان")}
-                value={l.label ?? ""}
-                onChange={(e) => {
-                  const n = [...entry.lines];
-                  n[i] = { ...l, label: e.target.value };
-                  setEntry({ ...entry, lines: n });
-                }}
-              />
-              <Input
-                type="number"
-                placeholder={tr("مدين")}
-                value={l.debit || ""}
-                onChange={(e) => {
-                  const n = [...entry.lines];
-                  n[i] = { ...l, debit: Number(e.target.value) };
-                  setEntry({ ...entry, lines: n });
-                }}
-              />
-              <Input
-                type="number"
-                placeholder={tr("دائن")}
-                value={l.credit || ""}
-                onChange={(e) => {
-                  const n = [...entry.lines];
-                  n[i] = { ...l, credit: Number(e.target.value) };
-                  setEntry({ ...entry, lines: n });
-                }}
-              />
-            </div>
-          ))}
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() =>
-                setEntry({
-                  ...entry,
-                  lines: [...entry.lines, { account_code: "", label: "", debit: 0, credit: 0 }],
-                })
-              }
-            >
-              <Plus className="h-4 w-4" />
-            </Button>
-            <Button onClick={() => saveMut.mutate()} disabled={saveMut.isPending}>
-              <Save className="h-4 w-4 me-1" /> {tr("حفظ")}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between gap-2">
-          <CardTitle>{tr("ميزان المراجعة")}</CardTitle>
-          {balanceData?.totals && (balanceData.balance ?? []).length > 0 && (
-            <Badge
-              variant="outline"
-              className={
-                Math.abs(balanceData.totals.debit - balanceData.totals.credit) <= 0.01
-                  ? "border-emerald-600 text-emerald-700 dark:text-emerald-400"
-                  : "border-destructive text-destructive"
-              }
-            >
-              {Math.abs(balanceData.totals.debit - balanceData.totals.credit) <= 0.01 ? (
-                <CheckCircle2 className="h-3.5 w-3.5 me-1" />
-              ) : (
-                <TriangleAlert className="h-3.5 w-3.5 me-1" />
-              )}
-              {Math.abs(balanceData.totals.debit - balanceData.totals.credit) <= 0.01
-                ? tr("متوازن")
-                : tr("غير متوازن")}
-            </Badge>
-          )}
-        </CardHeader>
-        <CardContent className="text-sm overflow-x-auto">
-          {(balanceData?.balance ?? []).length === 0 ? (
-            <p className="text-muted-foreground">
-              {tr("لا توجد قيود بعد. احفظ فاتورة أو قسيمة أجر لتظهر هنا.")}
-            </p>
-          ) : (
-            <table className="w-full tabular-nums">
-              <thead>
-                <tr className="text-xs text-muted-foreground border-b">
-                  <th className="text-start font-normal py-1.5">{tr("الحساب")}</th>
-                  <th className="text-start font-normal py-1.5">{tr("التسمية")}</th>
-                  <th className="text-end font-normal py-1.5">{tr("مدين")}</th>
-                  <th className="text-end font-normal py-1.5">{tr("دائن")}</th>
-                  <th className="text-end font-normal py-1.5">{tr("الرصيد")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {balanceData?.balance.map((b) => (
-                  <tr key={b.account_code} className="border-b">
-                    <td className="py-1.5 font-mono">
-                      <bdi>{b.account_code}</bdi>
-                    </td>
-                    <td className="py-1.5 text-muted-foreground">{b.label}</td>
-                    <td className="py-1.5 text-end">{fmt(b.debit)}</td>
-                    <td className="py-1.5 text-end">{fmt(b.credit)}</td>
-                    <td className="py-1.5 text-end">{fmt(b.balance)}</td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="font-semibold">
-                  <td className="py-1.5" colSpan={2}>
-                    {tr("المجموع")}
-                  </td>
-                  <td className="py-1.5 text-end">{fmt(balanceData?.totals.debit ?? 0)}</td>
-                  <td className="py-1.5 text-end">{fmt(balanceData?.totals.credit ?? 0)}</td>
-                  <td />
-                </tr>
-              </tfoot>
-            </table>
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{tr("اليومية")}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          {(entriesData?.entries ?? []).length === 0 && (
-            <p className="text-sm text-muted-foreground">{tr("لا توجد قيود بعد.")}</p>
-          )}
-          {(entriesData?.entries ?? []).map((e: EntryRow) => (
-            <div key={e.id} className="border rounded-lg p-3 text-sm space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-medium">
-                  {e.entry_date} — {e.description}
-                </p>
-                <Badge variant={e.source_type ? "secondary" : "outline"} className="font-normal">
-                  {e.source_type ? tr(SOURCE_LABELS[e.source_type] ?? "آلي") : tr("يدوي")}
-                </Badge>
-              </div>
-              <EntryLines
-                lines={[...(e.scf_journal_lines ?? [])].sort((a, b) => a.position - b.position)}
-              />
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+          </TabsContent>
+          <TabsContent value="ledger" className="mt-4">
+            <LedgerTab books={books} />
+          </TabsContent>
+          <TabsContent value="balance" className="mt-4">
+            <BalanceTab books={books} />
+          </TabsContent>
+          <TabsContent value="statements" className="mt-4">
+            <StatementsTab books={books} />
+          </TabsContent>
+          <TabsContent value="closing" className="mt-4">
+            <ClosingTab books={books} refresh={refresh} />
+          </TabsContent>
+          <TabsContent value="accounts" className="mt-4">
+            <AccountsTab books={books} refresh={refresh} />
+          </TabsContent>
+        </Tabs>
+      )}
     </div>
   );
 }

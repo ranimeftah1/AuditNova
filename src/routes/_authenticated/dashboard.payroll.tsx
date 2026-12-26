@@ -77,7 +77,7 @@ function PayrollPage() {
       } as never),
     onSuccess: () => {
       toast.success(tr("حُفظ كشف الأجر وحُدّث قيد أجور الشهر"));
-      for (const key of ["payroll-slips", "g50-month", "scf-entries", "scf-balance"]) {
+      for (const key of ["payroll-slips", "g50-month", "scf-books"]) {
         qc.invalidateQueries({ queryKey: [key] });
       }
     },
@@ -96,7 +96,7 @@ function PayrollPage() {
     mutationFn: (id: string) => delFn({ id, ...ownerArg }),
     onSuccess: () => {
       toast.success(tr("تم الحذف"));
-      for (const key of ["payroll-slips", "g50-month", "scf-entries", "scf-balance"]) {
+      for (const key of ["payroll-slips", "g50-month", "scf-books"]) {
         qc.invalidateQueries({ queryKey: [key] });
       }
     },

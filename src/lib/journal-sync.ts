@@ -8,18 +8,21 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
 import type { G50Result, InvoiceTotals } from "@/lib/tax/calculations";
 import type { InvoiceNature } from "@/lib/tax/constants";
+import { dbFail } from "@/lib/tax/db-error";
+import type { PaymentMethod } from "@/lib/tax/invoicing";
 import {
   buildG50SettlementEntry,
   buildInvoiceEntry,
+  buildPaymentEntry,
   buildPayrollMonthEntry,
   periodKey,
   type BuiltEntry,
 } from "@/lib/tax/journal";
 
 type Db = SupabaseClient<Database>;
-type SourceType = "invoice" | "payroll" | "g50";
+type SourceType = "invoice" | "payroll" | "g50" | "payment" | "stock";
 
-async function writeSourceEntry(
+export async function writeSourceEntry(
   db: Db,
   owner: string,
   type: SourceType,
@@ -35,7 +38,7 @@ async function writeSourceEntry(
     p_entry: (built ? { ...built, lines: undefined } : {}) as Json,
     p_lines: (built?.lines ?? []) as Json,
   });
-  if (error) throw new Error(error.message);
+  if (error) dbFail(error.message);
 }
 
 type InvoiceRow = {
@@ -66,6 +69,27 @@ export async function removeInvoiceEntry(db: Db, owner: string, invoiceId: strin
   await writeSourceEntry(db, owner, "invoice", invoiceId, invoiceId, null);
 }
 
+type PaymentRow = { id: string; paid_on: string; amount_dzd: number; method: string };
+
+/** The entry of one payment. The database removes it with the payment. */
+export async function syncPaymentEntry(
+  db: Db,
+  owner: string,
+  payment: PaymentRow,
+  inv: Pick<InvoiceRow, "invoice_number" | "invoice_type" | "seller_name" | "buyer_name">,
+) {
+  const type = inv.invoice_type === "purchase" ? "purchase" : "sale";
+  const built = buildPaymentEntry({
+    paid_on: payment.paid_on,
+    amount: Number(payment.amount_dzd),
+    method: payment.method as PaymentMethod,
+    invoice_type: type,
+    invoice_number: inv.invoice_number,
+    counterparty: type === "sale" ? inv.buyer_name : inv.seller_name,
+  });
+  await writeSourceEntry(db, owner, "payment", payment.id, payment.id, built);
+}
+
 /** Rewrites (or removes, when no slip is left) the payroll entry of one month. */
 export async function syncPayrollMonth(db: Db, owner: string, year: number, month: number) {
   const { data: slips, error } = await db
@@ -74,7 +98,7 @@ export async function syncPayrollMonth(db: Db, owner: string, year: number, mont
     .eq("user_id", owner)
     .eq("period_year", year)
     .eq("period_month", month);
-  if (error) throw new Error(error.message);
+  if (error) dbFail(error.message);
   const built = buildPayrollMonthEntry(year, month, slips ?? []);
   await writeSourceEntry(db, owner, "payroll", periodKey(year, month), null, built);
 }
@@ -112,33 +136,54 @@ export async function syncG50Entry(db: Db, owner: string, row: G50Row) {
   );
 }
 
-/** Writes the entries of everything saved so far (data entered before phase 2b). */
+/**
+ * Writes the entries of everything saved so far (data entered before phase 2b).
+ * A closed month is left as it was closed.
+ */
 export async function syncAllEntries(db: Db, owner: string) {
-  const [inv, slips, g50] = await Promise.all([
+  const [inv, slips, g50, paid, closed] = await Promise.all([
     db
       .from("tax_invoices")
       .select(
         "id, invoice_number, invoice_date, invoice_type, nature, seller_name, buyer_name, totals",
       )
       .eq("user_id", owner)
-      .limit(2000),
-    db.from("payroll_slips").select("period_year, period_month").eq("user_id", owner).limit(5000),
+      .limit(1000),
+    db.from("payroll_slips").select("period_year, period_month").eq("user_id", owner).limit(1000),
     db
       .from("g50_declarations")
       .select("id, period_year, period_month, status, computed_data")
       .eq("user_id", owner),
+    db
+      .from("invoice_payments")
+      .select("id, paid_on, amount_dzd, method, invoice_id")
+      .eq("user_id", owner)
+      .limit(1000),
+    db.from("month_closings").select("period_year, period_month").eq("user_id", owner),
   ]);
-  for (const r of [inv, slips, g50]) if (r.error) throw new Error(r.error.message);
-  for (const row of inv.data ?? []) await syncInvoiceEntry(db, owner, row);
-  const months = new Set((slips.data ?? []).map((s) => `${s.period_year}-${s.period_month}`));
-  for (const m of months) {
+  for (const r of [inv, slips, g50, paid, closed]) if (r.error) dbFail(r.error.message);
+  const shut = new Set((closed.data ?? []).map((c) => periodKey(c.period_year, c.period_month)));
+  const openDay = (day: string) => !shut.has(day.slice(0, 7));
+
+  const invoices = (inv.data ?? []).filter((i) => openDay(i.invoice_date));
+  for (const row of invoices) await syncInvoiceEntry(db, owner, row);
+  for (const p of (paid.data ?? []).filter((x) => openDay(x.paid_on))) {
+    const row = inv.data?.find((i) => i.id === p.invoice_id);
+    if (row) await syncPaymentEntry(db, owner, p, row);
+  }
+  const months = new Set((slips.data ?? []).map((s) => periodKey(s.period_year, s.period_month)));
+  const openMonths = [...months].filter((m) => !shut.has(m));
+  for (const m of openMonths) {
     const [y, mo] = m.split("-").map(Number);
     await syncPayrollMonth(db, owner, y, mo);
   }
-  for (const row of g50.data ?? []) await syncG50Entry(db, owner, row);
+  const declarations = (g50.data ?? []).filter(
+    (d) => !shut.has(periodKey(d.period_year, d.period_month)),
+  );
+  for (const row of declarations) await syncG50Entry(db, owner, row);
   return {
-    invoices: inv.data?.length ?? 0,
-    payrollMonths: months.size,
-    declarations: (g50.data ?? []).filter((d) => d.status === "validated").length,
+    invoices: invoices.length,
+    payrollMonths: openMonths.length,
+    declarations: declarations.filter((d) => d.status === "validated").length,
   };
 }

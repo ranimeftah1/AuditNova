@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ageing, nextInvoiceNumber, paymentState, stampDuty } from "@/lib/tax/invoicing";
+import { stampDuty } from "@/lib/tax/calculations";
+import { ageing, nextInvoiceNumber, paymentState } from "@/lib/tax/invoicing";
 import { amountInArabic, amountInFrench, arabicWords, frenchWords } from "@/lib/tax/words";
 import { calcIfu, ifuAdjustment, ifuOf } from "@/lib/tax/ifu";
 

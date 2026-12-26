@@ -12,6 +12,8 @@ import {
 } from "@/lib/tax/calculations";
 import { MOCK_G50_INPUT, MOCK_INVOICE, MOCK_PAYROLL } from "@/lib/tax/mock-data";
 import { IBS_RATES, INVOICE_NATURES, SCF_DEFAULT_ACCOUNTS } from "@/lib/tax/constants";
+import { dbFail } from "@/lib/tax/db-error";
+import { nextInvoiceNumber, PAYMENT_METHODS } from "@/lib/tax/invoicing";
 import { creditFromPrevious, deriveG50Sources, monthEnd } from "@/lib/tax/journal";
 import {
   removeInvoiceEntry,
@@ -67,7 +69,7 @@ const InvoiceSchema = z.object({
   ...OWNER,
   id: z.string().uuid().optional(),
   invoice_number: z.string().min(1).max(50),
-  invoice_date: z.string(),
+  invoice_date: z.string().date(),
   invoice_type: z.enum(["sale", "purchase"]).default("sale"),
   nature: z.enum(INVOICE_NATURES).default("goods"),
   seller_name: z.string().min(1).max(200),
@@ -79,6 +81,10 @@ const InvoiceSchema = z.object({
   buyer_name: z.string().min(1).max(200),
   buyer_nif: z.string().max(50).optional().nullable(),
   buyer_address: z.string().max(500).optional().nullable(),
+  buyer_rc: z.string().max(50).optional().nullable(),
+  buyer_nis: z.string().max(50).optional().nullable(),
+  due_date: z.string().date().optional().nullable(),
+  payment_method: z.enum(PAYMENT_METHODS).optional().nullable(),
   lines: z.array(InvoiceLineSchema).min(1).max(50),
   notes: z.string().max(1000).optional().nullable(),
 });
@@ -135,7 +141,7 @@ export async function resolveOwner(ctx: Ctx, ownerId?: string): Promise<string> 
     .eq("professional_id", ctx.userId)
     .eq("status", "active")
     .maybeSingle();
-  if (error) throw new Error(error.message);
+  if (error) dbFail(error.message);
   if (!data) throw new Error("لا تملك صلاحية على ملف هذه المؤسسة");
   return ownerId;
 }
@@ -178,7 +184,7 @@ export const listG50Declarations = createServerFn({ method: "GET" })
       .order("period_year", { ascending: false })
       .order("period_month", { ascending: false })
       .limit(36);
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     return { declarations: data ?? [] };
   });
 
@@ -196,7 +202,7 @@ export const getG50Declaration = createServerFn({ method: "GET" })
       .eq("period_year", data.year)
       .eq("period_month", data.month)
       .maybeSingle();
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     return { declaration: row };
   });
 
@@ -235,7 +241,7 @@ export async function saveG50For(context: Ctx, data: z.output<typeof G50InputSch
     .upsert(payload, { onConflict: "user_id,period_year,period_month" })
     .select()
     .single();
-  if (error) throw new Error(error.message);
+  if (error) dbFail(error.message);
   await syncG50Entry(context.supabase, owner, row);
   return { declaration: row, result };
 }
@@ -264,20 +270,61 @@ export const listInvoices = createServerFn({ method: "GET" })
   .inputValidator(ownerInput)
   .handler(async ({ data: input, context }) => {
     const owner = await resolveOwner(context, input.ownerId);
-    const { data, error } = await context.supabase
-      .from("tax_invoices")
-      .select("*")
-      .eq("user_id", owner)
-      .order("invoice_date", { ascending: false })
-      .limit(60);
-    if (error) throw new Error(error.message);
-    return { invoices: data ?? [] };
+    const db = context.supabase;
+    const [invoices, payments, last] = await Promise.all([
+      db
+        .from("tax_invoices")
+        .select("*")
+        .eq("user_id", owner)
+        .order("invoice_date", { ascending: false })
+        .order("created_at", { ascending: false })
+        .limit(500),
+      db
+        .from("invoice_payments")
+        .select("id,invoice_id,paid_on,amount_dzd,method,note")
+        .eq("user_id", owner)
+        .order("paid_on")
+        .limit(1000),
+      db
+        .from("tax_invoices")
+        .select("invoice_number")
+        .eq("user_id", owner)
+        .eq("invoice_type", "sale")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+    ]);
+    for (const r of [invoices, payments, last]) if (r.error) dbFail(r.error.message);
+    const year = new Date(Date.now() + 3_600_000).getUTCFullYear();
+    return {
+      invoices: invoices.data ?? [],
+      payments: payments.data ?? [],
+      nextNumber: nextInvoiceNumber(last.data?.invoice_number, year),
+    };
   });
 
 /** Creates or updates an invoice and its journal entry. */
 export async function saveInvoiceFor(context: Ctx, data: z.output<typeof InvoiceSchema>) {
-  const totals = calcInvoiceTotals(data.lines);
+  const totals = calcInvoiceTotals(data.lines, data.payment_method === "cash");
   const owner = await resolveOwner(context, data.ownerId);
+  if (data.due_date && data.due_date < data.invoice_date) {
+    throw new Error("أجل الدفع قبل تاريخ الفاتورة. صحّح أحدهما.");
+  }
+  if (data.invoice_type === "sale") {
+    // The decree asks for a series without gaps or repeats.
+    let same = context.supabase
+      .from("tax_invoices")
+      .select("id")
+      .eq("user_id", owner)
+      .eq("invoice_type", "sale")
+      .eq("invoice_number", data.invoice_number);
+    if (data.id) same = same.neq("id", data.id);
+    const { data: taken, error } = await same.limit(1);
+    if (error) dbFail(error.message);
+    if (taken?.length) {
+      throw new Error("رقم الفاتورة مستعمل من قبل. أرقام فواتير البيع متسلسلة ولا تتكرر.");
+    }
+  }
   const { ownerId: _ownerId, id: _id, ...fields } = data;
   const payload = {
     ...fields,
@@ -294,7 +341,7 @@ export async function saveInvoiceFor(context: Ctx, data: z.output<typeof Invoice
       .eq("user_id", owner)
       .select()
       .single();
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     row = updated;
   } else {
     const { assertRoom } = await import("@/lib/plans.server");
@@ -304,7 +351,7 @@ export async function saveInvoiceFor(context: Ctx, data: z.output<typeof Invoice
       .insert(payload)
       .select()
       .single();
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     row = inserted;
   }
   await syncInvoiceEntry(context.supabase, owner, row);
@@ -328,7 +375,7 @@ export const deleteInvoice = createServerFn({ method: "POST" })
       .delete()
       .eq("id", data.id)
       .eq("user_id", owner);
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     await removeInvoiceEntry(context.supabase, owner, data.id);
     return { ok: true };
   });
@@ -349,7 +396,7 @@ export const listPayrollSlips = createServerFn({ method: "GET" })
       .order("period_year", { ascending: false })
       .order("period_month", { ascending: false })
       .limit(60);
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     return { slips: data ?? [] };
   });
 
@@ -403,7 +450,7 @@ export const upsertPayrollSlip = createServerFn({ method: "POST" })
         .eq("user_id", owner)
         .select()
         .single();
-      if (error) throw new Error(error.message);
+      if (error) dbFail(error.message);
       row = updated;
     } else {
       const { assertRoom } = await import("@/lib/plans.server");
@@ -413,7 +460,7 @@ export const upsertPayrollSlip = createServerFn({ method: "POST" })
         .insert(payload)
         .select()
         .single();
-      if (error) throw new Error(error.message);
+      if (error) dbFail(error.message);
       row = inserted;
     }
     await syncPayrollMonth(context.supabase, owner, data.period_year, data.period_month);
@@ -439,7 +486,7 @@ export const deletePayrollSlip = createServerFn({ method: "POST" })
       .eq("id", data.id)
       .eq("user_id", owner)
       .select("period_year, period_month");
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     for (const r of removed ?? []) {
       await syncPayrollMonth(context.supabase, owner, r.period_year, r.period_month);
     }
@@ -469,7 +516,7 @@ export const initScfAccounts = createServerFn({ method: "POST" })
       is_system: true,
     }));
     const { error } = await context.supabase.from("scf_accounts").insert(rows);
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     return { initialized: true, count: rows.length };
   });
 
@@ -483,7 +530,7 @@ export const listScfAccounts = createServerFn({ method: "GET" })
       .select("*")
       .eq("user_id", owner)
       .order("code");
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     return { accounts: data ?? [] };
   });
 
@@ -498,7 +545,7 @@ export const listJournalEntries = createServerFn({ method: "GET" })
       .eq("user_id", owner)
       .order("entry_date", { ascending: false })
       .limit(50);
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     return { entries: data ?? [] };
   });
 
@@ -534,45 +581,6 @@ export const upsertJournalEntry = createServerFn({ method: "POST" })
     const { error: linesErr } = await context.supabase.from("scf_journal_lines").insert(lines);
     if (linesErr) throw new Error(linesErr.message);
     return { entry };
-  });
-
-export const getScfBalance = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator(ownerInput)
-  .handler(async ({ data: input, context }) => {
-    const owner = await resolveOwner(context, input.ownerId);
-    const { data: lines, error } = await context.supabase
-      .from("scf_journal_lines")
-      .select("account_code, debit, credit, scf_journal_entries!inner(user_id)")
-      .eq("scf_journal_entries.user_id", owner);
-    if (error) throw new Error(error.message);
-    const map = new Map<string, { debit: number; credit: number }>();
-    for (const l of lines ?? []) {
-      const cur = map.get(l.account_code) ?? { debit: 0, credit: 0 };
-      cur.debit += Number(l.debit);
-      cur.credit += Number(l.credit);
-      map.set(l.account_code, cur);
-    }
-    const { data: accounts } = await context.supabase
-      .from("scf_accounts")
-      .select("code, label")
-      .eq("user_id", owner);
-    const labels = new Map((accounts ?? []).map((a) => [a.code, a.label]));
-    const round = (n: number) => Math.round(n * 100) / 100;
-    const balance = [...map.entries()]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([code, v]) => ({
-        account_code: code,
-        label: labels.get(code) ?? "",
-        debit: round(v.debit),
-        credit: round(v.credit),
-        balance: round(v.debit - v.credit),
-      }));
-    const totals = {
-      debit: round(balance.reduce((s, b) => s + b.debit, 0)),
-      credit: round(balance.reduce((s, b) => s + b.credit, 0)),
-    };
-    return { balance, totals };
   });
 
 /**
@@ -618,7 +626,7 @@ export async function readG50Month(
       .eq("period_month", prevMonth)
       .maybeSingle(),
   ]);
-  for (const r of [decl, invoices, slips, prev]) if (r.error) throw new Error(r.error.message);
+  for (const r of [decl, invoices, slips, prev]) if (r.error) dbFail(r.error.message);
   const sources = deriveG50Sources(invoices.data ?? [], slips.data ?? []);
   return {
     declaration: decl.data,
@@ -691,7 +699,7 @@ export const searchLegalDocs = createServerFn({ method: "GET" })
         q = q.or(`title.ilike.%${term}%,content.ilike.%${term}%`);
       }
       const { data: rows, error } = await q;
-      if (error) throw new Error(error.message);
+      if (error) dbFail(error.message);
       if ((rows ?? []).length > 0) return { documents: rows ?? [], source: "database" as const };
     } catch (e) {
       console.error("[searchLegalDocs]", e);
@@ -732,7 +740,7 @@ export const shareOpportunity = createServerFn({ method: "POST" })
       )
       .select()
       .single();
-    if (error) throw new Error(error.message);
+    if (error) dbFail(error.message);
     await context.supabase.from("notifications").insert({
       user_id: data.sharedWith,
       title: "مشاركة فرصة استثمار",

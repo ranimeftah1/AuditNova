@@ -325,3 +325,55 @@ CREATE TRIGGER trg_invoice_payments_activity AFTER INSERT OR DELETE ON public.in
 DROP TRIGGER IF EXISTS trg_month_closings_activity ON public.month_closings;
 CREATE TRIGGER trg_month_closings_activity AFTER INSERT OR DELETE ON public.month_closings
   FOR EACH ROW EXECUTE FUNCTION public.log_activity();
+
+-- 8. Reading the books -------------------------------------------------------------
+-- Sums are made here: a client library reads at most a thousand lines at a time,
+-- and a company passes that in a few months. Both run with the reader's rights.
+CREATE OR REPLACE FUNCTION public.account_totals(p_owner UUID, p_from DATE, p_to DATE)
+RETURNS TABLE (account_code TEXT, debit NUMERIC, credit NUMERIC)
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path = public
+AS $$
+  SELECT l.account_code, sum(l.debit), sum(l.credit)
+  FROM public.scf_journal_lines l
+  JOIN public.scf_journal_entries e ON e.id = l.entry_id
+  WHERE e.user_id = p_owner
+    AND (p_from IS NULL OR e.entry_date >= p_from)
+    AND e.entry_date <= p_to
+  GROUP BY l.account_code
+  ORDER BY l.account_code;
+$$;
+
+-- Months that hold something and are not closed, up to a day.
+CREATE OR REPLACE FUNCTION public.open_months(p_owner UUID, p_to DATE)
+RETURNS TABLE (period_year INTEGER, period_month INTEGER)
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path = public
+AS $$
+  SELECT DISTINCT EXTRACT(YEAR FROM m.day)::int, EXTRACT(MONTH FROM m.day)::int
+  FROM (
+    SELECT invoice_date AS day FROM public.tax_invoices WHERE user_id = p_owner
+    UNION SELECT paid_on FROM public.invoice_payments WHERE user_id = p_owner
+    UNION SELECT entry_date FROM public.scf_journal_entries WHERE user_id = p_owner
+    UNION SELECT make_date(s.period_year, s.period_month, 1) FROM public.payroll_slips s
+      WHERE s.user_id = p_owner
+    UNION SELECT make_date(g.period_year, g.period_month, 1) FROM public.g50_declarations g
+      WHERE g.user_id = p_owner
+  ) m
+  WHERE m.day <= p_to
+    AND NOT EXISTS (
+      SELECT 1 FROM public.month_closings c
+      WHERE c.user_id = p_owner
+        AND c.period_year = EXTRACT(YEAR FROM m.day)::int
+        AND c.period_month = EXTRACT(MONTH FROM m.day)::int
+    )
+  ORDER BY 1, 2;
+$$;
+REVOKE EXECUTE ON FUNCTION public.account_totals(UUID, DATE, DATE) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.open_months(UUID, DATE) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.account_totals(UUID, DATE, DATE) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.open_months(UUID, DATE) TO authenticated, service_role;
