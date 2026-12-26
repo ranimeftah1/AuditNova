@@ -27,6 +27,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
+import { AssistantSilent, assistantSilent } from "@/components/AssistantSilent";
 import { RunError } from "@/components/RunError";
 import { codeWord } from "@/lib/code-words";
 import { tr } from "@/lib/tr";
@@ -51,7 +52,7 @@ function SmeServicePage() {
     <div className="p-4 md:p-6 max-w-5xl mx-auto space-y-6">
       <Button variant="ghost" size="sm" asChild>
         <Link to="/dashboard/sme">
-          <ArrowLeft className="h-4 w-4 me-2" />
+          <ArrowLeft className="me-2 h-4 w-4 rtl:rotate-180" />
           {t("sme.hub.back")}
         </Link>
       </Button>
@@ -460,9 +461,7 @@ function InternalControlPanel() {
               <p className="text-3xl font-bold">{totalScore}/100</p>
               <Progress value={totalScore} className="mt-2" />
             </div>
-            {(report as { assistantAnswered?: boolean } | null)?.assistantAnswered === false && (
-              <p className="text-sm text-muted-foreground">{t("startup.noAnswer")}</p>
-            )}
+            {assistantSilent(report) && <AssistantSilent />}
             {report?.diagnosis && <p className="text-sm">{report.diagnosis}</p>}
             {report?.strengths && (
               <div>

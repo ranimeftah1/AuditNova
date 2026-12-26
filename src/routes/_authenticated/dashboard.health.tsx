@@ -39,12 +39,14 @@ const RULES: Record<string, { label: string; rule: string; missing: string }> = 
   },
   card: {
     label: "بطاقة المؤسسة",
-    rule: "الاسم وNIF وNIS وRC والمادة والعنوان",
+    rule: "الاسم وNIF وNIS وRC ورقم المادة (AI) والعنوان",
     missing: "",
   },
 };
 const valueOf = (key: string, v: number) =>
-  key === "cash" ? tr("{{v0}} شهر", { v0: v }) : `${Math.round(key === "growth" ? v : v * 100)}%`;
+  key === "cash"
+    ? tr("{{v0}} شهر", { v0: v })
+    : ltr(`${Math.round(key === "growth" ? v : v * 100)}%`);
 
 function HealthPage() {
   const lp = useTypedServerFn(listPeriods);
@@ -92,7 +94,7 @@ function HealthPage() {
                     {it.score === null || it.value === null
                       ? tr("غير محسوب")
                       : tr("{{v0}}، الدرجة {{v1}}", {
-                          v0: ltr(valueOf(it.key, it.value)),
+                          v0: valueOf(it.key, it.value),
                           v1: it.score,
                         })}
                   </span>

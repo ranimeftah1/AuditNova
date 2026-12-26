@@ -157,7 +157,14 @@ export const attachReceipt = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     if (!data.path.startsWith(`${context.userId}/`)) throw new Error("هذا الملف ليس في مجلدك");
-    const { data: row, error } = await (await admin())
+    const db = await admin();
+    const { data: before } = await db
+      .from("subscription_requests")
+      .select("receipt_path")
+      .eq("id", data.id)
+      .eq("user_id", context.userId)
+      .maybeSingle();
+    const { data: row, error } = await db
       .from("subscription_requests")
       .update({ receipt_path: data.path })
       .eq("id", data.id)
@@ -167,6 +174,9 @@ export const attachReceipt = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error) throw new Error(error.message);
     if (!row) throw new Error("هذا الطلب لم يعد ينتظر وصلاً");
+    if (before?.receipt_path && before.receipt_path !== data.path) {
+      await db.storage.from("receipts").remove([before.receipt_path]);
+    }
     await tellAdmins("وصل دفع جديد", "");
     return { ok: true };
   });
@@ -187,15 +197,21 @@ export const chooseAccountKind = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data, context }) => {
-    const { data: row, error } = await (await admin())
+    const db = await admin();
+    const { data: me, error: readError } = await db
+      .from("profiles")
+      .select("account_subtype")
+      .eq("id", context.userId)
+      .single();
+    if (readError) throw new Error(readError.message);
+    if (me.account_subtype) {
+      throw new Error("نوع حسابك محدد من قبل. لتغييره راسلنا من صفحة «اتصل بنا».");
+    }
+    const { error } = await db
       .from("profiles")
       .update({ account_type: data.type, account_subtype: data.subtype })
-      .eq("id", context.userId)
-      .is("account_subtype", null)
-      .select("id")
-      .maybeSingle();
+      .eq("id", context.userId);
     if (error) throw new Error(error.message);
-    if (!row) throw new Error("نوع حسابك محدد من قبل. لتغييره راسلنا من صفحة «اتصل بنا».");
     return { ok: true };
   });
 

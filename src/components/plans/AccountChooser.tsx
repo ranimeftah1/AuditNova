@@ -62,7 +62,8 @@ export function AccountChooser({
         {several && (
           <div>
             <Label htmlFor="account-subtype">{t("auth.accountSubtype")}</Label>
-            <Select value={subtype} onValueChange={(v) => onChange(type, v)}>
+            {/* The list sends an empty value when its choices are replaced: it is not a choice. */}
+            <Select key={type} value={subtype} onValueChange={(v) => v && onChange(type, v)}>
               <SelectTrigger id="account-subtype" className="mt-1">
                 <SelectValue />
               </SelectTrigger>

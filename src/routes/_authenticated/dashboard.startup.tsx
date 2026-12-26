@@ -195,7 +195,7 @@ function StartupHubPage() {
 
       <Button variant="ghost" asChild>
         <Link to="/dashboard">
-          <ArrowLeft className="h-4 w-4 me-2" />
+          <ArrowLeft className="me-2 h-4 w-4 rtl:rotate-180" />
           {t("startup.hub.back")}
         </Link>
       </Button>

@@ -25,6 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
 import { StartupCanvas, StartupFinancialPlan } from "@/components/memo/StartupTools";
+import { AssistantSilent, assistantSilent } from "@/components/AssistantSilent";
 import { RunError } from "@/components/RunError";
 import { codeWord } from "@/lib/code-words";
 import { dz } from "@/lib/dz";
@@ -62,7 +63,7 @@ function StartupServicePage() {
     >
       <Button variant="ghost" size="sm" asChild>
         <Link to="/dashboard/startup">
-          <ArrowLeft className="h-4 w-4 me-2" />
+          <ArrowLeft className="me-2 h-4 w-4 rtl:rotate-180" />
           {t("startup.hub.back")}
         </Link>
       </Button>
@@ -83,22 +84,6 @@ function StartupServicePage() {
 }
 
 const READINESS = ["management", "finance", "governance", "legal", "risk"] as const;
-
-/** The score was saved, but the assistant wrote nothing about it. */
-function assistantSilent(report: unknown) {
-  return (
-    (report as { assistantAnswered?: boolean } | null | undefined)?.assistantAnswered === false
-  );
-}
-
-function NoAnswer() {
-  const { t } = useTranslation();
-  return (
-    <p role="status" className="rounded-lg border border-warning/50 bg-warning/10 p-3">
-      {t("startup.noAnswer")}
-    </p>
-  );
-}
 
 function ReadinessPanel() {
   const { t } = useTranslation();
@@ -170,7 +155,7 @@ function ReadinessPanel() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
-            {assistantSilent(report) && <NoAnswer />}
+            {assistantSilent(report) && <AssistantSilent />}
             {typeof report?.diagnosis === "string" && <p>{report.diagnosis}</p>}
             {Array.isArray(report?.actionPlan) && (
               <ul className="list-disc list-inside space-y-1 text-muted-foreground">
@@ -508,7 +493,7 @@ function Label1275Panel() {
             </CardTitle>
           </CardHeader>
           <CardContent className="text-sm space-y-2">
-            {assistantSilent(report) && <NoAnswer />}
+            {assistantSilent(report) && <AssistantSilent />}
             {typeof report?.advice === "string" && <p>{report.advice}</p>}
             {Array.isArray(report?.gaps) && (
               <ul className="list-disc list-inside text-muted-foreground">

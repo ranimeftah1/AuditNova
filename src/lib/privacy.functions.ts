@@ -100,6 +100,8 @@ const OWNED: [table: string, column: string][] = [
   ["room_decisions", "created_by"],
   ["notifications", "user_id"],
   ["subscriptions", "user_id"],
+  ["subscription_requests", "user_id"],
+  ["assistant_usage", "user_id"],
 ];
 
 /** Everything this account owns, as one JSON text to download (right of access). */
@@ -170,6 +172,7 @@ export const deleteMyAccount = createServerFn({ method: "POST" })
     const db = await admin();
     await removeFolder("documents", userId);
     await removeFolder("lms-lessons", userId);
+    await removeFolder("receipts", userId);
     // Courses only lose their instructor when the user goes: remove them first.
     const { error: cErr } = await db.from("lms_courses").delete().eq("instructor_id", userId);
     if (cErr) throw new Error(cErr.message);

@@ -55,7 +55,15 @@ VALUES ('receipts', 'receipts', false, 5242880,
 ON CONFLICT (id) DO NOTHING;
 DROP POLICY IF EXISTS "receipts own folder insert" ON storage.objects;
 CREATE POLICY "receipts own folder insert" ON storage.objects FOR INSERT TO authenticated
-  WITH CHECK (bucket_id = 'receipts' AND (storage.foldername(name))[1] = auth.uid()::text);
+  WITH CHECK (
+    bucket_id = 'receipts'
+    AND (storage.foldername(name))[1] = auth.uid()::text
+    -- Only while a request waits for one.
+    AND EXISTS (
+      SELECT 1 FROM public.subscription_requests r
+      WHERE r.user_id = auth.uid() AND r.status = 'pending'
+    )
+  );
 DROP POLICY IF EXISTS "receipts own folder read" ON storage.objects;
 CREATE POLICY "receipts own folder read" ON storage.objects FOR SELECT TO authenticated
   USING (bucket_id = 'receipts' AND (storage.foldername(name))[1] = auth.uid()::text);

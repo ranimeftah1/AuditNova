@@ -10242,5 +10242,1601 @@
  "{{v0}} × {{v1}} دج": {
   "fr": "{{v0}} × {{v1}} DA",
   "en": "{{v0}} × {{v1}} DA"
+ },
+ "من أنت؟": {
+  "fr": "Qui êtes-vous ?",
+  "en": "Who are you?"
+ },
+ "نفتح لك الصفحات التي تناسبك. تختار مرة واحدة.": {
+  "fr": "Nous ouvrons les pages qui vous conviennent. Le choix se fait une seule fois.",
+  "en": "We open the pages that suit you. You choose once."
+ },
+ "افتح حسابي": {
+  "fr": "Ouvrir mon compte",
+  "en": "Open my account"
+ },
+ "اشتراكي": {
+  "fr": "Mon abonnement",
+  "en": "My plan"
+ },
+ "اختر درجة": {
+  "fr": "Choisissez une note",
+  "en": "Choose a mark"
+ },
+ "1 غير موجود، 3 موجود جزئياً، 5 مكتوب ومطبّق.": {
+  "fr": "1 absent, 3 en partie, 5 écrit et appliqué.",
+  "en": "1 missing, 3 partly there, 5 written and applied."
+ },
+ "القائمة": {
+  "fr": "Menu",
+  "en": "Menu"
+ },
+ "حساب مجاني.": {
+  "fr": "Compte gratuit.",
+  "en": "Free account."
+ },
+ "14 يوماً مجاناً، ثم {{v0}} دج في الشهر أو الباقة المجانية.": {
+  "fr": "14 jours gratuits, puis {{v0}} DA par mois ou la formule gratuite.",
+  "en": "14 days free, then {{v0}} DZD a month or the free plan."
+ },
+ "مجاني الآن. نُعلمك قبل بداية الاشتراكات.": {
+  "fr": "Gratuit pour le moment. Nous vous prévenons avant le début des abonnements.",
+  "en": "Free for now. We tell you before subscriptions start."
+ },
+ "الباقة المجانية": {
+  "fr": "Formule gratuite",
+  "en": "Free plan"
+ },
+ "تجربة إلى غاية {{v0}}": {
+  "fr": "Essai jusqu'au {{v0}}",
+  "en": "Trial until {{v0}}"
+ },
+ "ينتهي اشتراكك في {{v0}}": {
+  "fr": "Votre abonnement finit le {{v0}}",
+  "en": "Your plan ends on {{v0}}"
+ },
+ "شهر واحد": {
+  "fr": "Un mois",
+  "en": "One month"
+ },
+ "ثلاثة أشهر": {
+  "fr": "Trois mois",
+  "en": "Three months"
+ },
+ "ستة أشهر": {
+  "fr": "Six mois",
+  "en": "Six months"
+ },
+ "سنة": {
+  "fr": "Un an",
+  "en": "One year"
+ },
+ "توفّر ثمن شهر": {
+  "fr": "un mois offert",
+  "en": "one month free"
+ },
+ "توفّر ثمن شهرين": {
+  "fr": "deux mois offerts",
+  "en": "two months free"
+ },
+ "توفّر ثمن {{v0}} أشهر": {
+  "fr": "{{v0}} mois offerts",
+  "en": "{{v0}} months free"
+ },
+ "ينتظر التحقق": {
+  "fr": "En attente de vérification",
+  "en": "Waiting to be checked"
+ },
+ "فُعّل": {
+  "fr": "Activé",
+  "en": "Activated"
+ },
+ "لم يُقبل": {
+  "fr": "Refusé",
+  "en": "Refused"
+ },
+ "ألغاه صاحبه": {
+  "fr": "Annulé",
+  "en": "Canceled"
+ },
+ "فكرة جديدة تكبر بسرعة: جاهزية، مستثمرون وملف القرار 1275.": {
+  "fr": "Une idée nouvelle qui grandit vite : maturité, investisseurs et dossier 1275.",
+  "en": "A new idea that grows fast: readiness, investors and the 1275 file."
+ },
+ "مؤسسة تعمل اليوم: فواتير، أجور، G50 ومؤشرات.": {
+  "fr": "Une entreprise en activité : factures, paie, G50 et indicateurs.",
+  "en": "A running company: invoices, payroll, G50 and indicators."
+ },
+ "مشروع جديد أو نشاط صغير: مذكرة CDE ثم الفواتير والتصريحات.": {
+  "fr": "Un projet ou une petite activité : mémoire CDE, puis factures et déclarations.",
+  "en": "A project or a small activity: the CDE file, then invoices and returns."
+ },
+ "تعمل على ملفات زبائنك وتصاريحهم من حسابك.": {
+  "fr": "Vous travaillez sur les dossiers et les déclarations de vos clients.",
+  "en": "You work on your clients' files and returns."
+ },
+ "مهام التدقيق والتحليل والامتثال لزبائنك.": {
+  "fr": "Missions d'audit, analyses et conformité pour vos clients.",
+  "en": "Audit work, analyses and compliance for your clients."
+ },
+ "تحليل ملفات زبائنك ومتابعة مواعيدهم.": {
+  "fr": "Analyse des dossiers de vos clients et suivi des rendez-vous.",
+  "en": "Analysis of your clients' files and appointments."
+ },
+ "ترافق أصحاب المشاريع وتقرأ مذكراتهم.": {
+  "fr": "Vous accompagnez des porteurs de projet et lisez leurs dossiers.",
+  "en": "You guide project owners and read their files."
+ },
+ "مسار التخرج، التمارين والمؤسسة التدريبية.": {
+  "fr": "Parcours de fin d'études, exercices et entreprise d'entraînement.",
+  "en": "Graduation path, exercises and the training company."
+ },
+ "نشر الدروس والإشراف على مذكرات طلبتك.": {
+  "fr": "Publier des cours et encadrer les mémoires de vos étudiants.",
+  "en": "Publish lessons and supervise your students' theses."
+ },
+ "خطة البحث والمراجع والتمارين.": {
+  "fr": "Plan de recherche, références et exercices.",
+  "en": "Research plan, references and exercises."
+ },
+ "اكتشاف الفرص، العناية الواجبة والمحفظة.": {
+  "fr": "Recherche d'opportunités, due diligence et portefeuille.",
+  "en": "Finding opportunities, due diligence and portfolio."
+ },
+ "دعوة لمتابعة ملف مؤسسة": {
+  "fr": "Invitation à suivre le dossier d'une entreprise",
+  "en": "Invitation to follow a company's file"
+ },
+ "قبل محاسبك الدعوة": {
+  "fr": "Votre comptable a accepté l'invitation",
+  "en": "Your accountant accepted the invitation"
+ },
+ "رُفضت دعوة المحاسب": {
+  "fr": "Votre comptable a refusé l'invitation",
+  "en": "Your accountant declined the invitation"
+ },
+ "حضّر محاسبك التصريح. راجعه ووافق عليه أو أعده للتعديل.": {
+  "fr": "Votre comptable a préparé la déclaration. Relisez-la, puis approuvez-la ou renvoyez-la.",
+  "en": "Your accountant prepared the return. Read it, then approve it or send it back."
+ },
+ "تحذير": {
+  "fr": "Attention",
+  "en": "Warning"
+ },
+ "للعلم": {
+  "fr": "Pour information",
+  "en": "For information"
+ },
+ "مرتفع": {
+  "fr": "Élevé",
+  "en": "High"
+ },
+ "قوي": {
+  "fr": "Solide",
+  "en": "Strong"
+ },
+ "يحتاج عملاً": {
+  "fr": "À travailler",
+  "en": "Needs work"
+ },
+ "مسار الحاضنة (القرار 1275)": {
+  "fr": "Parcours incubateur (arrêté 1275)",
+  "en": "Incubator path (Decision 1275)"
+ },
+ "مسار مركز تطوير المقاولاتية": {
+  "fr": "Parcours CDE",
+  "en": "CDE path"
+ },
+ "المساران ممكنان، قارن بينهما": {
+  "fr": "Les deux parcours sont possibles, comparez-les",
+  "en": "Both paths are possible, compare them"
+ },
+ "قادم": {
+  "fr": "À venir",
+  "en": "Coming up"
+ },
+ "متأخر": {
+  "fr": "En retard",
+  "en": "Late"
+ },
+ "السيولة": {
+  "fr": "Trésorerie",
+  "en": "Cash"
+ },
+ "التحصيل": {
+  "fr": "Recouvrement",
+  "en": "Collection"
+ },
+ "الموردون": {
+  "fr": "Fournisseurs",
+  "en": "Suppliers"
+ },
+ "جباية": {
+  "fr": "Fiscalité",
+  "en": "Tax"
+ },
+ "ضمان اجتماعي": {
+  "fr": "Sécurité sociale",
+  "en": "Social security"
+ },
+ "كل شهر": {
+  "fr": "Chaque mois",
+  "en": "Every month"
+ },
+ "كل ثلاثة أشهر": {
+  "fr": "Chaque trimestre",
+  "en": "Every quarter"
+ },
+ "كل سنة": {
+  "fr": "Chaque année",
+  "en": "Every year"
+ },
+ "مرة واحدة": {
+  "fr": "Une fois",
+  "en": "Once"
+ },
+ "الإيراد يغطي المصاريف": {
+  "fr": "Les revenus couvrent les dépenses",
+  "en": "Revenue covers spending"
+ },
+ "أضف فترة مالية": {
+  "fr": "Ajoutez une période financière",
+  "en": "Add a financial period"
+ },
+ "أجزاء بدأتها": {
+  "fr": "Parties commencées",
+  "en": "Parts started"
+ },
+ "ابدأ أول جزء": {
+  "fr": "Commencez la première partie",
+  "en": "Start the first part"
+ },
+ "بتاريخ هذا الشهر": {
+  "fr": "Datées de ce mois",
+  "en": "Dated this month"
+ },
+ "سجّل فاتورة": {
+  "fr": "Enregistrez une facture",
+  "en": "Record an invoice"
+ },
+ "مستند لم يعد متاحاً": {
+  "fr": "Document qui n'est plus disponible",
+  "en": "Document no longer available"
+ },
+ "طلب وثيقة من مستثمر": {
+  "fr": "Un investisseur demande un document",
+  "en": "An investor asks for a document"
+ },
+ "وثيقة جديدة في العناية الواجبة": {
+  "fr": "Nouveau document dans la due diligence",
+  "en": "New document in the due diligence"
+ },
+ "قطاع غير محدد": {
+  "fr": "Secteur non précisé",
+  "en": "Sector not given"
+ },
+ "غير محددة": {
+  "fr": "Non précisée",
+  "en": "Not given"
+ },
+ "المتصفح منع نافذة الطباعة. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة.": {
+  "fr": "Le navigateur a bloqué la fenêtre d'impression. Autorisez les fenêtres surgissantes pour ce site, puis réessayez.",
+  "en": "The browser blocked the print window. Allow pop-ups for this site, then try again."
+ },
+ "طباعة أو حفظ PDF": {
+  "fr": "Imprimer ou enregistrer en PDF",
+  "en": "Print or save as PDF"
+ },
+ "أضف أول زبون": {
+  "fr": "Ajoutez votre premier client",
+  "en": "Add your first client"
+ },
+ "افتح ملف زبون مسجّل في المنصة": {
+  "fr": "Ouvrez le dossier d'un client inscrit",
+  "en": "Open the file of a client on the platform"
+ },
+ "سجّل أول موعد": {
+  "fr": "Notez votre premier rendez-vous",
+  "en": "Record your first appointment"
+ },
+ "افتح أول مهمة تدقيق": {
+  "fr": "Ouvrez votre première mission d'audit",
+  "en": "Open your first audit task"
+ },
+ "أضف أول فرصة إلى قائمتك": {
+  "fr": "Ajoutez une première opportunité",
+  "en": "Add your first opportunity"
+ },
+ "قيّم فرصة": {
+  "fr": "Évaluez une opportunité",
+  "en": "Evaluate an opportunity"
+ },
+ "ابدأ العناية الواجبة على فرصة": {
+  "fr": "Commencez la due diligence d'une opportunité",
+  "en": "Start due diligence on an opportunity"
+ },
+ "سجّل أول استثمار": {
+  "fr": "Enregistrez votre premier investissement",
+  "en": "Record your first investment"
+ },
+ "أنشئ أول دورة": {
+  "fr": "Créez votre premier cours",
+  "en": "Create your first course"
+ },
+ "أنشئ اختباراً لطلبتك": {
+  "fr": "Créez un quiz pour vos étudiants",
+  "en": "Create a quiz for your students"
+ },
+ "أشرف على مذكرة طالب": {
+  "fr": "Encadrez le mémoire d'un étudiant",
+  "en": "Supervise a student's thesis"
+ },
+ "ادعُ أستاذك المشرف": {
+  "fr": "Invitez votre encadrant",
+  "en": "Invite your supervisor"
+ },
+ "قيّم جاهزية مؤسستك": {
+  "fr": "Évaluez la maturité de votre entreprise",
+  "en": "Assess your company's readiness"
+ },
+ "املأ نموذج العمل": {
+  "fr": "Remplissez le business model",
+  "en": "Fill in the business model"
+ },
+ "سجّل أول فترة مالية": {
+  "fr": "Enregistrez votre première période financière",
+  "en": "Record your first financial period"
+ },
+ "انشر ملفك أمام المستثمرين": {
+  "fr": "Publiez votre dossier pour les investisseurs",
+  "en": "Publish your file for investors"
+ },
+ "اكتب دراسة السوق": {
+  "fr": "Écrivez l'étude de marché",
+  "en": "Write the market study"
+ },
+ "أنجز الخطة المالية": {
+  "fr": "Terminez le plan financier",
+  "en": "Finish the financial plan"
+ },
+ "سجّل أول فاتورة": {
+  "fr": "Enregistrez votre première facture",
+  "en": "Record your first invoice"
+ },
+ "أعدّ أول كشف أجر": {
+  "fr": "Préparez votre premier bulletin de paie",
+  "en": "Prepare your first payslip"
+ },
+ "حضّر أول تصريح G50": {
+  "fr": "Préparez votre première déclaration G50",
+  "en": "Prepare your first G50 return"
+ },
+ "ادعُ محاسبك إلى ملفك": {
+  "fr": "Invitez votre comptable sur votre dossier",
+  "en": "Invite your accountant to your file"
+ },
+ "طلب انضمام جديد": {
+  "fr": "Nouvelle demande d'inscription",
+  "en": "New request to join"
+ },
+ "أكمل الطالب الدورة": {
+  "fr": "L'étudiant a terminé le cours",
+  "en": "The student finished the course"
+ },
+ "إكمال درس": {
+  "fr": "Leçon terminée",
+  "en": "Lesson finished"
+ },
+ "الوحدة 1": {
+  "fr": "Unité 1",
+  "en": "Unit 1"
+ },
+ "تم قبول طلبك": {
+  "fr": "Votre demande est acceptée",
+  "en": "Your request is accepted"
+ },
+ "تم رفض طلبك": {
+  "fr": "Votre demande est refusée",
+  "en": "Your request is refused"
+ },
+ "امتحان مطلوب": {
+  "fr": "Examen demandé",
+  "en": "Exam requested"
+ },
+ "فشل إنشاء الاختبار": {
+  "fr": "Le quiz n'a pas été créé",
+  "en": "The quiz was not created"
+ },
+ "اختبار مولّد بالذكاء الاصطناعي": {
+  "fr": "Quiz proposé par l'assistant",
+  "en": "Quiz drafted by the assistant"
+ },
+ "اختبار AI": {
+  "fr": "Quiz de l'assistant",
+  "en": "Assistant quiz"
+ },
+ "فشل حفظ الاختبار": {
+  "fr": "Le quiz n'a pas été enregistré",
+  "en": "The quiz was not saved"
+ },
+ "نجح الطالب في الامتحان": {
+  "fr": "L'étudiant a réussi l'examen",
+  "en": "The student passed the exam"
+ },
+ "أنهى الطالب الامتحان": {
+  "fr": "L'étudiant a terminé l'examen",
+  "en": "The student finished the exam"
+ },
+ "نجح": {
+  "fr": "Réussi",
+  "en": "Passed"
+ },
+ "أنهى": {
+  "fr": "Terminé",
+  "en": "Finished"
+ },
+ "تهانينا! حصلت على الشهادة": {
+  "fr": "Félicitations ! Vous avez obtenu le certificat",
+  "en": "Congratulations! You earned the certificate"
+ },
+ "بلغت حد أسئلة المساعد لهذا اليوم. يعود غداً، وكل ما كتبته محفوظ. حدود باقتك في صفحة «اشتراكي».": {
+  "fr": "Vous avez atteint le nombre de questions du jour. Il revient demain, et tout ce que vous avez écrit est enregistré. Les limites de votre formule sont dans « Mon abonnement ».",
+  "en": "You reached today's number of questions. It comes back tomorrow, and everything you wrote is saved. Your plan's limits are in \"My plan\"."
+ },
+ "بلغت عدد الفواتير في باقتك لهذا الشهر. فواتيرك السابقة مفتوحة وتستطيع تعديلها. لإضافة المزيد، افتح صفحة «اشتراكي».": {
+  "fr": "Vous avez atteint le nombre de factures de votre formule pour ce mois. Vos factures restent ouvertes et modifiables. Pour en ajouter, ouvrez « Mon abonnement ».",
+  "en": "You reached your plan's number of invoices for this month. Your invoices stay open and you can still edit them. To add more, open \"My plan\"."
+ },
+ "بلغت عدد كشوف الأجر في باقتك لهذا الشهر. كشوفك السابقة مفتوحة وتستطيع تعديلها. لإضافة المزيد، افتح صفحة «اشتراكي».": {
+  "fr": "Vous avez atteint le nombre de bulletins de votre formule pour ce mois. Vos bulletins restent ouverts et modifiables. Pour en ajouter, ouvrez « Mon abonnement ».",
+  "en": "You reached your plan's number of payslips for this month. Your payslips stay open and you can still edit them. To add more, open \"My plan\"."
+ },
+ "بلغت عدد ملفات الزبائن في باقتك. ملفاتك الحالية مفتوحة. لإضافة المزيد، افتح صفحة «اشتراكي».": {
+  "fr": "Vous avez atteint le nombre de dossiers clients de votre formule. Vos dossiers actuels restent ouverts. Pour en ajouter, ouvrez « Mon abonnement ».",
+  "en": "You reached your plan's number of client files. Your current files stay open. To add more, open \"My plan\"."
+ },
+ "المجانية": {
+  "fr": "Gratuite",
+  "en": "Free"
+ },
+ "ما يبقى لك بعد التجربة، دون أجل": {
+  "fr": "Ce qui vous reste après l'essai, sans limite de temps",
+  "en": "What you keep after the trial, for as long as you want"
+ },
+ "كل صفحات حسابك وكل ما سجّلته من قبل": {
+  "fr": "Toutes les pages de votre compte et tout ce que vous avez enregistré",
+  "en": "Every page of your account and everything you recorded"
+ },
+ "المجتمع والغرف والرسائل والمستندات": {
+  "fr": "La communauté, les salles, les messages et les documents",
+  "en": "The community, rooms, messages and documents"
+ },
+ "كمية محدودة كل شهر من الفواتير والكشوف": {
+  "fr": "Un nombre limité de factures et de bulletins par mois",
+  "en": "A limited number of invoices and payslips each month"
+ },
+ "طالب، باحث أو أستاذ": {
+  "fr": "Étudiant, chercheur ou professeur",
+  "en": "Student, researcher or professor"
+ },
+ "مسار التخرج بكل أدواته: بحث، مؤسسة أو براءة اختراع": {
+  "fr": "Tout le parcours de fin d'études : recherche, entreprise ou brevet",
+  "en": "The whole graduation path: research, company or patent"
+ },
+ "التمارين والمؤسسة التدريبية": {
+  "fr": "Les exercices et l'entreprise d'entraînement",
+  "en": "The exercises and the training company"
+ },
+ "الدورات والاختبارات": {
+  "fr": "Les cours et les quiz",
+  "en": "Courses and quizzes"
+ },
+ "الإشراف على المذكرات للأساتذة": {
+  "fr": "L'encadrement des mémoires pour les professeurs",
+  "en": "Thesis supervision for professors"
+ },
+ "مشروع": {
+  "fr": "Projet",
+  "en": "Project"
+ },
+ "مؤسسة ناشئة أو مؤسسة مصغّرة": {
+  "fr": "Startup ou micro-entreprise",
+  "en": "Startup or micro-enterprise"
+ },
+ "المذكرة ونموذج العمل والخطة المالية لخمس سنوات": {
+  "fr": "Le mémoire, le business model et le plan financier sur cinq ans",
+  "en": "The project file, the business model and the five-year financial plan"
+ },
+ "عروضك أمام المستثمرين وغرفة ملفات لكل واحد منهم": {
+  "fr": "Vos présentations aux investisseurs, avec un espace de documents pour chacun",
+  "en": "Your pitches to investors, with a document room for each one"
+ },
+ "الفواتير والأجور والتصريحات والقيود التلقائية": {
+  "fr": "Factures, paie, déclarations et écritures automatiques",
+  "en": "Invoices, payroll, returns and automatic entries"
+ },
+ "مؤسسة صغيرة أو متوسطة": {
+  "fr": "Petite ou moyenne entreprise",
+  "en": "Small or medium company"
+ },
+ "فواتير وكشوف أجر دون حد": {
+  "fr": "Factures et bulletins de paie sans limite",
+  "en": "Invoices and payslips without limit"
+ },
+ "محاسبك يعمل على ملفك من حسابه": {
+  "fr": "Votre comptable travaille sur votre dossier depuis son compte",
+  "en": "Your accountant works on your file from their own account"
+ },
+ "المؤشرات والمخاطر والرقابة ورزنامة الالتزامات": {
+  "fr": "Indicateurs, risques, contrôle interne et calendrier des obligations",
+  "en": "Indicators, risks, internal control and the obligations calendar"
+ },
+ "مكتب محاسبة": {
+  "fr": "Cabinet comptable",
+  "en": "Accounting office"
+ },
+ "محاسب، مدقق أو مستشار": {
+  "fr": "Comptable, auditeur ou consultant",
+  "en": "Accountant, auditor or consultant"
+ },
+ "ملفات زبائن دون حد": {
+  "fr": "Dossiers clients sans limite",
+  "en": "Client files without limit"
+ },
+ "تصاريح كل زبون وأجوره وقيوده من حسابك": {
+  "fr": "Les déclarations, la paie et les écritures de chaque client depuis votre compte",
+  "en": "Each client's returns, payroll and entries from your account"
+ },
+ "موافقة الزبون على كل تصريح، وسجل بكل تغيير": {
+  "fr": "L'accord du client sur chaque déclaration, et la trace de chaque changement",
+  "en": "The client's approval of each return, and a record of every change"
+ },
+ "مستثمر أو ممول": {
+  "fr": "Investisseur ou financeur",
+  "en": "Investor or funder"
+ },
+ "اكتشاف الفرص وتقييمها ومقارنتها": {
+  "fr": "Trouver, évaluer et comparer les opportunités",
+  "en": "Find, evaluate and compare opportunities"
+ },
+ "العناية الواجبة على وثائق المؤسسة": {
+  "fr": "La due diligence sur les documents de l'entreprise",
+  "en": "Due diligence on the company's documents"
+ },
+ "متابعة المحفظة ونتائجها": {
+  "fr": "Le suivi du portefeuille et de ses résultats",
+  "en": "Follow the portfolio and its results"
+ },
+ "خطر سيولة حاد": {
+  "fr": "Trésorerie en danger",
+  "en": "Cash at risk"
+ },
+ "الخزينة تغطي {{v0}} شهر فقط من المشتريات والمصاريف.": {
+  "fr": "La trésorerie ne couvre que {{v0}} mois d'achats et de charges.",
+  "en": "Cash covers only {{v0}} months of purchases and running costs."
+ },
+ "ضغط على السيولة": {
+  "fr": "Trésorerie sous pression",
+  "en": "Cash under pressure"
+ },
+ "الخزينة تغطي {{v0}} شهر من المشتريات والمصاريف. راقب التحصيل.": {
+  "fr": "La trésorerie couvre {{v0}} mois d'achats et de charges. Surveillez le recouvrement.",
+  "en": "Cash covers {{v0}} months of purchases and running costs. Watch collection."
+ },
+ "تراجع الإيرادات": {
+  "fr": "Revenus en baisse",
+  "en": "Revenue is falling"
+ },
+ "انخفض الإيراد الشهري بنسبة {{v0}}% مقارنة بالفترة السابقة.": {
+  "fr": "Le revenu mensuel a baissé de {{v0}}% par rapport à la période précédente.",
+  "en": "Monthly revenue fell by {{v0}}% against the period before."
+ },
+ "ديون مرتفعة مقابل المبيعات": {
+  "fr": "Dettes élevées face aux ventes",
+  "en": "High debts against sales"
+ },
+ "ديون المؤسسة أكثر من مبيعات سنة ونصف. راجع آجال الزبائن والتحصيل.": {
+  "fr": "Les dettes dépassent un an et demi de ventes. Revoyez les délais des clients et le recouvrement.",
+  "en": "Debts are more than a year and a half of sales. Review customer terms and collection."
+ },
+ "ارتفاع تكلفة المشتريات": {
+  "fr": "Hausse du coût des achats",
+  "en": "Purchases cost more"
+ },
+ "المشتريات تأخذ {{v0}}% من المبيعات، وكانت {{v1}}%. راجع أسعار الموردين.": {
+  "fr": "Les achats prennent {{v0}}% des ventes, contre {{v1}}% avant. Revoyez les prix des fournisseurs.",
+  "en": "Purchases take {{v0}}% of sales, up from {{v1}}%. Review supplier prices."
+ },
+ "مخاطر موردين مفتوحة": {
+  "fr": "Risques fournisseurs ouverts",
+  "en": "Open supplier risks"
+ },
+ "عدد مخاطر الموردين التي تحتاج معالجة: {{v0}}.": {
+  "fr": "Risques fournisseurs à traiter : {{v0}}.",
+  "en": "Supplier risks to handle: {{v0}}."
+ },
+ "تراكم مخاطر عالية": {
+  "fr": "Accumulation de risques élevés",
+  "en": "High risks are piling up"
+ },
+ "عدد المخاطر عالية الأثر التي لم تُغلق: {{v0}}.": {
+  "fr": "Risques à fort impact encore ouverts : {{v0}}.",
+  "en": "High-impact risks still open: {{v0}}."
+ },
+ "أجب عن كل الأسئلة أولاً: الدرجة تُحسب من إجاباتك فقط": {
+  "fr": "Répondez d'abord à toutes les questions : le score vient seulement de vos réponses",
+  "en": "Answer every question first: the score comes only from your answers"
+ },
+ "غير محسوب": {
+  "fr": "Non calculé",
+  "en": "Not computed"
+ },
+ "انخفاض المبيعات": {
+  "fr": "Ventes en baisse",
+  "en": "Sales are falling"
+ },
+ "ارتفاع المصاريف": {
+  "fr": "Dépenses en hausse",
+  "en": "Spending is rising"
+ },
+ "المصاريف الشهرية أعلى من الفترة السابقة بأكثر من 20%.": {
+  "fr": "Les dépenses mensuelles dépassent la période précédente de plus de 20%.",
+  "en": "Monthly spending is more than 20% above the period before."
+ },
+ "السيولة لا تكفي ستة أشهر": {
+  "fr": "La trésorerie ne tient pas six mois",
+  "en": "Cash will not last six months"
+ },
+ "بالخسارة الشهرية الحالية، تنفد الخزينة بعد {{v0}} شهر.": {
+  "fr": "Avec la perte mensuelle actuelle, la trésorerie s'épuise dans {{v0}} mois.",
+  "en": "At the current monthly loss, cash runs out in {{v0}} months."
+ },
+ "مخاطر تشغيلية مفتوحة": {
+  "fr": "Risques opérationnels ouverts",
+  "en": "Open operating risks"
+ },
+ "عدد المخاطر عالية الأثر أو الاحتمال التي لم تُعالج: {{v0}}.": {
+  "fr": "Risques élevés, par impact ou probabilité, non traités : {{v0}}.",
+  "en": "Risks high in impact or likelihood, not handled: {{v0}}."
+ },
+ "مراجعة العقود الأساسية": {
+  "fr": "Revue des contrats essentiels",
+  "en": "Review of the main contracts"
+ },
+ "عقود العمل والشراكة واتفاقات السرية موقّعة ومحدّثة.": {
+  "fr": "Contrats de travail, d'association et de confidentialité signés et à jour.",
+  "en": "Employment, partnership and confidentiality contracts are signed and up to date."
+ },
+ "سياسات داخلية": {
+  "fr": "Règles internes",
+  "en": "Internal rules"
+ },
+ "وثّق سياسات الموارد البشرية والمصاريف والموافقات.": {
+  "fr": "Mettez par écrit les règles sur le personnel, les dépenses et les accords.",
+  "en": "Write down the rules on staff, spending and approvals."
+ },
+ "حماية البيانات": {
+  "fr": "Protection des données",
+  "en": "Data protection"
+ },
+ "بيانات الزبائن محفوظة وفق القانون 18-07: موافقة، غرض واضح، والتصريح لدى السلطة الوطنية (ANPDP).": {
+  "fr": "Les données des clients sont gardées selon la loi 18-07 : accord, but précis et déclaration à l'ANPDP.",
+  "en": "Customer data is kept under Law 18-07: consent, a clear purpose and a declaration to the ANPDP."
+ },
+ "الرقابة الداخلية": {
+  "fr": "Contrôle interne",
+  "en": "Internal control"
+ },
+ "حدّد صلاحيات الصرف والموافقة على المشتريات.": {
+  "fr": "Fixez qui peut payer et qui approuve les achats.",
+  "en": "Decide who may pay and who approves purchases."
+ },
+ "وثائق التأسيس": {
+  "fr": "Documents de création",
+  "en": "Founding documents"
+ },
+ "أكمل رقم التعريف الجبائي (NIF) ورقم السجل التجاري (RC) في بطاقة المؤسسة: كل فاتورة تحتاجهما.": {
+  "fr": "Complétez le NIF et le registre de commerce (RC) dans la fiche de l'entreprise : chaque facture en a besoin.",
+  "en": "Fill in the tax number (NIF) and the trade register (RC) in the company card: every invoice needs them."
+ },
+ "المالية": {
+  "fr": "Finances",
+  "en": "Finance"
+ },
+ "الحوكمة": {
+  "fr": "Gouvernance",
+  "en": "Governance"
+ },
+ "القانونية": {
+  "fr": "Juridique",
+  "en": "Legal"
+ },
+ "وصف الابتكار والقيمة المضافة": {
+  "fr": "Décrire l'innovation et la valeur ajoutée",
+  "en": "Describe the innovation and its added value"
+ },
+ "تحليل الجاهزية لوسم مؤسسة ناشئة": {
+  "fr": "Évaluer la préparation au label startup",
+  "en": "Check readiness for the startup label"
+ },
+ "Pitch Deck احترافي": {
+  "fr": "Un pitch deck soigné",
+  "en": "A careful pitch deck"
+ },
+ "مؤشرات النمو والتوسع": {
+  "fr": "Indicateurs de croissance",
+  "en": "Growth indicators"
+ },
+ "فرص التمويل والاستثمار": {
+  "fr": "Pistes de financement et d'investissement",
+  "en": "Funding and investment options"
+ },
+ "نموذج العمل التجاري BMC": {
+  "fr": "Business Model Canvas",
+  "en": "Business Model Canvas"
+ },
+ "الجوانب المالية للمشروع": {
+  "fr": "Aspects financiers du projet",
+  "en": "Financial side of the project"
+ },
+ "باقة حسابك مجانية: لا يوجد ما تدفعه": {
+  "fr": "La formule de votre compte est gratuite : il n'y a rien à payer",
+  "en": "Your account's plan is free: there is nothing to pay"
+ },
+ "الاشتراكات لم تبدأ بعد: كل شيء مفتوح مجاناً، ولا يوجد ما تدفعه الآن.": {
+  "fr": "Les abonnements n'ont pas commencé : tout est ouvert gratuitement et il n'y a rien à payer.",
+  "en": "Subscriptions have not started: everything is open free of charge and there is nothing to pay now."
+ },
+ "عندك طلب ينتظر الجواب. ألغه أولاً لترسل غيره.": {
+  "fr": "Vous avez déjà une demande en attente. Annulez-la avant d'en envoyer une autre.",
+  "en": "You already have a request waiting. Cancel it before sending another one."
+ },
+ "طلب اشتراك جديد": {
+  "fr": "Nouvelle demande d'abonnement",
+  "en": "New subscription request"
+ },
+ "هذا الملف ليس في مجلدك": {
+  "fr": "Ce fichier n'est pas dans votre dossier",
+  "en": "This file is not in your folder"
+ },
+ "هذا الطلب لم يعد ينتظر وصلاً": {
+  "fr": "Cette demande n'attend plus de reçu",
+  "en": "This request no longer waits for a receipt"
+ },
+ "وصل دفع جديد": {
+  "fr": "Nouveau reçu de paiement",
+  "en": "New payment receipt"
+ },
+ "نوع حسابك محدد من قبل. لتغييره راسلنا من صفحة «اتصل بنا».": {
+  "fr": "Le type de votre compte est déjà choisi. Pour le changer, écrivez-nous depuis la page « Contact ».",
+  "en": "Your account type is already set. To change it, write to us from the contact page."
+ },
+ "هذا الطلب عولج من قبل": {
+  "fr": "Cette demande a déjà été traitée",
+  "en": "This request was already handled"
+ },
+ "فُعّل اشتراكك": {
+  "fr": "Votre abonnement est activé",
+  "en": "Your plan is active"
+ },
+ "لم يُقبل طلب اشتراكك": {
+  "fr": "Votre demande d'abonnement n'est pas acceptée",
+  "en": "Your subscription request was not accepted"
+ },
+ "طلبات تنتظر": {
+  "fr": "Demandes en attente",
+  "en": "Requests waiting"
+ },
+ "لا يوجد طلب ينتظر. يظهر هنا كل طلب جديد، ويصلك إشعار.": {
+  "fr": "Aucune demande en attente. Chaque nouvelle demande apparaît ici et vous recevez une notification.",
+  "en": "No request is waiting. Each new request shows here and you get a notification."
+ },
+ "الاشتراكات غير مفتوحة: كل شيء مجاني للجميع. تُفتح الطلبات عندما تكتب أول يوم للاشتراكات وتحفظ.": {
+  "fr": "Les abonnements ne sont pas ouverts : tout est gratuit pour tous. Les demandes s'ouvrent quand vous écrivez le premier jour des abonnements et enregistrez.",
+  "en": "Subscriptions are not open: everything is free for everyone. Requests open once you type the first day of subscriptions and save."
+ },
+ "ما عولج من قبل": {
+  "fr": "Déjà traitées",
+  "en": "Already handled"
+ },
+ "فُعّل الاشتراك، ووصل إشعار لصاحبه": {
+  "fr": "Abonnement activé, son titulaire est prévenu",
+  "en": "Plan activated, and its owner was told"
+ },
+ "رُفض الطلب مع السبب": {
+  "fr": "Demande refusée avec le motif",
+  "en": "Request refused with the reason"
+ },
+ "افتح وصل الدفع": {
+  "fr": "Ouvrir le reçu de paiement",
+  "en": "Open the payment receipt"
+ },
+ "لم يرفع وصلاً بعد": {
+  "fr": "Pas encore de reçu",
+  "en": "No receipt yet"
+ },
+ "رسالة لصاحب الطلب (مطلوبة عند الرفض)": {
+  "fr": "Message au demandeur (obligatoire en cas de refus)",
+  "en": "Message to the member (required when you refuse)"
+ },
+ "اكتب السبب حتى يعرف ما عليه أن يصحّح.": {
+  "fr": "Écrivez le motif pour qu'il sache quoi corriger.",
+  "en": "Write the reason so they know what to correct."
+ },
+ "فعّل إلى غاية {{v0}}": {
+  "fr": "Activer jusqu'au {{v0}}",
+  "en": "Activate until {{v0}}"
+ },
+ "ارفض الطلب": {
+  "fr": "Refuser la demande",
+  "en": "Refuse the request"
+ },
+ "حُفظت الإعدادات. تظهر للأعضاء خلال دقيقة.": {
+  "fr": "Réglages enregistrés. Les membres les voient dans la minute.",
+  "en": "Settings saved. Members see them within a minute."
+ },
+ "الأسعار والدفع": {
+  "fr": "Prix et paiement",
+  "en": "Prices and payment"
+ },
+ "باقة «{{v0}}»، دج في الشهر": {
+  "fr": "Formule « {{v0}} », DA par mois",
+  "en": "\"{{v0}}\" plan, DZD a month"
+ },
+ "السنة بثمن كم شهر؟": {
+  "fr": "L'année au prix de combien de mois ?",
+  "en": "A year costs how many months?"
+ },
+ "أول يوم للاشتراكات": {
+  "fr": "Premier jour des abonnements",
+  "en": "First day of subscriptions"
+ },
+ "قبل هذا اليوم كل شيء مفتوح للجميع. اتركه فارغاً إلى أن يتقرر التاريخ. بعده، من انتهت تجربته ولم يشترك ينتقل إلى الباقة المجانية، ولا يُغلق عليه أي ملف. ومن يدفع مبكراً تبدأ مدته من هذا اليوم.": {
+  "fr": "Avant ce jour, tout est ouvert à tous. Laissez vide tant que la date n'est pas décidée. Après, celui dont l'essai est fini et qui ne s'abonne pas passe à la formule gratuite, sans qu'aucun dossier ne lui soit fermé. Et la durée de celui qui paie plus tôt commence ce jour-là.",
+  "en": "Before this day everything is open to everyone. Leave it empty until the date is decided. After it, a member whose trial is over and who does not subscribe moves to the free plan, and none of their files is closed. For anyone who pays early, the period starts on this day."
+ },
+ "حساب الدفع": {
+  "fr": "Compte de paiement",
+  "en": "Payment account"
+ },
+ "استقبال المال من الزبائن يحتاج صفة قانونية: بطاقة مقاول ذاتي أو سجل تجاري. ما دامت الخانات فارغة، يرسل الأعضاء طلبهم دون دفع.": {
+  "fr": "Recevoir de l'argent des clients demande un statut légal : carte d'auto-entrepreneur ou registre de commerce. Tant que ces cases sont vides, les membres envoient leur demande sans payer.",
+  "en": "Taking money from customers needs a legal status: a self-employed card or a trade register. While these boxes are empty, members send their request without paying."
+ },
+ "اسم صاحب الحساب": {
+  "fr": "Titulaire du compte",
+  "en": "Account holder"
+ },
+ "تعليمات للزبون": {
+  "fr": "Consignes pour le client",
+  "en": "Instructions for the customer"
+ },
+ "احفظ الإعدادات": {
+  "fr": "Enregistrer les réglages",
+  "en": "Save the settings"
+ },
+ "الاشتراكات": {
+  "fr": "Abonnements",
+  "en": "Subscriptions"
+ },
+ "هامش الاستغلال (EBITDA)": {
+  "fr": "Marge d'exploitation (EBITDA)",
+  "en": "Operating margin (EBITDA)"
+ },
+ "25% من الإيرادات أو أكثر تساوي 100": {
+  "fr": "25% du chiffre d'affaires ou plus vaut 100",
+  "en": "25% of revenue or more is worth 100"
+ },
+ "اكتب الإيرادات وEBITDA في الفترة": {
+  "fr": "Saisissez les revenus et l'EBITDA de la période",
+  "en": "Enter the revenue and EBITDA of the period"
+ },
+ "ستة أشهر من المصاريف في الخزينة تساوي 100": {
+  "fr": "Six mois de dépenses en caisse valent 100",
+  "en": "Six months of spending in cash is worth 100"
+ },
+ "اكتب النقدية والمصاريف في الفترة": {
+  "fr": "Saisissez la trésorerie et les dépenses de la période",
+  "en": "Enter the cash and spending of the period"
+ },
+ "الديون": {
+  "fr": "Dettes",
+  "en": "Debts"
+ },
+ "كلما قلّت الديون مقابل الأصول ارتفعت الدرجة": {
+  "fr": "Moins il y a de dettes face aux actifs, plus la note monte",
+  "en": "The fewer debts against assets, the higher the mark"
+ },
+ "اكتب الأصول والخصوم في الفترة": {
+  "fr": "Saisissez les actifs et les dettes de la période",
+  "en": "Enter the assets and debts of the period"
+ },
+ "نمو الإيراد": {
+  "fr": "Croissance du revenu",
+  "en": "Revenue growth"
+ },
+ "إيراد ثابت يساوي 50، ونمو 20% يساوي 100": {
+  "fr": "Un revenu stable vaut 50, une hausse de 20% vaut 100",
+  "en": "Steady revenue is worth 50, a 20% rise is worth 100"
+ },
+ "يحتاج فترتين ماليتين": {
+  "fr": "Il faut deux périodes financières",
+  "en": "Needs two financial periods"
+ },
+ "الاسم وNIF وNIS وRC ورقم المادة (AI) والعنوان": {
+  "fr": "Nom, NIF, NIS, RC, article d'imposition (AI) et adresse",
+  "en": "Name, NIF, NIS, RC, tax article (AI) and address"
+ },
+ "متوسط المعايير التي توفرت أرقامها. درجة تعليمية، وليست تنقيطاً بنكياً.": {
+  "fr": "Moyenne des critères dont les chiffres existent. Une note pour apprendre, pas une notation bancaire.",
+  "en": "Average of the criteria that have figures. A mark to learn from, not a bank rating."
+ },
+ "{{v0}}، الدرجة {{v1}}": {
+  "fr": "{{v0}}, note {{v1}}",
+  "en": "{{v0}}, mark {{v1}}"
+ },
+ "اسأل عن المحاسبة والجباية، ويذكر لك المرجع.": {
+  "fr": "Posez vos questions de comptabilité et de fiscalité, il cite la référence.",
+  "en": "Ask about accounting and tax; it gives the reference."
+ },
+ "جهّز ملفك أمام اللجنة والمستثمر، وتابع أرقامك كل شهر.": {
+  "fr": "Préparez votre dossier pour le comité et l'investisseur, et suivez vos chiffres chaque mois.",
+  "en": "Prepare your file for the committee and investors, and follow your figures each month."
+ },
+ "بنود امتثال لم تكتمل": {
+  "fr": "Points de conformité à faire",
+  "en": "Compliance items to do"
+ },
+ "أدوات المؤسسة الناشئة": {
+  "fr": "Outils de la startup",
+  "en": "Startup tools"
+ },
+ "الجاهزية، المستثمر، المؤشرات والوسم.": {
+  "fr": "Maturité, investisseur, indicateurs et label.",
+  "en": "Readiness, investors, indicators and the label."
+ },
+ "تسعة أقسام على صفحة واحدة.": {
+  "fr": "Neuf blocs sur une page.",
+  "en": "Nine blocks on one page."
+ },
+ "النتائج، التدفقات ونقطة التعادل.": {
+  "fr": "Résultats, trésorerie et seuil de rentabilité.",
+  "en": "Results, cash flow and break-even."
+ },
+ "فاتورة كاملة البيانات، ومعها قيدها المحاسبي.": {
+  "fr": "Une facture complète, avec son écriture comptable.",
+  "en": "A complete invoice, with its journal entry."
+ },
+ "من مذكرة المشروع إلى أول فاتورة وأول تصريح.": {
+  "fr": "Du mémoire de projet à la première facture et la première déclaration.",
+  "en": "From the project file to the first invoice and the first return."
+ },
+ "أجزاء المذكرة": {
+  "fr": "Parties du mémoire",
+  "en": "Parts of the project file"
+ },
+ "فواتير هذا الشهر": {
+  "fr": "Factures du mois",
+  "en": "Invoices this month"
+ },
+ "ستة أجزاء، من السوق إلى الخطة المالية.": {
+  "fr": "Six parties, du marché au plan financier.",
+  "en": "Six parts, from the market to the financial plan."
+ },
+ "الفواتير والأجور والتصريحات والمؤشرات، ومحاسبك على نفس الملف.": {
+  "fr": "Factures, paie, déclarations et indicateurs, avec votre comptable sur le même dossier.",
+  "en": "Invoices, payroll, returns and indicators, with your accountant on the same file."
+ },
+ "رزنامة الالتزامات": {
+  "fr": "Calendrier des obligations",
+  "en": "Obligations calendar"
+ },
+ "الأرقام من فواتيرك وأجورك.": {
+  "fr": "Les chiffres viennent de vos factures et de votre paie.",
+  "en": "The figures come from your invoices and payroll."
+ },
+ "أدوات المؤسسة": {
+  "fr": "Outils de l'entreprise",
+  "en": "Company tools"
+ },
+ "المخاطر، المؤشرات، الرقابة والالتزامات.": {
+  "fr": "Risques, indicateurs, contrôle interne et obligations.",
+  "en": "Risks, indicators, internal control and obligations."
+ },
+ "الفواتير والأجور والتصريحات والمؤشرات من مكان واحد.": {
+  "fr": "Factures, paie, déclarations et indicateurs au même endroit.",
+  "en": "Invoices, payroll, returns and indicators in one place."
+ },
+ "بيانات تُكتب مرة واحدة وتظهر في كل وثيقة.": {
+  "fr": "Des données saisies une fois, reprises dans chaque document.",
+  "en": "Details typed once and used in every document."
+ },
+ "ملفات زبائنك وتصاريحهم ومواعيدك في مكان واحد.": {
+  "fr": "Les dossiers, les déclarations et les rendez-vous de vos clients au même endroit.",
+  "en": "Your clients' files, returns and appointments in one place."
+ },
+ "ابدأ تحليلاً جديداً": {
+  "fr": "Commencez une analyse",
+  "en": "Start an analysis"
+ },
+ "ملفات الزبائن": {
+  "fr": "Dossiers clients",
+  "en": "Client files"
+ },
+ "افتح ملف زبون واعمل على تصاريحه من حسابك.": {
+  "fr": "Ouvrez le dossier d'un client et travaillez sur ses déclarations depuis votre compte.",
+  "en": "Open a client's file and work on their returns from your account."
+ },
+ "مهامك، مراحلها وأتعابها.": {
+  "fr": "Vos missions, leurs étapes et leurs honoraires.",
+  "en": "Your tasks, their stages and their fees."
+ },
+ "نقاط الفحص لكل زبون: SCF والجباية.": {
+  "fr": "Les points de contrôle de chaque client : SCF et fiscalité.",
+  "en": "Checkpoints for each client: SCF and tax."
+ },
+ "اكتشف الشركات، قارن بينها بنفس المعايير، وتابع محفظتك.": {
+  "fr": "Trouvez des entreprises, comparez-les avec les mêmes critères et suivez votre portefeuille.",
+  "en": "Find companies, compare them on the same criteria and follow your portfolio."
+ },
+ "فرص في قائمتك": {
+  "fr": "Opportunités dans votre liste",
+  "en": "Opportunities in your list"
+ },
+ "لا صفقات بعد": {
+  "fr": "Pas encore d'opération",
+  "en": "No deals yet"
+ },
+ "متوسط التقييم": {
+  "fr": "Note moyenne",
+  "en": "Average mark"
+ },
+ "قيّم فرصة أولاً": {
+  "fr": "Évaluez d'abord une opportunité",
+  "en": "Evaluate an opportunity first"
+ },
+ "المؤسسات التي نشرت ملفها على المنصة.": {
+  "fr": "Les entreprises qui ont publié leur dossier sur la plateforme.",
+  "en": "Companies that published their file on the platform."
+ },
+ "خمسة محاور بنفس السلم لكل فرصة.": {
+  "fr": "Cinq axes et la même échelle pour chaque opportunité.",
+  "en": "Five areas and the same scale for every opportunity."
+ },
+ "اطلب الوثائق من المؤسسة وتابع ما وصل.": {
+  "fr": "Demandez les documents à l'entreprise et suivez ce qui arrive.",
+  "en": "Ask the company for documents and follow what arrives."
+ },
+ "ما استثمرته وقيمته ونتائجه.": {
+  "fr": "Vos investissements, leur valeur et leurs résultats.",
+  "en": "What you invested, its value and its results."
+ },
+ "المساعد الذكي قد يخطئ. راجع المادة القانونية التي يذكرها قبل أن تعتمد على جوابه في تصريح أو عقد.": {
+  "fr": "L'assistant peut se tromper. Vérifiez l'article de loi qu'il cite avant de vous appuyer sur sa réponse dans une déclaration ou un contrat.",
+  "en": "The assistant can be wrong. Check the article it cites before you rely on its answer in a return or a contract."
+ },
+ "خطواتك الأولى": {
+  "fr": "Vos premiers pas",
+  "en": "Your first steps"
+ },
+ "أدوات المؤسسة — AuditNova": {
+  "fr": "Outils de l'entreprise — AuditNova",
+  "en": "Company tools — AuditNova"
+ },
+ "ملخص العرض (Pitch)": {
+  "fr": "Résumé du pitch",
+  "en": "Pitch summary"
+ },
+ "الإيراد الشهري": {
+  "fr": "Revenu mensuel",
+  "en": "Monthly revenue"
+ },
+ "إيرادات الفترة على عدد أشهرها": {
+  "fr": "Revenus de la période divisés par ses mois",
+  "en": "Revenue of the period divided by its months"
+ },
+ "المصاريف الشهرية": {
+  "fr": "Dépenses mensuelles",
+  "en": "Monthly spending"
+ },
+ "المشتريات ومصاريف التشغيل على عدد الأشهر": {
+  "fr": "Achats et charges d'exploitation divisés par les mois",
+  "en": "Purchases and running costs divided by the months"
+ },
+ "ما تفقده الخزينة كل شهر": {
+  "fr": "Ce que la trésorerie perd chaque mois",
+  "en": "What cash loses each month"
+ },
+ "لا شيء": {
+  "fr": "Rien",
+  "en": "Nothing"
+ },
+ "المصاريف الشهرية ناقص الإيراد الشهري (Burn)": {
+  "fr": "Dépenses mensuelles moins revenu mensuel (burn)",
+  "en": "Monthly spending minus monthly revenue (burn)"
+ },
+ "غير محدودة": {
+  "fr": "Sans limite",
+  "en": "No limit"
+ },
+ "النقدية على ما تفقده الخزينة كل شهر (Runway)": {
+  "fr": "Trésorerie divisée par la perte mensuelle (runway)",
+  "en": "Cash divided by the monthly loss (runway)"
+ },
+ "الإيراد الشهري مقارنة بالفترة السابقة": {
+  "fr": "Revenu mensuel par rapport à la période précédente",
+  "en": "Monthly revenue against the period before"
+ },
+ "الإيراد الشهري لكل زبون": {
+  "fr": "Revenu mensuel par client",
+  "en": "Monthly revenue per customer"
+ },
+ "الإيراد الشهري على عدد الزبائن": {
+  "fr": "Revenu mensuel divisé par le nombre de clients",
+  "en": "Monthly revenue divided by the number of customers"
+ },
+ "اكتب عدد الزبائن في الفترة": {
+  "fr": "Saisissez le nombre de clients de la période",
+  "en": "Enter the number of customers of the period"
+ },
+ "أدوات المؤسسة الناشئة — AuditNova": {
+  "fr": "Outils de la startup — AuditNova",
+  "en": "Startup tools — AuditNova"
+ },
+ "اشتراكي — AuditNova": {
+  "fr": "Mon abonnement — AuditNova",
+  "en": "My plan — AuditNova"
+ },
+ "نوع حسابك لم يعد يناسب نشاطك؟": {
+  "fr": "Ce type de compte ne correspond plus à votre activité ?",
+  "en": "This type of account no longer fits your activity?"
+ },
+ "راسلنا لنغيّره معك": {
+  "fr": "Écrivez-nous, nous le changeons avec vous",
+  "en": "Write to us and we change it with you"
+ },
+ "باقتك مجانية، دون أجل.": {
+  "fr": "Votre formule est gratuite, sans limite de temps.",
+  "en": "Your plan is free, for as long as you want."
+ },
+ "كل شيء مفتوح مجاناً إلى غاية {{v0}}.": {
+  "fr": "Tout est ouvert gratuitement jusqu'au {{v0}}.",
+  "en": "Everything is open free of charge until {{v0}}."
+ },
+ "كل شيء مفتوح مجاناً الآن. نُعلمك هنا قبل بداية الاشتراكات.": {
+  "fr": "Tout est ouvert gratuitement pour le moment. Nous vous prévenons ici avant le début des abonnements.",
+  "en": "Everything is open free of charge for now. We tell you here before subscriptions start."
+ },
+ "تجربة مجانية إلى غاية {{v0}}.": {
+  "fr": "Essai gratuit jusqu'au {{v0}}.",
+  "en": "Free trial until {{v0}}."
+ },
+ "اشتراكك مفعّل إلى غاية {{v0}}.": {
+  "fr": "Votre abonnement est actif jusqu'au {{v0}}.",
+  "en": "Your plan is active until {{v0}}."
+ },
+ "اشتراكك مفعّل.": {
+  "fr": "Votre abonnement est actif.",
+  "en": "Your plan is active."
+ },
+ "أنت الآن على الباقة المجانية. كل ما سجّلته مفتوح، والإضافة محدودة كل شهر.": {
+  "fr": "Vous êtes sur la formule gratuite. Tout ce que vous avez enregistré reste ouvert, et les ajouts sont limités chaque mois.",
+  "en": "You are on the free plan. Everything you recorded stays open, and what you add each month is limited."
+ },
+ "أسئلة المساعد اليوم": {
+  "fr": "Questions à l'assistant aujourd'hui",
+  "en": "Questions to the assistant today"
+ },
+ "كشوف أجر هذا الشهر": {
+  "fr": "Bulletins de paie du mois",
+  "en": "Payslips this month"
+ },
+ "ملفات زبائن": {
+  "fr": "Dossiers clients ouverts",
+  "en": "Client files open"
+ },
+ "باقتك": {
+  "fr": "Votre formule",
+  "en": "Your plan"
+ },
+ "ينتهي قريباً جداً.": {
+  "fr": "Il finit très bientôt.",
+  "en": "It ends very soon."
+ },
+ "باقي يومان.": {
+  "fr": "Encore deux jours.",
+  "en": "Two days left."
+ },
+ "باقي {{v0}} أيام.": {
+  "fr": "Encore {{v0}} jours.",
+  "en": "{{v0}} days left."
+ },
+ "{{v0}}، دون حد": {
+  "fr": "{{v0}}, sans limite",
+  "en": "{{v0}}, no limit"
+ },
+ "وصل طلبك. أكمل الدفع ثم أضف الوصل.": {
+  "fr": "Votre demande est arrivée. Payez, puis ajoutez le reçu.",
+  "en": "Your request has arrived. Pay, then add the receipt."
+ },
+ "مدّد باقة «{{v0}}»": {
+  "fr": "Prolonger la formule « {{v0}} »",
+  "en": "Extend the \"{{v0}}\" plan"
+ },
+ "اشترك في باقة «{{v0}}»": {
+  "fr": "S'abonner à la formule « {{v0}} »",
+  "en": "Subscribe to the \"{{v0}}\" plan"
+ },
+ "المدة الجديدة تُضاف إلى ما بقي لك، ولا يتجدد الدفع وحده.": {
+  "fr": "La nouvelle durée s'ajoute à ce qui vous reste, et rien ne se renouvelle tout seul.",
+  "en": "The new period adds to what you have left, and nothing renews by itself."
+ },
+ "ملاحظة (اختياري)": {
+  "fr": "Remarque (facultatif)",
+  "en": "Note (optional)"
+ },
+ "أرسل الطلب": {
+  "fr": "Envoyer la demande",
+  "en": "Send the request"
+ },
+ "{{v0}} سؤالاً للمساعد في اليوم": {
+  "fr": "{{v0}} questions à l'assistant par jour",
+  "en": "{{v0}} questions to the assistant a day"
+ },
+ "عندما تبدأ الاشتراكات": {
+  "fr": "Quand les abonnements commenceront",
+  "en": "When subscriptions start"
+ },
+ "{{v0}} دج في الشهر": {
+  "fr": "{{v0}} DA par mois",
+  "en": "{{v0}} DZD a month"
+ },
+ "أو {{v0}} دج في السنة": {
+  "fr": "ou {{v0}} DA par an",
+  "en": "or {{v0}} DZD a year"
+ },
+ "لا تطلب ولا تدفع شيئاً الآن. وإذا لم تشترك لاحقاً، تبقى ملفاتك مفتوحة.": {
+  "fr": "Vous n'avez rien à demander ni à payer maintenant. Et si vous ne vous abonnez pas plus tard, vos dossiers restent ouverts.",
+  "en": "There is nothing to ask for or pay now. If you do not subscribe later, your files stay open."
+ },
+ "اختر صورة (JPG أو PNG) أو ملف PDF": {
+  "fr": "Choisissez une image (JPG ou PNG) ou un fichier PDF",
+  "en": "Choose a picture (JPG or PNG) or a PDF file"
+ },
+ "الملف أكبر من 5 ميغابايت": {
+  "fr": "Le fichier dépasse 5 Mo",
+  "en": "The file is larger than 5 MB"
+ },
+ "انتهت الجلسة. سجّل الدخول من جديد.": {
+  "fr": "La session est finie. Reconnectez-vous.",
+  "en": "Your session ended. Sign in again."
+ },
+ "لم يُرفع الملف. تأكد من الاتصال ثم حاول مرة أخرى.": {
+  "fr": "Le fichier n'a pas été envoyé. Vérifiez la connexion, puis réessayez.",
+  "en": "The file was not uploaded. Check your connection and try again."
+ },
+ "وصلنا الوصل. نتحقق منه ونفعّل باقتك.": {
+  "fr": "Reçu bien arrivé. Nous le vérifions et activons votre formule.",
+  "en": "Receipt received. We check it and activate your plan."
+ },
+ "طلبك ينتظر": {
+  "fr": "Votre demande est en attente",
+  "en": "Your request is waiting"
+ },
+ "باقة «{{v0}}»، {{v1}}، بمبلغ {{v2}} دج.": {
+  "fr": "Formule « {{v0}} », {{v1}}, {{v2}} DA.",
+  "en": "\"{{v0}}\" plan, {{v1}}, {{v2}} DZD."
+ },
+ "ادفع إلى هذا الحساب": {
+  "fr": "Payez sur ce compte",
+  "en": "Pay to this account"
+ },
+ "لا تدفع شيئاً الآن. نراسلك بطريقة الدفع داخل المنصة وعلى بريدك.": {
+  "fr": "Ne payez rien pour l'instant. Nous vous écrivons, dans la plateforme et par e-mail, comment payer.",
+  "en": "Do not pay anything now. We write to you, on the platform and by email, about how to pay."
+ },
+ "بدّل الوصل": {
+  "fr": "Remplacer le reçu",
+  "en": "Replace the receipt"
+ },
+ "أضف وصل الدفع": {
+  "fr": "Ajouter le reçu de paiement",
+  "en": "Add the payment receipt"
+ },
+ "ألغِ الطلب": {
+  "fr": "Annuler la demande",
+  "en": "Cancel the request"
+ },
+ "الوصل عندنا، نتحقق منه.": {
+  "fr": "Nous avons le reçu et nous le vérifions.",
+  "en": "We have the receipt and are checking it."
+ },
+ "طلباتي السابقة": {
+  "fr": "Mes demandes précédentes",
+  "en": "My earlier requests"
+ },
+ "مساعد AuditNova": {
+  "fr": "Assistant AuditNova",
+  "en": "AuditNova assistant"
+ },
+ "مفتاح الذكاء الاصطناعي (GEMINI_API_KEY) غير صالح. تحقق منه في إعدادات الخادم.": {
+  "fr": "La clé de l'assistant (GEMINI_API_KEY) n'est pas valide. Vérifiez-la dans les réglages du serveur.",
+  "en": "The assistant's key (GEMINI_API_KEY) is not valid. Check it in the server settings."
+ },
+ "مفتاح الذكاء الاصطناعي مرفوض أو غير مفعّل. تحقق من GEMINI_API_KEY في إعدادات الخادم.": {
+  "fr": "La clé de l'assistant est refusée ou inactive. Vérifiez GEMINI_API_KEY dans les réglages du serveur.",
+  "en": "The assistant's key is refused or inactive. Check GEMINI_API_KEY in the server settings."
+ },
+ "تم تجاوز حد الاستعمال المجاني للذكاء الاصطناعي. أعد المحاولة بعد قليل.": {
+  "fr": "La limite gratuite de l'assistant est atteinte. Réessayez dans un moment.",
+  "en": "The assistant's free limit is reached. Try again in a while."
+ },
+ "لا يوجد مفتاح AI": {
+  "fr": "Pas de clé pour l'assistant",
+  "en": "No key for the assistant"
+ },
+ "الفواتير والجباية والمحاسبة": {
+  "fr": "Factures, fiscalité et comptabilité",
+  "en": "Invoices, tax and accounting"
+ },
+ "للمؤسسة ولمحاسبها، على نفس الملف.": {
+  "fr": "Pour l'entreprise et son comptable, sur le même dossier.",
+  "en": "For the company and its accountant, on the same file."
+ },
+ "افتح حساب مؤسسة": {
+  "fr": "Ouvrir un compte entreprise",
+  "en": "Open a company account"
+ },
+ "بيع وشراء مع TVA، تُطبع أو تُصدَّر، وقيدها في اليومية يُكتب وحده.": {
+  "fr": "Ventes et achats avec TVA, à imprimer ou exporter, et l'écriture se fait toute seule au journal.",
+  "en": "Sales and purchases with VAT, to print or export, and the journal entry writes itself."
+ },
+ "اشتراك CNAS وIRG حسب السلم الحالي، وكشف يُطبع لكل عامل.": {
+  "fr": "Cotisation CNAS et IRG selon le barème en vigueur, et un bulletin à imprimer par employé.",
+  "en": "CNAS contribution and IRG on the current scale, and a payslip to print for each employee."
+ },
+ "أرقامه من فواتيرك وأجورك. وما يحضّره المحاسب ينتظر موافقتك.": {
+  "fr": "Ses chiffres viennent de vos factures et de votre paie. Ce que prépare le comptable attend votre accord.",
+  "en": "Its figures come from your invoices and payroll. What the accountant prepares waits for your approval."
+ },
+ "اليومية وميزان المراجعة بمدونة الحسابات الجزائرية.": {
+  "fr": "Le journal et la balance, avec le plan comptable algérien.",
+  "en": "The journal and the trial balance, with the Algerian chart of accounts."
+ },
+ "الحصيلة الجبائية": {
+  "fr": "Bilan fiscal",
+  "en": "Annual tax"
+ },
+ "النتيجة الخاضعة وIBS حسب نشاطك، مع القاعدة المستعملة.": {
+  "fr": "Le résultat imposable et l'IBS selon votre activité, avec la règle utilisée.",
+  "en": "Taxable profit and IBS for your activity, with the rule applied."
+ },
+ "عمل المحاسب": {
+  "fr": "Le travail du comptable",
+  "en": "The accountant's work"
+ },
+ "يفتح ملف زبونه من حسابه، ويرى الزبون كل تغيير ويوافق على كل تصريح.": {
+  "fr": "Il ouvre le dossier de son client depuis son compte. Le client voit chaque changement et approuve chaque déclaration.",
+  "en": "Accountants open the client's file from their own account. The client sees every change and approves every return."
+ },
+ "المشروع والتخرج": {
+  "fr": "Projet et fin d'études",
+  "en": "Project and graduation"
+ },
+ "للمؤسسة الناشئة والمصغّرة وللطالب الذي يحضّر مشروعه.": {
+  "fr": "Pour la startup, la micro-entreprise et l'étudiant qui prépare son projet.",
+  "en": "For the startup, the micro-enterprise and the student preparing a project."
+ },
+ "افتح حساب طالب": {
+  "fr": "Ouvrir un compte étudiant",
+  "en": "Open a student account"
+ },
+ "بحث، مؤسسة مصغّرة، مؤسسة ناشئة أو براءة اختراع: لكل مسار خطواته ووثائقه.": {
+  "fr": "Recherche, micro-entreprise, startup ou brevet : chaque parcours a ses étapes et ses documents.",
+  "en": "Research, micro-enterprise, startup or patent: each path has its steps and documents."
+ },
+ "المذكرة ونموذج العمل": {
+  "fr": "Mémoire de projet et business model",
+  "en": "Project file and business model"
+ },
+ "ستة أجزاء تُكتب وتُحسب وتُطبع بغلافها.": {
+  "fr": "Six parties à écrire, à calculer et à imprimer avec leur page de garde.",
+  "en": "Six parts to write, compute and print with their cover."
+ },
+ "حساب النتائج والتدفقات ونقطة التعادل من فرضياتك.": {
+  "fr": "Compte de résultat, trésorerie et seuil de rentabilité à partir de vos hypothèses.",
+  "en": "Income statement, cash flow and break-even from your assumptions."
+ },
+ "شرائح تُملأ من ملفك، وتُصدَّر إلى PowerPoint.": {
+  "fr": "Des diapositives remplies depuis votre dossier, à exporter en PowerPoint.",
+  "en": "Slides filled from your file and exported to PowerPoint."
+ },
+ "الدراسة": {
+  "fr": "Études",
+  "en": "Study"
+ },
+ "للطلبة والأساتذة.": {
+  "fr": "Pour les étudiants et les professeurs.",
+  "en": "For students and professors."
+ },
+ "فواتير وأجور وضرائب ومالية، بأرقام جديدة كل مرة وحل مفصّل.": {
+  "fr": "Factures, paie, impôts et finance, avec de nouveaux chiffres à chaque fois et une correction détaillée.",
+  "en": "Invoices, payroll, tax and finance, with new figures each time and a worked solution."
+ },
+ "محاسبة شهر كامل بالأدوات الحقيقية، ووثائق عليها علامة «تدريب».": {
+  "fr": "La comptabilité d'un mois entier avec les vrais outils, et des documents marqués « entraînement ».",
+  "en": "A whole month of accounting with the real tools, on documents marked \"training\"."
+ },
+ "ينشرها الأستاذ، ويقبل طلبته، وتُحفظ النتائج والشهادات.": {
+  "fr": "Le professeur les publie, accepte ses étudiants, et les résultats et certificats sont gardés.",
+  "en": "The professor publishes them and accepts students; results and certificates are kept."
+ },
+ "يقرأ الأستاذ كل جزء ويترك ملاحظته عليه.": {
+  "fr": "Le professeur lit chaque partie et y laisse sa remarque.",
+  "en": "The professor reads each part and leaves a comment on it."
+ },
+ "للمستثمر وللمؤسسة التي تبحث عن تمويل.": {
+  "fr": "Pour l'investisseur et l'entreprise qui cherche un financement.",
+  "en": "For the investor and the company looking for funding."
+ },
+ "افتح حساب مستثمر": {
+  "fr": "Ouvrir un compte investisseur",
+  "en": "Open an investor account"
+ },
+ "اكتشاف الفرص": {
+  "fr": "Trouver des opportunités",
+  "en": "Finding opportunities"
+ },
+ "المؤسسات التي اختارت أن تنشر ملفها، وليس غيرها.": {
+  "fr": "Les entreprises qui ont choisi de publier leur dossier, et elles seules.",
+  "en": "Only the companies that chose to publish their file."
+ },
+ "التقييم والمقارنة": {
+  "fr": "Évaluer et comparer",
+  "en": "Evaluate and compare"
+ },
+ "خمسة محاور بنفس السلم، وفرصتان أو أكثر جنباً إلى جنب.": {
+  "fr": "Cinq axes sur la même échelle, et deux opportunités ou plus côte à côte.",
+  "en": "Five areas on the same scale, and two or more opportunities side by side."
+ },
+ "قائمة وثائق تطلبها من المؤسسة وترى ما وصل وما ينقص.": {
+  "fr": "Une liste de documents à demander, avec ce qui est arrivé et ce qui manque.",
+  "en": "A list of documents to ask the company for, with what arrived and what is missing."
+ },
+ "المبالغ والحصص والنتائج الدورية لكل استثمار.": {
+  "fr": "Montants, parts et résultats périodiques de chaque investissement.",
+  "en": "Amounts, stakes and regular results of each investment."
+ },
+ "العمل معاً": {
+  "fr": "Travailler ensemble",
+  "en": "Working together"
+ },
+ "لكل الأعضاء.": {
+  "fr": "Pour tous les membres.",
+  "en": "For all members."
+ },
+ "أسئلة ومنشورات واستطلاعات بين كل الفئات.": {
+  "fr": "Questions, publications et sondages entre tous les types de comptes.",
+  "en": "Questions, posts and polls between all kinds of accounts."
+ },
+ "اجتماع بالصوت والكتابة حول ملف، ومعه القرارات والمحضر.": {
+  "fr": "Une réunion orale et écrite autour d'un dossier, avec ses décisions et son compte rendu.",
+  "en": "A spoken and written meeting around a file, with its decisions and minutes."
+ },
+ "الرسائل والمستندات": {
+  "fr": "Messages et documents",
+  "en": "Messages and documents"
+ },
+ "تراسل من تعمل معه، وتشارك الوثيقة مع من تختار فقط.": {
+  "fr": "Vous écrivez à ceux avec qui vous travaillez et ne partagez un document qu'avec qui vous voulez.",
+  "en": "You write to the people you work with and share a document only with whom you choose."
+ },
+ "يجيب عن أسئلة المحاسبة والجباية ويذكر المرجع. وقد يخطئ، فراجعه.": {
+  "fr": "Il répond aux questions de comptabilité et de fiscalité et cite la référence. Il peut se tromper, vérifiez.",
+  "en": "It answers accounting and tax questions and gives the reference. It can be wrong, so check."
+ },
+ "كل ما في المنصة": {
+  "fr": "Tout ce qu'il y a dans la plateforme",
+  "en": "Everything on the platform"
+ },
+ "أدوات مرتبة حسب من يستعملها. كل ما هو مكتوب هنا يعمل اليوم.": {
+  "fr": "Des outils classés selon qui s'en sert. Tout ce qui est écrit ici fonctionne aujourd'hui.",
+  "en": "Tools sorted by who uses them. Everything written here works today."
+ },
+ "ماذا يحدث بعد التجربة؟": {
+  "fr": "Que se passe-t-il après l'essai ?",
+  "en": "What happens after the trial?"
+ },
+ "تنتقل إلى الباقة المجانية وحدك، دون أن تدفع شيئاً. لا نطلب رقم بطاقتك أبداً.": {
+  "fr": "Vous passez seul à la formule gratuite, sans rien payer. Nous ne demandons jamais votre numéro de carte.",
+  "en": "You move to the free plan by yourself, without paying. We never ask for your card number."
+ },
+ "هل تُغلق ملفاتي إذا توقفت عن الدفع؟": {
+  "fr": "Mes dossiers se ferment-ils si j'arrête de payer ?",
+  "en": "Are my files closed if I stop paying?"
+ },
+ "لا. كل ما سجّلته يبقى مفتوحاً: تقرؤه وتعدّله وتطبعه. الباقة تحدد فقط كم تضيف كل شهر.": {
+  "fr": "Non. Tout ce que vous avez enregistré reste ouvert : vous le lisez, le modifiez et l'imprimez. La formule fixe seulement ce que vous ajoutez chaque mois.",
+  "en": "No. Everything you recorded stays open: you read it, change it and print it. The plan only sets how much you add each month."
+ },
+ "كيف أدفع؟": {
+  "fr": "Comment payer ?",
+  "en": "How do I pay?"
+ },
+ "من صفحة «اشتراكي» في حسابك: ترسل الطلب، تدفع بالبريد أو البنك، وترفع صورة الوصل. نفعّل الباقة بعد التحقق.": {
+  "fr": "Depuis « Mon abonnement » dans votre compte : vous envoyez la demande, payez par la poste ou la banque, puis ajoutez le reçu. Nous activons la formule après vérification.",
+  "en": "From \"My plan\" in your account: you send the request, pay by post or bank, and add the receipt. We activate the plan once it is checked."
+ },
+ "أنا جامعة أو هيئة. هل لكم عرض؟": {
+  "fr": "Je suis une université ou un organisme. Avez-vous une offre ?",
+  "en": "I am a university or an organisation. Do you have an offer?"
+ },
+ "نعم، حسب عدد الطلبة والأساتذة. راسلنا من صفحة «اتصل بنا».": {
+  "fr": "Oui, selon le nombre d'étudiants et de professeurs. Écrivez-nous depuis la page « Contact ».",
+  "en": "Yes, by number of students and professors. Write to us from the contact page."
+ },
+ "افتح اشتراكي": {
+  "fr": "Ouvrir mon abonnement",
+  "en": "Open my plan"
+ },
+ "جرّب 14 يوماً": {
+  "fr": "Essayer 14 jours",
+  "en": "Try it for 14 days"
+ },
+ "أنشئ حساباً مجانياً": {
+  "fr": "Créer un compte gratuit",
+  "en": "Create a free account"
+ },
+ "باقة لكل نوع حساب": {
+  "fr": "Une formule pour chaque type de compte",
+  "en": "One plan for each kind of account"
+ },
+ "الدراسة والاستثمار مجانيان. تدفع فقط إذا كنت تدير مؤسسة أو ملفات زبائن.": {
+  "fr": "Étudier et investir est gratuit. Vous payez seulement si vous gérez une entreprise ou des dossiers clients.",
+  "en": "Studying and investing are free. You pay only if you run a company or client files."
+ },
+ "كل الباقات مفتوحة مجاناً إلى غاية {{v0}}.": {
+  "fr": "Toutes les formules sont ouvertes gratuitement jusqu'au {{v0}}.",
+  "en": "Every plan is open free of charge until {{v0}}."
+ },
+ "كل الباقات مفتوحة مجاناً الآن. نُعلمك داخل المنصة قبل بداية الاشتراكات.": {
+  "fr": "Toutes les formules sont ouvertes gratuitement pour le moment. Nous vous prévenons dans la plateforme avant le début des abonnements.",
+  "en": "Every plan is open free of charge for now. We tell you on the platform before subscriptions start."
+ },
+ "في الشهر": {
+  "fr": "par mois",
+  "en": "a month"
+ },
+ "ما تضيفه مع كل باقة": {
+  "fr": "Ce que vous ajoutez avec chaque formule",
+  "en": "What you can add with each plan"
+ },
+ "فواتير في الشهر": {
+  "fr": "Factures par mois",
+  "en": "Invoices a month"
+ },
+ "كشوف أجر في الشهر": {
+  "fr": "Bulletins de paie par mois",
+  "en": "Payslips a month"
+ },
+ "ملفات زبائن تعمل عليها": {
+  "fr": "Dossiers clients où vous travaillez",
+  "en": "Client files you work on"
+ },
+ "أسئلة للمساعد في اليوم": {
+  "fr": "Questions à l'assistant par jour",
+  "en": "Questions to the assistant a day"
+ },
+ "دون حد": {
+  "fr": "Sans limite",
+  "en": "No limit"
+ },
+ "الباقة المجانية هي ما يبقى لكل مؤسسة أو مكتب بعد التجربة. المساعد خدمة خارجية: قد لا يجيب في أوقات الضغط، ونقول ذلك بوضوح.": {
+  "fr": "La formule gratuite est ce qui reste à chaque entreprise ou cabinet après l'essai. L'assistant est un service externe : il peut ne pas répondre aux heures chargées, et nous le disons clairement.",
+  "en": "The free plan is what every company or office keeps after the trial. The assistant is an outside service: it may not answer at busy times, and we say so plainly."
+ },
+ "أسئلة قبل الاشتراك": {
+  "fr": "Questions avant de s'abonner",
+  "en": "Questions before you subscribe"
  }
 }

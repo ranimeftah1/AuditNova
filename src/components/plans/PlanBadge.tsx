@@ -10,7 +10,7 @@ import { tr } from "@/lib/tr";
 /** Shown only when there is something to know: a trial, a plan about to end, or the free plan. */
 export function PlanBadge({ account }: { account: Account | null }) {
   const settings = usePrices();
-  if (!settings || !account?.profile || account.isAdmin) return null;
+  if (!settings || !account?.profile?.account_subtype || account.isAdmin) return null;
   const e = entitlementOf(
     { type: account.profile.account_type, subtype: account.profile.account_subtype },
     account.subscription,
