@@ -159,7 +159,7 @@ export function readContent<K extends MemoPart>(
 
 const hasText = (v: string) => v.trim().length > 0;
 
-function isFilled(value: unknown): boolean {
+export function isFilled(value: unknown): boolean {
   if (typeof value === "string") return hasText(value);
   if (!Array.isArray(value)) return false;
   // A row just added and still blank does not count.

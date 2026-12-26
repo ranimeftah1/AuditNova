@@ -27,6 +27,14 @@ export async function ensureAcademicAccount() {
   if (!profile || profile.account_type !== "academic") throw redirect({ to: "/dashboard" });
 }
 
+/** Students and researchers: everyone with an academic account who does not teach. */
+export async function ensureStudentAccount() {
+  const profile = await getAcademicProfile();
+  if (!profile || profile.account_type !== "academic" || isProfessor(profile.account_subtype)) {
+    throw redirect({ to: "/dashboard" });
+  }
+}
+
 export async function ensureProfessorAccount() {
   const profile = await getAcademicProfile();
   if (!profile || profile.account_type !== "academic" || !isProfessor(profile.account_subtype)) {
@@ -65,6 +73,16 @@ export const requireProfessorAccount = createMiddleware({ type: "function" })
     const profile = await loadProfile(supabaseClient, userId);
     if (profile?.account_type !== "academic" || !isProfessor(profile.account_subtype)) {
       throw new Error(tr("هذه الصفحة مخصصة للأساتذة فقط"));
+    }
+    return next({ context: { academicProfile: profile } });
+  });
+
+export const requireStudentAccount = createMiddleware({ type: "function" })
+  .middleware([requireSupabaseAuth])
+  .server(async ({ next, context }) => {
+    const profile = await loadProfile(context.supabase, context.userId);
+    if (profile?.account_type !== "academic" || isProfessor(profile.account_subtype)) {
+      throw new Error(tr("هذه الصفحة مخصصة لحساب الطالب"));
     }
     return next({ context: { academicProfile: profile } });
   });

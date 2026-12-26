@@ -15,16 +15,16 @@ import {
 } from "@/lib/memo/content";
 import { currentLang, tr } from "@/lib/tr";
 
-const para = (text: string) => `<p class="text" dir="auto">${e(text)}</p>`;
-const list = (items: string[], tag = "ul") =>
+export const para = (text: string) => `<p class="text" dir="auto">${e(text)}</p>`;
+export const list = (items: string[], tag = "ul") =>
   `<${tag}>${items.map((x) => `<li dir="auto">${e(x)}</li>`).join("")}</${tag}>`;
-const table = (head: string[], rows: string[][], foot?: string[]) => `<table>
+export const table = (head: string[], rows: string[][], foot?: string[]) => `<table>
   <thead><tr>${head.map((h) => `<th>${e(h)}</th>`).join("")}</tr></thead>
   <tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${e(c)}</td>`).join("")}</tr>`).join("")}</tbody>
   ${foot ? `<tfoot><tr>${foot.map((c) => `<td>${e(c)}</td>`).join("")}</tr></tfoot>` : ""}
 </table>`;
-const section = (title: string, body: string) => `<h4>${e(title)}</h4>${body}`;
-const written = (s: string) => s.trim().length > 0;
+export const section = (title: string, body: string) => `<h4>${e(title)}</h4>${body}`;
+export const written = (s: string) => s.trim().length > 0;
 
 function market(c: MemoContent["market"]) {
   const texts: [string, string][] = [
@@ -214,7 +214,7 @@ const LANDSCAPE = `
   .canvas strong { font-size: 14px; }
 `;
 
-function print(title: string, body: string, landscape: boolean) {
+export function print(title: string, body: string, landscape: boolean) {
   const lang = currentLang();
   openPrintDocument(
     buildPrintHtml({
@@ -234,28 +234,31 @@ const cover = (title: string, summary: string) => `<div class="cover">
   ${summary ? para(summary) : ""}
 </div>`;
 
-/** The whole memo, or some of its chapters, ready to print or save as PDF. */
-export function printMemo(memo: Memo, only: MemoChapter[] = MEMO_CHAPTERS) {
-  const { parts, plan, project } = memo;
-  const bodies: Record<MemoChapter, () => string> = {
+/** One chapter as HTML, every text escaped: for the printed memo and for whoever only reads it. */
+export function chapterHtml(memo: Memo, chapter: MemoChapter): string {
+  const { parts, plan } = memo;
+  if (chapter === "financial") return plan && planProgress(plan).done > 0 ? planTable(plan) : "";
+  const bodies: Record<Exclude<MemoChapter, "financial">, () => string> = {
     market: () => market(parts.market),
     swot: () => swot(parts.swot),
     bmc: () => canvasTable(parts.bmc),
     technical: () => technical(parts.technical),
     costs: () => costs(parts.costs),
-    financial: () => (plan ? planTable(plan) : ""),
   };
-  const started = only.filter((c) =>
-    c === "financial"
-      ? planProgress(plan).done > 0
-      : progressOf(c, parts[c]).done > 0 || parts[c].extra.length > 0,
-  );
-  const chapters = started.map((c, i) => {
-    const extra = c === "financial" ? [] : parts[c].extra;
+  const { extra } = parts[chapter];
+  const own = progressOf(chapter, parts[chapter]).done > 0 ? bodies[chapter]() : "";
+  return own + extra.map((x) => section(tr(x.title), para(x.text))).join("");
+}
+
+/** The whole memo, or some of its chapters, ready to print or save as PDF. */
+export function printMemo(memo: Memo, only: MemoChapter[] = MEMO_CHAPTERS) {
+  const { project } = memo;
+  const started = only
+    .map((c) => [c, chapterHtml(memo, c)] as const)
+    .filter(([, html]) => html.length > 0);
+  const chapters = started.map(([c, html], i) => {
     const number = only.length > 1 ? `${i + 1}. ` : "";
-    return `<h2>${number}${e(i18n.t(`cde.modules.${c}.title`))}</h2>${bodies[c]()}${extra
-      .map((x) => section(tr(x.title), para(x.text)))
-      .join("")}`;
+    return `<h2>${number}${e(i18n.t(`cde.modules.${c}.title`))}</h2>${html}`;
   });
   const title = project.title || tr("مذكرة مشروع");
   print(
