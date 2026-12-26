@@ -115,7 +115,7 @@ function AnalysisPage() {
                 {a.analysis_type && <Badge variant="outline">{a.analysis_type}</Badge>}
                 {a.pro_clients && (
                   <p className="text-xs text-muted-foreground">
-                    {tr("العميل: {{v0}}", { v0: a.pro_clients.full_name })}
+                    {tr("الزبون: {{v0}}", { v0: a.pro_clients.full_name })}
                   </p>
                 )}
                 {a.summary && (
@@ -183,7 +183,7 @@ function AnalysisPage() {
                 </Select>
               </div>
               <div>
-                <Label>{tr("العميل")}</Label>
+                <Label>{tr("الزبون")}</Label>
                 <Select
                   value={form.client_id ?? ""}
                   onValueChange={(v) => setForm({ ...form, client_id: v })}

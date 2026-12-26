@@ -92,7 +92,7 @@ const GROUPS: { title: string; note?: string; pages: PageEntry[] }[] = trDeep([
   {
     title: "حساب مهني",
     pages: [
-      { path: "/dashboard/clients", name: "العملاء" },
+      { path: "/dashboard/clients", name: "الزبائن" },
       { path: "/dashboard/workspace", name: "فضاء العمل" },
       { path: "/dashboard/analysis", name: "التحليل" },
       { path: "/dashboard/compliance", name: "المطابقة" },
@@ -314,7 +314,7 @@ function DemoAccounts() {
         </CardTitle>
         <p className="text-sm text-muted-foreground">
           {tr(
-            "ستة حسابات وهمية، واحد لكل دور، مملوءة ببيانات جزائرية واقعية: فواتير، كشوف أجور، مستندات، عرض استثمار، عملاء ومواعيد، دورة واختبار وشهادة، فرص للمقارنة، عناية واجبة ومحفظة. كلها بنفس كلمة السر التي تختارها هنا، ويمكن حذفها كاملة بزر.",
+            "ستة حسابات وهمية، واحد لكل دور، مملوءة ببيانات جزائرية واقعية: فواتير، كشوف أجور، مستندات، عرض استثمار، زبائن ومواعيد، دورة واختبار وشهادة، فرص للمقارنة، عناية واجبة ومحفظة. كلها بنفس كلمة السر التي تختارها هنا، ويمكن حذفها كاملة بزر.",
           )}
         </p>
       </CardHeader>

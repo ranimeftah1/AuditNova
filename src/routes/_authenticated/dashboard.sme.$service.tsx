@@ -28,6 +28,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
 import { RunError } from "@/components/RunError";
+import { codeWord } from "@/lib/code-words";
 import { tr } from "@/lib/tr";
 import { SCALE_HINT, ScoreScale } from "@/components/ScoreScale";
 
@@ -57,9 +58,6 @@ function SmeServicePage() {
       <div>
         <h1 className="text-2xl font-bold">{t(`sme.services.${id}.title`)}</h1>
         <p className="text-muted-foreground mt-1">{t(`sme.services.${id}.longDesc`)}</p>
-        <Badge className="mt-2" variant="outline">
-          {t(`sme.pricing.${id}`)}
-        </Badge>
       </div>
       {id === "ai-audit" && <AiAuditPanel />}
       {id === "risk" && <RiskPanel />}
@@ -215,22 +213,20 @@ function RiskPanel() {
       {(data?.alerts ?? []).length === 0 && !isLoading && (
         <p className="text-muted-foreground">{t("sme.risk.empty")}</p>
       )}
-      {(data?.alerts ?? []).map(
-        (a: { title: string; body: string; level: string; category: string }, i: number) => (
-          <Card key={i}>
-            <CardContent className="p-4">
-              <div className="flex gap-2 mb-2">
-                <Badge variant={a.level === "critical" ? "destructive" : "secondary"}>
-                  {a.level}
-                </Badge>
-                <Badge variant="outline">{a.category}</Badge>
-              </div>
-              <p className="font-medium">{a.title}</p>
-              <p className="text-sm text-muted-foreground">{a.body}</p>
-            </CardContent>
-          </Card>
-        ),
-      )}
+      {(data?.alerts ?? []).map((a, i) => (
+        <Card key={i}>
+          <CardContent className="p-4">
+            <div className="flex gap-2 mb-2">
+              <Badge variant={a.level === "critical" ? "destructive" : "secondary"}>
+                {codeWord(a.level)}
+              </Badge>
+              <Badge variant="outline">{codeWord(a.category)}</Badge>
+            </div>
+            <p className="font-medium">{tr(a.title)}</p>
+            <p className="text-sm text-muted-foreground">{tr(a.body, a.vars)}</p>
+          </CardContent>
+        </Card>
+      ))}
 
       <Button asChild variant="outline" size="sm">
         <Link to="/dashboard/risk">{t("sme.risk.manage")}</Link>
@@ -279,8 +275,8 @@ function KpiPanel() {
             {
               label: t("sme.kpi.runway"),
               value:
-                m.liquidity?.runwayMonths != null
-                  ? tr("{{v0}} شهر", { v0: m.liquidity.runwayMonths })
+                m.liquidity?.coverMonths != null
+                  ? tr("{{v0}} شهر", { v0: m.liquidity.coverMonths })
                   : "—",
             },
             {
@@ -552,16 +548,16 @@ function LegalCompliancePanel() {
               <CardContent className="p-4 flex justify-between gap-3 items-start">
                 <div>
                   <div className="flex gap-2 items-center mb-1">
-                    <Badge variant="outline">{o.category}</Badge>
+                    <Badge variant="outline">{codeWord(o.category)}</Badge>
                     <Badge variant={o.status === "overdue" ? "destructive" : "secondary"}>
-                      {o.status}
+                      {codeWord(o.status)}
                     </Badge>
                     {o.status === "done" && <CheckCircle2 className="h-4 w-4 text-green-600" />}
                   </div>
                   <p className="font-medium">{o.title}</p>
                   <p className="text-sm text-muted-foreground">
                     {o.next_due_date ? `${t("sme.compliance.due")}: ${o.next_due_date}` : ""} ·{" "}
-                    {o.frequency}
+                    {codeWord(o.frequency)}
                   </p>
                 </div>
                 {o.status !== "done" && (

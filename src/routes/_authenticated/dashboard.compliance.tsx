@@ -161,7 +161,7 @@ function CompliancePage() {
                       </div>
                       {c.pro_clients && (
                         <p className="text-xs text-muted-foreground mt-1">
-                          {tr("العميل: {{v0}}", { v0: c.pro_clients.full_name })}
+                          {tr("الزبون: {{v0}}", { v0: c.pro_clients.full_name })}
                         </p>
                       )}
                       {c.notes && <p className="text-sm text-muted-foreground mt-2">{c.notes}</p>}
@@ -221,7 +221,7 @@ function CompliancePage() {
                 </Select>
               </div>
               <div>
-                <Label>{tr("العميل")}</Label>
+                <Label>{tr("الزبون")}</Label>
                 <Select
                   value={form.client_id ?? ""}
                   onValueChange={(v) => setForm({ ...form, client_id: v })}

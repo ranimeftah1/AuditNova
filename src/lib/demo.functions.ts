@@ -462,7 +462,7 @@ async function seedAccountant(userId: string, startupId: string) {
       },
     ])
     .select("id,company");
-  check(error, "عملاء المحاسب");
+  check(error, "زبائن المحاسب");
   const nakhla = clients!.find((c) => c.company?.startsWith("نخلة"))!.id;
   const bakery = clients!.find((c) => c.company === "مخبزة الزيبان")!.id;
 

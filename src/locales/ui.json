@@ -827,7 +827,7 @@
   "fr": "{{v0}} mois",
   "en": "{{v0}} months"
  },
- "{{v0}} عميل": {
+ "{{v0}} زبون": {
   "fr": "{{v0}} clients",
   "en": "{{v0}} clients"
  },
@@ -1039,7 +1039,7 @@
   "fr": "Ajouter des KPI",
   "en": "Add KPI data"
  },
- "أضف عميلك الأول": {
+ "أضف زبونك الأول": {
   "fr": "Ajoutez votre premier client",
   "en": "Add your first client"
  },
@@ -1123,7 +1123,7 @@
   "fr": "Créez des fiches pour votre entreprise et publiez-les pour être découvert par les investisseurs.",
   "en": "Create listings for your company and publish them so investors can find you."
  },
- "أنشئ ملفات لعملاء مكتبك.": {
+ "أنشئ ملفات لزبائن مكتبك.": {
   "fr": "Créez des fiches pour les clients de votre cabinet.",
   "en": "Create files for your firm's clients."
  },
@@ -1251,7 +1251,7 @@
   "fr": "Ajouter un tour de financement",
   "en": "Add funding round"
  },
- "إضافة عميل": {
+ "إضافة زبون": {
   "fr": "Ajouter un client",
   "en": "Add client"
  },
@@ -2183,27 +2183,23 @@
   "fr": "Employés",
   "en": "Employees"
  },
- "العملاء": {
-  "fr": "Clients",
-  "en": "Clients"
- },
- "العملاء النشطون": {
+ "الزبائن النشطون": {
   "fr": "Clients actifs",
   "en": "Active clients"
  },
- "العملاء — AuditNova": {
+ "الزبائن — AuditNova": {
   "fr": "Clients — AuditNova",
   "en": "Clients — AuditNova"
  },
- "العميل": {
+ "الزبون": {
   "fr": "Client",
   "en": "Client"
  },
- "العميل: {{v0}}": {
+ "الزبون: {{v0}}": {
   "fr": "Client : {{v0}}",
   "en": "Client: {{v0}}"
  },
- "العميل: {{v0}} {{v1}}": {
+ "الزبون: {{v0}} {{v1}}": {
   "fr": "Client : {{v0}} {{v1}}",
   "en": "Client: {{v0}} {{v1}}"
  },
@@ -2611,7 +2607,7 @@
   "fr": "Score global",
   "en": "Overall score"
  },
- "النمو في العملاء": {
+ "النمو في الزبائن": {
   "fr": "Croissance du nombre de clients",
   "en": "Customer growth"
  },
@@ -2995,7 +2991,7 @@
   "fr": "Modifier le tour de financement",
   "en": "Edit funding round"
  },
- "تعديل عميل": {
+ "تعديل زبون": {
   "fr": "Modifier le client",
   "en": "Edit client"
  },
@@ -3467,7 +3463,7 @@
   "fr": "Taille du ticket (DA)",
   "en": "Ticket size (DZD)"
  },
- "حجم السوق والمنافسون والعملاء.": {
+ "حجم السوق والمنافسون والزبائن.": {
   "fr": "Taille du marché, concurrents et clients.",
   "en": "Market size, competitors and customers."
  },
@@ -3547,7 +3543,7 @@
   "fr": "Retirer du portefeuille",
   "en": "Remove from portfolio"
  },
- "حذف هذا العميل؟": {
+ "حذف هذا الزبون؟": {
   "fr": "Supprimer ce client ?",
   "en": "Delete this client?"
  },
@@ -3843,7 +3839,7 @@
   "fr": "Aidez-nous à améliorer l'assistant en indiquant ce qui était juste ou ce qui doit être amélioré.",
   "en": "Help us improve the assistant by sharing what was right or what needs work."
  },
- "ستة حسابات وهمية، واحد لكل دور، مملوءة ببيانات جزائرية واقعية: فواتير، كشوف أجور، مستندات، عرض استثمار، عملاء ومواعيد، دورة واختبار وشهادة، فرص للمقارنة، عناية واجبة ومحفظة. كلها بنفس كلمة السر التي تختارها هنا، ويمكن حذفها كاملة بزر.": {
+ "ستة حسابات وهمية، واحد لكل دور، مملوءة ببيانات جزائرية واقعية: فواتير، كشوف أجور، مستندات، عرض استثمار، زبائن ومواعيد، دورة واختبار وشهادة، فرص للمقارنة، عناية واجبة ومحفظة. كلها بنفس كلمة السر التي تختارها هنا، ويمكن حذفها كاملة بزر.": {
   "fr": "Six comptes fictifs, un par rôle, remplis de données algériennes réalistes : factures, fiches de paie, documents, fiche d'investissement, clients et rendez-vous, cours, test et certificat, opportunités à comparer, due diligence et portefeuille. Tous avec le mot de passe que vous choisissez ici, et supprimables d'un seul clic.",
   "en": "Six fictional accounts, one per role, filled with realistic Algerian data: invoices, payslips, documents, an investment listing, clients and appointments, a course, quiz and certificate, opportunities to compare, due diligence and a portfolio. All share the password you choose here and can be removed with one click."
  },
@@ -4079,7 +4075,7 @@
   "fr": "Nombre d'employés",
   "en": "Number of employees"
  },
- "عدد العملاء": {
+ "عدد الزبائن": {
   "fr": "Nombre de clients",
   "en": "Number of customers"
  },
@@ -4115,11 +4111,11 @@
   "fr": "Contrats",
   "en": "Contracts"
  },
- "عملاء نشطون": {
+ "زبائن نشطون": {
   "fr": "clients actifs",
   "en": "active clients"
  },
- "عميل جديد": {
+ "زبون جديد": {
   "fr": "Nouveau client",
   "en": "New client"
  },
@@ -4603,7 +4599,7 @@
   "fr": "Sans objet",
   "en": "Not applicable"
  },
- "لا يوجد عملاء بعد": {
+ "لا يوجد زبائن بعد": {
   "fr": "Pas encore de client",
   "en": "No clients yet"
  },
@@ -5831,7 +5827,7 @@
   "fr": "Inviter un comptable",
   "en": "Invite an accountant"
  },
- "دفتر العملاء": {
+ "دفتر الزبائن": {
   "fr": "Carnet de clients",
   "en": "Client book"
  },
@@ -6126,10 +6122,6 @@
  "الرصيد": {
   "fr": "Solde",
   "en": "Balance"
- },
- "الزبون": {
-  "fr": "Client",
-  "en": "Client"
  },
  "السبب عادة أسطر يدوية أو فواتير لم تُسجَّل في المنصة.": {
   "fr": "Cause habituelle : lignes manuelles ou factures non saisies sur la plateforme.",

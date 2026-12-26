@@ -15,78 +15,29 @@
     "signout": "Sign out"
   },
   "common": {
-    "loading": "Loading…",
-    "save": "Save",
-    "cancel": "Cancel",
-    "continue": "Continue",
-    "language": "Language",
-    "theme": "Theme",
-    "light": "Light",
-    "dark": "Dark",
-    "comingSoon": "Coming soon",
-    "freeTrial": "14-day free trial"
+    "loading": "Loading…"
   },
   "landing": {
-    "heroEyebrow": "AI audit & compliance platform — Algeria",
-    "heroTitle": "Automate internal audit and compliance for SMEs",
-    "heroSubtitle": "AuditNova brings audit, advisory, learning and incubation into one intelligent platform, aligned with Algeria's SCF.",
-    "ctaStart": "Start free",
-    "ctaExplore": "Explore features",
-    "trustedBy": "Trusted by startups and university incubators",
-    "featuresTitle": "Everything a resilient, compliant company needs",
-    "featuresSubtitle": "Built-in AI to speed up audits and reduce risk.",
-    "accountsTitle": "One account per role",
-    "accountsSubtitle": "Pick your profile and get a tailored dashboard.",
-    "ctaBottom": "Ready to raise the bar on your audit?",
-    "ctaBottomDesc": "Create your free account and start in seconds."
-  },
-  "features": {
-    "ai": {
-      "title": "AI assistant",
-      "desc": "Answers questions on accounting, tax and SCF, and helps you read your numbers."
-    },
-    "risk": {
-      "title": "Risk management",
-      "desc": "A risk register rated by likelihood and impact, with a treatment plan for each risk."
-    },
-    "score": {
-      "title": "Startup Maturity Score",
-      "desc": "Governance, growth, compliance scores."
-    },
-    "investor": {
-      "title": "Investor Matching",
-      "desc": "Discover opportunities and assess readiness."
-    },
-    "lms": {
-      "title": "Interactive Learning",
-      "desc": "Courses, quizzes, and digital certificates."
-    },
-    "copilot": {
-      "title": "Incubation Copilot",
-      "desc": "Monthly tracking, evaluation, and dev plans."
-    }
+    "heroSubtitle": "One platform for the company and its accountant, the student and the professor, and the investor.",
+    "ctaStart": "Start free"
   },
   "accounts": {
     "enterprise": {
-      "title": "Enterprise Account",
-      "desc": "Startup, SME, Micro-enterprise"
+      "title": "Enterprise Account"
     },
     "professional": {
-      "title": "Professional Account",
-      "desc": "Accountants, auditors, financial consultants"
+      "title": "Professional Account"
     },
     "academic": {
-      "title": "Academic Account",
-      "desc": "Students, professors — 50% discount"
+      "title": "Academic Account"
     },
     "investor": {
-      "title": "Investor Account",
-      "desc": "Investors, entrepreneurs, project holders"
+      "title": "Investor Account"
     },
     "subtypes": {
       "Startup": "Startup",
       "SME": "SME",
-      "Micro Enterprise": "(CDE) Micro Enterprise",
+      "Micro Enterprise": "Micro-enterprise",
       "Accountant": "Accountant",
       "Auditor": "Auditor",
       "Financial Consultant": "Financial Consultant",
@@ -94,148 +45,30 @@
       "Student": "Student",
       "Professor": "Professor",
       "Researcher": "Researcher",
-      "CDE": "CDE — Entrepreneurship Development Center",
-      "Investor": "Investor",
-      "Entrepreneur": "Entrepreneur",
-      "Project Holder": "Project Holder"
+      "Investor": "Investor"
     }
   },
   "pricing": {
-    "title": "AuditNova plans — Decision 1275",
-    "subtitle": "Start free (Discovery), then upgrade based on your role: student, mentor, startup, or incubator.",
-    "trial": "Start with the free Discovery plan to onboard students and try the platform",
-    "cta": "Create account",
-    "ctaPremium": "Subscribe",
-    "ctaContact": "Contact us",
-    "currency": "DZD",
-    "labels": {
-      "goal": "Goal",
-      "value": "Value",
-      "target": "Target"
-    },
-    "plans": {
-      "discovery": {
-        "name": "Discovery (Free)",
-        "price": "0",
-        "desc": "For students to explore the platform and build their project",
-        "features": {
-          "account": "Create a project account",
-          "1275": "Track Decision 1275 steps",
-          "upload": "Upload files",
-          "progress": "Progress tracking",
-          "library": "Learning resources library"
-        },
-        "goal": "Attract the largest number of students"
-      },
-      "student_plus": {
-        "name": "Student+",
-        "price": "800",
-        "period": "/mo",
-        "desc": "Extra tools for students to save time and accelerate submissions",
-        "features": {
-          "ai_thesis": "AI assistant for the thesis",
-          "swot": "Auto-generate SWOT",
-          "bmc": "Auto-generate BMC",
-          "pitch": "Generate an initial pitch deck",
-          "readiness": "Project readiness assessment",
-          "innovation": "Innovation improvement suggestions"
-        },
-        "value": "Saves many hours of work for students"
-      },
-      "mentor_pro": {
-        "name": "Mentor Pro",
-        "price": "2500",
-        "period": "/mo",
-        "desc": "Mentor dashboard to supervise students and evaluate projects",
-        "features": {
-          "multi_projects": "Manage multiple projects",
-          "student_followup": "Student follow-up",
-          "evaluation": "Project evaluation",
-          "reports": "Progress reports",
-          "feedback": "Direct comments and feedback",
-          "mentor_dashboard": "Dedicated mentor dashboard"
-        },
-        "target": "Professors, experts, and mentors"
-      },
-      "startup": {
-        "name": "Startup",
-        "price": "4000",
-        "period": "/mo",
-        "desc": "For validated startup projects — growth and investor readiness tools",
-        "features": {
-          "pro_dashboard": "Professional dashboard",
-          "growth_kpis": "Growth KPIs",
-          "risk": "Risk management",
-          "tasks": "Task management",
-          "investors": "Investor tracking",
-          "performance_reports": "Performance reports",
-          "investment_readiness": "Investor readiness assessment"
-        }
-      },
-      "incubator": {
-        "name": "Incubator",
-        "price": "20000",
-        "period": "/mo",
-        "desc": "All-in-one suite for incubators: management, analytics, and reports",
-        "features": {
-          "unlimited_students": "Unlimited students",
-          "mentor_management": "Mentor management",
-          "project_management": "Project management",
-          "stats": "Statistics reports",
-          "readiness_classification": "Readiness classification",
-          "incubator_kpis": "Incubator KPIs",
-          "ai_evaluation": "AI project evaluation",
-          "pdf_reports": "PDF reports for management"
-        },
-        "value": "Saves follow-up time and reduces paperwork and manual reporting"
-      },
-      "enterprise": {
-        "name": "Enterprise",
-        "customPrice": "Custom",
-        "desc": "For universities, ministries, and public entrepreneurship programs",
-        "features": {
-          "custom_users_services": "Based on users count and required services"
-        }
-      }
-    },
-    "subscribe": {
-      "title": "Subscribe with us",
-      "subtitle": "Fill in your details and we will contact you to activate your plan",
-      "firstName": "First name",
-      "lastName": "Last name",
-      "email": "Email",
-      "phone": "Phone number",
-      "city": "City",
-      "cityPlaceholder": "Select wilaya",
-      "accountType": "Account type",
-      "specialty": "Specialty",
-      "plan": "Subscription plan",
-      "submit": "Confirm request",
-      "sent": "Request sent",
-      "success": "Your request was sent successfully. We will contact you soon.",
-      "error": "Could not send your request. Please try again later.",
-      "validationError": "Please check all required fields",
-      "cityRequired": "Please select your city (wilaya)"
-    }
+    "currency": "DZD"
   },
   "about": {
     "title": "About AuditNova",
-    "subtitle": "Where audit meets innovation.",
+    "subtitle": "An Algerian platform that brings the company, its accountant, the investor and the university around the same figures.",
     "missionTitle": "Our mission",
-    "missionText": "Digitize internal audit and ensure smart tax compliance for Algerian businesses under SCF.",
+    "missionText": "We want every Algerian company to keep its own figures, its accountant to check them, the investor to understand them and the student to learn from them, under the SCF and Algerian tax rules.",
     "valueTitle": "Our values",
     "values": {
       "trust": {
         "title": "Trust",
-        "desc": "Encrypted data and bank-grade protection."
+        "desc": "Each member sees only their own file and opens it to whom they choose. Every step the accountant takes is recorded."
       },
       "innovation": {
-        "title": "Innovation",
-        "desc": "AI built for the Algerian accounting context."
+        "title": "Clarity",
+        "desc": "Every figure comes with its rule. When the assistant does not answer, we say so and never make up a result."
       },
       "impact": {
         "title": "Impact",
-        "desc": "Powering the growth of startups and incubators."
+        "desc": "We start at the university: today's student is tomorrow's business owner or accountant."
       }
     }
   },
@@ -275,8 +108,6 @@
     "submitSignup": "Create account",
     "submitSignin": "Sign in",
     "google": "Continue with Google",
-    "haveAccount": "Already have an account?",
-    "noAccount": "Don't have an account?",
     "forgot": "Forgot password?",
     "passwordMismatch": "Passwords don't match",
     "checkEmail": "Check your email to confirm your account.",
@@ -305,11 +136,7 @@
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
-    "subtitle": "Here's a quick view of your AuditNova activity.",
-    "trialBadge": "Free trial — ends {{date}}",
     "quickActions": "Quick actions",
-    "myAccount": "My account",
-    "settings": "Settings",
     "notifications": "Notifications",
     "messages": "Messages",
     "documents": "Documents",
@@ -329,7 +156,6 @@
     "community": "AuditNova Community",
     "rooms": "Work rooms",
     "overview": "Overview",
-    "schema": "Database Schema",
     "company": "Company profile",
     "audit": "Audit log",
     "health": "Maturity score",
@@ -362,9 +188,9 @@
     "legalLibrary": "Legal Library",
     "teaching": "Publish lessons",
     "enrollments": "Enrollment requests",
-    "startupHub": "Startup Services",
+    "startupHub": "Startup tools",
     "cdeHub": "CDE Thesis",
-    "smeHub": "SME Services",
+    "smeHub": "Company tools",
     "myAccountant": "My accountant",
     "graduation": "Graduation path",
     "practice": "Exercises",
@@ -402,7 +228,6 @@
     "completed": "Completed",
     "enroll": "Enroll",
     "enrollFree": "Enroll for free",
-    "enrolledOk": "Enrolled successfully",
     "enrollPending": "Enrollment request sent — awaiting professor approval",
     "enrollmentPending": "Your request is under review. Content unlocks after approval.",
     "enrollmentRejected": "Your enrollment request was rejected.",
@@ -424,7 +249,6 @@
     "selectLesson": "Select a lesson to begin.",
     "lessonDone": "Lesson done",
     "markComplete": "Mark complete",
-    "certIssued": "Congratulations! Certificate issued.",
     "backToCatalog": "Back to catalog",
     "notFound": "Course not found",
     "certificates": "Certificates",
@@ -445,75 +269,59 @@
   },
   "startup": {
     "hub": {
-      "title": "Startup Services Hub",
-      "subtitle": "8 innovative services to boost your startup readiness",
-      "servicesTitle": "Available services",
-      "open": "Open service",
+      "title": "Startup tools",
+      "subtitle": "Prepare your file for the committee and investors, and follow your figures each month.",
+      "servicesTitle": "Tools",
+      "open": "Open",
       "back": "Back",
       "readinessScore": "Readiness score",
       "riskAlerts": "Risk alerts",
-      "complianceOpen": "Open compliance alerts",
+      "complianceOpen": "Compliance items to do",
       "loadError": "Could not load data",
       "retry": "Retry"
     },
     "runDone": "Report generated successfully",
     "result": "Result",
-    "pricing": {
-      "readiness": "Included in Launch — 9,900 DZD/mo",
-      "investor": "Included in Scale — 19,900 DZD/mo",
-      "compliance": "Included in Launch",
-      "governance": "Included in Scale",
-      "risk-ai": "Included in Scale",
-      "growth": "Included in Launch",
-      "bmc": "Included in Launch",
-      "financial": "Included in Scale",
-      "label1275": "Included in annual bundle"
-    },
     "services": {
       "readiness": {
-        "title": "Startup Readiness Assessment",
-        "desc": "Assess management, finance, governance, legal, and risk.",
-        "longDesc": "Get a score out of 100, diagnostic report, and action plan."
+        "title": "Readiness assessment",
+        "desc": "Five areas: management, finance, governance, legal and risk.",
+        "longDesc": "The score comes from your answers; the assistant writes a diagnosis and an action plan."
       },
       "investor": {
-        "title": "Investor Readiness",
-        "desc": "Analyze pitch deck, business model, revenue model, and projections.",
-        "longDesc": "Smart feedback to improve funding chances."
+        "title": "Investor readiness",
+        "desc": "Pitch, revenue model and projections.",
+        "longDesc": "Summarise your pitch: the assistant comments on each area before you meet an investor."
       },
       "compliance": {
-        "title": "Smart Compliance Assistant",
-        "desc": "Alerts on contracts, policies, data protection, internal control.",
-        "longDesc": "Avoid future legal and regulatory issues."
-      },
-      "governance": {
-        "title": "Startup Governance Builder",
-        "desc": "Generate policies, procedures, authority matrix, risk register.",
-        "longDesc": "Build your management structure quickly without expensive consultants."
+        "title": "Compliance checklist",
+        "desc": "Contracts, policies, data protection and internal control.",
+        "longDesc": "What every company needs to have. Tick each item when it is done."
       },
       "risk-ai": {
-        "title": "AI Risk Predictor",
-        "desc": "Early warnings on sales drop, rising costs, weak cash flow.",
-        "longDesc": "Detect problems before they happen from your financial data."
+        "title": "Early warnings",
+        "desc": "Falling sales, rising costs and low cash.",
+        "longDesc": "Alerts computed from your financial periods and your risk register."
       },
       "growth": {
-        "title": "Startup Growth Dashboard",
-        "desc": "Burn rate, runway, growth rate, CAC, LTV.",
-        "longDesc": "Investor-grade KPI dashboard."
+        "title": "Growth indicators",
+        "desc": "Monthly spending, cash runway, revenue growth and revenue per customer.",
+        "longDesc": "Computed from your latest financial period, each with its formula."
       },
       "bmc": {
         "title": "Business Model Canvas",
-        "desc": "Full BMC: value proposition, segments, channels, costs & revenue.",
-        "longDesc": "Design a scalable business model for investors."
+        "desc": "Nine blocks on one page: value, customers, channels, costs and revenue.",
+        "longDesc": "Write straight on the canvas; what you write is saved."
       },
       "financial": {
-        "title": "Financial aspects",
-        "desc": "Break-even, profitability, cash flow, financial readiness.",
-        "longDesc": "Financial feasibility analysis linked to your KPI data."
+        "title": "Five-year financial plan",
+        "desc": "Income statement, cash flow, break-even and payback.",
+        "longDesc": "Type the assumptions once; the tables are computed."
       },
       "label1275": {
-        "title": "Label Startup Preparation (1275)",
-        "desc": "Assess alignment with startup label and Decision 1275.",
-        "longDesc": "Choose the right path: CDE or business incubator."
+        "title": "Prepare for the startup label",
+        "desc": "Which path fits your project: incubator or CDE?",
+        "longDesc": "Answer six questions to see which path fits and what your file is missing."
       }
     },
     "readiness": {
@@ -530,21 +338,16 @@
       "run": "Analyze investor readiness"
     },
     "compliance": {
-      "refresh": "Refresh alerts",
-      "refreshed": "Compliance alerts updated",
+      "refresh": "Update the list",
+      "refreshed": "List updated",
       "done": "Done"
-    },
-    "governance": {
-      "teamSize": "Team size",
-      "sector": "Sector",
-      "run": "Generate governance pack"
     },
     "risk": {
       "refresh": "Re-analyze",
-      "empty": "No alerts — add financial periods in KPI"
+      "empty": "No alerts. The comparison needs at least two periods."
     },
     "growth": {
-      "noData": "Add a financial period in KPI to see burn rate and runway",
+      "noData": "Add a period in the indicators page to compute these figures.",
       "addData": "Add financial data"
     },
     "label1275": {
@@ -552,7 +355,7 @@
       "hasTechComponent": "Has tech component",
       "hasScalability": "Scalable",
       "hasMarketStudy": "Market study available",
-      "hasPitchDeck": "Pitch deck ready",
+      "hasPitchDeck": "The pitch deck is ready",
       "hasGrowthMetrics": "Growth metrics documented",
       "projectDescription": "Project description",
       "run": "Assess best path"
@@ -586,10 +389,10 @@
   },
   "sme": {
     "hub": {
-      "title": "SME Services Hub",
-      "subtitle": "6 smart tools — audit, risk, KPI, internal control, compliance, and AI assistant",
-      "servicesTitle": "Available tools",
-      "open": "Open tool",
+      "title": "Company tools",
+      "subtitle": "Audit, risks, indicators, internal control and obligations in one place.",
+      "servicesTitle": "Tools",
+      "open": "Open",
       "back": "Back",
       "auditReports": "Audit reports",
       "riskAlerts": "Risk alerts",
@@ -598,44 +401,36 @@
       "loadError": "Failed to load data",
       "retry": "Retry"
     },
-    "pricing": {
-      "ai-audit": "Included in SME plan",
-      "risk": "Included in SME plan",
-      "kpi": "Included in SME plan",
-      "internal-control": "Included in SME plan",
-      "legal-compliance": "Included in SME plan",
-      "ai-assistant": "Included in SME plan"
-    },
     "services": {
       "ai-audit": {
-        "title": "AI Audit",
-        "desc": "Analyze accounting documents and detect errors and risks.",
-        "longDesc": "Paste accounting content and get an automatic audit report with score, findings, and recommendations."
+        "title": "Audit an accounting document",
+        "desc": "Paste a balance sheet or a journal: the assistant looks for errors and risks.",
+        "longDesc": "A first reading to help you prepare. It does not replace the statutory auditor's report."
       },
       "risk": {
-        "title": "Risk Dashboard",
+        "title": "Risk dashboard",
         "desc": "Track liquidity, collection, and supplier risks.",
-        "longDesc": "Instant alerts based on your financial data and risk register."
+        "longDesc": "Alerts computed from your financial periods and your risk register."
       },
       "kpi": {
-        "title": "KPI Dashboard",
+        "title": "Performance indicators",
         "desc": "Profitability, liquidity, debt, and productivity.",
-        "longDesc": "Interactive charts and comprehensive financial metrics."
+        "longDesc": "Computed from the periods you entered in the reports."
       },
       "internal-control": {
-        "title": "Internal Control Assessment",
-        "desc": "Digital questionnaires and automated assessment.",
-        "longDesc": "Extract strengths, weaknesses, and an improvement plan from your answers."
+        "title": "Internal control assessment",
+        "desc": "Eight questions on approvals, stock, bank, payroll and purchases.",
+        "longDesc": "The score comes from your answers; the assistant writes strengths, weaknesses and a plan."
       },
       "legal-compliance": {
-        "title": "Legal & Tax Compliance",
-        "desc": "Tax declaration reminders and CNAS/CASNOS tracking.",
-        "longDesc": "Smart calendar for legal and tax obligations in Algeria."
+        "title": "Obligations calendar",
+        "desc": "Tax, CNAS and CASNOS deadlines.",
+        "longDesc": "Each deadline with its reference. Tick what you have filed."
       },
       "ai-assistant": {
-        "title": "AI Business Assistant",
-        "desc": "Answers manager questions and explains financial KPIs.",
-        "longDesc": "Suggestions to improve performance and reduce risks based on your company data."
+        "title": "Manager's assistant",
+        "desc": "Explains your indicators and answers management questions.",
+        "longDesc": "It answers from your financial periods and recorded risks."
       }
     },
     "audit": {
@@ -643,7 +438,7 @@
       "period": "Accounting period",
       "content": "Document content",
       "contentPlaceholder": "Paste balance sheet, income statement, journal entries, or accounting summary...",
-      "run": "Run AI audit",
+      "run": "Run the audit",
       "done": "Audit report created",
       "result": "Analysis result",
       "risks": "Detected risks",
@@ -669,13 +464,13 @@
       "netMargin": "Net margin",
       "netIncome": "Net income",
       "cash": "Cash",
-      "runway": "Runway",
+      "runway": "Months of spending in cash",
       "cashRatio": "Cash/liabilities ratio",
       "debtRatio": "Debt ratio",
       "equityRatio": "Equity ratio",
       "liabilities": "Liabilities",
-      "revPerEmployee": "Revenue/employee",
-      "revPerCustomer": "Revenue/customer",
+      "revPerEmployee": "Monthly revenue per employee",
+      "revPerCustomer": "Monthly revenue per customer",
       "customers": "Customers",
       "revenueChart": "Revenue trend",
       "noData": "Add a financial period in Reports to view KPIs",

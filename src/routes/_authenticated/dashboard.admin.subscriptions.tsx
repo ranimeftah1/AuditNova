@@ -12,7 +12,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { dz } from "@/lib/dz";
 import { fmtDate } from "@/lib/format-time";
-import { PAID_PLANS, periodEnd, PLANS, type Months, type PlanSettings } from "@/lib/plans";
+import {
+  PAID_PLANS,
+  periodEnd,
+  PLANS,
+  salesOpen,
+  type Months,
+  type PlanSettings,
+} from "@/lib/plans";
 import {
   adminDecideRequest,
   adminSavePlanSettings,
@@ -44,12 +51,16 @@ function AdminSubscriptions() {
           </h2>
           {waiting.length === 0 ? (
             <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
-              {tr("لا يوجد طلب ينتظر. يظهر هنا كل طلب جديد، ويصلك إشعار.")}
+              {salesOpen(data.settings)
+                ? tr("لا يوجد طلب ينتظر. يظهر هنا كل طلب جديد، ويصلك إشعار.")
+                : tr(
+                    "الاشتراكات غير مفتوحة: كل شيء مجاني للجميع. تُفتح الطلبات عندما تكتب أول يوم للاشتراكات وتحفظ.",
+                  )}
             </p>
           ) : (
             <ul className="space-y-3">
               {waiting.map((r) => (
-                <Waiting key={r.id} request={r} />
+                <Waiting key={r.id} request={r} settings={data.settings} />
               ))}
             </ul>
           )}
@@ -82,7 +93,7 @@ function AdminSubscriptions() {
   );
 }
 
-function Waiting({ request: r }: { request: AdminRequest }) {
+function Waiting({ request: r, settings }: { request: AdminRequest; settings: PlanSettings }) {
   const qc = useQueryClient();
   const decideFn = useTypedServerFn(adminDecideRequest);
   const [answer, setAnswer] = useState("");
@@ -95,7 +106,7 @@ function Waiting({ request: r }: { request: AdminRequest }) {
     },
     onError: (e: Error) => toast.error(tr(e.message)),
   });
-  const until = fmtDate(periodEnd(r.months, r.paidUntil).toISOString());
+  const until = fmtDate(periodEnd(r.months, r.paidUntil, settings).toISOString());
   const id = `answer-${r.id}`;
   return (
     <li className="space-y-3 rounded-xl border bg-card p-4">
@@ -243,7 +254,7 @@ function Settings({ saved }: { saved: PlanSettings }) {
         />
         <p id="limits-help" className="text-sm text-muted-foreground">
           {tr(
-            "قبل هذا اليوم كل شيء مفتوح للجميع. اتركه فارغاً ما دمت لم تقرري. بعده، من انتهت تجربته ولم يشترك ينتقل إلى الباقة المجانية، ولا يُغلق عليه أي ملف.",
+            "قبل هذا اليوم كل شيء مفتوح للجميع. اتركه فارغاً إلى أن يتقرر التاريخ. بعده، من انتهت تجربته ولم يشترك ينتقل إلى الباقة المجانية، ولا يُغلق عليه أي ملف. ومن يدفع مبكراً تبدأ مدته من هذا اليوم.",
           )}
         </p>
       </div>

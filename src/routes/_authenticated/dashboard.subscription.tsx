@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Check, Loader2, Paperclip } from "lucide-react";
-import { MONTH_NAMES, REQUEST_STATES } from "@/components/plans/words";
+import { MONTH_NAMES, REQUEST_STATES, yearSaving } from "@/components/plans/words";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +16,7 @@ import {
   isPaid,
   MONTH_CHOICES,
   PLANS,
+  salesOpen,
   type Months,
   type PaidPlan,
   type PlanSettings,
@@ -70,8 +71,10 @@ function SubscriptionPage() {
       {isPaid(own) &&
         (pending ? (
           <Pending request={pending} settings={data.settings} />
-        ) : (
+        ) : salesOpen(data.settings) ? (
           <Subscribe plan={own} settings={data.settings} active={data.entitlement.state} />
+        ) : (
+          <Later plan={own} settings={data.settings} />
         ))}
       <History requests={data.requests.filter((r) => r.status !== "pending")} />
       <p className="text-sm text-muted-foreground">
@@ -121,7 +124,11 @@ function Current({ data }: { data: MySubscription }) {
           left <= 10 &&
           (e.state === "trial" || e.state === "active") && (
             <strong className="ms-1">
-              {left <= 1 ? tr("ينتهي قريباً جداً.") : tr("باقي {{v0}} أيام.", { v0: left })}
+              {left <= 1
+                ? tr("ينتهي قريباً جداً.")
+                : left === 2
+                  ? tr("باقي يومان.")
+                  : tr("باقي {{v0}} أيام.", { v0: left })}
             </strong>
           )}
       </p>
@@ -222,9 +229,9 @@ function Subscribe({
                 </span>
                 <span className="text-end">
                   <strong>{tr("{{v0}} دج", { v0: dz(amountFor(plan, m, settings)) })}</strong>
-                  {m === 12 && settings.yearMonths < 12 && (
+                  {m === 12 && (
                     <span className="block text-xs text-muted-foreground">
-                      {tr("توفّر ثمن {{v0}} أشهر", { v0: 12 - settings.yearMonths })}
+                      {yearSaving(settings.yearMonths)}
                     </span>
                   )}
                 </span>
@@ -247,18 +254,48 @@ function Subscribe({
           {tr("أرسل الطلب")}
         </Button>
       </div>
-      <ul className="space-y-2 rounded-xl bg-muted/50 p-4 text-sm">
-        {info.features.map((f) => (
-          <li key={f} className="flex gap-2">
-            <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden /> {tr(f)}
-          </li>
-        ))}
-        <li className="flex gap-2">
-          <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden />
-          {tr("{{v0}} سؤالاً للمساعد في اليوم", { v0: info.limits.assistant })}
-        </li>
-      </ul>
+      <Contents plan={plan} />
     </form>
+  );
+}
+
+function Contents({ plan }: { plan: PaidPlan }) {
+  const { features, limits } = PLANS[plan];
+  const lines = [
+    ...features.map((f) => tr(f)),
+    tr("{{v0}} سؤالاً للمساعد في اليوم", { v0: limits.assistant }),
+  ];
+  return (
+    <ul className="space-y-2 self-start rounded-xl bg-muted/50 p-4 text-sm">
+      {lines.map((line) => (
+        <li key={line} className="flex gap-2">
+          <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden /> {line}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Before the first day is decided: the price, and nothing to send or pay. */
+function Later({ plan, settings }: { plan: PaidPlan; settings: PlanSettings }) {
+  const saving = yearSaving(settings.yearMonths);
+  return (
+    <section className="grid gap-6 rounded-2xl border bg-card p-5 md:grid-cols-[minmax(0,1fr)_18rem] md:p-6">
+      <div>
+        <h2 className="text-lg font-bold">{tr("عندما تبدأ الاشتراكات")}</h2>
+        <p className="mt-3 text-2xl font-bold">
+          {tr("{{v0}} دج في الشهر", { v0: dz(settings.prices[plan]) })}
+        </p>
+        <p className="text-muted-foreground">
+          {tr("أو {{v0}} دج في السنة", { v0: dz(amountFor(plan, 12, settings)) })}
+          {saving && ` (${saving})`}
+        </p>
+        <p className="mt-4">
+          {tr("لا تطلب ولا تدفع شيئاً الآن. وإذا لم تشترك لاحقاً، تبقى ملفاتك مفتوحة.")}
+        </p>
+      </div>
+      <Contents plan={plan} />
+    </section>
   );
 }
 

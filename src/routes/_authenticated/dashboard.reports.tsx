@@ -46,7 +46,7 @@ const FIELDS = trDeep([
   { k: "assets_dzd", label: "الأصول (دج)", type: "number" },
   { k: "liabilities_dzd", label: "الخصوم (دج)", type: "number" },
   { k: "equity_dzd", label: "حقوق الملكية (دج)", type: "number" },
-  { k: "customers_count", label: "عدد العملاء", type: "number" },
+  { k: "customers_count", label: "عدد الزبائن", type: "number" },
 ] as const);
 
 const fmt = (n: number | null | undefined) => (n == null ? "—" : Number(n).toLocaleString("fr-DZ"));

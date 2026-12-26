@@ -3,6 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requireStartupAccount } from "@/lib/enterprise-access";
 import { z } from "zod";
 import { projectSchema } from "@/lib/cde.functions";
+import { byDate, growthOf, monthly, type Period } from "@/lib/period-math";
 import { memoSchemas, readContent } from "@/lib/memo/content";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
@@ -37,82 +38,40 @@ async function loadContext(supabase: { from: (t: string) => any }, userId: strin
   return { company, periods: periods ?? [], risks: risks ?? [] };
 }
 
-function computeGrowthMetrics(periods: Array<Record<string, unknown>>) {
-  const sorted = [...periods].sort((a, b) =>
-    String(a.period_end).localeCompare(String(b.period_end)),
-  );
-  const latest = sorted[sorted.length - 1];
-  const prev = sorted[sorted.length - 2];
-  if (!latest) {
-    return {
-      burnRate: null,
-      runwayMonths: null,
-      growthRate: null,
-      cac: null,
-      ltv: null,
-      mrr: null,
-      hasData: false,
-    };
-  }
-  const rev = Number(latest.revenue_dzd) || 0;
-  const opex = Number(latest.opex_dzd) || 0;
-  const cash = Number(latest.cash_dzd) || 0;
-  const customers = Number(latest.customers_count) || 0;
-  const prevRev = prev ? Number(prev.revenue_dzd) || 0 : 0;
-  const monthlyBurn = opex > 0 ? opex / 12 : 0;
-  const runwayMonths = monthlyBurn > 0 ? cash / monthlyBurn : null;
-  const growthRate = prevRev > 0 ? ((rev - prevRev) / prevRev) * 100 : null;
-  const cac = customers > 0 && opex > 0 ? opex / customers : null;
-  const ltv = customers > 0 && rev > 0 ? (rev / customers) * 12 : null;
-  return {
-    burnRate: monthlyBurn > 0 ? Math.round(monthlyBurn) : null,
-    runwayMonths: runwayMonths !== null ? Math.round(runwayMonths * 10) / 10 : null,
-    growthRate: growthRate !== null ? Math.round(growthRate * 10) / 10 : null,
-    cac: cac !== null ? Math.round(cac) : null,
-    ltv: ltv !== null ? Math.round(ltv) : null,
-    mrr: rev > 0 ? Math.round(rev / 12) : null,
-    hasData: true,
-  };
-}
+/** `body` is Arabic text with placeholders; the page puts it in the reader's language. */
+type RiskAlert = { level: string; title: string; body: string; vars?: Record<string, number> };
 
-function ruleBasedRiskAlerts(
-  periods: Array<Record<string, unknown>>,
-  risks: Array<Record<string, unknown>>,
-) {
-  const alerts: Array<{ level: string; title: string; body: string }> = [];
-  const sorted = [...periods].sort((a, b) =>
-    String(a.period_end).localeCompare(String(b.period_end)),
-  );
-  const latest = sorted[sorted.length - 1];
-  const prev = sorted[sorted.length - 2];
+function ruleBasedRiskAlerts(periods: Period[], risks: Array<Record<string, unknown>>) {
+  const alerts: RiskAlert[] = [];
+  const [prev, latest] = byDate(periods).slice(-2);
+  const growth = growthOf(periods);
   if (latest && prev) {
-    const rev = Number(latest.revenue_dzd) || 0;
-    const prevRev = Number(prev.revenue_dzd) || 0;
-    const opex = Number(latest.opex_dzd) || 0;
-    const prevOpex = Number(prev.opex_dzd) || 0;
-    const cash = Number(latest.cash_dzd) || 0;
-    if (prevRev > 0 && rev < prevRev * 0.85) {
+    const now = monthly(latest);
+    const before = monthly(prev);
+    if (before.revenue > 0 && now.revenue < before.revenue * 0.85) {
+      const drop = Math.round((1 - now.revenue / before.revenue) * 100);
       alerts.push({
         level: "critical",
         title: "انخفاض المبيعات",
-        body: `الإيرادات انخفضت بنسبة ${Math.round(((prevRev - rev) / prevRev) * 100)}% مقارنة بالفترة السابقة.`,
+        body: "انخفض الإيراد الشهري بنسبة {{v0}}% مقارنة بالفترة السابقة.",
+        vars: { v0: drop },
       });
     }
-    if (prevOpex > 0 && opex > prevOpex * 1.2) {
+    if (before.spending > 0 && now.spending > before.spending * 1.2) {
       alerts.push({
         level: "warning",
         title: "ارتفاع المصاريف",
-        body: "المصاريف التشغيلية تتجاوز الفترة السابقة بأكثر من 20%.",
+        body: "المصاريف الشهرية أعلى من الفترة السابقة بأكثر من 20%.",
       });
     }
-    const monthlyBurn = opex / 12;
-    if (monthlyBurn > 0 && cash / monthlyBurn < 6) {
-      alerts.push({
-        level: "critical",
-        title: "ضعف التدفقات النقدية",
-        body: `الـ Runway أقل من 6 أشهر (${(cash / monthlyBurn).toFixed(1)} شهر).`,
-      });
-    }
+  }
+  if (growth.runwayMonths !== null && growth.runwayMonths < 6) {
+    alerts.push({
+      level: "critical",
+      title: "السيولة لا تكفي ستة أشهر",
+      body: "بالخسارة الشهرية الحالية، تنفد الخزينة بعد {{v0}} شهر.",
+      vars: { v0: growth.runwayMonths },
+    });
   }
   const openHigh = risks.filter(
     (r) =>
@@ -123,7 +82,8 @@ function ruleBasedRiskAlerts(
     alerts.push({
       level: "warning",
       title: "مخاطر تشغيلية مفتوحة",
-      body: `لديك ${openHigh.length} مخاطر عالية التأثير أو الاحتمالية لم تُعالج بعد.`,
+      body: "عدد المخاطر عالية الأثر أو الاحتمال التي لم تُعالج: {{v0}}.",
+      vars: { v0: openHigh.length },
     });
   }
   return alerts;
@@ -134,7 +94,7 @@ function defaultComplianceAlerts(company: Record<string, unknown> | null) {
     {
       category: "contracts",
       title: "مراجعة العقود الأساسية",
-      body: "تأكد من وجود عقود عمل، شراكة، وNDA محدّثة.",
+      body: "عقود العمل والشراكة واتفاقات السرية موقّعة ومحدّثة.",
       severity: "warning",
     },
     {
@@ -146,7 +106,7 @@ function defaultComplianceAlerts(company: Record<string, unknown> | null) {
     {
       category: "data",
       title: "حماية البيانات",
-      body: "راجع تخزين بيانات العملاء والموافقات وفق القوانين المحلية.",
+      body: "بيانات الزبائن محفوظة وفق القانون 18-07: موافقة، غرض واضح، والتصريح لدى السلطة الوطنية (ANPDP).",
       severity: "warning",
     },
     {
@@ -160,7 +120,7 @@ function defaultComplianceAlerts(company: Record<string, unknown> | null) {
     base.unshift({
       category: "legal",
       title: "وثائق التأسيس",
-      body: "أكمل NIF وRC في بطاقة المؤسسة لتجنب مشاكل قانونية.",
+      body: "أكمل رقم التعريف الجبائي (NIF) ورقم السجل التجاري (RC) في بطاقة المؤسسة: كل فاتورة تحتاجهما.",
       severity: "critical",
     });
   }
@@ -184,7 +144,7 @@ export const listStartupAssessments = createServerFn({ method: "GET" })
 /** The four figures of a startup, for its services page and for its home page. */
 export async function startupFigures(supabase: SupabaseClient<Database>, userId: string) {
   const ctx = await loadContext(supabase, userId);
-  const growth = computeGrowthMetrics(ctx.periods);
+  const growth = growthOf(ctx.periods);
   const riskAlerts = ruleBasedRiskAlerts(ctx.periods, ctx.risks);
 
   let readinessScore: number | null = null;
@@ -223,7 +183,7 @@ export const getGrowthDashboard = createServerFn({ method: "GET" })
   .middleware([...startupAuth])
   .handler(async ({ context }) => {
     const ctx = await loadContext(context.supabase, context.userId);
-    return { metrics: computeGrowthMetrics(ctx.periods), periods: ctx.periods };
+    return { metrics: growthOf(ctx.periods), periods: ctx.periods };
   });
 
 export const getRiskPredictions = createServerFn({ method: "GET" })
@@ -359,7 +319,7 @@ export const runInvestorReadiness = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { company, periods } = await loadContext(supabase, userId);
-    const growth = computeGrowthMetrics(periods);
+    const growth = growthOf(periods);
 
     const { askAssistant, NOTHING_SAVED } = await import("@/lib/assistant.server");
     const report = await askAssistant(
@@ -381,7 +341,7 @@ Pitch: ${data.pitchSummary}
 نموذج العمل: ${data.businessModel}
 نموذج الإيرادات: ${data.revenueModel}
 توقعات مالية: ${data.projections}
-بيانات فعلية: MRR≈${growth.mrr ?? "غير متوفر"}, Runway=${growth.runwayMonths ?? "—"} شهر.
+بيانات فعلية: الإيراد الشهري ${growth.revenue ?? "غير متوفر"} دج، المصاريف الشهرية ${growth.spending ?? "غير متوفرة"} دج، مدة السيولة ${growth.runwayMonths ?? "غير محسوبة"} شهر.
 الشركة: ${company?.legal_name ?? "—"}, مرحلة: ${company?.stage ?? "—"}.
 أجب بالعربية.`,
     );
@@ -568,11 +528,11 @@ export const suggestStartupCanvas = createServerFn({ method: "POST" })
     if (project.title.length < 2 || project.summary.length < 20) {
       throw new Error("اكتب عنوان المشروع وفكرته أولاً (سطران يكفيان)");
     }
-    const growth = computeGrowthMetrics(periods);
+    const growth = growthOf(periods);
     const { suggestPart } = await import("@/lib/memo/suggest.server");
     const content = await suggestPart(userId, "bmc", project, {
       sector: company?.sector ?? null,
-      monthlyRevenueDzd: growth.mrr,
+      monthlyRevenueDzd: growth.revenue,
       cashMonthsLeft: growth.runwayMonths,
     });
     return { content };

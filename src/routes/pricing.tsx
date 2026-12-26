@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
+import { yearSaving } from "@/components/plans/words";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
@@ -62,13 +63,14 @@ function PricingPage() {
   const settings = Route.useLoaderData();
   const { user } = useAuth();
   const started = limitsOn(settings);
+  const saving = yearSaving(settings.yearMonths);
 
   const action = (plan: PlanId) =>
     user ? (
       <Link to="/dashboard/subscription">{tr("افتح اشتراكي")}</Link>
     ) : (
       <Link to="/auth" search={{ mode: "signup", as: KIND[plan] }}>
-        {isPaid(plan) ? tr("جرّب 14 يوماً") : tr("أنشئ حساباً مجانياً")}
+        {isPaid(plan) && started ? tr("جرّب 14 يوماً") : tr("أنشئ حساباً مجانياً")}
       </Link>
     );
 
@@ -108,8 +110,7 @@ function PricingPage() {
                   </p>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {tr("أو {{v0}} دج في السنة", { v0: dz(amountFor(id, 12, settings)) })}
-                    {settings.yearMonths < 12 &&
-                      ` (${tr("توفّر ثمن {{v0}} أشهر", { v0: 12 - settings.yearMonths })})`}
+                    {saving && ` (${saving})`}
                   </p>
                   <Features items={plan.features} />
                   <Button asChild className="mt-6">

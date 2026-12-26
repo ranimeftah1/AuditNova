@@ -6,7 +6,8 @@ import { getAccount } from "@/lib/session";
 import { isStartup, isMicroEnterprise, isSme } from "@/lib/enterprise-access";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { getDashboardStats } from "@/lib/dashboard.functions";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import {
   Bot,
@@ -20,16 +21,16 @@ import {
   Scale,
   BookOpen,
   GraduationCap,
-  Award,
   Search,
   FolderKanban,
   ArrowUpRight,
-  Sparkles,
+  Calculator,
   CheckCircle2,
+  Circle,
+  Receipt,
   Clock,
   Rocket,
   BookMarked,
-  BarChart3,
   Grid3x3,
   Wallet,
   Milestone,
@@ -54,134 +55,114 @@ export const Route = createFileRoute("/_authenticated/dashboard/")({
 type Stat = { label: string; value: string; hint: string; icon: LucideIcon };
 type Action = { title: string; desc: string; to: string; icon: LucideIcon };
 
+const ASSISTANT: Action = {
+  title: "المساعد الذكي",
+  desc: "اسأل عن المحاسبة والجباية، ويذكر لك المرجع.",
+  to: "/dashboard/ai-chat",
+  icon: Bot,
+};
+
 const CONTENT: Record<
   AccountType | "academicProfessor" | "enterpriseMicro" | "enterpriseStartup" | "enterpriseSme",
-  { tagline: string; stats: Stat[]; actions: Action[]; tasks: string[] }
+  { tagline: string; stats: Stat[]; actions: Action[] }
 > = trDeep({
   enterpriseStartup: {
-    tagline: "8 خدمات ابتكارية لرفع جاهزية مؤسستك الناشئة — من التقييم إلى جذب الاستثمار.",
+    tagline: "جهّز ملفك أمام اللجنة والمستثمر، وتابع أرقامك كل شهر.",
     stats: [
       { label: "درجة الجاهزية", value: "—", hint: "أجرِ التقييم الذاتي", icon: Gauge },
-      { label: "مدة السيولة المتبقية", value: "—", hint: "أضف بيانات KPI", icon: TrendingUp },
-      { label: "تنبيهات المخاطر", value: "0", hint: "تحليل AI", icon: ShieldAlert },
-      { label: "امتثال مفتوح", value: "0", hint: "Smart Compliance", icon: Scale },
+      { label: "مدة السيولة المتبقية", value: "—", hint: "أضف فترة مالية", icon: TrendingUp },
+      { label: "تنبيهات المخاطر", value: "0", hint: "لا تنبيهات حالياً", icon: ShieldAlert },
+      { label: "بنود امتثال لم تكتمل", value: "0", hint: "لا تنبيهات مفتوحة", icon: Scale },
     ],
     actions: [
       {
-        title: "مركز المؤسسات الناشئة",
-        desc: "الوصول إلى الـ 8 خدمات الابتكارية.",
+        title: "أدوات المؤسسة الناشئة",
+        desc: "الجاهزية، المستثمر، المؤشرات والوسم.",
         to: "/dashboard/startup",
         icon: Rocket,
       },
       {
-        title: "نموذج BMC",
-        desc: "صمّم نموذج عملك للتوسع والاستثمار.",
+        title: "نموذج العمل",
+        desc: "تسعة أقسام على صفحة واحدة.",
         to: "/dashboard/startup/bmc",
         icon: Grid3x3,
       },
       {
-        title: "الجوانب المالية",
-        desc: "نقطة التعادل والربحية والتدفقات.",
+        title: "الخطة المالية لخمس سنوات",
+        desc: "النتائج، التدفقات ونقطة التعادل.",
         to: "/dashboard/startup/financial",
         icon: Wallet,
       },
       {
-        title: "مسار 1275",
-        desc: "CDE أم حاضنة؟ قيّم مشروعك.",
-        to: "/dashboard/startup/label1275",
-        icon: Award,
+        title: "الفواتير",
+        desc: "فاتورة كاملة البيانات، ومعها قيدها المحاسبي.",
+        to: "/dashboard/invoices",
+        icon: Receipt,
       },
-    ],
-    tasks: [
-      "أكمل بطاقة المؤسسة",
-      "أجرِ تقييم جاهزية المؤسسة الناشئة",
-      "حدّث تنبيهات الامتثال الذكية",
     ],
   },
   enterpriseMicro: {
-    tagline: "أدوات مذكرة CDE — من دراسة السوق إلى الجوانب المالية لمشروع Micro Enterprise.",
+    tagline: "من مذكرة المشروع إلى أول فاتورة وأول تصريح.",
     stats: [
-      {
-        label: "وحدات المذكرة",
-        value: "6",
-        hint: "سوق، SWOT، BMC، تقني، تكاليف، مالي",
-        icon: BookMarked,
-      },
-      { label: "مسودات محفوظة", value: "0", hint: "ابدأ أول وحدة", icon: FileText },
+      { label: "أجزاء المذكرة", value: "—", hint: "ابدأ أول جزء", icon: BookMarked },
+      { label: "فواتير هذا الشهر", value: "0", hint: "سجّل فاتورة", icon: Receipt },
       { label: "درجة النضج", value: "—", hint: "قيّم مؤسستك", icon: Gauge },
       { label: "التقارير", value: "0", hint: "أنشئ أول تقرير", icon: FileText },
     ],
     actions: [
       {
         title: "مذكرة CDE",
-        desc: "الوصول إلى الـ 6 وحدات الأساسية.",
+        desc: "ستة أجزاء، من السوق إلى الخطة المالية.",
         to: "/dashboard/cde",
         icon: BookMarked,
       },
       {
-        title: "دراسة السوق",
-        desc: "حجم السوق والمنافسون والعملاء.",
-        to: "/dashboard/cde/market",
-        icon: BarChart3,
+        title: "الفواتير",
+        desc: "فاتورة كاملة البيانات، ومعها قيدها المحاسبي.",
+        to: "/dashboard/invoices",
+        icon: Receipt,
       },
       {
-        title: "نموذج العمل BMC",
-        desc: "القيمة المقترحة والقنوات والإيرادات.",
-        to: "/dashboard/cde/bmc",
-        icon: Grid3x3,
-      },
-      {
-        title: "الجوانب المالية",
-        desc: "نقطة التعادل والربحية والتدفقات.",
+        title: "الخطة المالية لخمس سنوات",
+        desc: "النتائج، التدفقات ونقطة التعادل.",
         to: "/dashboard/cde/financial",
         icon: Wallet,
       },
-    ],
-    tasks: [
-      "أكمل بطاقة المؤسسة",
-      "أكمل دراسة السوق وتحليل SWOT",
-      "أنهِ نموذج BMC والجوانب المالية",
+      ASSISTANT,
     ],
   },
   enterpriseSme: {
-    tagline:
-      "6 أدوات لإدارة المؤسسة الصغيرة والمتوسطة: من سجل التدقيق إلى الامتثال الجبائي والمساعد الذكي.",
+    tagline: "الفواتير والأجور والتصريحات والمؤشرات، ومحاسبك على نفس الملف.",
     stats: [
-      { label: "تقارير التدقيق", value: "0", hint: "سجّل أول مهمة تدقيق", icon: Bot },
-      { label: "تنبيهات المخاطر", value: "0", hint: "لوحة المخاطر", icon: ShieldAlert },
+      { label: "تقارير التدقيق", value: "0", hint: "سجّل أول مهمة تدقيق", icon: FileText },
+      { label: "تنبيهات المخاطر", value: "0", hint: "لا تنبيهات حالياً", icon: ShieldAlert },
       { label: "درجة الرقابة", value: "—", hint: "قيّم الرقابة الداخلية", icon: Gauge },
-      { label: "التزامات مستحقة", value: "0", hint: "رزنامة الامتثال", icon: Scale },
+      { label: "التزامات مستحقة", value: "0", hint: "رزنامة الالتزامات", icon: Scale },
     ],
     actions: [
       {
-        title: "مركز SME",
-        desc: "الوصول إلى الـ 6 أدوات الذكية.",
+        title: "الفواتير",
+        desc: "فاتورة كاملة البيانات، ومعها قيدها المحاسبي.",
+        to: "/dashboard/invoices",
+        icon: Receipt,
+      },
+      {
+        title: "تصريح G50",
+        desc: "الأرقام من فواتيرك وأجورك.",
+        to: "/dashboard/g50",
+        icon: Calculator,
+      },
+      {
+        title: "أدوات المؤسسة",
+        desc: "المخاطر، المؤشرات، الرقابة والالتزامات.",
         to: "/dashboard/sme",
         icon: Briefcase,
       },
-      {
-        title: "التدقيق الذكي",
-        desc: "تحليل الوثائق المحاسبية واكتشاف الأخطاء.",
-        to: "/dashboard/sme/ai-audit",
-        icon: Bot,
-      },
-      {
-        title: "لوحة KPI",
-        desc: "الربحية والسيولة والمديونية والإنتاجية.",
-        to: "/dashboard/sme/kpi",
-        icon: Gauge,
-      },
-      {
-        title: "المساعد الذكي",
-        desc: "إجابات وتوصيات لتحسين الأداء.",
-        to: "/dashboard/sme/ai-assistant",
-        icon: Sparkles,
-      },
+      ASSISTANT,
     ],
-    tasks: ["أكمل بطاقة المؤسسة", "أضف فترات مالية في التقارير", "فعّل رزنامة الامتثال القانوني"],
   },
   enterprise: {
-    tagline: "أدِر التدقيق الداخلي، الامتثال الجبائي، ومؤشرات نضج مؤسستك من مكان واحد.",
+    tagline: "الفواتير والأجور والتصريحات والمؤشرات من مكان واحد.",
     stats: [
       { label: "درجة النضج", value: "—", hint: "ابدأ التقييم الذاتي", icon: Gauge },
       { label: "المخاطر النشطة", value: "0", hint: "لا توجد مخاطر مسجّلة", icon: ShieldAlert },
@@ -191,21 +172,15 @@ const CONTENT: Record<
     actions: [
       {
         title: "بطاقة المؤسسة",
-        desc: "أكمل بيانات شركتك ووثائق التأسيس.",
+        desc: "بيانات تُكتب مرة واحدة وتظهر في كل وثيقة.",
         to: "/dashboard/company",
         icon: Building2,
       },
       {
-        title: "المساعد الذكي",
-        desc: "اطرح أسئلة محاسبية أو امتثالية الآن.",
-        to: "/dashboard/ai-chat",
-        icon: Bot,
-      },
-      {
-        title: "تقييم النضج",
-        desc: "احصل على درجة حوكمة شركتك.",
-        to: "/dashboard/health",
-        icon: Gauge,
+        title: "الفواتير",
+        desc: "فاتورة كاملة البيانات، ومعها قيدها المحاسبي.",
+        to: "/dashboard/invoices",
+        icon: Receipt,
       },
       {
         title: "إدارة المخاطر",
@@ -213,43 +188,38 @@ const CONTENT: Record<
         to: "/dashboard/risk",
         icon: ShieldAlert,
       },
-    ],
-    tasks: [
-      "أكمل ملف المؤسسة (السجل التجاري، NIF/NIS)",
-      "ارفع آخر ميزانية وحساب النتائج",
-      "اطرح أول سؤال على المساعد الذكي",
+      ASSISTANT,
     ],
   },
   professional: {
-    tagline: "أدر محفظة عملائك، ورش التدقيق، والتزامات المواعيد الجبائية.",
+    tagline: "ملفات زبائنك وتصاريحهم ومواعيدك في مكان واحد.",
     stats: [
-      { label: "العملاء النشطون", value: "0", hint: "أضف عميلك الأول", icon: Users },
+      { label: "الزبائن النشطون", value: "0", hint: "أضف زبونك الأول", icon: Users },
       { label: "مهام التدقيق", value: "0", hint: "لا مهام مفتوحة", icon: Briefcase },
       { label: "مواعيد قادمة", value: "0", hint: "خلال 7 أيام", icon: Clock },
-      { label: "تقارير قيد الإنجاز", value: "0", hint: "ابدأ تقريراً جديداً", icon: FileText },
+      { label: "تحليلات محفوظة", value: "0", hint: "ابدأ تحليلاً جديداً", icon: FileText },
     ],
     actions: [
-      { title: "العملاء", desc: "أنشئ ملفات لعملاء مكتبك.", to: "/dashboard/clients", icon: Users },
+      {
+        title: "ملفات الزبائن",
+        desc: "افتح ملف زبون واعمل على تصاريحه من حسابك.",
+        to: "/dashboard/clients",
+        icon: Users,
+      },
       {
         title: "ورشة التدقيق",
-        desc: "نظّم مهام الفريق والإجراءات.",
+        desc: "مهامك، مراحلها وأتعابها.",
         to: "/dashboard/workspace",
         icon: Briefcase,
       },
       {
         title: "الامتثال",
-        desc: "تتبّع التزامات IFRS / SCF والضرائب.",
+        desc: "نقاط الفحص لكل زبون: SCF والجباية.",
         to: "/dashboard/compliance",
         icon: Scale,
       },
-      {
-        title: "المساعد الذكي",
-        desc: "احصل على رأي ثانٍ خبير.",
-        to: "/dashboard/ai-chat",
-        icon: Bot,
-      },
+      ASSISTANT,
     ],
-    tasks: ["أضف عميلك الأول", "ادعُ زملاءك إلى ورشة التدقيق", "حدّد قالب تقريرك الافتراضي"],
   },
   academic: {
     tagline: "من السنة الأولى إلى المناقشة: تمارين، مؤسسة تدريبية، ومسار تخرجك خطوة بخطوة.",
@@ -278,14 +248,8 @@ const CONTENT: Record<
         to: "/dashboard/training",
         icon: Store,
       },
-      {
-        title: "المساعد الذكي",
-        desc: "اسأل عن أي مفهوم محاسبي.",
-        to: "/dashboard/ai-chat",
-        icon: Bot,
-      },
+      ASSISTANT,
     ],
-    tasks: ["اختر مسار تخرجك", "حل أول تمرين", "سجّل أول فاتورة في المؤسسة التدريبية"],
   },
   academicProfessor: {
     tagline: "انشر دروسك، أجب على طلبات التسجيل، وأشرف على مذكرات طلابك.",
@@ -293,7 +257,7 @@ const CONTENT: Record<
       { label: "مذكرات تشرف عليها", value: "0", hint: "يدعوك الطالب ببريدك", icon: BookMarked },
       { label: "طلبات معلّقة", value: "0", hint: "راجع طلبات التسجيل", icon: Clock },
       { label: "دورات منشورة", value: "0", hint: "أنشئ دورتك الأولى", icon: BookOpen },
-      { label: "الطلاب", value: "0", hint: "—", icon: Users },
+      { label: "الطلاب", value: "0", hint: "لا طلاب بعد", icon: Users },
     ],
     actions: [
       {
@@ -314,50 +278,43 @@ const CONTENT: Record<
         to: "/dashboard/enrollments",
         icon: Users,
       },
-      {
-        title: "المساعد الذكي",
-        desc: "ساعد في إعداد المحتوى.",
-        to: "/dashboard/ai-chat",
-        icon: Bot,
-      },
+      ASSISTANT,
     ],
-    tasks: ["انشر أول درس مع وصف المحتوى", "راجع طلبات التسجيل المعلّقة", "أنشئ اختباراً للطلاب"],
   },
   investor: {
-    tagline: "اكتشف الشركات الواعدة، قيّم الجاهزية الاستثمارية، وأدر محفظتك.",
+    tagline: "اكتشف الشركات، قارن بينها بنفس المعايير، وتابع محفظتك.",
     stats: [
-      { label: "فرص مكتشَفة", value: "0", hint: "ابدأ بالبحث", icon: Search },
+      { label: "فرص في قائمتك", value: "0", hint: "ابدأ بالبحث", icon: Search },
       { label: "قيد التقييم", value: "0", hint: "لا تقييمات نشطة", icon: Gauge },
-      { label: "شركات بالمحفظة", value: "0", hint: "محفظتك فارغة", icon: FolderKanban },
-      { label: "متوسط جاهزية الصفقة", value: "—", hint: "—", icon: TrendingUp },
+      { label: "صفقات مغلقة", value: "0", hint: "لا صفقات بعد", icon: FolderKanban },
+      { label: "متوسط التقييم", value: "—", hint: "قيّم فرصة أولاً", icon: TrendingUp },
     ],
     actions: [
       {
         title: "اكتشاف الشركات",
-        desc: "ابحث في قاعدة الشركات الناشئة.",
+        desc: "المؤسسات التي نشرت ملفها على المنصة.",
         to: "/dashboard/discovery",
         icon: Search,
       },
       {
         title: "تقييم الفرص",
-        desc: "احصل على درجة جاهزية مؤتمتة.",
+        desc: "خمسة محاور بنفس السلم لكل فرصة.",
         to: "/dashboard/evaluation",
         icon: Gauge,
       },
       {
         title: "العناية الواجبة",
-        desc: "أدوات تحقق وامتثال للصفقات.",
+        desc: "اطلب الوثائق من المؤسسة وتابع ما وصل.",
         to: "/dashboard/diligence",
         icon: Scale,
       },
       {
         title: "المحفظة",
-        desc: "تابع أداء استثماراتك.",
+        desc: "ما استثمرته وقيمته ونتائجه.",
         to: "/dashboard/portfolio",
         icon: FolderKanban,
       },
     ],
-    tasks: ["حدّد قطاعاتك المفضّلة", "اضبط معايير التقييم", "أضف أول فرصة إلى قائمة المتابعة"],
   },
 });
 
@@ -439,10 +396,10 @@ function DashboardHome() {
               size="sm"
               className="border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white focus-visible:ring-white"
             >
-              <a href="/dashboard/documents">
+              <Link to="/dashboard/documents">
                 <FileText className="h-4 w-4" />
                 {tr("المستندات")}
-              </a>
+              </Link>
             </Button>
           </div>
         </section>
@@ -472,53 +429,71 @@ function DashboardHome() {
             <h3 className="text-lg font-semibold mb-4">{t("dashboard.quickActions")}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {c.actions.map((a) => (
-                <a
+                <Link
                   key={a.to}
-                  href={a.to}
-                  className="group rounded-xl border bg-card p-5 hover:border-primary/50 hover:shadow-md transition-all"
+                  to={a.to}
+                  className="group rounded-xl border bg-card p-5 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="flex items-start justify-between">
                     <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                       <a.icon className="h-5 w-5" />
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary rtl:-scale-x-100" />
                   </div>
                   <h4 className="font-medium mt-3">{a.title}</h4>
                   <p className="text-sm text-muted-foreground mt-1">{a.desc}</p>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold mb-4">{tr("قائمة الانطلاق")}</h3>
-            <Card>
-              <CardContent className="p-4 space-y-3">
-                {c.tasks.map((task, i) => (
-                  <div key={i} className="flex items-start gap-3 text-sm">
-                    <div className="mt-0.5 h-5 w-5 rounded-full border-2 border-muted-foreground/30 flex-shrink-0" />
-                    <span>{task}</span>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-
-            <Card className="mt-4 border-primary/30 bg-primary/5">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-primary" />
-                  {tr("نصيحة اليوم")}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
-                {tr(
-                  "استخدم المساعد الذكي لطرح أسئلتك حول SCF، الضرائب، أو CASNOS/CNAS — مدرّب على السياق الجزائري.",
-                )}
-              </CardContent>
-            </Card>
+            <FirstSteps steps={statsData?.steps} />
+            <p className="mt-4 rounded-xl border bg-card p-4 text-sm text-muted-foreground">
+              {tr(
+                "المساعد الذكي قد يخطئ. راجع المادة القانونية التي يذكرها قبل أن تعتمد على جوابه في تصريح أو عقد.",
+              )}
+            </p>
           </div>
         </section>
       </div>
     </div>
+  );
+}
+
+/** The steps check themselves: each one is looked up in the member's own data. */
+function FirstSteps({ steps }: { steps?: { title: string; to: string; done: boolean }[] }) {
+  if (!steps) return <Skeleton className="h-56 rounded-xl" />;
+  const done = steps.filter((s) => s.done).length;
+  if (done === steps.length) return null;
+  return (
+    <section aria-labelledby="first-steps">
+      <h3 id="first-steps" className="mb-4 flex justify-between gap-3 text-lg font-semibold">
+        {tr("خطواتك الأولى")}
+        <span className="font-normal text-muted-foreground tabular-nums">
+          {tr("{{v0}} من {{v1}}", { v0: done, v1: steps.length })}
+        </span>
+      </h3>
+      <ol className="rounded-xl border bg-card">
+        {steps.map((s) => (
+          <li key={s.title} className="border-t first:border-t-0">
+            <Link
+              to={s.to}
+              className="flex min-h-12 items-center gap-3 px-4 py-2 text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+            >
+              {s.done ? (
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-success" aria-hidden />
+              ) : (
+                <Circle className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
+              )}
+              <span className={s.done ? "text-muted-foreground" : "font-medium"}>
+                {tr(s.title)}
+                {s.done && <span className="sr-only"> ({tr("تم")})</span>}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

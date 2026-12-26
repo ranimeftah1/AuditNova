@@ -288,7 +288,7 @@ export function FinancialPlanBuilder({
           note={tr("الاستثمار والأجور والمصاريف الخارجية")}
         />
       </dl>
-      <Tabs defaultValue="revenue" dir={currentLang() === "ar" ? "rtl" : "ltr"}>
+      <Tabs defaultValue="revenue">
         <TabsList className="relative flex h-auto w-full justify-start gap-1 overflow-x-auto p-1 [scrollbar-width:none]">
           {steps.map((s) => (
             <TabsTrigger key={s.id} value={s.id} className="shrink-0 gap-1.5 py-1.5 lg:flex-1">

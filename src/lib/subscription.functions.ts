@@ -6,9 +6,11 @@ import { isAccountChoice } from "@/lib/account-types";
 import {
   amountFor,
   isPaid,
+  limitsOn,
   MONTH_CHOICES,
   periodEnd,
   PLANS,
+  salesOpen,
   settingsSchema,
   type Months,
   type PaidPlan,
@@ -58,7 +60,10 @@ export const mySubscription = createServerFn({ method: "GET" })
     return {
       settings,
       entitlement,
-      limits: PLANS[entitlement.plan].limits,
+      // Before the first day, only the assistant is counted: its quota is shared.
+      limits: limitsOn(settings)
+        ? PLANS[entitlement.plan].limits
+        : { ...PLANS[entitlement.plan].limits, invoices: null, payslips: null, clients: null },
       usage: { ...usage, assistant: asked.data?.used ?? 0 },
       requests: requests.data ?? [],
     };
@@ -102,6 +107,9 @@ export const requestSubscription = createServerFn({ method: "POST" })
     const { readSettings, entitlementFor } = await server();
     const [settings, { own }] = await Promise.all([readSettings(), entitlementFor(userId)]);
     if (!isPaid(own)) throw new Error("باقة حسابك مجانية: لا يوجد ما تدفعه");
+    if (!salesOpen(settings)) {
+      throw new Error("الاشتراكات لم تبدأ بعد: كل شيء مفتوح مجاناً، ولا يوجد ما تدفعه الآن.");
+    }
     const { data: row, error } = await (
       await admin()
     )
@@ -280,6 +288,7 @@ export const adminDecideRequest = createServerFn({ method: "POST" })
       const end = periodEnd(
         row.months,
         sub?.status === "active" ? sub.current_period_end : null,
+        await (await server()).readSettings(),
       ).toISOString();
       const { error: sErr } = await db.from("subscriptions").upsert(
         {

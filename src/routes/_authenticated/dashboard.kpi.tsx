@@ -66,7 +66,7 @@ function KpiPage() {
           delta: null,
         },
         {
-          label: tr("عدد العملاء"),
+          label: tr("عدد الزبائن"),
           value: fmt(latest.customers_count),
           delta: prev
             ? (latest.customers_count - prev.customers_count) / Math.max(prev.customers_count, 1)

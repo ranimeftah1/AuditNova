@@ -106,7 +106,7 @@ function AppointmentsPage() {
             </div>
             {a.pro_clients && (
               <p className="text-sm text-muted-foreground mt-1">
-                {tr("العميل: {{v0}} {{v1}}", {
+                {tr("الزبون: {{v0}} {{v1}}", {
                   v0: a.pro_clients.full_name,
                   v1: a.pro_clients.company ? ` — ${a.pro_clients.company}` : "",
                 })}
@@ -242,7 +242,7 @@ function AppointmentsPage() {
                 />
               </div>
               <div>
-                <Label>{tr("العميل")}</Label>
+                <Label>{tr("الزبون")}</Label>
                 <Select
                   value={form.client_id ?? ""}
                   onValueChange={(v) => setForm({ ...form, client_id: v })}

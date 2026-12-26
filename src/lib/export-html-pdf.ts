@@ -1,3 +1,6 @@
+import { toast } from "sonner";
+import { tr } from "@/lib/tr";
+
 export function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")
@@ -127,7 +130,9 @@ export function openPrintDocument(html: string, size?: { width?: number; height?
     `width=${size?.width ?? 960},height=${size?.height ?? 1100}`,
   );
   if (!win) {
-    alert("الرجاء السماح بالنوافذ المنبثقة لتصدير PDF.");
+    toast.error(
+      tr("المتصفح منع نافذة الطباعة. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة."),
+    );
     return;
   }
   win.document.open();
@@ -162,7 +167,7 @@ export function buildPrintHtml(opts: {
   </style>
 </head>
 <body>
-  <button class="print-btn no-print" onclick="window.print()">طباعة / حفظ PDF</button>
+  <button class="print-btn no-print" onclick="window.print()">${escapeHtml(tr("طباعة أو حفظ PDF"))}</button>
   ${opts.training ? '<div class="training-mark" aria-hidden="true">تدريب — SPÉCIMEN</div>' : ""}
   ${opts.body}
   ${autoPrint ? '<script>window.addEventListener("load", () => setTimeout(() => window.print(), 500));</script>' : ""}

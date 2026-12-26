@@ -133,8 +133,17 @@ export const amountFor = (
   s: Pick<PlanSettings, "prices" | "yearMonths">,
 ) => s.prices[plan] * (months === 12 ? s.yearMonths : months);
 
-export const limitsOn = (s: Pick<PlanSettings, "limitsFrom">, now = new Date()) =>
-  s.limitsFrom !== null && now >= new Date(`${s.limitsFrom}T00:00:00+01:00`);
+/** The first moment of the limits, at midnight in Algeria. */
+const startOf = (s: Pick<PlanSettings, "limitsFrom">) =>
+  s.limitsFrom === null ? null : new Date(`${s.limitsFrom}T00:00:00+01:00`);
+
+export const limitsOn = (s: Pick<PlanSettings, "limitsFrom">, now = new Date()) => {
+  const start = startOf(s);
+  return start !== null && now >= start;
+};
+
+/** Nobody is asked to pay while no first day is decided. */
+export const salesOpen = (s: Pick<PlanSettings, "limitsFrom">) => s.limitsFrom !== null;
 
 export type SubscriptionRow = {
   status: string;
@@ -173,10 +182,18 @@ export function entitlementOf(
   return { plan: "free", own, state: "free", until: null };
 }
 
-/** The day a paid period ends: it adds to what is left of the current one. */
-export function periodEnd(months: number, currentEnd: string | null, now = new Date()): Date {
-  const start = currentEnd && new Date(currentEnd) > now ? new Date(currentEnd) : now;
-  const end = new Date(start);
+/**
+ * The day a paid period ends. It adds to what is left of the current one, and
+ * never counts the days when everything was open to everybody.
+ */
+export function periodEnd(
+  months: number,
+  currentEnd: string | null,
+  settings: Pick<PlanSettings, "limitsFrom">,
+  now = new Date(),
+): Date {
+  const from = [now, startOf(settings), currentEnd ? new Date(currentEnd) : null];
+  const end = new Date(Math.max(...from.map((d) => d?.getTime() ?? 0)));
   const day = end.getUTCDate();
   end.setUTCDate(1);
   end.setUTCMonth(end.getUTCMonth() + months);

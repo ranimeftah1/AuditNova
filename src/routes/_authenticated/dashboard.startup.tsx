@@ -5,7 +5,6 @@ import { ensureStartupAccount } from "@/lib/enterprise-access";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { getStartupOverview } from "@/lib/startup.functions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Rocket,
@@ -38,7 +37,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/startup")({
   beforeLoad: ensureStartupAccount,
   head: () => ({
     meta: [
-      { title: tr("خدمات المؤسسات الناشئة — AuditNova") },
+      { title: tr("أدوات المؤسسة الناشئة — AuditNova") },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -102,7 +101,7 @@ function StartupHubPage() {
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Runway</p>
+            <p className="text-xs text-muted-foreground">{tr("مدة السيولة المتبقية")}</p>
             <p className="text-3xl font-bold">
               {data?.growth?.runwayMonths != null ? `${data.growth.runwayMonths}` : "—"}
               {data?.growth?.runwayMonths != null && (
@@ -142,7 +141,6 @@ function StartupHubPage() {
                   <p className="text-sm text-muted-foreground">
                     {t(`startup.services.${s.id}.desc`)}
                   </p>
-                  <Badge variant="secondary">{t(`startup.pricing.${s.id}`)}</Badge>
                   <Button asChild size="sm" className="w-full">
                     <Link to="/dashboard/startup/$service" params={{ service: s.id }}>
                       {t("startup.hub.open")}

@@ -30,7 +30,7 @@ import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/clients")({
   head: () => ({
-    meta: [{ title: tr("العملاء — AuditNova") }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("الزبائن — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: ClientsPage,
 });
@@ -85,7 +85,7 @@ function ClientsPage() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
           <Users className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">{tr("العملاء")}</h2>
+          <h2 className="text-2xl font-bold">{tr("الزبائن")}</h2>
           <Badge variant="secondary">{data?.clients?.length ?? 0}</Badge>
         </div>
         <Button
@@ -95,13 +95,13 @@ function ClientsPage() {
           }}
         >
           <Plus className="h-4 w-4 me-2" />
-          {tr("عميل جديد")}
+          {tr("زبون جديد")}
         </Button>
       </div>
 
       <ClientFilesPanel />
 
-      <h3 className="text-lg font-semibold">{tr("دفتر العملاء")}</h3>
+      <h3 className="text-lg font-semibold">{tr("دفتر الزبائن")}</h3>
       <div className="relative max-w-md">
         <Search className="h-4 w-4 absolute start-3 top-3 text-muted-foreground" />
         <Input
@@ -119,7 +119,7 @@ function ClientsPage() {
       ) : !filtered.length ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            {tr("لا يوجد عملاء بعد")}
+            {tr("لا يوجد زبائن بعد")}
           </CardContent>
         </Card>
       ) : (
@@ -176,7 +176,7 @@ function ClientsPage() {
                       size="sm"
                       variant="ghost"
                       onClick={() => {
-                        if (confirm(tr("حذف هذا العميل؟"))) delMut.mutate(c.id);
+                        if (confirm(tr("حذف هذا الزبون؟"))) delMut.mutate(c.id);
                       }}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -192,7 +192,7 @@ function ClientsPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{form.id ? tr("تعديل عميل") : tr("إضافة عميل")}</DialogTitle>
+            <DialogTitle>{form.id ? tr("تعديل زبون") : tr("إضافة زبون")}</DialogTitle>
           </DialogHeader>
           <form
             className="space-y-3"

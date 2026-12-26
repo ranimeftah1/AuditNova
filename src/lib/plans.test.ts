@@ -7,6 +7,7 @@ import {
   periodEnd,
   planOf,
   PLANS,
+  salesOpen,
   settingsSchema,
 } from "@/lib/plans";
 import { SUBTYPE_HINTS, SUBTYPES } from "@/lib/account-types";
@@ -90,10 +91,17 @@ describe("amounts and dates", () => {
   });
   it("adds to what is left, and stops at the end of a short month", () => {
     const day = (d: Date) => d.toISOString().slice(0, 10);
-    expect(day(periodEnd(1, null, new Date("2027-01-31T10:00:00Z")))).toBe("2027-02-28");
-    expect(day(periodEnd(3, "2027-04-01T00:00:00Z", now))).toBe("2027-07-01");
-    expect(day(periodEnd(1, "2027-01-01T00:00:00Z", now))).toBe("2027-04-15");
-    expect(day(periodEnd(12, null, now))).toBe("2028-03-15");
+    expect(day(periodEnd(1, null, off, new Date("2027-01-31T10:00:00Z")))).toBe("2027-02-28");
+    expect(day(periodEnd(3, "2027-04-01T00:00:00Z", on, now))).toBe("2027-07-01");
+    expect(day(periodEnd(1, "2027-01-01T00:00:00Z", on, now))).toBe("2027-04-15");
+    expect(day(periodEnd(12, null, on, now))).toBe("2028-03-15");
+  });
+  it("paying early does not use up the free days before the first day", () => {
+    const later = { limitsFrom: "2027-06-10" };
+    const end = periodEnd(3, null, later, now);
+    expect(end.toISOString()).toBe("2027-09-09T23:00:00.000Z");
+    expect(salesOpen(later)).toBe(true);
+    expect(salesOpen(off)).toBe(false);
   });
   it("a paid plan never gives less than the free one", () => {
     const more = (a: number | null, b: number | null) => a === null || (b !== null && a >= b);

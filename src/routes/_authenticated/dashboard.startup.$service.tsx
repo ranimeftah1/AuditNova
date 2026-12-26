@@ -26,6 +26,8 @@ import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
 import { StartupCanvas, StartupFinancialPlan } from "@/components/memo/StartupTools";
 import { RunError } from "@/components/RunError";
+import { codeWord } from "@/lib/code-words";
+import { dz } from "@/lib/dz";
 import { tr } from "@/lib/tr";
 import { SCALE_HINT, ScoreScale } from "@/components/ScoreScale";
 
@@ -67,9 +69,6 @@ function StartupServicePage() {
       <div>
         <h1 className="text-2xl font-bold">{t(`startup.services.${id}.title`)}</h1>
         <p className="text-muted-foreground mt-1">{t(`startup.services.${id}.longDesc`)}</p>
-        <Badge className="mt-2" variant="outline">
-          {t(`startup.pricing.${id}`)}
-        </Badge>
       </div>
       {id === "readiness" && <ReadinessPanel />}
       {id === "investor" && <InvestorPanel />}
@@ -216,7 +215,7 @@ function InvestorPanel() {
       <Card>
         <CardContent className="p-4 space-y-3">
           <div>
-            <Label>{tr("Pitch Deck / الملخص")}</Label>
+            <Label>{tr("ملخص العرض (Pitch)")}</Label>
             <Textarea value={pitchSummary} onChange={(e) => setPitch(e.target.value)} rows={4} />
           </div>
           <div>
@@ -252,7 +251,7 @@ function InvestorPanel() {
                 (f) => (
                   <div key={f.area} className="border-t pt-2">
                     <p className="font-medium">
-                      {f.area} — {f.rating}
+                      {f.area} — {codeWord(f.rating)}
                     </p>
                     <p className="text-muted-foreground">{f.comment}</p>
                   </div>
@@ -311,12 +310,12 @@ function CompliancePanel() {
                 <div>
                   <div className="flex gap-2 items-center mb-1">
                     <Badge variant={a.severity === "critical" ? "destructive" : "secondary"}>
-                      {a.severity}
+                      {codeWord(a.severity)}
                     </Badge>
                     {a.status === "done" && <CheckCircle2 className="h-4 w-4 text-success" />}
                   </div>
-                  <p className="font-medium">{a.title}</p>
-                  {a.body && <p className="text-sm text-muted-foreground mt-1">{a.body}</p>}
+                  <p className="font-medium">{tr(a.title)}</p>
+                  {a.body && <p className="text-sm text-muted-foreground mt-1">{tr(a.body)}</p>}
                 </div>
                 {a.status === "open" && (
                   <Button size="sm" variant="outline" onClick={() => markDone.mutate(a.id)}>
@@ -349,14 +348,14 @@ function RiskPanel() {
       {(data?.alerts ?? []).length === 0 && !isLoading && (
         <p className="text-muted-foreground">{t("startup.risk.empty")}</p>
       )}
-      {(data?.alerts ?? []).map((a: { title: string; body: string; level: string }, i: number) => (
+      {(data?.alerts ?? []).map((a, i) => (
         <Card key={i}>
           <CardContent className="p-4">
             <Badge variant={a.level === "critical" ? "destructive" : "secondary"} className="mb-2">
-              {a.level}
+              {codeWord(a.level)}
             </Badge>
-            <p className="font-medium">{a.title}</p>
-            <p className="text-sm text-muted-foreground">{a.body}</p>
+            <p className="font-medium">{tr(a.title)}</p>
+            <p className="text-sm text-muted-foreground">{tr(a.body, a.vars)}</p>
           </CardContent>
         </Card>
       ))}
@@ -369,21 +368,56 @@ function GrowthPanel() {
   const growthFn = useTypedServerFn(getGrowthDashboard);
   const { data, isLoading } = useQuery({ queryKey: ["startup-growth"], queryFn: () => growthFn() });
   const m = data?.metrics;
+  const money = (n: number | null) => (n === null ? "—" : tr("{{v0}} دج", { v0: dz(n) }));
 
-  const items = [
-    {
-      label: "Burn Rate",
-      value: m?.burnRate != null ? tr("{{v0}} دج/شهر", { v0: m.burnRate.toLocaleString() }) : "—",
-    },
-    {
-      label: "Runway",
-      value: m?.runwayMonths != null ? tr("{{v0}} شهر", { v0: m.runwayMonths }) : "—",
-    },
-    { label: "Growth Rate", value: m?.growthRate != null ? `${m.growthRate}%` : "—" },
-    { label: "CAC", value: m?.cac != null ? tr("{{v0}} دج", { v0: m.cac.toLocaleString() }) : "—" },
-    { label: "LTV", value: m?.ltv != null ? tr("{{v0}} دج", { v0: m.ltv.toLocaleString() }) : "—" },
-    { label: "MRR", value: m?.mrr != null ? tr("{{v0}} دج", { v0: m.mrr.toLocaleString() }) : "—" },
-  ];
+  const items = m?.hasData
+    ? [
+        {
+          label: tr("الإيراد الشهري"),
+          value: money(m.revenue),
+          rule: tr("إيرادات الفترة على عدد أشهرها"),
+        },
+        {
+          label: tr("المصاريف الشهرية"),
+          value: money(m.spending),
+          rule: tr("المشتريات ومصاريف التشغيل على عدد الأشهر"),
+        },
+        {
+          label: tr("ما تفقده الخزينة كل شهر"),
+          value: m.loss === 0 ? tr("لا شيء") : money(m.loss),
+          rule:
+            m.loss === 0
+              ? tr("الإيراد يغطي المصاريف")
+              : tr("المصاريف الشهرية ناقص الإيراد الشهري (Burn)"),
+        },
+        {
+          label: tr("مدة السيولة المتبقية"),
+          value:
+            m.runwayMonths !== null
+              ? tr("{{v0}} شهر", { v0: m.runwayMonths })
+              : m.loss === 0
+                ? tr("غير محدودة")
+                : "—",
+          rule: tr("النقدية على ما تفقده الخزينة كل شهر (Runway)"),
+        },
+        {
+          label: tr("نمو الإيراد"),
+          value: m.growthRate !== null ? <bdi dir="ltr">{m.growthRate}%</bdi> : "—",
+          rule:
+            m.growthRate !== null
+              ? tr("الإيراد الشهري مقارنة بالفترة السابقة")
+              : tr("يحتاج فترتين ماليتين"),
+        },
+        {
+          label: tr("الإيراد الشهري لكل زبون"),
+          value: money(m.revenuePerCustomer),
+          rule:
+            m.revenuePerCustomer !== null
+              ? tr("الإيراد الشهري على عدد الزبائن")
+              : tr("اكتب عدد الزبائن في الفترة"),
+        },
+      ]
+    : [];
 
   return (
     <div className="space-y-4">
@@ -391,24 +425,15 @@ function GrowthPanel() {
       {!m?.hasData && !isLoading && (
         <p className="text-muted-foreground">{t("startup.growth.noData")}</p>
       )}
-      <div className="grid sm:grid-cols-2 gap-4">
+      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((it) => (
-          <Card key={it.label}>
-            <CardContent className="p-4">
-              <p className="text-xs text-muted-foreground">{it.label}</p>
-              <p className="text-2xl font-bold">{it.value}</p>
-            </CardContent>
-          </Card>
+          <div key={it.label} className="rounded-xl border bg-card p-4">
+            <dt className="text-sm font-medium">{it.label}</dt>
+            <dd className="mt-1 text-2xl font-bold tabular-nums">{it.value}</dd>
+            <dd className="mt-1 text-xs text-muted-foreground">{it.rule}</dd>
+          </div>
         ))}
-      </div>
-      {m?.runwayMonths != null && (
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm mb-2">Runway</p>
-            <Progress value={Math.min(100, (m.runwayMonths / 24) * 100)} />
-          </CardContent>
-        </Card>
-      )}
+      </dl>
       <Button asChild variant="outline" size="sm">
         <Link to="/dashboard/kpi">{t("startup.growth.addData")}</Link>
       </Button>
@@ -478,8 +503,8 @@ function Label1275Panel() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              {t("startup.result")}: {latest.assessment.score}/100 —{" "}
-              {String(report?.recommendedPath ?? "")}
+              {t("startup.result")}: <bdi dir="ltr">{latest.assessment.score}/100</bdi> —{" "}
+              {codeWord(report?.recommendedPath as string | undefined)}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-sm space-y-2">
