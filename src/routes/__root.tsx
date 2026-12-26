@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { tr } from "@/lib/tr";
+import { DirectionProvider } from "@radix-ui/react-direction";
+import { currentLang, tr } from "@/lib/tr";
 import {
   Outlet,
   Link,
@@ -84,13 +85,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "AuditNova: AI-powered audit, compliance, learning and startup incubation platform for Algerian SMEs and startups.",
+          "Invoices, payslips, tax returns and accounting for Algerian companies and their accountants, with tools for students and investors.",
       },
       { name: "author", content: "AuditNova" },
       { property: "og:title", content: "AuditNova — Trust Meets Innovation" },
       {
         property: "og:description",
-        content: "AI-powered audit & compliance platform for Algerian SMEs and startups.",
+        content: "One platform for the company and its accountant, the student and the investor.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "AuditNova" },
@@ -110,7 +111,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Organization",
           name: "AuditNova",
           slogan: "Trust Meets Innovation",
-          description: "AI-powered audit, compliance and incubation platform for Algerian SMEs.",
+          description:
+            "Invoicing, tax returns, accounting and learning platform for Algerian companies, accountants, students and investors.",
         }),
       },
     ],
@@ -172,7 +174,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <I18nBoot />
-      <Outlet key={i18n.resolvedLanguage ?? "ar"} />
+      {/* Tabs, lists and menus are left-to-right unless told otherwise, even in an Arabic page. */}
+      <DirectionProvider dir={currentLang() === "ar" ? "rtl" : "ltr"}>
+        <Outlet key={i18n.resolvedLanguage ?? "ar"} />
+      </DirectionProvider>
       <Toaster />
     </QueryClientProvider>
   );

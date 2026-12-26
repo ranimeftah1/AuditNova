@@ -3,7 +3,7 @@
  * Written against Algerian Law 18-07 on personal data, as amended by Law 25-11 (2025).
  * Bump LEGAL_VERSION whenever the text changes: signup stores the version the user accepted.
  */
-export const LEGAL_VERSION = "2026-12-27";
+export const LEGAL_VERSION = "2026-12-27.2";
 export const LEGAL_CONTACT_EMAIL = "ranimeftah1@gmail.com";
 
 export type LegalSection = { h: string; p?: string[]; list?: string[] };
@@ -36,6 +36,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "صوتك في الغرف إذا دخلت بالميكروفون: ينتقل مباشرة ومشفّراً بين متصفحات الأعضاء. لا نسجّله ولا نحتفظ به.",
           "ملف الطالب: مسار التخرج وما تكتبه فيه، ونتائج التمارين. لا يراه إلا أنت، والمشرف الذي تدعوه ما دمت لم تُنهِ وصوله.",
           "ما تكتبه في صفحة «اتصل بنا»: اسمك وبريدك ورسالتك.",
+          "طلبات الاشتراك ووصل الدفع الذي ترفعه: لا يراها إلا أنت وإدارة المنصة. وعدد أسئلتك للمساعد في اليوم، لتطبيق حدود الباقة.",
           "معطيات تقنية ضرورية لتشغيل الخدمة: جلسة الدخول، اللغة والمظهر المحفوظان في متصفحك.",
         ],
       },
@@ -59,7 +60,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Cloudflare: تشغيل الموقع وإيصاله، ومساعدة متصفحات أعضاء الغرفة على الاتصال ببعضها. عند تعذّر الاتصال المباشر يمرّ الصوت مشفّراً عبر خوادمها. الاتصال المباشر يُظهر عنوان الإنترنت (IP) لأجهزة بقية أعضاء الغرفة.",
           "Google (Gemini): معالجة الأسئلة والنصوص التي ترسلها إلى المساعد الذكي وأدوات التحليل الذكي.",
           "Brevo: إرسال رسائل البريد الإلكتروني الخاصة بالحساب.",
-          "Telegram: إشعار الإدارة بطلبات الاشتراك.",
+          "Telegram: إشعار الإدارة بوصول طلب اشتراك أو وصل أو رسالة، دون اسمك ولا بريدك ولا محتواها.",
         ],
         p: [
           "يقع بعض هؤلاء المزودين خارج الجزائر. نقل المعطيات إلى الخارج يخضع لرقابة السلطة الوطنية لحماية المعطيات ذات الطابع الشخصي (ANPDP)، ونعمل على استكمال إجراءات التصريح والترخيص لديها.",
@@ -123,6 +124,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Votre voix dans les salles, si vous activez le micro : elle circule en direct et chiffrée entre les navigateurs des membres. Nous ne l'enregistrons pas et ne la conservons pas.",
           "Le dossier de l'étudiant : parcours de fin d'études, travaux écrits et résultats des exercices. Vous seul le voyez, avec l'encadrant que vous invitez tant que vous ne mettez pas fin à son accès.",
           "Ce que vous écrivez sur la page « Contact » : votre nom, votre e-mail et votre message.",
+          "Vos demandes d'abonnement et le reçu de paiement que vous envoyez : seuls vous et l'administration les voyez. Et le nombre de vos questions à l'assistant par jour, pour appliquer les limites de la formule.",
           "Données techniques nécessaires au service : session de connexion, langue et thème enregistrés dans votre navigateur.",
         ],
       },
@@ -146,7 +148,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Cloudflare : hébergement et diffusion du site, et mise en relation des navigateurs des membres d'une salle. Si la connexion directe est impossible, la voix passe, chiffrée, par ses serveurs. Une connexion directe rend votre adresse IP visible des appareils des autres membres de la salle.",
           "Google (Gemini) : traitement des questions et textes envoyés à l'assistant IA et aux outils d'analyse.",
           "Brevo : envoi des e-mails du compte.",
-          "Telegram : notification de l'administration lors des demandes d'abonnement.",
+          "Telegram : prévenir l'administration qu'une demande, un reçu ou un message est arrivé, sans votre nom, votre e-mail ni son contenu.",
         ],
         p: [
           "Certains prestataires sont situés hors d'Algérie. Le transfert de données à l'étranger relève du contrôle de l'Autorité nationale de protection des données à caractère personnel (ANPDP) ; nous finalisons les formalités de déclaration et d'autorisation auprès d'elle.",
@@ -210,6 +212,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Your voice in the rooms, if you turn on the microphone: it travels live and encrypted between the members' browsers. We do not record or keep it.",
           "The student file: your graduation path, what you write along it and your exercise results. Only you see it, and the supervisor you invite until you end their access.",
           "What you write on the contact page: your name, email and message.",
+          "Your subscription requests and the payment receipt you upload: only you and the platform's administrators see them. And how many questions you ask the assistant each day, to apply the limits of your plan.",
           "Technical data needed to run the service: sign-in session, language and theme stored in your browser.",
         ],
       },
@@ -233,7 +236,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Cloudflare: hosting and delivery of the site, and helping the browsers of a room's members reach each other. When a direct connection is not possible, the voice passes, encrypted, through its servers. A direct connection makes your IP address visible to the other room members' devices.",
           "Google (Gemini): processing questions and text sent to the AI assistant and analysis tools.",
           "Brevo: sending account emails.",
-          "Telegram: notifying the administrators of subscription requests.",
+          "Telegram: telling the administrators that a request, a receipt or a message has arrived, without your name, email or its content.",
         ],
         p: [
           "Some providers are located outside Algeria. Transfers of data abroad are overseen by the National Authority for the Protection of Personal Data (ANPDP); we are completing the declaration and authorisation formalities with it.",
@@ -279,14 +282,14 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
 export const TERMS: Record<Lang, LegalDoc> = {
   ar: {
     title: "شروط الاستخدام",
-    updated: "آخر تحديث: 23 ديسمبر 2026",
+    updated: "آخر تحديث: 27 ديسمبر 2026",
     intro:
       "تنظم هذه الشروط استعمالك لمنصة AuditNova. بإنشاء حساب أو استعمال المنصة، فإنك توافق عليها وعلى سياسة الخصوصية.",
     sections: [
       {
         h: "الخدمة",
         p: [
-          "AuditNova منصة رقمية تجمع المؤسسات والمحاسبين والمدققين والمستثمرين والجامعات والحاضنات، وتوفر أدوات للحسابات الجبائية والمحاسبة والمتابعة المالية والتعلم والاستثمار.",
+          "AuditNova منصة رقمية تجمع المؤسسات والمحاسبين والمدققين والمستثمرين والجامعات، وتوفر أدوات للحسابات الجبائية والمحاسبة والمتابعة المالية والتعلم والاستثمار.",
         ],
       },
       {
@@ -308,6 +311,16 @@ export const TERMS: Record<Lang, LegalDoc> = {
         h: "معطياتك",
         p: [
           "معطيات مؤسستك ملك لك. لا نشاركها إلا مع من تختار أنت مشاركتها معه داخل المنصة، ويمكنك تنزيلها أو طلب حذفها في أي وقت.",
+        ],
+      },
+      {
+        h: "الاشتراك والدفع",
+        list: [
+          "كل الباقات مفتوحة مجاناً إلى اليوم الذي نُعلنه داخل المنصة لبداية الاشتراكات.",
+          "تدفع السعر المعروض عند إرسال طلبك. لا يوجد تجديد تلقائي ولا نطلب رقم بطاقتك.",
+          "تبدأ المدة بعد التحقق من الوصل، وتُضاف إلى ما بقي من اشتراكك.",
+          "إذا لم يُقبل طلبك بعد الدفع، نعيد لك المبلغ كاملاً.",
+          "عند نهاية المدة تنتقل إلى الباقة المجانية، وتبقى كل معطياتك مفتوحة.",
         ],
       },
       {
@@ -347,14 +360,14 @@ export const TERMS: Record<Lang, LegalDoc> = {
   },
   fr: {
     title: "Conditions d'utilisation",
-    updated: "Dernière mise à jour : 23 décembre 2026",
+    updated: "Dernière mise à jour : 27 décembre 2026",
     intro:
       "Ces conditions encadrent votre utilisation d'AuditNova. En créant un compte ou en utilisant la plateforme, vous les acceptez ainsi que la politique de confidentialité.",
     sections: [
       {
         h: "Le service",
         p: [
-          "AuditNova est une plateforme numérique qui réunit entreprises, comptables, auditeurs, investisseurs, universités et incubateurs, avec des outils de calcul fiscal, de comptabilité, de suivi financier, d'apprentissage et d'investissement.",
+          "AuditNova est une plateforme numérique qui réunit entreprises, comptables, auditeurs, investisseurs et universités, avec des outils de calcul fiscal, de comptabilité, de suivi financier, d'apprentissage et d'investissement.",
         ],
       },
       {
@@ -376,6 +389,16 @@ export const TERMS: Record<Lang, LegalDoc> = {
         h: "Vos données",
         p: [
           "Les données de votre entreprise vous appartiennent. Elles ne sont partagées qu'avec les personnes que vous choisissez dans la plateforme, et vous pouvez les télécharger ou demander leur suppression à tout moment.",
+        ],
+      },
+      {
+        h: "Abonnement et paiement",
+        list: [
+          "Toutes les formules sont ouvertes gratuitement jusqu'au jour, annoncé dans la plateforme, où les abonnements commencent.",
+          "Vous payez le prix affiché lors de votre demande. Il n'y a pas de renouvellement automatique et nous ne demandons jamais votre numéro de carte.",
+          "La durée commence après la vérification du reçu et s'ajoute à ce qui reste de votre abonnement.",
+          "Si votre demande est refusée après paiement, la somme est remboursée en totalité.",
+          "À la fin de la durée, vous passez à la formule gratuite et toutes vos données restent ouvertes.",
         ],
       },
       {
@@ -415,14 +438,14 @@ export const TERMS: Record<Lang, LegalDoc> = {
   },
   en: {
     title: "Terms of use",
-    updated: "Last updated: 23 December 2026",
+    updated: "Last updated: 27 December 2026",
     intro:
       "These terms govern your use of AuditNova. By creating an account or using the platform, you accept them and the privacy policy.",
     sections: [
       {
         h: "The service",
         p: [
-          "AuditNova is a digital platform that brings together companies, accountants, auditors, investors, universities and incubators, with tools for tax calculation, accounting, financial follow-up, learning and investment.",
+          "AuditNova is a digital platform that brings together companies, accountants, auditors, investors and universities, with tools for tax calculation, accounting, financial follow-up, learning and investment.",
         ],
       },
       {
@@ -444,6 +467,16 @@ export const TERMS: Record<Lang, LegalDoc> = {
         h: "Your data",
         p: [
           "Your company's data belongs to you. It is shared only with the people you choose inside the platform, and you can download it or ask for its deletion at any time.",
+        ],
+      },
+      {
+        h: "Subscription and payment",
+        list: [
+          "Every plan is open free of charge until the day, announced inside the platform, when subscriptions start.",
+          "You pay the price shown when you send your request. Nothing renews by itself and we never ask for your card number.",
+          "The period starts once the receipt is checked and adds to what is left of your subscription.",
+          "If your request is refused after you paid, the full amount is returned.",
+          "At the end of the period you move to the free plan and all your data stays open.",
         ],
       },
       {

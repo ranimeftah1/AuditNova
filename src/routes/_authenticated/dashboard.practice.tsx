@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { ensureStudentAccount } from "@/lib/academic-access";
 import { practiceScores, recordPractice } from "@/lib/practice.functions";
 import {
-  dz,
   isRight,
   readNumber,
   seeded,
@@ -16,6 +15,7 @@ import {
   type Field,
   type Topic,
 } from "@/lib/student/practice";
+import { dz } from "@/lib/dz";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";

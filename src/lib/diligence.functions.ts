@@ -264,18 +264,17 @@ export const diligenceMemo = createServerFn({ method: "POST" })
       const status = DD_STATUS_LABELS[i.status as keyof typeof DD_STATUS_LABELS] ?? i.status;
       return `- ${label}: ${status}${i.note ? ` (ملاحظة: ${i.note})` : ""}`;
     });
-    const { generateText } = await import("ai");
-    const { resolveChatModel } = await import("@/lib/ai-model.server");
-    const { model } = resolveChatModel();
-    const { text } = await generateText({
-      model,
-      prompt: `أنت محلل استثمار جزائري. اكتب مذكرة قصيرة (أقل من 250 كلمة) بالعربية عن حالة العناية الواجبة لشركة «${opp.company_name}» (${opp.sector ?? "قطاع غير محدد"}، مرحلة ${opp.stage ?? "غير محددة"}).
+    const { askForText } = await import("@/lib/assistant.server");
+    const memo = await askForText(
+      userId,
+      "diligence memo",
+      `أنت محلل استثمار جزائري. اكتب مذكرة قصيرة (أقل من 250 كلمة) بالعربية عن حالة العناية الواجبة لشركة «${opp.company_name}» (${opp.sector ?? "قطاع غير محدد"}، مرحلة ${opp.stage ?? "غير محددة"}).
 المبلغ المطلوب: ${opp.ticket_size_dzd ?? "؟"} دج، التقييم: ${opp.valuation_dzd ?? "؟"} دج، رقم الأعمال: ${opp.revenue_dzd ?? "؟"} دج.
 حالة بنود العناية الواجبة:
 ${lines.join("\n")}
 ملاحظات المستثمر: ${opp.notes ?? "لا توجد"}
 
 المطلوب: 1) خلاصة في جملتين. 2) أهم المخاطر بناءً على البنود الناقصة أو التي فيها ملاحظات، مع الإشارة إلى القانون الجزائري عند اللزوم (السجل التجاري، الالتزامات الجبائية G50، CNAS/CASNOS). 3) الوثائق ذات الأولوية التي يجب طلبها. لا تخترع معلومات غير موجودة أعلاه.`,
-    });
-    return { memo: text };
+    );
+    return { memo };
   });

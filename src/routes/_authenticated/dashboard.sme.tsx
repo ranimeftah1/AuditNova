@@ -5,7 +5,6 @@ import { ensureSmeAccount } from "@/lib/enterprise-access";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { getSmeOverview } from "@/lib/sme.functions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Briefcase,
@@ -32,7 +31,7 @@ const SERVICES = [
 export const Route = createFileRoute("/_authenticated/dashboard/sme")({
   beforeLoad: ensureSmeAccount,
   head: () => ({
-    meta: [{ title: tr("خدمات SME — AuditNova") }, { name: "robots", content: "noindex" }],
+    meta: [{ title: tr("أدوات المؤسسة — AuditNova") }, { name: "robots", content: "noindex" }],
   }),
   component: SmeLayout,
 });
@@ -127,7 +126,6 @@ function SmeHubPage() {
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <p className="text-sm text-muted-foreground">{t(`sme.services.${s.id}.desc`)}</p>
-                  <Badge variant="secondary">{t(`sme.pricing.${s.id}`)}</Badge>
                   <Button asChild size="sm" className="w-full">
                     <Link to="/dashboard/sme/$service" params={{ service: s.id }}>
                       {t("sme.hub.open")}
@@ -142,7 +140,7 @@ function SmeHubPage() {
 
       <Button variant="ghost" asChild>
         <Link to="/dashboard">
-          <ArrowLeft className="h-4 w-4 me-2" />
+          <ArrowLeft className="me-2 h-4 w-4 rtl:rotate-180" />
           {t("sme.hub.back")}
         </Link>
       </Button>

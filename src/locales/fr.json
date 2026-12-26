@@ -15,78 +15,29 @@
     "signout": "Déconnexion"
   },
   "common": {
-    "loading": "Chargement…",
-    "save": "Enregistrer",
-    "cancel": "Annuler",
-    "continue": "Continuer",
-    "language": "Langue",
-    "theme": "Thème",
-    "light": "Clair",
-    "dark": "Sombre",
-    "comingSoon": "Bientôt disponible",
-    "freeTrial": "Essai gratuit de 14 jours"
+    "loading": "Chargement…"
   },
   "landing": {
-    "heroEyebrow": "Plateforme intelligente d'audit & conformité — Algérie",
-    "heroTitle": "Automatisez l'audit interne et la conformité de vos PME",
-    "heroSubtitle": "AuditNova réunit audit, conseil, formation et incubation dans une seule plateforme intelligente, conforme au SCF algérien.",
-    "ctaStart": "Commencer gratuitement",
-    "ctaExplore": "Voir les fonctionnalités",
-    "trustedBy": "Adopté par les startups et incubateurs universitaires",
-    "featuresTitle": "Tout pour une entreprise agile et conforme",
-    "featuresSubtitle": "Des outils IA intégrés pour accélérer l'audit et réduire les risques.",
-    "accountsTitle": "Un compte pour chaque rôle",
-    "accountsSubtitle": "Choisissez votre profil pour un tableau de bord personnalisé.",
-    "ctaBottom": "Prêt à élever la qualité de votre audit ?",
-    "ctaBottomDesc": "Créez votre compte gratuit et commencez tout de suite."
-  },
-  "features": {
-    "ai": {
-      "title": "Assistant IA",
-      "desc": "Il répond aux questions de comptabilité, de fiscalité et de SCF, et vous aide à lire vos chiffres."
-    },
-    "risk": {
-      "title": "Gestion des risques",
-      "desc": "Registre des risques classés par probabilité et impact, avec un plan de traitement pour chacun."
-    },
-    "score": {
-      "title": "Score de maturité startup",
-      "desc": "Gouvernance, croissance, conformité."
-    },
-    "investor": {
-      "title": "Matching investisseurs",
-      "desc": "Opportunités et préparation à l'investissement."
-    },
-    "lms": {
-      "title": "Centre d'apprentissage",
-      "desc": "Cours, quiz et certificats numériques."
-    },
-    "copilot": {
-      "title": "Copilote d'incubation",
-      "desc": "Suivi mensuel, évaluation et plans de développement."
-    }
+    "heroSubtitle": "Une seule plateforme pour l'entreprise et son comptable, l'étudiant et son professeur, et l'investisseur.",
+    "ctaStart": "Commencer gratuitement"
   },
   "accounts": {
     "enterprise": {
-      "title": "Compte Entreprise",
-      "desc": "Startup, PME, micro-entreprise"
+      "title": "Compte Entreprise"
     },
     "professional": {
-      "title": "Compte Professionnel",
-      "desc": "Comptables, auditeurs, consultants"
+      "title": "Compte Professionnel"
     },
     "academic": {
-      "title": "Compte Académique",
-      "desc": "Étudiants, professeurs — 50% de réduction"
+      "title": "Compte Académique"
     },
     "investor": {
-      "title": "Compte Investisseur",
-      "desc": "Investisseurs, entrepreneurs, porteurs de projets"
+      "title": "Compte Investisseur"
     },
     "subtypes": {
       "Startup": "Startup",
       "SME": "PME",
-      "Micro Enterprise": "(CDE) Micro-entreprise",
+      "Micro Enterprise": "Micro-entreprise",
       "Accountant": "Comptable",
       "Auditor": "Auditeur",
       "Financial Consultant": "Consultant financier",
@@ -94,148 +45,30 @@
       "Student": "Étudiant",
       "Professor": "Professeur",
       "Researcher": "Chercheur",
-      "CDE": "CDE — Centre de développement entrepreneurial",
-      "Investor": "Investisseur",
-      "Entrepreneur": "Entrepreneur",
-      "Project Holder": "Porteur de projet"
+      "Investor": "Investisseur"
     }
   },
   "pricing": {
-    "title": "Offres AuditNova — Décision 1275",
-    "subtitle": "Commencez gratuitement (Discovery), puis évoluez selon votre rôle : étudiant, mentor, startup ou incubateur.",
-    "trial": "Commencez avec l'offre Discovery gratuite pour intégrer les étudiants et tester la plateforme",
-    "cta": "Créer un compte",
-    "ctaPremium": "S'abonner",
-    "ctaContact": "Nous contacter",
-    "currency": "DZD",
-    "labels": {
-      "goal": "Objectif",
-      "value": "Valeur",
-      "target": "Cible"
-    },
-    "plans": {
-      "discovery": {
-        "name": "Discovery (Gratuit)",
-        "price": "0",
-        "desc": "Pour les étudiants : découverte et préparation du projet",
-        "features": {
-          "account": "Créer un compte projet",
-          "1275": "Suivre les étapes de la décision 1275",
-          "upload": "Téléverser des fichiers",
-          "progress": "Suivi d'avancement",
-          "library": "Bibliothèque de ressources"
-        },
-        "goal": "Attirer le plus grand nombre d'étudiants"
-      },
-      "student_plus": {
-        "name": "Student+",
-        "price": "800",
-        "period": "/mois",
-        "desc": "Outils supplémentaires pour gagner du temps et accélérer les livrables",
-        "features": {
-          "ai_thesis": "Assistant IA pour le mémoire",
-          "swot": "SWOT généré automatiquement",
-          "bmc": "BMC généré automatiquement",
-          "pitch": "Pitch deck initial",
-          "readiness": "Évaluation de la maturité du projet",
-          "innovation": "Suggestions pour améliorer l'innovation"
-        },
-        "value": "Fait gagner de nombreuses heures aux étudiants"
-      },
-      "mentor_pro": {
-        "name": "Mentor Pro",
-        "price": "2500",
-        "period": "/mois",
-        "desc": "Tableau de bord pour encadrer les étudiants et évaluer les projets",
-        "features": {
-          "multi_projects": "Gérer plusieurs projets",
-          "student_followup": "Suivi des étudiants",
-          "evaluation": "Évaluation des projets",
-          "reports": "Rapports d'avancement",
-          "feedback": "Commentaires et retours directs",
-          "mentor_dashboard": "Tableau de bord dédié"
-        },
-        "target": "Professeurs, experts et mentors"
-      },
-      "startup": {
-        "name": "Startup",
-        "price": "4000",
-        "period": "/mois",
-        "desc": "Pour les projets validés en startup : croissance et préparation investisseurs",
-        "features": {
-          "pro_dashboard": "Dashboard professionnel",
-          "growth_kpis": "Indicateurs de croissance",
-          "risk": "Gestion des risques",
-          "tasks": "Gestion des tâches",
-          "investors": "Suivi investisseurs",
-          "performance_reports": "Rapports de performance",
-          "investment_readiness": "Préparation à l'investissement"
-        }
-      },
-      "incubator": {
-        "name": "Incubator",
-        "price": "20000",
-        "period": "/mois",
-        "desc": "Suite complète pour incubateurs : gestion, analytics et reporting",
-        "features": {
-          "unlimited_students": "Étudiants illimités",
-          "mentor_management": "Gestion des mentors",
-          "project_management": "Gestion des projets",
-          "stats": "Rapports statistiques",
-          "readiness_classification": "Classement par maturité",
-          "incubator_kpis": "KPI incubateur",
-          "ai_evaluation": "Évaluation IA des projets",
-          "pdf_reports": "Rapports PDF pour la direction"
-        },
-        "value": "Réduit le suivi manuel, le papier et les rapports faits à la main"
-      },
-      "enterprise": {
-        "name": "Enterprise",
-        "customPrice": "Sur devis",
-        "desc": "Pour universités, ministères et programmes publics",
-        "features": {
-          "custom_users_services": "Selon le nombre d'utilisateurs et les services"
-        }
-      }
-    },
-    "subscribe": {
-      "title": "Abonnez-vous",
-      "subtitle": "Complétez vos informations et nous vous contacterons pour activer votre offre",
-      "firstName": "Prénom",
-      "lastName": "Nom",
-      "email": "E-mail",
-      "phone": "Téléphone",
-      "city": "Ville",
-      "cityPlaceholder": "Choisir une wilaya",
-      "accountType": "Type de compte",
-      "specialty": "Spécialité",
-      "plan": "Formule d'abonnement",
-      "submit": "Confirmer la demande",
-      "sent": "Demande envoyée",
-      "success": "Votre demande a été envoyée. Nous vous contacterons bientôt.",
-      "error": "Impossible d'envoyer la demande. Réessayez plus tard.",
-      "validationError": "Veuillez vérifier tous les champs obligatoires",
-      "cityRequired": "Veuillez sélectionner votre ville (wilaya)"
-    }
+    "currency": "DZD"
   },
   "about": {
     "title": "À propos d'AuditNova",
-    "subtitle": "L'audit et l'innovation, réunis.",
+    "subtitle": "Une plateforme algérienne qui réunit l'entreprise, son comptable, l'investisseur et l'université autour des mêmes chiffres.",
     "missionTitle": "Notre mission",
-    "missionText": "Numériser l'audit interne et garantir la conformité fiscale intelligente des entreprises algériennes selon le SCF.",
+    "missionText": "Que chaque entreprise algérienne tienne elle-même ses chiffres, que son comptable les vérifie, que l'investisseur les comprenne et que l'étudiant apprenne avec. Selon le SCF et la fiscalité algérienne.",
     "valueTitle": "Nos valeurs",
     "values": {
       "trust": {
         "title": "Confiance",
-        "desc": "Données chiffrées, protection de niveau bancaire."
+        "desc": "Chacun ne voit que son dossier et l'ouvre à qui il veut. Chaque action du comptable est enregistrée."
       },
       "innovation": {
-        "title": "Innovation",
-        "desc": "IA adaptée au contexte comptable algérien."
+        "title": "Clarté",
+        "desc": "Chaque chiffre vient avec sa règle. Quand l'assistant ne répond pas, nous le disons, sans inventer de résultat."
       },
       "impact": {
         "title": "Impact",
-        "desc": "Au service de la croissance des startups."
+        "desc": "Nous commençons à l'université : l'étudiant d'aujourd'hui sera demain le chef d'entreprise ou son comptable."
       }
     }
   },
@@ -275,8 +108,6 @@
     "submitSignup": "Créer le compte",
     "submitSignin": "Se connecter",
     "google": "Continuer avec Google",
-    "haveAccount": "Déjà un compte ?",
-    "noAccount": "Pas encore de compte ?",
     "forgot": "Mot de passe oublié ?",
     "passwordMismatch": "Les mots de passe ne correspondent pas",
     "checkEmail": "Vérifiez votre e-mail pour confirmer votre compte.",
@@ -305,11 +136,7 @@
   },
   "dashboard": {
     "welcome": "Bienvenue, {{name}}",
-    "subtitle": "Aperçu rapide de votre activité AuditNova.",
-    "trialBadge": "Essai gratuit — expire le {{date}}",
     "quickActions": "Actions rapides",
-    "myAccount": "Mon compte",
-    "settings": "Paramètres",
     "notifications": "Notifications",
     "messages": "Messages",
     "documents": "Documents",
@@ -329,7 +156,6 @@
     "community": "Communauté AuditNova",
     "rooms": "Salles de travail",
     "overview": "Vue d'ensemble",
-    "schema": "Schéma de base",
     "company": "Profil entreprise",
     "audit": "Registre d'audit",
     "health": "Score de maturité",
@@ -362,9 +188,9 @@
     "legalLibrary": "Bibliothèque juridique",
     "teaching": "Publier des cours",
     "enrollments": "Demandes d'inscription",
-    "startupHub": "Services Startup",
+    "startupHub": "Outils de la startup",
     "cdeHub": "Mémoire CDE",
-    "smeHub": "Services SME",
+    "smeHub": "Outils de l'entreprise",
     "myAccountant": "Mon comptable",
     "graduation": "Parcours de fin d'études",
     "practice": "Exercices",
@@ -402,7 +228,6 @@
     "completed": "Terminé",
     "enroll": "S'inscrire",
     "enrollFree": "S'inscrire gratuitement",
-    "enrolledOk": "Inscription réussie",
     "enrollPending": "Demande envoyée — en attente d'approbation du professeur",
     "enrollmentPending": "Votre demande est en cours d'examen. Le contenu sera débloqué après approbation.",
     "enrollmentRejected": "Votre demande d'inscription a été refusée.",
@@ -424,7 +249,6 @@
     "selectLesson": "Sélectionnez une leçon pour commencer.",
     "lessonDone": "Leçon terminée",
     "markComplete": "Marquer comme terminé",
-    "certIssued": "Félicitations ! Certificat délivré.",
     "backToCatalog": "Retour au catalogue",
     "notFound": "Cours introuvable",
     "certificates": "Certificats",
@@ -445,75 +269,59 @@
   },
   "startup": {
     "hub": {
-      "title": "Hub Services Startup",
-      "subtitle": "8 services innovants pour renforcer la maturité de votre startup",
-      "servicesTitle": "Services disponibles",
+      "title": "Outils de la startup",
+      "subtitle": "Préparez votre dossier pour le comité et l'investisseur, et suivez vos chiffres chaque mois.",
+      "servicesTitle": "Les outils",
       "open": "Ouvrir",
       "back": "Retour",
       "readinessScore": "Score de maturité",
       "riskAlerts": "Alertes risques",
-      "complianceOpen": "Alertes conformité ouvertes",
+      "complianceOpen": "Points de conformité à faire",
       "loadError": "Impossible de charger les données",
       "retry": "Réessayer"
     },
     "runDone": "Rapport généré avec succès",
     "result": "Résultat",
-    "pricing": {
-      "readiness": "Inclus dans Launch — 9 900 DZD/mois",
-      "investor": "Inclus dans Scale — 19 900 DZD/mois",
-      "compliance": "Inclus dans Launch",
-      "governance": "Inclus dans Scale",
-      "risk-ai": "Inclus dans Scale",
-      "growth": "Inclus dans Launch",
-      "bmc": "Inclus dans Launch",
-      "financial": "Inclus dans Scale",
-      "label1275": "Inclus dans le pack annuel"
-    },
     "services": {
       "readiness": {
-        "title": "Startup Readiness Assessment",
-        "desc": "Évalue management, finance, gouvernance, juridique et risques.",
-        "longDesc": "Score sur 100, rapport diagnostic et plan d'action."
+        "title": "Évaluation de la maturité",
+        "desc": "Cinq axes : gestion, finances, gouvernance, juridique et risques.",
+        "longDesc": "Le score vient de vos réponses ; l'assistant rédige un diagnostic et un plan d'action."
       },
       "investor": {
-        "title": "Investor Readiness",
-        "desc": "Analyse pitch deck, modèle économique, revenus et projections.",
-        "longDesc": "Retours intelligents pour améliorer vos chances de financement."
+        "title": "Prêt pour l'investisseur",
+        "desc": "Le pitch, le modèle de revenus et les prévisions.",
+        "longDesc": "Résumez votre pitch : l'assistant commente chaque axe avant votre rendez-vous."
       },
       "compliance": {
-        "title": "Smart Compliance Assistant",
-        "desc": "Alertes contrats, politiques, protection des données, contrôle interne.",
-        "longDesc": "Évitez les problèmes juridiques futurs."
-      },
-      "governance": {
-        "title": "Startup Governance Builder",
-        "desc": "Politiques, procédures, matrice d'autorité, registre des risques.",
-        "longDesc": "Structurez votre gouvernance sans consultants coûteux."
+        "title": "Liste de conformité",
+        "desc": "Contrats, politiques, protection des données et contrôle interne.",
+        "longDesc": "Ce que toute entreprise doit avoir. Cochez chaque point une fois fait."
       },
       "risk-ai": {
-        "title": "AI Risk Predictor",
-        "desc": "Alertes précoces : baisse des ventes, hausse des charges, trésorerie faible.",
-        "longDesc": "Détectez les problèmes avant qu'ils n'arrivent."
+        "title": "Alertes précoces",
+        "desc": "Baisse des ventes, hausse des charges, trésorerie faible.",
+        "longDesc": "Des alertes calculées à partir de vos périodes financières et du registre des risques."
       },
       "growth": {
-        "title": "Startup Growth Dashboard",
-        "desc": "Burn rate, runway, growth rate, CAC, LTV.",
-        "longDesc": "Tableau de bord attendu par les investisseurs."
+        "title": "Indicateurs de croissance",
+        "desc": "Dépenses mensuelles, durée de trésorerie, croissance et revenu par client.",
+        "longDesc": "Calculés sur votre dernière période financière, chacun avec sa formule."
       },
       "bmc": {
         "title": "Business Model Canvas",
-        "desc": "BMC complet : proposition de valeur, segments, canaux, coûts et revenus.",
-        "longDesc": "Concevez un modèle économique scalable pour les investisseurs."
+        "desc": "Neuf blocs sur une page : valeur, clients, canaux, coûts et revenus.",
+        "longDesc": "Écrivez directement sur le canevas, votre texte est enregistré."
       },
       "financial": {
-        "title": "Aspects financiers",
-        "desc": "Seuil de rentabilité, rentabilité, trésorerie, readiness financière.",
-        "longDesc": "Analyse de faisabilité financière liée à vos KPI."
+        "title": "Plan financier sur cinq ans",
+        "desc": "Compte de résultat, trésorerie, seuil de rentabilité et délai de récupération.",
+        "longDesc": "Vous saisissez les hypothèses une fois, les tableaux se calculent."
       },
       "label1275": {
-        "title": "Label Startup Preparation (1275)",
-        "desc": "Évalue l'alignement avec le label startup et la décision 1275.",
-        "longDesc": "Choisissez le bon parcours : CDE ou incubateur."
+        "title": "Préparer le label startup",
+        "desc": "Quel parcours pour votre projet : incubateur ou CDE ?",
+        "longDesc": "Répondez à six questions pour connaître le parcours adapté et ce qui manque à votre dossier."
       }
     },
     "readiness": {
@@ -530,21 +338,16 @@
       "run": "Analyser la readiness investisseur"
     },
     "compliance": {
-      "refresh": "Actualiser les alertes",
-      "refreshed": "Alertes mises à jour",
+      "refresh": "Mettre la liste à jour",
+      "refreshed": "Liste mise à jour",
       "done": "Fait"
-    },
-    "governance": {
-      "teamSize": "Taille de l'équipe",
-      "sector": "Secteur",
-      "run": "Générer le pack gouvernance"
     },
     "risk": {
       "refresh": "Ré-analyser",
-      "empty": "Aucune alerte — ajoutez des périodes financières dans KPI"
+      "empty": "Aucune alerte. La comparaison demande au moins deux périodes."
     },
     "growth": {
-      "noData": "Ajoutez une période financière dans KPI pour voir burn rate et runway",
+      "noData": "Ajoutez une période dans les indicateurs pour calculer ces chiffres.",
       "addData": "Ajouter des données"
     },
     "label1275": {
@@ -552,7 +355,7 @@
       "hasTechComponent": "Composante technique",
       "hasScalability": "Scalable",
       "hasMarketStudy": "Étude de marché",
-      "hasPitchDeck": "Pitch deck prêt",
+      "hasPitchDeck": "Le pitch deck est prêt",
       "hasGrowthMetrics": "Métriques de croissance",
       "projectDescription": "Description du projet",
       "run": "Évaluer le parcours"
@@ -586,10 +389,10 @@
   },
   "sme": {
     "hub": {
-      "title": "Centre services SME",
-      "subtitle": "6 outils intelligents — audit, risques, KPI, contrôle interne, conformité et assistant IA",
-      "servicesTitle": "Outils disponibles",
-      "open": "Ouvrir l'outil",
+      "title": "Outils de l'entreprise",
+      "subtitle": "Audit, risques, indicateurs, contrôle interne et obligations au même endroit.",
+      "servicesTitle": "Les outils",
+      "open": "Ouvrir",
       "back": "Retour",
       "auditReports": "Rapports d'audit",
       "riskAlerts": "Alertes risques",
@@ -598,44 +401,36 @@
       "loadError": "Échec du chargement",
       "retry": "Réessayer"
     },
-    "pricing": {
-      "ai-audit": "Inclus dans l'offre SME",
-      "risk": "Inclus dans l'offre SME",
-      "kpi": "Inclus dans l'offre SME",
-      "internal-control": "Inclus dans l'offre SME",
-      "legal-compliance": "Inclus dans l'offre SME",
-      "ai-assistant": "Inclus dans l'offre SME"
-    },
     "services": {
       "ai-audit": {
-        "title": "Audit IA",
-        "desc": "Analyse des documents comptables et détection des erreurs et risques.",
-        "longDesc": "Collez le contenu comptable et obtenez un rapport d'audit automatique avec score et recommandations."
+        "title": "Audit d'un document comptable",
+        "desc": "Collez un bilan ou un journal : l'assistant cherche les erreurs et les risques.",
+        "longDesc": "Une première lecture pour vous préparer. Elle ne remplace pas le rapport du commissaire aux comptes."
       },
       "risk": {
-        "title": "Tableau de bord risques",
+        "title": "Tableau des risques",
         "desc": "Suivi des risques de liquidité, recouvrement et fournisseurs.",
-        "longDesc": "Alertes instantanées basées sur vos données financières et registre des risques."
+        "longDesc": "Des alertes calculées à partir de vos périodes financières et du registre des risques."
       },
       "kpi": {
-        "title": "Tableau de bord KPI",
+        "title": "Indicateurs de performance",
         "desc": "Rentabilité, liquidité, endettement et productivité.",
-        "longDesc": "Graphiques interactifs et indicateurs financiers complets."
+        "longDesc": "Calculés à partir des périodes saisies dans les rapports."
       },
       "internal-control": {
         "title": "Évaluation du contrôle interne",
-        "desc": "Questionnaires numériques et évaluation automatisée.",
-        "longDesc": "Extraction des forces, faiblesses et plan d'amélioration."
+        "desc": "Huit questions : autorisations, stocks, banque, paie et achats.",
+        "longDesc": "Le score vient de vos réponses ; l'assistant rédige forces, faiblesses et plan d'amélioration."
       },
       "legal-compliance": {
-        "title": "Conformité légale et fiscale",
-        "desc": "Rappels des déclarations fiscales et suivi CNAS/CASNOS.",
-        "longDesc": "Calendrier intelligent des obligations légales et fiscales en Algérie."
+        "title": "Calendrier des obligations",
+        "desc": "Les échéances fiscales, CNAS et CASNOS.",
+        "longDesc": "Chaque échéance avec sa référence. Cochez ce qui est déposé."
       },
       "ai-assistant": {
-        "title": "Assistant IA du dirigeant",
-        "desc": "Répond aux questions du dirigeant et explique les KPI financiers.",
-        "longDesc": "Suggestions pour améliorer la performance et réduire les risques."
+        "title": "Assistant du dirigeant",
+        "desc": "Il explique vos indicateurs et répond aux questions de gestion.",
+        "longDesc": "Il répond à partir de vos périodes financières et de vos risques enregistrés."
       }
     },
     "audit": {
@@ -643,7 +438,7 @@
       "period": "Période comptable",
       "content": "Contenu des documents",
       "contentPlaceholder": "Collez bilan, compte de résultat, journal ou résumé comptable...",
-      "run": "Lancer l'audit IA",
+      "run": "Lancer l'audit",
       "done": "Rapport d'audit créé",
       "result": "Résultat de l'analyse",
       "risks": "Risques détectés",
@@ -669,13 +464,13 @@
       "netMargin": "Marge nette",
       "netIncome": "Résultat net",
       "cash": "Trésorerie",
-      "runway": "Runway",
+      "runway": "Mois de dépenses en trésorerie",
       "cashRatio": "Ratio trésorerie/passifs",
       "debtRatio": "Ratio d'endettement",
       "equityRatio": "Ratio de fonds propres",
       "liabilities": "Passifs",
-      "revPerEmployee": "CA/employé",
-      "revPerCustomer": "CA/client",
+      "revPerEmployee": "Revenu mensuel par employé",
+      "revPerCustomer": "Revenu mensuel par client",
       "customers": "Clients",
       "revenueChart": "Évolution du CA",
       "noData": "Ajoutez une période financière pour voir les KPI",

@@ -1069,12 +1069,11 @@ export const generateAiQuizForLesson = createServerFn({ method: "POST" })
       .maybeSingle();
     if (!lesson?.content_md) throw new Error("لا يوجد محتوى للدرس");
 
-    const { generateObject } = await import("ai");
-    const { resolveChatModel } = await import("@/lib/ai-model.server");
-    const { model } = resolveChatModel();
-    const { object } = await generateObject({
-      model,
-      schema: z.object({
+    const { askAssistant, NOTHING_SAVED } = await import("@/lib/assistant.server");
+    const object = await askAssistant(
+      userId,
+      "lesson quiz",
+      z.object({
         title: z.string(),
         questions: z.array(
           z.object({
@@ -1083,8 +1082,9 @@ export const generateAiQuizForLesson = createServerFn({ method: "POST" })
           }),
         ),
       }),
-      prompt: `أنشئ اختباراً قصيراً (5 أسئلة) بالعربية من محتوى الدرس التالي. عنوان الدرس: ${lesson.title}\n\n${lesson.content_md.slice(0, 6000)}`,
-    });
+      `أنشئ اختباراً قصيراً (5 أسئلة) بالعربية من محتوى الدرس التالي. عنوان الدرس: ${lesson.title}\n\n${lesson.content_md.slice(0, 6000)}`,
+    );
+    if (!object) throw new Error(NOTHING_SAVED);
 
     const insertQuiz: TablesInsert<"lms_quizzes"> = {
       course_id: data.courseId,

@@ -5,6 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { listPeriods, getCompany } from "@/lib/enterprise.functions";
+import { ltr } from "@/lib/dz";
+import { maturityOf } from "@/lib/period-math";
 import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/health")({
@@ -14,61 +16,44 @@ export const Route = createFileRoute("/_authenticated/dashboard/health")({
   component: HealthPage,
 });
 
-function scoreOf(
-  latest: any,
-  hasCompany: boolean,
-): { items: { label: string; score: number; note: string }[]; total: number } {
-  if (!latest) return { items: [], total: 0 };
-  const rev = Number(latest.revenue_dzd) || 0;
-  const ebitda = Number(latest.ebitda_dzd) || 0;
-  const cash = Number(latest.cash_dzd) || 0;
-  const assets = Number(latest.assets_dzd) || 0;
-  const liab = Number(latest.liabilities_dzd) || 0;
-  const opex = Number(latest.opex_dzd) || 1;
-  const margin = rev > 0 ? ebitda / rev : 0;
-  const leverage = assets > 0 ? liab / assets : 1;
-  const runway = opex > 0 ? cash / (opex / 12) : 0;
-  const items = [
-    {
-      label: tr("هامش EBITDA"),
-      score: Math.max(0, Math.min(100, Math.round(margin * 400))),
-      note: `${(margin * 100).toFixed(1)}%`,
-    },
-    {
-      label: tr("السيولة (Runway)"),
-      score: Math.max(0, Math.min(100, Math.round((runway / 18) * 100))),
-      note: tr("{{v0}} شهر", { v0: runway.toFixed(1) }),
-    },
-    {
-      label: tr("الرفع المالي"),
-      score: Math.max(0, Math.min(100, Math.round((1 - leverage) * 100))),
-      note: `${(leverage * 100).toFixed(0)}%`,
-    },
-    {
-      label: tr("النمو في العملاء"),
-      score: latest.customers_count > 0 ? 80 : 30,
-      note: tr("{{v0}} عميل", { v0: latest.customers_count }),
-    },
-    {
-      label: tr("اكتمال بطاقة المؤسسة"),
-      score: hasCompany ? 100 : 20,
-      note: hasCompany ? tr("مكتملة") : tr("ناقصة"),
-    },
-  ];
-  const total = Math.round(items.reduce((s, i) => s + i.score, 0) / items.length);
-  return { items, total };
-}
+const RULES: Record<string, { label: string; rule: string; missing: string }> = {
+  margin: {
+    label: "هامش الاستغلال (EBITDA)",
+    rule: "25% من الإيرادات أو أكثر تساوي 100",
+    missing: "اكتب الإيرادات وEBITDA في الفترة",
+  },
+  cash: {
+    label: "السيولة",
+    rule: "ستة أشهر من المصاريف في الخزينة تساوي 100",
+    missing: "اكتب النقدية والمصاريف في الفترة",
+  },
+  debt: {
+    label: "الديون",
+    rule: "كلما قلّت الديون مقابل الأصول ارتفعت الدرجة",
+    missing: "اكتب الأصول والخصوم في الفترة",
+  },
+  growth: {
+    label: "نمو الإيراد",
+    rule: "إيراد ثابت يساوي 50، ونمو 20% يساوي 100",
+    missing: "يحتاج فترتين ماليتين",
+  },
+  card: {
+    label: "بطاقة المؤسسة",
+    rule: "الاسم وNIF وNIS وRC ورقم المادة (AI) والعنوان",
+    missing: "",
+  },
+};
+const valueOf = (key: string, v: number) =>
+  key === "cash"
+    ? tr("{{v0}} شهر", { v0: v })
+    : ltr(`${Math.round(key === "growth" ? v : v * 100)}%`);
 
 function HealthPage() {
   const lp = useTypedServerFn(listPeriods);
   const gc = useTypedServerFn(getCompany);
   const { data: periods } = useQuery({ queryKey: ["periods"], queryFn: () => lp() });
   const { data: comp } = useQuery({ queryKey: ["company"], queryFn: () => gc() });
-  const sorted = [...(periods?.periods ?? [])].sort((a: any, b: any) =>
-    a.period_end.localeCompare(b.period_end),
-  );
-  const latest = sorted[sorted.length - 1];
-  const { items, total } = scoreOf(latest, !!comp?.company);
+  const { items, total } = maturityOf(periods?.periods ?? [], comp?.company ?? null);
 
   return (
     <div className="p-6 max-w-4xl mx-auto space-y-6">
@@ -82,10 +67,13 @@ function HealthPage() {
         </CardHeader>
         <CardContent>
           <div className="text-5xl font-bold text-primary">
-            {total}
-            <span className="text-2xl text-muted-foreground">/100</span>
+            {total ?? "—"}
+            {total !== null && <span className="text-2xl text-muted-foreground">/100</span>}
           </div>
-          <Progress value={total} className="mt-3" />
+          <Progress value={total ?? 0} className="mt-3" />
+          <p className="mt-3 text-sm text-muted-foreground">
+            {tr("متوسط المعايير التي توفرت أرقامها. درجة تعليمية، وليست تنقيطاً بنكياً.")}
+          </p>
         </CardContent>
       </Card>
       <Card>
@@ -99,14 +87,22 @@ function HealthPage() {
             </p>
           ) : (
             items.map((it) => (
-              <div key={it.label}>
-                <div className="flex justify-between text-sm mb-1">
-                  <span>{it.label}</span>
-                  <span className="text-muted-foreground">
-                    {it.note} — {it.score}
+              <div key={it.key}>
+                <div className="mb-1 flex justify-between gap-3 text-sm">
+                  <span className="font-medium">{tr(RULES[it.key].label)}</span>
+                  <span className="text-muted-foreground tabular-nums">
+                    {it.score === null || it.value === null
+                      ? tr("غير محسوب")
+                      : tr("{{v0}}، الدرجة {{v1}}", {
+                          v0: valueOf(it.key, it.value),
+                          v1: it.score,
+                        })}
                   </span>
                 </div>
-                <Progress value={it.score} />
+                <Progress value={it.score ?? 0} />
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {tr(it.score === null ? RULES[it.key].missing : RULES[it.key].rule)}
+                </p>
               </div>
             ))
           )}

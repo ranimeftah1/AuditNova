@@ -12,12 +12,12 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "AuditNova digitizes internal audit and tax compliance for Algerian SMEs and startups under the SCF framework.",
+          "An Algerian platform where companies, accountants, investors and universities work on the same figures, under the SCF.",
       },
       { property: "og:title", content: "About AuditNova" },
       {
         property: "og:description",
-        content: "Trust meets innovation — built for Algerian businesses.",
+        content: "Companies, accountants, investors and universities around the same figures.",
       },
     ],
     links: [{ rel: "canonical", href: "/about" }],

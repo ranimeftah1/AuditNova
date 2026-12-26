@@ -8,6 +8,7 @@ import {
   roundDzd,
 } from "@/lib/tax/calculations";
 import { IBS_RATES, INVOICE_ACCOUNTS, type IbsRegime } from "@/lib/tax/constants";
+import { dz, ltr, num } from "@/lib/dz";
 import type { Say } from "@/lib/student/defense";
 
 /**
@@ -50,15 +51,6 @@ const pick = <T>(rand: () => number, items: readonly T[]): T =>
 const between = (rand: () => number, min: number, max: number, step: number) =>
   min + Math.floor(rand() * (Math.floor((max - min) / step) + 1)) * step;
 
-const num = (n: number) =>
-  n.toLocaleString("fr-DZ", {
-    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
-    maximumFractionDigits: 2,
-  });
-/** Figures and sums stay left to right inside Arabic. */
-const ltr = (text: string) => `\u2066${text}\u2069`;
-/** Money as it is written in the texts. */
-export const dz = (n: number) => ltr(num(n));
 const rateOf = (rate: number) => `${roundDzd(rate * 100)}%`;
 const percent = (rate: number) => ltr(rateOf(rate));
 /** One line of the solution: what is worked out, and the sum. */

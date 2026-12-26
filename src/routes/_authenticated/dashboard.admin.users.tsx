@@ -49,6 +49,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import i18n from "@/lib/i18n";
 import { tr, trDeep } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin/users")({
@@ -70,6 +71,9 @@ const LABELS = trDeep({
 function fullName(u: AdminUser) {
   return `${u.first_name ?? ""} ${u.last_name ?? ""}`.trim() || "—";
 }
+
+const kindName = (subtype: string) =>
+  i18n.t(`accounts.subtypes.${subtype}`, { defaultValue: subtype });
 
 function toDateInput(iso: string | null) {
   return iso ? iso.slice(0, 10) : "";
@@ -173,7 +177,9 @@ function AdminUsers() {
                   </TableCell>
                   <TableCell>
                     <div>{label(ACCOUNT_TYPE_LABELS, u.account_type)}</div>
-                    <div className="text-xs text-muted-foreground">{u.account_subtype ?? "—"}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {u.account_subtype ? kindName(u.account_subtype) : "—"}
+                    </div>
                   </TableCell>
                   <TableCell className="space-x-1 space-x-reverse">
                     {u.roles.length === 0 && <span className="text-muted-foreground">—</span>}
@@ -321,7 +327,7 @@ function UserDialog({ user, onClose }: { user: AdminUser; onClose: () => void })
                   <SelectItem value="none">—</SelectItem>
                   {(SUBTYPES[accountType] ?? []).map((s) => (
                     <SelectItem key={s} value={s}>
-                      {s}
+                      {kindName(s)}
                     </SelectItem>
                   ))}
                 </SelectContent>

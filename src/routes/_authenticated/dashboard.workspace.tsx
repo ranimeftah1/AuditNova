@@ -124,7 +124,7 @@ function WorkspacePage() {
               <CardContent className="space-y-2">
                 {e.pro_clients && (
                   <p className="text-sm text-muted-foreground">
-                    {tr("العميل: {{v0}} {{v1}}", {
+                    {tr("الزبون: {{v0}} {{v1}}", {
                       v0: e.pro_clients.full_name,
                       v1: e.pro_clients.company ? ` — ${e.pro_clients.company}` : "",
                     })}
@@ -189,7 +189,7 @@ function WorkspacePage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>{tr("العميل")}</Label>
+                <Label>{tr("الزبون")}</Label>
                 <Select
                   value={form.client_id ?? ""}
                   onValueChange={(v) => setForm({ ...form, client_id: v })}

@@ -9,9 +9,11 @@ import {
   Mail,
   Map,
   ShieldCheck,
+  CreditCard,
 } from "lucide-react";
 import { ensureAdmin } from "@/lib/admin-access";
 import { adminListContactMessages } from "@/lib/contact.functions";
+import { adminSubscriptions } from "@/lib/subscription.functions";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { cn } from "@/lib/utils";
 import { tr, trDeep } from "@/lib/tr";
@@ -26,7 +28,8 @@ export const Route = createFileRoute("/_authenticated/dashboard/admin")({
 
 const TABS = trDeep([
   { to: "/dashboard/admin", label: "نظرة عامة", icon: LayoutDashboard },
-  { to: "/dashboard/admin/users", label: "المستخدمون والاشتراكات", icon: Users },
+  { to: "/dashboard/admin/users", label: "المستخدمون", icon: Users },
+  { to: "/dashboard/admin/subscriptions", label: "الاشتراكات", icon: CreditCard },
   { to: "/dashboard/admin/courses", label: "الدورات", icon: GraduationCap },
   { to: "/dashboard/admin/content", label: "المحتوى", icon: FolderKanban },
   { to: "/dashboard/admin/messages", label: "الرسائل", icon: Mail },
@@ -41,7 +44,16 @@ function AdminLayout() {
     queryKey: ["admin-messages"],
     queryFn: () => messagesFn(),
   });
-  const waiting = messages?.filter((m) => !m.handled_at).length ?? 0;
+  const requestsFn = useTypedServerFn(adminSubscriptions);
+  const { data: requests } = useQuery({
+    queryKey: ["admin-subscriptions"],
+    queryFn: () => requestsFn(),
+  });
+  const waiting: Record<string, number> = {
+    "/dashboard/admin/messages": messages?.filter((m) => !m.handled_at).length ?? 0,
+    "/dashboard/admin/subscriptions":
+      requests?.requests.filter((r) => r.status === "pending").length ?? 0,
+  };
   return (
     <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-4">
       <div className="flex items-center gap-2">
@@ -69,9 +81,9 @@ function AdminLayout() {
             >
               <t.icon className="h-4 w-4" />
               {t.label}
-              {t.to === "/dashboard/admin/messages" && waiting > 0 && (
+              {waiting[t.to] > 0 && (
                 <span className="rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground tabular-nums">
-                  {waiting}
+                  {waiting[t.to]}
                 </span>
               )}
             </Link>

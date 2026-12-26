@@ -7,7 +7,9 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { getAccount, type Account } from "@/lib/session";
 import { tr } from "@/lib/tr";
+import { AccountGate } from "@/components/AccountGate";
 import { ConsentGate } from "@/components/ConsentGate";
+import { PlanBadge } from "@/components/plans/PlanBadge";
 import { ActingClientBanner } from "@/components/ActingClientBanner";
 import { TrainingBanner } from "@/components/student/TrainingBanner";
 import { setActingClient } from "@/lib/acting-client";
@@ -24,7 +26,6 @@ function DashboardLayout() {
   const { t } = useTranslation();
   const [account, setAccount] = useState<Account | null>(null);
   const profile = account?.profile ?? null;
-  const sub = account?.subscription ?? null;
   const isAdmin = Boolean(account?.isAdmin);
 
   useEffect(() => {
@@ -65,13 +66,7 @@ function DashboardLayout() {
               </div>
             </div>
             <div className="flex items-center gap-1">
-              {sub?.status === "trialing" && sub.trial_ends_at && (
-                <span className="hidden md:inline text-xs px-3 py-1 rounded-full bg-primary/10 text-primary font-medium">
-                  {t("dashboard.trialBadge", {
-                    date: new Date(sub.trial_ends_at).toLocaleDateString(),
-                  })}
-                </span>
-              )}
+              <PlanBadge account={account} />
               <LanguageSwitcher />
               <ThemeToggle />
             </div>
@@ -82,6 +77,7 @@ function DashboardLayout() {
             <Outlet />
           </main>
           <ConsentGate />
+          <AccountGate account={account} />
         </div>
       </div>
     </SidebarProvider>

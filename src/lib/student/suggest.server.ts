@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Memo } from "@/lib/cde.functions";
-import { askAssistant } from "@/lib/assistant.server";
+import { askAssistant, SILENT } from "@/lib/assistant.server";
 import type { StudentWorks } from "@/lib/student/works";
 
 /**
@@ -30,8 +30,6 @@ const answers = {
   }),
 };
 
-const SILENT = "لم يجب المساعد الآن. ما كتبته محفوظ: أكمل بيدك أو حاول بعد قليل.";
-
 const RULES = `قواعد:
 - اكتب بعربية واضحة وبسيطة، وخاصة بهذا العمل لا بكلام عام.
 - أعطِ خيوطاً قصيرة ينطلق منها الطالب، لا فقرات جاهزة للتسليم.
@@ -39,6 +37,7 @@ const RULES = `قواعد:
 - لا تستعمل رموز التنسيق مثل النجوم أو الشرطات.`;
 
 export async function suggestWork(
+  userId: string,
   tool: "research" | "innovation",
   works: StudentWorks,
   memo: Memo,
@@ -49,6 +48,7 @@ export async function suggestWork(
 
   if (tool === "research") {
     const a = await askAssistant(
+      userId,
       "research plan",
       answers.research,
       `أنت أستاذ جامعي في الجزائر تساعد طالباً على رسم خطة مذكرته.
@@ -65,6 +65,7 @@ ${RULES}`,
     };
   }
   const a = await askAssistant(
+    userId,
     "innovation chapter",
     answers.innovation,
     `أنت مرافق في حاضنة أعمال جامعية في الجزائر تساعد فريقاً على توضيح الابتكار في مشروعه.

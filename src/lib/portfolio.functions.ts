@@ -196,15 +196,14 @@ export const compareOpportunitiesAi = createServerFn({ method: "POST" })
           `- ${r.company_name} | ${r.sector ?? "—"} | ${r.stage ?? "—"} | مطلوب ${r.ticket_size_dzd ?? "؟"} دج | تقييم ${r.valuation_dzd ?? "؟"} دج | رقم أعمال ${r.revenue_dzd ?? "؟"} دج | EBITDA ${r.ebitda_dzd ?? "؟"} دج | نقاط: مالي ${r.score_financial ?? "؟"}، قانوني ${r.score_legal ?? "؟"}، سوق ${r.score_market ?? "؟"}، مخاطر ${r.score_risk ?? "؟"}، فريق ${r.score_team ?? "؟"}، إجمالي ${r.score_overall ?? "؟"} | ملاحظات: ${r.notes ?? "—"}`,
       )
       .join("\n");
-    const { generateText } = await import("ai");
-    const { resolveChatModel } = await import("@/lib/ai-model.server");
-    const { model } = resolveChatModel();
-    const { text } = await generateText({
-      model,
-      prompt: `أنت مستشار استثمار في السوق الجزائرية. قارن بين الفرص التالية (النقاط من 0 إلى 100، ونقطة المخاطر الأعلى تعني مخاطر أقل):
+    const { askForText } = await import("@/lib/assistant.server");
+    const text = await askForText(
+      context.userId,
+      "opportunities compared",
+      `أنت مستشار استثمار في السوق الجزائرية. قارن بين الفرص التالية (النقاط من 0 إلى 100، ونقطة المخاطر الأعلى تعني مخاطر أقل):
 ${table}
 
 اكتب بالعربية، في أقل من 220 كلمة: 1) ترتيب الفرص مع سبب واحد لكل منها. 2) أقوى نقطة وأضعف نقطة لكل فرصة. 3) توصية واضحة بالخطوة التالية (مثلاً بدء العناية الواجبة مع الأولى). اعتمد فقط على الأرقام أعلاه ولا تخترع معلومات.`,
-    });
+    );
     return { text };
   });

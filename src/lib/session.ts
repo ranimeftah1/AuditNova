@@ -20,7 +20,12 @@ export type Account = {
     account_type: AccountType;
     account_subtype: string | null;
   } | null;
-  subscription: { plan: string; status: string; trial_ends_at: string | null } | null;
+  subscription: {
+    plan: string;
+    status: string;
+    trial_ends_at: string | null;
+    current_period_end: string | null;
+  } | null;
   isAdmin: boolean;
 };
 
@@ -59,7 +64,7 @@ async function fetchAccount(userId: string): Promise<Account> {
       .maybeSingle(),
     supabase
       .from("subscriptions")
-      .select("plan,status,trial_ends_at")
+      .select("plan,status,trial_ends_at,current_period_end")
       .eq("user_id", userId)
       .maybeSingle(),
     supabase

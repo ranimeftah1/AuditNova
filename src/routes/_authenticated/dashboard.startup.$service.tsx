@@ -25,8 +25,12 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
 import { StartupCanvas, StartupFinancialPlan } from "@/components/memo/StartupTools";
+import { AssistantSilent, assistantSilent } from "@/components/AssistantSilent";
 import { RunError } from "@/components/RunError";
+import { codeWord } from "@/lib/code-words";
+import { dz } from "@/lib/dz";
 import { tr } from "@/lib/tr";
+import { SCALE_HINT, ScoreScale } from "@/components/ScoreScale";
 
 const VALID = [
   "readiness",
@@ -59,16 +63,13 @@ function StartupServicePage() {
     >
       <Button variant="ghost" size="sm" asChild>
         <Link to="/dashboard/startup">
-          <ArrowLeft className="h-4 w-4 me-2" />
+          <ArrowLeft className="me-2 h-4 w-4 rtl:rotate-180" />
           {t("startup.hub.back")}
         </Link>
       </Button>
       <div>
         <h1 className="text-2xl font-bold">{t(`startup.services.${id}.title`)}</h1>
         <p className="text-muted-foreground mt-1">{t(`startup.services.${id}.longDesc`)}</p>
-        <Badge className="mt-2" variant="outline">
-          {t(`startup.pricing.${id}`)}
-        </Badge>
       </div>
       {id === "readiness" && <ReadinessPanel />}
       {id === "investor" && <InvestorPanel />}
@@ -82,21 +83,7 @@ function StartupServicePage() {
   );
 }
 
-/** The score was saved, but the assistant wrote nothing about it. */
-function assistantSilent(report: unknown) {
-  return (
-    (report as { assistantAnswered?: boolean } | null | undefined)?.assistantAnswered === false
-  );
-}
-
-function NoAnswer() {
-  const { t } = useTranslation();
-  return (
-    <p role="status" className="rounded-lg border border-warning/50 bg-warning/10 p-3">
-      {t("startup.noAnswer")}
-    </p>
-  );
-}
+const READINESS = ["management", "finance", "governance", "legal", "risk"] as const;
 
 function ReadinessPanel() {
   const { t } = useTranslation();
@@ -107,17 +94,13 @@ function ReadinessPanel() {
     queryKey: ["startup-assessment", "readiness"],
     queryFn: () => latestFn({ kind: "readiness" }),
   });
-  const [scores, setScores] = useState({
-    management: 3,
-    finance: 3,
-    governance: 3,
-    legal: 3,
-    risk: 3,
-  });
+  const [scores, setScores] = useState<Partial<Record<(typeof READINESS)[number], number>>>({});
+  const [asked, setAsked] = useState(false);
+  const missing = READINESS.filter((k) => !scores[k]);
   const [notes, setNotes] = useState("");
 
   const run = useMutation({
-    mutationFn: () => runFn({ ...scores, notes: notes || undefined }),
+    mutationFn: () => runFn({ ...scores, notes: notes || undefined } as never),
     onSuccess: (res) => {
       if (assistantSilent(res.assessment?.report)) toast.warning(t("startup.noAnswer"));
       else toast.success(t("startup.runDone"));
@@ -136,23 +119,29 @@ function ReadinessPanel() {
           <CardTitle className="text-base">{t("startup.readiness.formTitle")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {(["management", "finance", "governance", "legal", "risk"] as const).map((k) => (
-            <div key={k} className="space-y-1">
-              <Label>{t(`startup.readiness.${k}`)} (1-5)</Label>
-              <Input
-                type="number"
-                min={1}
-                max={5}
-                value={scores[k]}
-                onChange={(e) => setScores((s) => ({ ...s, [k]: Number(e.target.value) }))}
-              />
-            </div>
+          <p className="text-sm text-muted-foreground">{tr(SCALE_HINT)}</p>
+          {READINESS.map((k) => (
+            <ScoreScale
+              key={k}
+              name={k}
+              label={t(`startup.readiness.${k}`)}
+              value={scores[k]}
+              onChange={(n) => setScores((s) => ({ ...s, [k]: n }))}
+              missing={asked && !scores[k]}
+            />
           ))}
           <div className="space-y-1">
             <Label>{t("startup.readiness.notes")}</Label>
             <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
           </div>
-          <Button onClick={() => run.mutate()} disabled={run.isPending}>
+          <Button
+            onClick={() => {
+              setAsked(true);
+              if (missing.length) document.getElementsByName(missing[0])[0]?.focus();
+              else run.mutate();
+            }}
+            disabled={run.isPending}
+          >
             {run.isPending && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
             {t("startup.readiness.run")}
           </Button>
@@ -166,7 +155,7 @@ function ReadinessPanel() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
-            {assistantSilent(report) && <NoAnswer />}
+            {assistantSilent(report) && <AssistantSilent />}
             {typeof report?.diagnosis === "string" && <p>{report.diagnosis}</p>}
             {Array.isArray(report?.actionPlan) && (
               <ul className="list-disc list-inside space-y-1 text-muted-foreground">
@@ -211,7 +200,7 @@ function InvestorPanel() {
       <Card>
         <CardContent className="p-4 space-y-3">
           <div>
-            <Label>{tr("Pitch Deck / الملخص")}</Label>
+            <Label>{tr("ملخص العرض (Pitch)")}</Label>
             <Textarea value={pitchSummary} onChange={(e) => setPitch(e.target.value)} rows={4} />
           </div>
           <div>
@@ -247,7 +236,7 @@ function InvestorPanel() {
                 (f) => (
                   <div key={f.area} className="border-t pt-2">
                     <p className="font-medium">
-                      {f.area} — {f.rating}
+                      {f.area} — {codeWord(f.rating)}
                     </p>
                     <p className="text-muted-foreground">{f.comment}</p>
                   </div>
@@ -306,12 +295,12 @@ function CompliancePanel() {
                 <div>
                   <div className="flex gap-2 items-center mb-1">
                     <Badge variant={a.severity === "critical" ? "destructive" : "secondary"}>
-                      {a.severity}
+                      {codeWord(a.severity)}
                     </Badge>
                     {a.status === "done" && <CheckCircle2 className="h-4 w-4 text-success" />}
                   </div>
-                  <p className="font-medium">{a.title}</p>
-                  {a.body && <p className="text-sm text-muted-foreground mt-1">{a.body}</p>}
+                  <p className="font-medium">{tr(a.title)}</p>
+                  {a.body && <p className="text-sm text-muted-foreground mt-1">{tr(a.body)}</p>}
                 </div>
                 {a.status === "open" && (
                   <Button size="sm" variant="outline" onClick={() => markDone.mutate(a.id)}>
@@ -344,14 +333,14 @@ function RiskPanel() {
       {(data?.alerts ?? []).length === 0 && !isLoading && (
         <p className="text-muted-foreground">{t("startup.risk.empty")}</p>
       )}
-      {(data?.alerts ?? []).map((a: { title: string; body: string; level: string }, i: number) => (
+      {(data?.alerts ?? []).map((a, i) => (
         <Card key={i}>
           <CardContent className="p-4">
             <Badge variant={a.level === "critical" ? "destructive" : "secondary"} className="mb-2">
-              {a.level}
+              {codeWord(a.level)}
             </Badge>
-            <p className="font-medium">{a.title}</p>
-            <p className="text-sm text-muted-foreground">{a.body}</p>
+            <p className="font-medium">{tr(a.title)}</p>
+            <p className="text-sm text-muted-foreground">{tr(a.body, a.vars)}</p>
           </CardContent>
         </Card>
       ))}
@@ -364,21 +353,56 @@ function GrowthPanel() {
   const growthFn = useTypedServerFn(getGrowthDashboard);
   const { data, isLoading } = useQuery({ queryKey: ["startup-growth"], queryFn: () => growthFn() });
   const m = data?.metrics;
+  const money = (n: number | null) => (n === null ? "—" : tr("{{v0}} دج", { v0: dz(n) }));
 
-  const items = [
-    {
-      label: "Burn Rate",
-      value: m?.burnRate != null ? tr("{{v0}} دج/شهر", { v0: m.burnRate.toLocaleString() }) : "—",
-    },
-    {
-      label: "Runway",
-      value: m?.runwayMonths != null ? tr("{{v0}} شهر", { v0: m.runwayMonths }) : "—",
-    },
-    { label: "Growth Rate", value: m?.growthRate != null ? `${m.growthRate}%` : "—" },
-    { label: "CAC", value: m?.cac != null ? tr("{{v0}} دج", { v0: m.cac.toLocaleString() }) : "—" },
-    { label: "LTV", value: m?.ltv != null ? tr("{{v0}} دج", { v0: m.ltv.toLocaleString() }) : "—" },
-    { label: "MRR", value: m?.mrr != null ? tr("{{v0}} دج", { v0: m.mrr.toLocaleString() }) : "—" },
-  ];
+  const items = m?.hasData
+    ? [
+        {
+          label: tr("الإيراد الشهري"),
+          value: money(m.revenue),
+          rule: tr("إيرادات الفترة على عدد أشهرها"),
+        },
+        {
+          label: tr("المصاريف الشهرية"),
+          value: money(m.spending),
+          rule: tr("المشتريات ومصاريف التشغيل على عدد الأشهر"),
+        },
+        {
+          label: tr("ما تفقده الخزينة كل شهر"),
+          value: m.loss === 0 ? tr("لا شيء") : money(m.loss),
+          rule:
+            m.loss === 0
+              ? tr("الإيراد يغطي المصاريف")
+              : tr("المصاريف الشهرية ناقص الإيراد الشهري (Burn)"),
+        },
+        {
+          label: tr("مدة السيولة المتبقية"),
+          value:
+            m.runwayMonths !== null
+              ? tr("{{v0}} شهر", { v0: m.runwayMonths })
+              : m.loss === 0
+                ? tr("غير محدودة")
+                : "—",
+          rule: tr("النقدية على ما تفقده الخزينة كل شهر (Runway)"),
+        },
+        {
+          label: tr("نمو الإيراد"),
+          value: m.growthRate !== null ? <bdi dir="ltr">{m.growthRate}%</bdi> : "—",
+          rule:
+            m.growthRate !== null
+              ? tr("الإيراد الشهري مقارنة بالفترة السابقة")
+              : tr("يحتاج فترتين ماليتين"),
+        },
+        {
+          label: tr("الإيراد الشهري لكل زبون"),
+          value: money(m.revenuePerCustomer),
+          rule:
+            m.revenuePerCustomer !== null
+              ? tr("الإيراد الشهري على عدد الزبائن")
+              : tr("اكتب عدد الزبائن في الفترة"),
+        },
+      ]
+    : [];
 
   return (
     <div className="space-y-4">
@@ -386,24 +410,15 @@ function GrowthPanel() {
       {!m?.hasData && !isLoading && (
         <p className="text-muted-foreground">{t("startup.growth.noData")}</p>
       )}
-      <div className="grid sm:grid-cols-2 gap-4">
+      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((it) => (
-          <Card key={it.label}>
-            <CardContent className="p-4">
-              <p className="text-xs text-muted-foreground">{it.label}</p>
-              <p className="text-2xl font-bold">{it.value}</p>
-            </CardContent>
-          </Card>
+          <div key={it.label} className="rounded-xl border bg-card p-4">
+            <dt className="text-sm font-medium">{it.label}</dt>
+            <dd className="mt-1 text-2xl font-bold tabular-nums">{it.value}</dd>
+            <dd className="mt-1 text-xs text-muted-foreground">{it.rule}</dd>
+          </div>
         ))}
-      </div>
-      {m?.runwayMonths != null && (
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm mb-2">Runway</p>
-            <Progress value={Math.min(100, (m.runwayMonths / 24) * 100)} />
-          </CardContent>
-        </Card>
-      )}
+      </dl>
       <Button asChild variant="outline" size="sm">
         <Link to="/dashboard/kpi">{t("startup.growth.addData")}</Link>
       </Button>
@@ -473,12 +488,12 @@ function Label1275Panel() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              {t("startup.result")}: {latest.assessment.score}/100 —{" "}
-              {String(report?.recommendedPath ?? "")}
+              {t("startup.result")}: <bdi dir="ltr">{latest.assessment.score}/100</bdi> —{" "}
+              {codeWord(report?.recommendedPath as string | undefined)}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-sm space-y-2">
-            {assistantSilent(report) && <NoAnswer />}
+            {assistantSilent(report) && <AssistantSilent />}
             {typeof report?.advice === "string" && <p>{report.advice}</p>}
             {Array.isArray(report?.gaps) && (
               <ul className="list-disc list-inside text-muted-foreground">

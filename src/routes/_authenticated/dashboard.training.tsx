@@ -18,7 +18,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ensureStudentAccount } from "@/lib/academic-access";
 import { fmtDate } from "@/lib/format-time";
 import { resetTraining, trainingState } from "@/lib/practice.functions";
-import { dz } from "@/lib/student/practice";
 import {
   TRAINING_COMPANY,
   TRAINING_INVOICES,
@@ -27,6 +26,7 @@ import {
   type TaskState,
   type TrainingInvoice,
 } from "@/lib/student/training";
+import { dz } from "@/lib/dz";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";

@@ -41,6 +41,24 @@ export type Database = {
         };
         Relationships: [];
       };
+      assistant_usage: {
+        Row: {
+          day: string;
+          used: number;
+          user_id: string;
+        };
+        Insert: {
+          day: string;
+          used?: number;
+          user_id: string;
+        };
+        Update: {
+          day?: string;
+          used?: number;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       audit_reports: {
         Row: {
           created_at: string;
@@ -1765,6 +1783,24 @@ export type Database = {
         };
         Relationships: [];
       };
+      platform_settings: {
+        Row: {
+          key: string;
+          updated_at: string;
+          value: Json;
+        };
+        Insert: {
+          key: string;
+          updated_at?: string;
+          value: Json;
+        };
+        Update: {
+          key?: string;
+          updated_at?: string;
+          value?: Json;
+        };
+        Relationships: [];
+      };
       portfolio_investments: {
         Row: {
           amount_dzd: number;
@@ -2827,6 +2863,51 @@ export type Database = {
         };
         Relationships: [];
       };
+      subscription_requests: {
+        Row: {
+          amount_dzd: number;
+          answer: string | null;
+          created_at: string;
+          decided_at: string | null;
+          decided_by: string | null;
+          id: string;
+          months: number;
+          note: string | null;
+          plan: string;
+          receipt_path: string | null;
+          status: string;
+          user_id: string;
+        };
+        Insert: {
+          amount_dzd: number;
+          answer?: string | null;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          id?: string;
+          months: number;
+          note?: string | null;
+          plan: string;
+          receipt_path?: string | null;
+          status?: string;
+          user_id: string;
+        };
+        Update: {
+          amount_dzd?: number;
+          answer?: string | null;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          id?: string;
+          months?: number;
+          note?: string | null;
+          plan?: string;
+          receipt_path?: string | null;
+          status?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       subscriptions: {
         Row: {
           created_at: string;
@@ -3118,12 +3199,20 @@ export type Database = {
         };
         Returns: string;
       };
+      return_assistant_use: {
+        Args: { _user: string };
+        Returns: undefined;
+      };
       room_allows: {
         Args: { _room: string; _user: string };
         Returns: boolean;
       };
       supervises: {
         Args: { _owner: string };
+        Returns: boolean;
+      };
+      take_assistant_use: {
+        Args: { _limit: number; _user: string };
         Returns: boolean;
       };
       voice_leave: {

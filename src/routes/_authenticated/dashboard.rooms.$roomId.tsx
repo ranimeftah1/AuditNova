@@ -351,7 +351,7 @@ function RoomPage() {
             aria-label={tr("الحديث والقرارات")}
             className="min-w-0 self-start rounded-2xl border bg-card p-4"
           >
-            <Tabs defaultValue="chat" dir={currentLang() === "ar" ? "rtl" : "ltr"}>
+            <Tabs defaultValue="chat">
               <TabsList className="mb-3 grid w-full grid-cols-2">
                 <TabsTrigger value="chat">{tr("المحادثة")}</TabsTrigger>
                 <TabsTrigger value="decisions">

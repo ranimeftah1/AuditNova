@@ -84,6 +84,16 @@ export const Route = createFileRoute("/api/chat")({
             .maybeSingle();
           if (threadErr || !thread) return new Response("Thread not found", { status: 404 });
 
+          // Counted before the question is saved: a refused one leaves no message without an answer.
+          const { AssistantLimit, giveBackAssistantUse, takeAssistantUse } =
+            await import("@/lib/plans.server");
+          try {
+            await takeAssistantUse(userId);
+          } catch (e) {
+            if (e instanceof AssistantLimit) return new Response(e.message, { status: 429 });
+            throw e;
+          }
+
           // Persist the latest user message
           const lastMessage = messages[messages.length - 1];
           if (lastMessage && lastMessage.role === "user") {
@@ -184,6 +194,7 @@ export const Route = createFileRoute("/api/chat")({
             // Without this the browser only shows "An error occurred."
             onError: (error) => {
               console.error("[/api/chat] model error", error);
+              void giveBackAssistantUse(userId);
               return describeAiError(error, modelId);
             },
             onFinish: async ({ messages: finalMessages }) => {

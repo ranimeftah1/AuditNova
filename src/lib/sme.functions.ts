@@ -4,6 +4,7 @@ import { requireSmeAccount } from "@/lib/enterprise-access";
 import { z } from "zod";
 import type { Database, TablesUpdate } from "@/integrations/supabase/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { byDate, growthOf, monthly, type Period } from "@/lib/period-math";
 
 const smeAuth = [requireSupabaseAuth, requireSmeAccount] as const;
 
@@ -91,10 +92,8 @@ const DEFAULT_OBLIGATIONS = [
   { title: "مراجعة عقود الموردين", category: "legal", frequency: "quarterly", due_day: 10 },
 ];
 
-function computeKpiMetrics(periods: Array<Record<string, unknown>>, employees: number | null) {
-  const sorted = [...periods].sort((a, b) =>
-    String(a.period_end).localeCompare(String(b.period_end)),
-  );
+function computeKpiMetrics(periods: Period[], employees: number | null) {
+  const sorted = byDate(periods) as Array<Period & Record<string, unknown>>;
   const latest = sorted[sorted.length - 1];
   if (!latest) {
     return {
@@ -106,9 +105,9 @@ function computeKpiMetrics(periods: Array<Record<string, unknown>>, employees: n
       chart: [],
     };
   }
+  const growth = growthOf(periods);
   const rev = Number(latest.revenue_dzd) || 0;
   const cogs = Number(latest.cogs_dzd) || 0;
-  const opex = Number(latest.opex_dzd) || 0;
   const ebitda = Number(latest.ebitda_dzd) || 0;
   const net = Number(latest.net_income_dzd) || 0;
   const cash = Number(latest.cash_dzd) || 0;
@@ -136,8 +135,7 @@ function computeKpiMetrics(periods: Array<Record<string, unknown>>, employees: n
     liquidity: {
       cash,
       cashRatio: liabilities > 0 ? Math.round((cash / liabilities) * 1000) / 10 : null,
-      monthlyOpex: Math.round(opex / 12),
-      runwayMonths: opex > 0 ? Math.round((cash / (opex / 12)) * 10) / 10 : null,
+      coverMonths: growth.coverMonths,
     },
     debt: {
       debtRatio: assets > 0 ? Math.round((liabilities / assets) * 1000) / 10 : null,
@@ -146,8 +144,8 @@ function computeKpiMetrics(periods: Array<Record<string, unknown>>, employees: n
       equity,
     },
     productivity: {
-      revenuePerEmployee: emp > 0 ? Math.round(rev / emp) : null,
-      revenuePerCustomer: customers > 0 ? Math.round(rev / customers) : null,
+      revenuePerEmployee: emp > 0 ? Math.round((growth.revenue ?? 0) / emp) : null,
+      revenuePerCustomer: growth.revenuePerCustomer,
       customers,
       employees: emp,
     },
@@ -155,70 +153,77 @@ function computeKpiMetrics(periods: Array<Record<string, unknown>>, employees: n
   };
 }
 
-function smeRiskAlerts(
-  periods: Array<Record<string, unknown>>,
-  risks: Array<Record<string, unknown>>,
-) {
-  const alerts: Array<{ level: string; category: string; title: string; body: string }> = [];
-  const sorted = [...periods].sort((a, b) =>
-    String(a.period_end).localeCompare(String(b.period_end)),
-  );
-  const latest = sorted[sorted.length - 1];
-  const prev = sorted[sorted.length - 2];
+/** `body` is Arabic text with placeholders; the page puts it in the reader's language. */
+type RiskAlert = {
+  level: string;
+  category: string;
+  title: string;
+  body: string;
+  vars?: Record<string, number>;
+};
+
+function smeRiskAlerts(periods: Period[], risks: Array<Record<string, unknown>>) {
+  const alerts: RiskAlert[] = [];
+  const latest = byDate(periods).at(-1);
+  const prev = byDate(periods).at(-2);
+  const { coverMonths } = growthOf(periods);
 
   if (latest) {
-    const cash = Number(latest.cash_dzd) || 0;
-    const opex = Number(latest.opex_dzd) || 0;
-    const rev = Number(latest.revenue_dzd) || 0;
+    const now = monthly(latest);
     const liabilities = Number(latest.liabilities_dzd) || 0;
-    const cogs = Number(latest.cogs_dzd) || 0;
-    const monthlyBurn = opex / 12;
 
-    if (monthlyBurn > 0 && cash / monthlyBurn < 3) {
+    if (coverMonths !== null && coverMonths < 3) {
       alerts.push({
         level: "critical",
         category: "liquidity",
         title: "خطر سيولة حاد",
-        body: `النقدية تغطي أقل من 3 أشهر من المصاريف (${(cash / monthlyBurn).toFixed(1)} شهر).`,
+        body: "الخزينة تغطي {{v0}} شهر فقط من المشتريات والمصاريف.",
+        vars: { v0: coverMonths },
       });
-    } else if (monthlyBurn > 0 && cash / monthlyBurn < 6) {
+    } else if (coverMonths !== null && coverMonths < 6) {
       alerts.push({
         level: "warning",
         category: "liquidity",
         title: "ضغط على السيولة",
-        body: `Runway أقل من 6 أشهر — راقب التحصيل والمصاريف.`,
+        body: "الخزينة تغطي {{v0}} شهر من المشتريات والمصاريف. راقب التحصيل.",
+        vars: { v0: coverMonths },
       });
     }
 
     if (prev) {
-      const prevRev = Number(prev.revenue_dzd) || 0;
-      if (prevRev > 0 && rev < prevRev * 0.9) {
+      const before = monthly(prev).revenue;
+      if (before > 0 && now.revenue < before * 0.9) {
         alerts.push({
           level: "warning",
           category: "collection",
           title: "تراجع الإيرادات",
-          body: `انخفاض ${Math.round(((prevRev - rev) / prevRev) * 100)}% — قد يشير لمشاكل تحصيل أو مبيعات.`,
+          body: "انخفض الإيراد الشهري بنسبة {{v0}}% مقارنة بالفترة السابقة.",
+          vars: { v0: Math.round((1 - now.revenue / before) * 100) },
         });
       }
     }
 
-    if (rev > 0 && liabilities / Math.max(rev, 1) > 1.5) {
+    // Debts are compared with a year of sales, whatever the length of the period.
+    if (now.revenue > 0 && liabilities / (now.revenue * 12) > 1.5) {
       alerts.push({
         level: "warning",
         category: "collection",
-        title: "مديونية مرتفعة مقابل المبيعات",
-        body: "نسبة الخصوم إلى الإيرادات مرتفعة — راجع ذمم العملاء والتحصيل.",
+        title: "ديون مرتفعة مقابل المبيعات",
+        body: "ديون المؤسسة أكثر من مبيعات سنة ونصف. راجع آجال الزبائن والتحصيل.",
       });
     }
 
     if (prev) {
-      const prevCogs = Number(prev.cogs_dzd) || 0;
-      if (prevCogs > 0 && cogs > prevCogs * 1.25) {
+      const share = (p: Period) =>
+        Number(p.revenue_dzd) > 0 ? (Number(p.cogs_dzd) || 0) / Number(p.revenue_dzd) : null;
+      const [was, is] = [share(prev), share(latest)];
+      if (was !== null && is !== null && is > was + 0.1) {
         alerts.push({
           level: "warning",
           category: "suppliers",
-          title: "ارتفاع تكلفة الموردين",
-          body: "COGS تجاوزت الفترة السابقة بأكثر من 25% — راجع عقود الموردين.",
+          title: "ارتفاع تكلفة المشتريات",
+          body: "المشتريات تأخذ {{v0}}% من المبيعات، وكانت {{v1}}%. راجع أسعار الموردين.",
+          vars: { v0: Math.round(is * 100), v1: Math.round(was * 100) },
         });
       }
     }
@@ -235,7 +240,8 @@ function smeRiskAlerts(
         level: "warning",
         category: "suppliers",
         title: "مخاطر موردين مفتوحة",
-        body: `${supplierRisks.length} مخاطر مرتبطة بالموردين تحتاج معالجة.`,
+        body: "عدد مخاطر الموردين التي تحتاج معالجة: {{v0}}.",
+        vars: { v0: supplierRisks.length },
       });
     }
   }
@@ -253,7 +259,8 @@ function smeRiskAlerts(
       level: "critical",
       category: "liquidity",
       title: "تراكم مخاطر عالية",
-      body: `${openCritical.length} مخاطر عالية التأثير لم تُغلق بعد.`,
+      body: "عدد المخاطر عالية الأثر التي لم تُغلق: {{v0}}.",
+      vars: { v0: openCritical.length },
     });
   }
 
@@ -373,6 +380,7 @@ export const runAiAudit = createServerFn({ method: "POST" })
 
     const { askAssistant, NOTHING_SAVED } = await import("@/lib/assistant.server");
     const report = await askAssistant(
+      userId,
       "sme audit",
       auditSchema,
       `أنت مدقق محاسبي خبير في الجزائر. حلّل الوثائق المحاسبية التالية لمؤسسة SME:
@@ -452,7 +460,11 @@ export const runInternalControlAssessment = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { company } = await loadContext(supabase, userId);
-    const values = CONTROL_QUESTION_IDS.map((id) => data.scores[id] ?? 3);
+    // Every question answered by the member: a missing one is never filled in for them.
+    if (CONTROL_QUESTION_IDS.some((id) => !data.scores[id])) {
+      throw new Error("أجب عن كل الأسئلة أولاً: الدرجة تُحسب من إجاباتك فقط");
+    }
+    const values = CONTROL_QUESTION_IDS.map((id) => data.scores[id]);
     const avg = values.reduce((a, b) => a + b, 0) / values.length;
     const totalScore = Math.round((avg / 5) * 100);
 
@@ -463,42 +475,25 @@ export const runInternalControlAssessment = createServerFn({ method: "POST" })
       actionPlan: z.array(z.string()).min(3).max(8),
     });
 
-    let report: z.infer<typeof reportSchema> & {
-      dimensions?: Array<{ id: string; score: number }>;
-    };
     const dimensions = CONTROL_QUESTION_IDS.map((id, i) => ({
       id,
       score: values[i] * 20,
     }));
-
-    try {
-      const { generateObject } = await import("ai");
-      const { resolveChatModel } = await import("@/lib/ai-model.server");
-      const { model } = resolveChatModel();
-      const scoresText = CONTROL_QUESTION_IDS.map((id, i) => `${id}: ${values[i]}/5`).join("، ");
-      const { object } = await generateObject({
-        model,
-        schema: reportSchema,
-        prompt: `أنت خبير رقابة داخلية لمؤسسة SME جزائرية.
+    const scoresText = CONTROL_QUESTION_IDS.map((id, i) => `${id}: ${values[i]}/5`).join("، ");
+    const { askAssistant } = await import("@/lib/assistant.server");
+    const answer = await askAssistant(
+      userId,
+      "internal control",
+      reportSchema,
+      `أنت خبير رقابة داخلية لمؤسسة SME جزائرية.
 الدرجات (1-5): ${scoresText}.
 المؤسسة: ${company?.legal_name ?? "—"}، الموظفون: ${company?.employees_count ?? "—"}.
 ملاحظات: ${data.notes ?? "لا توجد"}.
 قيّم الرقابة الداخلية واستخرج نقاط القوة والضعف وخطة تحسين بالعربية.`,
-      });
-      report = { ...object, dimensions };
-    } catch {
-      report = {
-        diagnosis: `درجة الرقابة الداخلية ${totalScore}/100 — ${totalScore >= 70 ? "مستوى مقبول" : "يحتاج تحسين"}.`,
-        strengths: ["وجود إجراءات أساسية", "وعي إداري بالرقابة"],
-        weaknesses: ["فصل المهام غير مكتمل", "توثيق الإجراءات ضعيف"],
-        actionPlan: [
-          "توثيق مصفوفة الصلاحيات",
-          "مراجعة دورية للمخزون والبنك",
-          "تدريب الموظفين على الإجراءات",
-        ],
-        dimensions,
-      };
-    }
+      { optional: true },
+    );
+    // The score is the member's own marks added up, so it stands without the assistant.
+    const report = { dimensions, assistantAnswered: answer !== null, ...answer };
 
     const { data: row, error } = await supabase
       .from("sme_control_assessments")
@@ -594,28 +589,21 @@ export const askSmeAssistant = createServerFn({ method: "POST" })
 المؤسسة: ${ctx.company?.legal_name ?? "غير محددة"}
 القطاع: ${ctx.company?.sector ?? "—"}
 هامش صافي: ${kpis.profitability?.netMargin ?? "—"}%
-Runway: ${kpis.liquidity?.runwayMonths ?? "—"} شهر
+الخزينة تغطي: ${kpis.liquidity?.coverMonths ?? "غير محسوب"} شهر من المصاريف
 تنبيهات مخاطر: ${alerts.length}
 `;
 
-    try {
-      const { generateText } = await import("ai");
-      const { resolveChatModel } = await import("@/lib/ai-model.server");
-      const { model } = resolveChatModel();
-      const { text } = await generateText({
-        model,
-        prompt: `أنت مساعد ذكي للمسير (SME) في الجزائر. أجب بالعربية بشكل عملي ومختصر.
+    const { askForText } = await import("@/lib/assistant.server");
+    return {
+      answer: await askForText(
+        context.userId,
+        "sme question",
+        `أنت مساعد ذكي للمسير (SME) في الجزائر. أجب بالعربية بشكل عملي ومختصر.
 ${contextBlock}
 
 سؤال المسير: ${data.question}
 
 اشرح المؤشرات إن لزم واقترح حلولاً لتحسين الأداء وتقليل المخاطر.`,
-      });
-      return { answer: text };
-    } catch {
-      return {
-        answer:
-          "تعذّر الاتصال بالمساعد الذكي. تحقق من إعدادات AI أو أعد المحاولة. يمكنك مراجعة لوحة KPI والمخاطر يدوياً.",
-      };
-    }
+      ),
+    };
   });
