@@ -1,6 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { isMicroEnterprise, isSme, isStartup } from "@/lib/enterprise-access";
+import { smeFigures } from "@/lib/sme.functions";
+import { startupFigures } from "@/lib/startup.functions";
 
+/** The figures come in the order of the labels in `dashboard.index.tsx`, for each account. */
 export type DashboardStat = { value: string; hint: string };
 
 function maturityScore(
@@ -225,6 +229,55 @@ export const getDashboardStats = createServerFn({ method: "GET" })
       };
     }
 
+    if (isStartup(subtype)) {
+      const f = await startupFigures(supabase, userId);
+      const runway = f.growth.runwayMonths;
+      return {
+        stats: [
+          {
+            value: f.readinessScore !== null ? `${f.readinessScore}/100` : "—",
+            hint: f.readinessScore !== null ? "من آخر تقييم ذاتي" : "أجرِ التقييم الذاتي",
+          },
+          {
+            value: runway !== null ? String(runway) : "—",
+            hint: runway !== null ? "بالأشهر، حسب آخر فترة مالية" : "أضف بيانات KPI",
+          },
+          {
+            value: String(f.riskAlertCount),
+            hint: f.riskAlertCount ? "من بياناتك المالية وسجل المخاطر" : "لا تنبيهات حالياً",
+          },
+          {
+            value: String(f.openCompliance),
+            hint: f.openCompliance ? "تنبيهات تنتظر المعالجة" : "لا تنبيهات مفتوحة",
+          },
+        ] satisfies DashboardStat[],
+      };
+    }
+
+    if (isSme(subtype)) {
+      const f = await smeFigures(supabase, userId);
+      return {
+        stats: [
+          {
+            value: String(f.auditCount),
+            hint: f.auditCount ? "تقارير محفوظة" : "سجّل أول مهمة تدقيق",
+          },
+          {
+            value: String(f.riskAlertCount),
+            hint: f.riskAlertCount ? "من بياناتك المالية وسجل المخاطر" : "لا تنبيهات حالياً",
+          },
+          {
+            value: f.controlScore !== null ? `${f.controlScore}/100` : "—",
+            hint: f.controlScore !== null ? "من آخر تقييم للرقابة" : "قيّم الرقابة الداخلية",
+          },
+          {
+            value: String(f.dueObligations),
+            hint: f.dueObligations ? "في رزنامة الامتثال" : "لا التزامات مستحقة",
+          },
+        ] satisfies DashboardStat[],
+      };
+    }
+
     const [
       { data: periods },
       { data: company },
@@ -245,6 +298,37 @@ export const getDashboardStats = createServerFn({ method: "GET" })
     const sorted = [...(periods ?? [])].sort((a, b) => a.period_end.localeCompare(b.period_end));
     const latest = sorted[sorted.length - 1] ?? null;
     const score = maturityScore(latest, !!company);
+
+    if (isMicroEnterprise(subtype)) {
+      const [{ data: works }, { count: plans }] = await Promise.all([
+        supabase
+          .from("cde_works")
+          .select("module")
+          .eq("user_id", userId)
+          .neq("module", "financial"),
+        supabase
+          .from("financial_plans")
+          .select("user_id", { count: "exact", head: true })
+          .eq("user_id", userId),
+      ]);
+      // The financial part of the memo is kept with the financial plans.
+      const drafts = (works?.length ?? 0) + (plans ? 1 : 0);
+      const reportsCount = reports?.length ?? 0;
+      return {
+        stats: [
+          { value: "6", hint: "سوق، SWOT، BMC، تقني، تكاليف، مالي" },
+          { value: String(drafts), hint: drafts ? "من 6 وحدات" : "ابدأ أول وحدة" },
+          {
+            value: latest ? String(score) : "—",
+            hint: latest ? "من آخر فترة مالية" : "قيّم مؤسستك",
+          },
+          {
+            value: String(reportsCount),
+            hint: reportsCount ? "تقارير محفوظة" : "أنشئ أول تقرير",
+          },
+        ] satisfies DashboardStat[],
+      };
+    }
 
     const openRisks = (risks ?? []).filter((r) => r.status !== "closed").length;
     const monthStart = new Date();

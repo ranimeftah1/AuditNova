@@ -3,7 +3,8 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requireStartupAccount } from "@/lib/enterprise-access";
 import { z } from "zod";
 import { BMC_GENERATION_PROMPT, bmcBlocksSchema } from "@/lib/bmc";
-import type { Json } from "@/integrations/supabase/types";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database, Json } from "@/integrations/supabase/types";
 
 const startupAuth = [requireSupabaseAuth, requireStartupAccount] as const;
 
@@ -188,41 +189,43 @@ export const listStartupAssessments = createServerFn({ method: "GET" })
     return { assessments: data ?? [] };
   });
 
+/** The four figures of a startup, for its services page and for its home page. */
+export async function startupFigures(supabase: SupabaseClient<Database>, userId: string) {
+  const ctx = await loadContext(supabase, userId);
+  const growth = computeGrowthMetrics(ctx.periods);
+  const riskAlerts = ruleBasedRiskAlerts(ctx.periods, ctx.risks);
+
+  let readinessScore: number | null = null;
+  const { data: latestReadiness, error: readErr } = await supabase
+    .from("startup_assessments")
+    .select("score,created_at")
+    .eq("user_id", userId)
+    .eq("kind", "readiness")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!readErr && latestReadiness) readinessScore = latestReadiness.score;
+
+  let openCompliance = 0;
+  const { count, error: compErr } = await supabase
+    .from("startup_compliance_alerts")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("status", "open");
+  if (!compErr) openCompliance = count ?? 0;
+
+  return {
+    readinessScore,
+    growth,
+    riskAlertCount: riskAlerts.length,
+    openCompliance,
+    hasCompany: !!ctx.company,
+  };
+}
+
 export const getStartupOverview = createServerFn({ method: "GET" })
   .middleware([...startupAuth])
-  .handler(async ({ context }) => {
-    const { supabase, userId } = context;
-    const ctx = await loadContext(supabase, userId);
-    const growth = computeGrowthMetrics(ctx.periods);
-    const riskAlerts = ruleBasedRiskAlerts(ctx.periods, ctx.risks);
-
-    let readinessScore: number | null = null;
-    const { data: latestReadiness, error: readErr } = await supabase
-      .from("startup_assessments")
-      .select("score,created_at")
-      .eq("user_id", userId)
-      .eq("kind", "readiness")
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    if (!readErr && latestReadiness) readinessScore = latestReadiness.score;
-
-    let openCompliance = 0;
-    const { count, error: compErr } = await supabase
-      .from("startup_compliance_alerts")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", userId)
-      .eq("status", "open");
-    if (!compErr) openCompliance = count ?? 0;
-
-    return {
-      readinessScore,
-      growth,
-      riskAlertCount: riskAlerts.length,
-      openCompliance,
-      hasCompany: !!ctx.company,
-    };
-  });
+  .handler(({ context }) => startupFigures(context.supabase, context.userId));
 
 export const getGrowthDashboard = createServerFn({ method: "GET" })
   .middleware([...startupAuth])
