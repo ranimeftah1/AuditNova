@@ -79,6 +79,7 @@ import { Route as AuthenticatedDashboardAiChatThreadIdRouteImport } from './rout
 import { Route as AuthenticatedDashboardAdminUsersRouteImport } from './routes/_authenticated/dashboard.admin.users'
 import { Route as AuthenticatedDashboardAdminPagesRouteImport } from './routes/_authenticated/dashboard.admin.pages'
 import { Route as AuthenticatedDashboardAdminNotificationsRouteImport } from './routes/_authenticated/dashboard.admin.notifications'
+import { Route as AuthenticatedDashboardAdminMessagesRouteImport } from './routes/_authenticated/dashboard.admin.messages'
 import { Route as AuthenticatedDashboardAdminCoursesRouteImport } from './routes/_authenticated/dashboard.admin.courses'
 import { Route as AuthenticatedDashboardAdminContentRouteImport } from './routes/_authenticated/dashboard.admin.content'
 
@@ -488,6 +489,12 @@ const AuthenticatedDashboardAdminNotificationsRoute =
     path: '/notifications',
     getParentRoute: () => AuthenticatedDashboardAdminRoute,
   } as any)
+const AuthenticatedDashboardAdminMessagesRoute =
+  AuthenticatedDashboardAdminMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedDashboardAdminRoute,
+  } as any)
 const AuthenticatedDashboardAdminCoursesRoute =
   AuthenticatedDashboardAdminCoursesRouteImport.update({
     id: '/courses',
@@ -560,6 +567,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/admin/content': typeof AuthenticatedDashboardAdminContentRoute
   '/dashboard/admin/courses': typeof AuthenticatedDashboardAdminCoursesRoute
+  '/dashboard/admin/messages': typeof AuthenticatedDashboardAdminMessagesRoute
   '/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
   '/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
   '/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
@@ -630,6 +638,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/admin/content': typeof AuthenticatedDashboardAdminContentRoute
   '/dashboard/admin/courses': typeof AuthenticatedDashboardAdminCoursesRoute
+  '/dashboard/admin/messages': typeof AuthenticatedDashboardAdminMessagesRoute
   '/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
   '/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
   '/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
@@ -705,6 +714,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/_authenticated/dashboard/admin/content': typeof AuthenticatedDashboardAdminContentRoute
   '/_authenticated/dashboard/admin/courses': typeof AuthenticatedDashboardAdminCoursesRoute
+  '/_authenticated/dashboard/admin/messages': typeof AuthenticatedDashboardAdminMessagesRoute
   '/_authenticated/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
   '/_authenticated/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
   '/_authenticated/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
@@ -780,6 +790,7 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/dashboard/admin/content'
     | '/dashboard/admin/courses'
+    | '/dashboard/admin/messages'
     | '/dashboard/admin/notifications'
     | '/dashboard/admin/pages'
     | '/dashboard/admin/users'
@@ -850,6 +861,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/dashboard/admin/content'
     | '/dashboard/admin/courses'
+    | '/dashboard/admin/messages'
     | '/dashboard/admin/notifications'
     | '/dashboard/admin/pages'
     | '/dashboard/admin/users'
@@ -924,6 +936,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/'
     | '/_authenticated/dashboard/admin/content'
     | '/_authenticated/dashboard/admin/courses'
+    | '/_authenticated/dashboard/admin/messages'
     | '/_authenticated/dashboard/admin/notifications'
     | '/_authenticated/dashboard/admin/pages'
     | '/_authenticated/dashboard/admin/users'
@@ -1447,6 +1460,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardAdminNotificationsRouteImport
       parentRoute: typeof AuthenticatedDashboardAdminRoute
     }
+    '/_authenticated/dashboard/admin/messages': {
+      id: '/_authenticated/dashboard/admin/messages'
+      path: '/messages'
+      fullPath: '/dashboard/admin/messages'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedDashboardAdminRoute
+    }
     '/_authenticated/dashboard/admin/courses': {
       id: '/_authenticated/dashboard/admin/courses'
       path: '/courses'
@@ -1467,6 +1487,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedDashboardAdminRouteChildren {
   AuthenticatedDashboardAdminContentRoute: typeof AuthenticatedDashboardAdminContentRoute
   AuthenticatedDashboardAdminCoursesRoute: typeof AuthenticatedDashboardAdminCoursesRoute
+  AuthenticatedDashboardAdminMessagesRoute: typeof AuthenticatedDashboardAdminMessagesRoute
   AuthenticatedDashboardAdminNotificationsRoute: typeof AuthenticatedDashboardAdminNotificationsRoute
   AuthenticatedDashboardAdminPagesRoute: typeof AuthenticatedDashboardAdminPagesRoute
   AuthenticatedDashboardAdminUsersRoute: typeof AuthenticatedDashboardAdminUsersRoute
@@ -1479,6 +1500,8 @@ const AuthenticatedDashboardAdminRouteChildren: AuthenticatedDashboardAdminRoute
       AuthenticatedDashboardAdminContentRoute,
     AuthenticatedDashboardAdminCoursesRoute:
       AuthenticatedDashboardAdminCoursesRoute,
+    AuthenticatedDashboardAdminMessagesRoute:
+      AuthenticatedDashboardAdminMessagesRoute,
     AuthenticatedDashboardAdminNotificationsRoute:
       AuthenticatedDashboardAdminNotificationsRoute,
     AuthenticatedDashboardAdminPagesRoute:

@@ -1,14 +1,18 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import {
   LayoutDashboard,
   Users,
   GraduationCap,
   FolderKanban,
   Megaphone,
+  Mail,
   Map,
   ShieldCheck,
 } from "lucide-react";
 import { ensureAdmin } from "@/lib/admin-access";
+import { adminListContactMessages } from "@/lib/contact.functions";
+import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { cn } from "@/lib/utils";
 import { tr, trDeep } from "@/lib/tr";
 
@@ -25,12 +29,19 @@ const TABS = trDeep([
   { to: "/dashboard/admin/users", label: "المستخدمون والاشتراكات", icon: Users },
   { to: "/dashboard/admin/courses", label: "الدورات", icon: GraduationCap },
   { to: "/dashboard/admin/content", label: "المحتوى", icon: FolderKanban },
+  { to: "/dashboard/admin/messages", label: "الرسائل", icon: Mail },
   { to: "/dashboard/admin/notifications", label: "الإشعارات", icon: Megaphone },
   { to: "/dashboard/admin/pages", label: "صفحات المنصة", icon: Map },
 ] as const);
 
 function AdminLayout() {
   const path = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") });
+  const messagesFn = useTypedServerFn(adminListContactMessages);
+  const { data: messages } = useQuery({
+    queryKey: ["admin-messages"],
+    queryFn: () => messagesFn(),
+  });
+  const waiting = messages?.filter((m) => !m.handled_at).length ?? 0;
   return (
     <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-4">
       <div className="flex items-center gap-2">
@@ -58,6 +69,11 @@ function AdminLayout() {
             >
               <t.icon className="h-4 w-4" />
               {t.label}
+              {t.to === "/dashboard/admin/messages" && waiting > 0 && (
+                <span className="rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground tabular-nums">
+                  {waiting}
+                </span>
+              )}
             </Link>
           );
         })}

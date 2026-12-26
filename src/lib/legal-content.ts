@@ -3,7 +3,7 @@
  * Written against Algerian Law 18-07 on personal data, as amended by Law 25-11 (2025).
  * Bump LEGAL_VERSION whenever the text changes: signup stores the version the user accepted.
  */
-export const LEGAL_VERSION = "2026-12-24";
+export const LEGAL_VERSION = "2026-12-26";
 export const LEGAL_CONTACT_EMAIL = "ranimeftah1@gmail.com";
 
 export type LegalSection = { h: string; p?: string[]; list?: string[] };
@@ -15,7 +15,7 @@ const E = LEGAL_CONTACT_EMAIL;
 export const PRIVACY: Record<Lang, LegalDoc> = {
   ar: {
     title: "سياسة الخصوصية",
-    updated: "آخر تحديث: 23 ديسمبر 2026",
+    updated: "آخر تحديث: 26 ديسمبر 2026",
     intro:
       "توضح هذه السياسة كيف تجمع منصة AuditNova معطياتك الشخصية وتستعملها وتحميها، طبقاً للقانون رقم 18-07 المتعلق بحماية الأشخاص الطبيعيين في مجال معالجة المعطيات ذات الطابع الشخصي، المعدّل والمتمّم بالقانون رقم 25-11.",
     sections: [
@@ -34,6 +34,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "محتوى المحادثات مع المساعد الذكي والملفات التي ترفعها.",
           "ما تكتبه في مجتمع أوديتنوفا (منشورات، ردود، تصويت) وفي الغرف (رسائل، قرارات، محاضر).",
           "صوتك في الغرف إذا دخلت بالميكروفون: ينتقل مباشرة ومشفّراً بين متصفحات الأعضاء. لا نسجّله ولا نحتفظ به.",
+          "ما تكتبه في صفحة «اتصل بنا»: اسمك وبريدك ورسالتك.",
           "معطيات تقنية ضرورية لتشغيل الخدمة: جلسة الدخول، اللغة والمظهر المحفوظان في متصفحك.",
         ],
       },
@@ -67,6 +68,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         h: "مدة الحفظ",
         p: [
           "نحتفظ بمعطياتك ما دام حسابك مفتوحاً. عند طلب الحذف نمحو الحساب وكل المعطيات المرتبطة به في أجل أقصاه 30 يوماً، باستثناء ما يفرض القانون الاحتفاظ به. قد تبقى نسخ في النسخ الاحتياطية لمزود الاستضافة حتى انتهاء دورتها.",
+          "رسائل صفحة «اتصل بنا» نستعملها للرد عليك فقط، ونمحوها بعد 12 شهراً، أو قبل ذلك إذا طلبت.",
         ],
       },
       {
@@ -99,7 +101,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
   },
   fr: {
     title: "Politique de confidentialité",
-    updated: "Dernière mise à jour : 23 décembre 2026",
+    updated: "Dernière mise à jour : 26 décembre 2026",
     intro:
       "Cette politique explique comment AuditNova collecte, utilise et protège vos données personnelles, conformément à la loi n° 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée et complétée par la loi n° 25-11.",
     sections: [
@@ -118,6 +120,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Contenu des échanges avec l'assistant IA et fichiers que vous déposez.",
           "Ce que vous écrivez dans la Communauté AuditNova (publications, réponses, votes) et dans les salles de travail (messages, décisions, procès-verbaux).",
           "Votre voix dans les salles, si vous activez le micro : elle circule en direct et chiffrée entre les navigateurs des membres. Nous ne l'enregistrons pas et ne la conservons pas.",
+          "Ce que vous écrivez sur la page « Contact » : votre nom, votre e-mail et votre message.",
           "Données techniques nécessaires au service : session de connexion, langue et thème enregistrés dans votre navigateur.",
         ],
       },
@@ -151,6 +154,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         h: "Durée de conservation",
         p: [
           "Vos données sont conservées tant que votre compte est ouvert. Sur demande de suppression, le compte et ses données sont effacés sous 30 jours au plus, sauf obligation légale de conservation. Des copies peuvent subsister dans les sauvegardes de l'hébergeur jusqu'à la fin de leur cycle.",
+          "Les messages de la page « Contact » servent uniquement à vous répondre. Ils sont effacés après 12 mois, ou avant si vous le demandez.",
         ],
       },
       {
@@ -183,7 +187,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
   },
   en: {
     title: "Privacy policy",
-    updated: "Last updated: 23 December 2026",
+    updated: "Last updated: 26 December 2026",
     intro:
       "This policy explains how AuditNova collects, uses and protects your personal data, in line with Algerian Law No. 18-07 on the protection of natural persons in the processing of personal data, as amended by Law No. 25-11.",
     sections: [
@@ -202,6 +206,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Conversations with the AI assistant and files you upload.",
           "What you write in the AuditNova Community (posts, replies, votes) and in work rooms (messages, decisions, minutes).",
           "Your voice in the rooms, if you turn on the microphone: it travels live and encrypted between the members' browsers. We do not record or keep it.",
+          "What you write on the contact page: your name, email and message.",
           "Technical data needed to run the service: sign-in session, language and theme stored in your browser.",
         ],
       },
@@ -235,6 +240,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         h: "Retention",
         p: [
           "We keep your data while your account is open. When you ask for deletion, the account and its data are erased within 30 days at most, except where the law requires us to keep them. Copies may remain in the hosting provider's backups until their cycle ends.",
+          "Messages from the contact page are used only to answer you. They are erased after 12 months, or earlier if you ask.",
         ],
       },
       {

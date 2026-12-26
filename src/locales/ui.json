@@ -7422,5 +7422,89 @@
  "من 6 وحدات": {
   "fr": "Sur 6 modules",
   "en": "Of 6 modules"
+ },
+ "رسالة جديدة من صفحة «اتصل بنا»": {
+  "fr": "Nouveau message de la page « Contact »",
+  "en": "New message from the contact page"
+ },
+ "وصلتنا رسائلك السابقة. يمكنك إرسال رسالة أخرى غداً.": {
+  "fr": "Vos messages précédents nous sont bien arrivés. Vous pourrez en envoyer un autre demain.",
+  "en": "We received your earlier messages. You can send another one tomorrow."
+ },
+ "وصلتنا رسائل كثيرة في هذه الساعة. ما كتبته باقٍ في الصفحة، فأعد المحاولة لاحقاً.": {
+  "fr": "Nous recevons beaucoup de messages en ce moment. Votre texte reste sur la page : réessayez plus tard.",
+  "en": "We are receiving many messages at the moment. Your text stays on the page: try again later."
+ },
+ "ما كتبته باقٍ في الصفحة. أعد المحاولة بعد قليل.": {
+  "fr": "Votre texte reste sur la page. Réessayez dans un moment.",
+  "en": "Your text stays on the page. Try again in a moment."
+ },
+ "لم يجب المساعد الآن، فلم نحفظ أي نتيجة. ما كتبته باقٍ في الصفحة: أعد المحاولة بعد قليل.": {
+  "fr": "L'assistant n'a pas répondu : aucun résultat n'a été enregistré. Votre texte reste sur la page, réessayez dans un moment.",
+  "en": "The assistant did not answer, so no result was saved. Your text stays on the page: try again in a moment."
+ },
+ "حُذفت الرسالة": {
+  "fr": "Message supprimé",
+  "en": "Message deleted"
+ },
+ "نُسخ العنوان": {
+  "fr": "Adresse copiée",
+  "en": "Address copied"
+ },
+ "لم يُنسخ العنوان. حدّده وانسخه بيدك.": {
+  "fr": "L'adresse n'a pas été copiée. Sélectionnez-la et copiez-la à la main.",
+  "en": "The address was not copied. Select it and copy it by hand."
+ },
+ "في انتظار الرد": {
+  "fr": "À traiter",
+  "en": "Waiting for an answer"
+ },
+ "تم الرد عليها": {
+  "fr": "Traités",
+  "en": "Answered"
+ },
+ "ما يكتبه الزوار في صفحة «اتصل بنا». الرد يخرج من بريدك أنت. تُمحى الرسائل بعد 12 شهراً.": {
+  "fr": "Ce que les visiteurs écrivent sur la page « Contact ». La réponse part de votre propre messagerie. Les messages sont effacés après 12 mois.",
+  "en": "What visitors write on the contact page. The answer goes out from your own mailbox. Messages are erased after 12 months."
+ },
+ "لم تُعالج أي رسالة بعد.": {
+  "fr": "Aucun message traité pour l'instant.",
+  "en": "No message answered yet."
+ },
+ "لا توجد رسالة تنتظر الرد.": {
+  "fr": "Aucun message en attente.",
+  "en": "No message is waiting for an answer."
+ },
+ "الرد بالبريد": {
+  "fr": "Répondre par e-mail",
+  "en": "Answer by email"
+ },
+ "نسخ العنوان": {
+  "fr": "Copier l'adresse",
+  "en": "Copy the address"
+ },
+ "إعادتها إلى الانتظار": {
+  "fr": "Remettre en attente",
+  "en": "Put back to waiting"
+ },
+ "حذف رسالة {{v0}}؟": {
+  "fr": "Supprimer le message de {{v0}} ?",
+  "en": "Delete the message from {{v0}}?"
+ },
+ "تُمحى الرسالة والعنوان نهائياً، ولا يمكن استرجاعهما.": {
+  "fr": "Le message et l'adresse sont effacés définitivement.",
+  "en": "The message and the address are erased for good."
+ },
+ "الإبقاء عليها": {
+  "fr": "Le garder",
+  "en": "Keep it"
+ },
+ "حذف الرسالة": {
+  "fr": "Supprimer le message",
+  "en": "Delete the message"
+ },
+ "نقلها إلى «تم الرد عليها»": {
+  "fr": "Marquer comme traité",
+  "en": "Mark as answered"
  }
 }
