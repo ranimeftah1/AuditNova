@@ -50,10 +50,20 @@ const pick = <T>(rand: () => number, items: readonly T[]): T =>
 const between = (rand: () => number, min: number, max: number, step: number) =>
   min + Math.floor(rand() * (Math.floor((max - min) / step) + 1)) * step;
 
-/** Money as it is written in the texts: grouped, and kept left to right inside Arabic. */
-export const dz = (n: number) =>
-  `\u2066${n.toLocaleString("fr-DZ", { maximumFractionDigits: 2 })}\u2069`;
-const percent = (rate: number) => `\u2066${roundDzd(rate * 100)}%\u2069`;
+const num = (n: number) =>
+  n.toLocaleString("fr-DZ", {
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+/** Figures and sums stay left to right inside Arabic. */
+const ltr = (text: string) => `\u2066${text}\u2069`;
+/** Money as it is written in the texts. */
+export const dz = (n: number) => ltr(num(n));
+const rateOf = (rate: number) => `${roundDzd(rate * 100)}%`;
+const percent = (rate: number) => ltr(rateOf(rate));
+/** One line of the solution: what is worked out, and the sum. */
+const line = (say: Say, label: string, sum: string, vars?: Record<string, string>) =>
+  say("{{v0}}: {{v1}} دج", { v0: say(label, vars), v1: ltr(sum) });
 
 export const TOPICS: Topic[] = [
   {
@@ -83,17 +93,9 @@ export const TOPICS: Topic[] = [
           { id: "ttc", label: "المبلغ الإجمالي (TTC)", answer: t.totalTtc },
         ],
         steps: [
-          say("HT = {{v0}} × {{v1}} = {{v2}} دج", {
-            v0: quantity,
-            v1: dz(unitPrice),
-            v2: dz(t.totalHt),
-          }),
-          say("TVA = {{v0}} × {{v1}} = {{v2}} دج", {
-            v0: dz(t.totalHt),
-            v1: percent(rate),
-            v2: dz(t.totalTva),
-          }),
-          say("TTC = HT + TVA = {{v0}} دج", { v0: dz(t.totalTtc) }),
+          line(say, "HT", `${quantity} × ${num(unitPrice)} = ${num(t.totalHt)}`),
+          line(say, "TVA", `${num(t.totalHt)} × ${rateOf(rate)} = ${num(t.totalTva)}`),
+          line(say, "TTC", `${num(t.totalHt)} + ${num(t.totalTva)} = ${num(t.totalTtc)}`),
         ],
       };
     },
@@ -143,14 +145,14 @@ export const TOPICS: Topic[] = [
         fields,
         steps: sale
           ? [
-              say("الزبون مدين بكل المبلغ: ح/411 = {{v0}} دج", { v0: dz(t.totalTtc) }),
-              say("الإيراد خارج الرسم: ح/{{v0}} = {{v1}} دج", { v0: account, v1: dz(t.totalHt) }),
-              say("TVA المحصّلة دين للدولة: ح/4457 = {{v0}} دج", { v0: dz(t.totalTva) }),
+              line(say, "الزبون مدين بكل المبلغ (ح/411)", num(t.totalTtc)),
+              line(say, "الإيراد خارج الرسم (ح/{{v0}})", num(t.totalHt), { v0: account }),
+              line(say, "TVA المحصّلة، دين للدولة (ح/4457)", num(t.totalTva)),
             ]
           : [
-              say("المشتريات خارج الرسم: ح/{{v0}} = {{v1}} دج", { v0: account, v1: dz(t.totalHt) }),
-              say("TVA القابلة للاسترجاع: ح/4456 = {{v0}} دج", { v0: dz(t.totalTva) }),
-              say("المورد دائن بكل المبلغ: ح/401 = {{v0}} دج", { v0: dz(t.totalTtc) }),
+              line(say, "المشتريات خارج الرسم (ح/{{v0}})", num(t.totalHt), { v0: account }),
+              line(say, "TVA القابلة للاسترجاع (ح/4456)", num(t.totalTva)),
+              line(say, "المورد دائن بكل المبلغ (ح/401)", num(t.totalTtc)),
             ],
       };
     },
@@ -180,21 +182,12 @@ export const TOPICS: Topic[] = [
           { id: "sales", label: "رقم الأعمال عند هذا العدد", answer: units * price },
         ],
         steps: [
-          say("الهامش = {{v0}} − {{v1}} = {{v2}} دج", {
-            v0: dz(price),
-            v1: dz(variable),
-            v2: dz(margin),
+          line(say, "الهامش", `${num(price)} − ${num(variable)} = ${num(margin)}`),
+          say("العدد: {{v0}}، ويُدوَّر إلى الأعلى: {{v1}} وحدة", {
+            v0: ltr(`${num(fixed)} ÷ ${num(margin)} = ${num(roundDzd(fixed / margin))}`),
+            v1: dz(units),
           }),
-          say("العدد = {{v0}} ÷ {{v1}}، ويُدوَّر إلى الأعلى = {{v2}} وحدة", {
-            v0: dz(fixed),
-            v1: dz(margin),
-            v2: dz(units),
-          }),
-          say("رقم الأعمال = {{v0}} × {{v1}} = {{v2}} دج", {
-            v0: dz(units),
-            v1: dz(price),
-            v2: dz(units * price),
-          }),
+          line(say, "رقم الأعمال", `${num(units)} × ${num(price)} = ${num(units * price)}`),
         ],
       };
     },
@@ -214,31 +207,43 @@ export const TOPICS: Topic[] = [
       const p = calcPayrollLine({ employeeName: "", grossSalary: gross });
       const scale = roundDzd(irgFromBareme(p.taxableBase));
       const steps = [
-        say("CNAS = {{v0}} × 9% = {{v1}} دج", { v0: dz(gross), v1: dz(p.cnasEmployee) }),
-        say("الأساس الخاضع للضريبة = {{v0}} دج", { v0: dz(p.taxableBase) }),
+        line(say, "CNAS", `${num(gross)} × 9% = ${num(p.cnasEmployee)}`),
+        line(
+          say,
+          "الأساس الخاضع للضريبة",
+          `${num(gross)} − ${num(p.cnasEmployee)} = ${num(p.taxableBase)}`,
+        ),
       ];
       if (p.taxableBase <= 30000) {
-        steps.push(say("الأساس لا يتجاوز 30 000 دج: الأجر معفى من IRG."));
+        steps.push(say("الأساس لا يتجاوز {{v0}} دج: الأجر معفى من IRG.", { v0: dz(30000) }));
       } else {
         const abatement = Math.min(1500, Math.max(1000, roundDzd(scale * 0.4)));
+        const rest = roundDzd(scale - abatement);
         steps.push(
-          say("IRG حسب السلم = {{v0}} دج", { v0: dz(scale) }),
-          say("التخفيض 40%، بين 1 000 و1 500 دج = {{v0}} دج", { v0: dz(abatement) }),
+          line(say, "IRG حسب السلم", num(scale)),
+          say("التخفيض 40%، بين {{v0}} و{{v1}} دج: {{v2}} دج", {
+            v0: dz(1000),
+            v1: dz(1500),
+            v2: dz(abatement),
+          }),
         );
         if (p.taxableBase <= 35000) {
           steps.push(
-            say("بين 30 000 و35 000 دج تخفيض ثانٍ: IRG = (الباقي × 137 ÷ 51) − (27 925 ÷ 8)"),
+            say("تخفيض ثانٍ لأن الأساس بين {{v0}} و{{v1}} دج: {{v2}}", {
+              v0: dz(30000),
+              v1: dz(35000),
+              v2: ltr(`(${num(rest)} × 137 ÷ 51) − (${num(27925)} ÷ 8)`),
+            }),
           );
         }
-        steps.push(say("IRG المقتطع = {{v0}} دج", { v0: dz(calcIrgFromTaxable(p.taxableBase)) }));
+        steps.push(line(say, "IRG المقتطع", num(calcIrgFromTaxable(p.taxableBase))));
       }
       steps.push(
-        say("الصافي = {{v0}} − {{v1}} − {{v2}} = {{v3}} دج", {
-          v0: dz(gross),
-          v1: dz(p.cnasEmployee),
-          v2: dz(p.irg),
-          v3: dz(p.netSalary),
-        }),
+        line(
+          say,
+          "الصافي",
+          `${num(gross)} − ${num(p.cnasEmployee)} − ${num(p.irg)} = ${num(p.netSalary)}`,
+        ),
       );
       return {
         story: [say("عامل أجره الخام في الشهر {{v0}} دج.", { v0: dz(gross) })],
@@ -292,14 +297,15 @@ export const TOPICS: Topic[] = [
           { id: "carry", label: "الرصيد المنقول إلى الشهر القادم", answer: g.creditToCarry },
         ],
         steps: [
-          say("المحصّلة = {{v0}} × 19% = {{v1}} دج", { v0: dz(sales), v1: dz(g.collectee) }),
-          say("القابلة للاسترجاع = {{v0}} × 19% = {{v1}} دج", {
-            v0: dz(purchases),
-            v1: dz(g.deductible),
-          }),
-          say("الفرق بعد الرصيد السابق = {{v0}} دج", {
-            v0: dz(roundDzd(g.collectee - g.deductible - credit)),
-          }),
+          line(say, "TVA المحصّلة", `${num(sales)} × 19% = ${num(g.collectee)}`),
+          line(say, "TVA القابلة للاسترجاع", `${num(purchases)} × 19% = ${num(g.deductible)}`),
+          line(
+            say,
+            "الفرق بعد الرصيد السابق",
+            `${num(g.collectee)} − ${num(g.deductible)} − ${num(credit)} = ${num(
+              roundDzd(g.collectee - g.deductible - credit),
+            )}`,
+          ),
           g.net > 0
             ? say("الفرق موجب: يُدفع مع G50 قبل 20 من الشهر الموالي.")
             : say("الفرق سالب أو معدوم: لا شيء يُدفع، والباقي رصيد للشهر القادم."),
@@ -328,18 +334,17 @@ export const TOPICS: Topic[] = [
           { id: "book", label: "القيمة الصافية في نهاية السنة الثانية", answer: d.bookAfterTwo },
         ],
         steps: [
-          say("القسط السنوي = {{v0}} ÷ {{v1}} = {{v2}} دج", {
-            v0: dz(cost),
-            v1: years,
-            v2: dz(d.full),
-          }),
-          say("السنة الأولى: {{v0}} شهراً من 12 = {{v1}} دج", { v0: d.months, v1: dz(d.first) }),
-          say("القيمة الصافية = {{v0}} − {{v1}} − {{v2}} = {{v3}} دج", {
-            v0: dz(cost),
-            v1: dz(d.first),
-            v2: dz(d.full),
-            v3: dz(d.bookAfterTwo),
-          }),
+          line(say, "القسط السنوي", `${num(cost)} ÷ ${years} = ${num(d.full)}`),
+          line(
+            say,
+            "السنة الأولى، حسب عدد الأشهر",
+            `${num(d.full)} × ${d.months} ÷ 12 = ${num(d.first)}`,
+          ),
+          line(
+            say,
+            "القيمة الصافية",
+            `${num(cost)} − ${num(d.first)} − ${num(d.full)} = ${num(d.bookAfterTwo)}`,
+          ),
         ],
       };
     },
@@ -372,11 +377,7 @@ export const TOPICS: Topic[] = [
           },
         ],
         steps: [
-          say("{{v0}} × {{v1}} = {{v2}} دج", {
-            v0: dz(turnover),
-            v1: percent(r.rate),
-            v2: dz(r.computed),
-          }),
+          line(say, "الحساب", `${num(turnover)} × ${rateOf(r.rate)} = ${num(r.computed)}`),
           r.atMinimum
             ? say("النتيجة أقل من الحد الأدنى: تُدفع {{v0}} دج مرة واحدة.", { v0: dz(r.minimum) })
             : say("النتيجة أكبر من الحد الأدنى ({{v0}} دج): تبقى كما هي.", { v0: dz(r.minimum) }),
@@ -420,23 +421,15 @@ export const TOPICS: Topic[] = [
           {
             id: "rate",
             label: "معدل IBS",
-            answer: `${Math.round(rate * 100)}%`,
+            answer: rateOf(rate),
             options: ["19%", "23%", "26%"],
           },
           { id: "ibs", label: "مبلغ IBS", answer: roundDzd(base * rate) },
         ],
         steps: [
-          say("الربح الجبائي = {{v0}} + {{v1}} = {{v2}} دج", {
-            v0: dz(profit),
-            v1: dz(add),
-            v2: dz(base),
-          }),
+          line(say, "الربح الجبائي", `${num(profit)} + ${num(add)} = ${num(base)}`),
           say("المعدلات: 19% للإنتاج، 23% للبناء والأشغال العمومية، 26% للباقي."),
-          say("IBS = {{v0}} × {{v1}} = {{v2}} دج", {
-            v0: dz(base),
-            v1: percent(rate),
-            v2: dz(roundDzd(base * rate)),
-          }),
+          line(say, "IBS", `${num(base)} × ${rateOf(rate)} = ${num(roundDzd(base * rate))}`),
         ],
       };
     },
@@ -473,9 +466,21 @@ export const TOPICS: Topic[] = [
           { id: "cash", label: "الخزينة الصافية", answer: fr - bfr },
         ],
         steps: [
-          say("FR = الأموال الدائمة − الأصول الثابتة = {{v0}} دج", { v0: dz(fr) }),
-          say("BFR = المخزون + الزبائن − الموردون = {{v0}} دج", { v0: dz(bfr) }),
-          say("الخزينة الصافية = FR − BFR = {{v0}} دج", { v0: dz(fr - bfr) }),
+          line(
+            say,
+            "FR، الأموال الدائمة ناقص الأصول الثابتة",
+            `${num(permanent)} − ${num(fixed)} = ${num(fr)}`,
+          ),
+          line(
+            say,
+            "BFR، المخزون زائد الزبائن ناقص الموردين",
+            `${num(stock)} + ${num(clients)} − ${num(suppliers)} = ${num(bfr)}`,
+          ),
+          line(
+            say,
+            "الخزينة الصافية، FR ناقص BFR",
+            `${num(fr)} − (${num(bfr)}) = ${num(fr - bfr)}`,
+          ),
         ],
       };
     },

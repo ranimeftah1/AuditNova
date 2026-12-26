@@ -64,7 +64,7 @@ type AccountType = "enterprise" | "professional" | "academic" | "investor";
 type Item = { titleKey: string; url: string; icon: LucideIcon };
 
 const SHARED: Item[] = [
-  { titleKey: "dashboard.welcome", url: "/dashboard", icon: LayoutDashboard },
+  { titleKey: "sidebar.home", url: "/dashboard", icon: LayoutDashboard },
   { titleKey: "sidebar.community", url: "/dashboard/community", icon: UsersRound },
   { titleKey: "sidebar.rooms", url: "/dashboard/rooms", icon: DoorOpen },
   { titleKey: "dashboard.aiChat", url: "/dashboard/ai-chat", icon: Bot },
@@ -269,9 +269,7 @@ export function AppSidebar({
                   >
                     <Link to={i.url}>
                       <i.icon className="h-4 w-4" />
-                      <span>
-                        {t(i.titleKey, { name: "" }).replace(",", "").trim() || t(i.titleKey)}
-                      </span>
+                      <span>{t(i.titleKey)}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

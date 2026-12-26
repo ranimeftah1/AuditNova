@@ -60,6 +60,12 @@ export function ChapterComments({ chapter, ownerId }: { chapter: string; ownerId
   const comments = (data ?? []).filter((c) => c.chapter === chapter);
   // Someone who works alone does not see an empty box on every page.
   if (!ownerId && !supervised && comments.length === 0) return null;
+  const write = (
+    <Button size="sm" variant="outline" onClick={() => setWriting(true)}>
+      <MessageSquareText aria-hidden /> {ownerId ? tr("أضف ملاحظة") : tr("اكتب للمشرف")}
+    </Button>
+  );
+  if (comments.length === 0 && !writing) return write;
 
   return (
     <section className="space-y-3 rounded-2xl border bg-card p-5" aria-label={tr("الملاحظات")}>
@@ -131,9 +137,7 @@ export function ChapterComments({ chapter, ownerId }: { chapter: string; ownerId
           </div>
         </div>
       ) : (
-        <Button size="sm" variant="outline" onClick={() => setWriting(true)}>
-          {ownerId ? tr("أضف ملاحظة") : tr("اكتب للمشرف")}
-        </Button>
+        write
       )}
     </section>
   );

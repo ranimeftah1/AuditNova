@@ -1,7 +1,7 @@
 import type { Memo } from "@/lib/cde.functions";
 import type { BmcBlockId } from "@/lib/bmc";
 import { SWOT_BOXES } from "@/components/memo/zones";
-import { buildPrintHtml, escapeHtml as e, openPrintDocument } from "@/lib/export-html-pdf";
+import { buildPrintHtml, escapeHtml, openPrintDocument } from "@/lib/export-html-pdf";
 import { computeFinancialPlan, formatDzd } from "@/lib/financial-plan";
 import { fmtDate } from "@/lib/format-time";
 import i18n from "@/lib/i18n";
@@ -13,8 +13,11 @@ import {
   type MemoChapter,
   type MemoContent,
 } from "@/lib/memo/content";
+import { joinDigits } from "@/lib/student/slide-layout";
 import { currentLang, tr } from "@/lib/tr";
 
+/** Every text of the page goes through here: escaped, its numbers kept in one piece. */
+export const e = (text: string) => escapeHtml(joinDigits(text));
 export const para = (text: string) => `<p class="text" dir="auto">${e(text)}</p>`;
 export const list = (items: string[], tag = "ul") =>
   `<${tag}>${items.map((x) => `<li dir="auto">${e(x)}</li>`).join("")}</${tag}>`;

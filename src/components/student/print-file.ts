@@ -1,5 +1,6 @@
 import {
   chapterHtml,
+  e,
   list,
   para,
   print,
@@ -11,7 +12,6 @@ import { academicYear } from "@/components/student/defense-source";
 import { INNOVATION_NAMES, PROTOTYPE_NAMES } from "@/components/student/ProjectEditors";
 import { levelName } from "@/components/student/StudentCards";
 import { TOOL_NAMES } from "@/components/student/ToolShell";
-import { escapeHtml as e } from "@/lib/export-html-pdf";
 import { fmtDate } from "@/lib/format-time";
 import i18n from "@/lib/i18n";
 import type { MemoChapter } from "@/lib/memo/content";

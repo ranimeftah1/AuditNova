@@ -4,8 +4,10 @@ import type { ReactNode } from "react";
 import { ChapterComments } from "@/components/memo/ChapterComments";
 import { SaveNote } from "@/components/memo/SaveNote";
 import { SuggestButton } from "@/components/memo/SuggestButton";
+import { stepLink } from "@/components/student/step-link";
 import { useStudentFile } from "@/components/student/student-context";
 import { Button } from "@/components/ui/button";
+import { stepsOf } from "@/lib/student/paths";
 import type { StudentTool } from "@/lib/student/works";
 import { tr } from "@/lib/tr";
 
@@ -44,6 +46,10 @@ export function ToolShell({ tool, children }: { tool: StudentTool; children: Rea
   const { memo } = store.file;
   const { done, total } = store.progress.tools[tool];
   const name = TOOL_NAMES[tool];
+  // The next piece of work along the path, whatever tool or chapter it is.
+  const work = stepsOf(store.file.journey.path ?? "academic").filter((s) => s.tool || s.chapter);
+  const at = work.findIndex((s) => s.tool === tool);
+  const after = at >= 0 ? work[at + 1] : undefined;
   return (
     <div className="mx-auto max-w-6xl space-y-5 p-4 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -85,6 +91,16 @@ export function ToolShell({ tool, children }: { tool: StudentTool; children: Rea
       </header>
       {children}
       <ChapterComments chapter={tool} />
+      <footer className="flex flex-wrap justify-between gap-2 border-t pt-4">
+        <Button asChild variant="ghost">
+          <Link to="/dashboard/graduation">
+            <ArrowRight className="me-1 h-4 w-4 ltr:rotate-180" /> {tr("عد إلى مساري")}
+          </Link>
+        </Button>
+        {after && (
+          <Button asChild>{stepLink(after, tr("التالي: {{v0}}", { v0: tr(after.title) }))}</Button>
+        )}
+      </footer>
     </div>
   );
 }

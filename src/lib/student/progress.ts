@@ -41,11 +41,18 @@ export function stepDone(
 
 export function pathProgress(at: FileProgress, supervised: boolean) {
   const { path } = at.journey;
-  if (!path) return { done: 0, total: 0, next: undefined as Step | undefined };
+  const none: Step | undefined = undefined;
+  if (!path) return { done: 0, total: 0, next: none, nextWork: none };
   // Becoming a company is an open door, not a duty: it does not hold the path back.
   const steps = stepsOf(path).filter((s) => !s.start);
   const left = steps.filter((s) => !stepDone(s, at, supervised).done);
-  return { done: steps.length - left.length, total: steps.length, next: left[0] };
+  return {
+    done: steps.length - left.length,
+    total: steps.length,
+    next: left[0] as Step | undefined,
+    /** The next one done on the platform itself. */
+    nextWork: left.find((s) => s.chapter || s.tool),
+  };
 }
 
 /** Whole days from today to a date, in the reader's own calendar. */

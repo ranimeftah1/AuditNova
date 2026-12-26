@@ -8,6 +8,7 @@ import { SaveNote } from "@/components/memo/SaveNote";
 import { CoverCard, DatesCard } from "@/components/student/StudentCards";
 import { SupervisorCard, useSupervisors } from "@/components/student/SupervisorCard";
 import { useMemoComments } from "@/components/memo/ChapterComments";
+import { stepLink } from "@/components/student/step-link";
 import { useStudentFile } from "@/components/student/student-context";
 import {
   AlertDialog,
@@ -29,30 +30,17 @@ import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 
-/** Where a step is done inside the platform. */
-export function StepLink({ step, children }: { step: Step; children: React.ReactNode }) {
-  if (step.chapter) {
-    return (
-      <Link to="/dashboard/cde/$module" params={{ module: step.chapter }}>
-        {children}
-      </Link>
-    );
-  }
-  return (
-    <Link to="/dashboard/graduation/$tool" params={{ tool: step.tool ?? "" }}>
-      {children}
-    </Link>
-  );
-}
-
 function StepRow({
   step,
   supervised,
   comments,
+  isNext,
 }: {
   step: Step;
   supervised: boolean;
   comments: number;
+  /** The first step left to do: the only one with a strong button. */
+  isNext: boolean;
 }) {
   const store = useStudentFile();
   const { journey } = store.file;
@@ -110,8 +98,8 @@ function StepRow({
         )}
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           {(step.chapter || step.tool) && (
-            <Button asChild size="sm" variant={part?.done ? "outline" : "default"}>
-              <StepLink step={step}>{part?.done ? tr("تابع") : tr("ابدأ")}</StepLink>
+            <Button asChild size="sm" variant={isNext ? "default" : "outline"}>
+              {stepLink(step, part?.done ? (done ? tr("راجع") : tr("تابع")) : tr("ابدأ"))}
             </Button>
           )}
           {part && !done && part.done > 0 && (
@@ -223,7 +211,7 @@ export function PathHub({ onChange }: { onChange: () => void }) {
   const { data: comments } = useMemoComments();
   const path = journey.path!;
   const info = PATHS[path];
-  const { done, total, next } = pathProgress(store.progress, supervised);
+  const { done, total, next, nextWork } = pathProgress(store.progress, supervised);
   const open = (id: string | undefined) =>
     (comments ?? []).filter((c) => c.chapter === id && !c.mine && !c.resolved_at).length;
 
@@ -272,12 +260,12 @@ export function PathHub({ onChange }: { onChange: () => void }) {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {next && (next.chapter || next.tool) && (
+            {nextWork && (
               <Button
                 asChild
                 className="bg-white text-slate-900 hover:bg-white/90 focus-visible:ring-white"
               >
-                <StepLink step={next}>{tr("تابع: {{v0}}", { v0: tr(next.title) })}</StepLink>
+                {stepLink(nextWork, tr("تابع: {{v0}}", { v0: tr(nextWork.title) }))}
               </Button>
             )}
             <Button
@@ -310,6 +298,7 @@ export function PathHub({ onChange }: { onChange: () => void }) {
                     step={step}
                     supervised={supervised}
                     comments={open(step.chapter ?? step.tool)}
+                    isNext={step.id === nextWork?.id}
                   />
                 ))}
               </ul>

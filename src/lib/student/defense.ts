@@ -190,9 +190,7 @@ export function buildSlides(src: DefenseSource, say: Say): Slide[] {
       rivals
         .slice(0, 4)
         .map((c) =>
-          c.weaknesses.trim()
-            ? say("{{v0}}: ينقصه {{v1}}", { v0: c.name.trim(), v1: c.weaknesses.trim() })
-            : c.name.trim(),
+          c.weaknesses.trim() ? `${c.name.trim()}: ${c.weaknesses.trim()}` : c.name.trim(),
         ),
     ),
     modelSlide,
@@ -212,7 +210,7 @@ export function buildSlides(src: DefenseSource, say: Say): Slide[] {
             totals.costs > 0 ? say("المصاريف: {{v0}}", { v0: money(totals.costs) }) : "",
             totals.revenue > 0 ? say("ما يبقى: {{v0}}", { v0: money(totals.result) }) : "",
             totals.payback
-              ? say("نسترجع الاستثمار في حوالي {{v0}} شهراً", { v0: totals.payback })
+              ? say("استرجاع الاستثمار: حوالي {{v0}} شهراً", { v0: totals.payback })
               : "",
           ])
         : [],

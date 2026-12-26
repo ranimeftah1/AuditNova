@@ -64,7 +64,10 @@ export function DefenseEditor({
     setExporting(true);
     try {
       const { exportDefense } = await import("@/components/student/export-pptx");
-      await exportDefense(file);
+      const empty = await exportDefense(file);
+      if (empty.length) {
+        toast.info(tr("نُزّل العرض دون الشرائح الفارغة: {{v0}}", { v0: empty.join("، ") }));
+      }
     } catch (e) {
       console.error("[defense] export failed:", e);
       toast.error(tr("لم يُنشأ ملف العرض. حاول مرة أخرى."));
@@ -143,7 +146,7 @@ export function DefenseEditor({
                 <span className="text-muted-foreground tabular-nums">{i + 1}</span>
                 <GrowText
                   aria-label={tr("عنوان الشريحة {{v0}}", { v0: i + 1 })}
-                  boxClassName="min-w-0 flex-1 text-lg font-bold"
+                  boxClassName="min-w-0 flex-1 rounded text-lg font-bold focus-within:ring-2 focus-within:ring-ring"
                   maxLength={200}
                   value={s.title}
                   placeholder={tr("عنوان الشريحة")}
@@ -200,7 +203,7 @@ export function DefenseEditor({
                 </span>
                 <GrowText
                   aria-label={tr("ملاحظات الشريحة {{v0}}", { v0: i + 1 })}
-                  boxClassName="mt-1 min-h-10 text-sm"
+                  boxClassName="mt-1 min-h-10 rounded text-sm focus-within:ring-2 focus-within:ring-ring"
                   maxLength={3000}
                   value={s.note}
                   onChange={(e) => setSlide(i, { note: e.target.value })}
@@ -247,7 +250,7 @@ export function DefenseEditor({
               )}
               <GrowText
                 aria-label={tr("جوابك: {{v0}}", { v0: tr(q.question) })}
-                boxClassName="mt-2 min-h-12 rounded-lg bg-background p-2 text-sm"
+                boxClassName="mt-2 min-h-12 rounded-lg border bg-background p-2 text-sm focus-within:ring-2 focus-within:ring-ring"
                 placeholder={tr("جوابك")}
                 maxLength={3000}
                 value={content.answers[q.id] ?? ""}

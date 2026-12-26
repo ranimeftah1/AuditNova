@@ -1,3 +1,4 @@
+import { allPairs, columnsOf, fitPoints, joinDigits } from "@/lib/student/slide-layout";
 import { describe, expect, it } from "vitest";
 import { emptyContent, MEMO_PARTS, type MemoContent } from "@/lib/memo/content";
 import {
@@ -210,5 +211,32 @@ describe("exercises", () => {
     expect(readNumber("-3000")).toBe(-3000);
     expect(readNumber("ألف")).toBeNull();
     expect(readNumber("")).toBeNull();
+  });
+});
+
+describe("the layout of the exported slides", () => {
+  it("keeps the groups of a number together, and leaves years alone", () => {
+    expect(joinDigits("حوالي 4 300 مستثمرة")).toBe("حوالي 4\u00a0300 مستثمرة");
+    expect(joinDigits("1 250 000 دج")).toBe("1\u00a0250\u00a0000 دج");
+    expect(joinDigits("في 2026 12500 وحدة")).toBe("في 2026 12500 وحدة");
+  });
+  it("uses large type for few words and smaller type for many", () => {
+    const few = fitPoints(["نقطة قصيرة", "نقطة ثانية"], 11.6, 4.85);
+    const many = fitPoints(Array(12).fill("جملة طويلة ".repeat(14)), 11.6, 4.85);
+    expect(few.size).toBe(30);
+    expect(many.size).toBeLessThan(20);
+    expect(many.after).toBeGreaterThanOrEqual(6);
+  });
+  it("reads pairs and columns, and gives up on plain sentences", () => {
+    expect(allPairs(["المبيعات: 100 دج", "المصاريف: 60 دج"])).toEqual([
+      { label: "المبيعات", value: "100 دج" },
+      { label: "المصاريف", value: "60 دج" },
+    ]);
+    expect(allPairs(["المبيعات: 100 دج", "جملة عادية"])).toBeNull();
+    expect(columnsOf(["لمن: أ", "لمن: ب", "كيف نربح: ج"])).toEqual([
+      { label: "لمن", items: ["أ", "ب"] },
+      { label: "كيف نربح", items: ["ج"] },
+    ]);
+    expect(columnsOf(["لمن: أ"])).toBeNull();
   });
 });
