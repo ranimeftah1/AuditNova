@@ -6,6 +6,7 @@ import {
   fmtDzdAr,
   openPrintDocument,
 } from "@/lib/export-html-pdf";
+import { loadXlsx } from "@/lib/browser-libs";
 import { isTrainingMode } from "@/lib/training-mode";
 
 export function exportInvoicePdf(opts: {
@@ -99,7 +100,7 @@ export function exportInvoiceExcel(opts: {
   buyer: Record<string, string | undefined>;
   totals: InvoiceTotals;
 }) {
-  import("xlsx").then((XLSX) => {
+  void loadXlsx().then((XLSX) => {
     const rows: (string | number)[][] = [
       ...(isTrainingMode() ? [["تدريب — SPÉCIMEN"]] : []),
       ["Facture", opts.invoiceNumber],

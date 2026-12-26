@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/select";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { calcAnnualTax } from "@/lib/tax.functions";
+import { fmtMoney as fmt } from "@/lib/format-time";
 
 export const Route = createFileRoute("/_authenticated/dashboard/annual-tax")({
   head: () => ({
@@ -23,13 +24,6 @@ export const Route = createFileRoute("/_authenticated/dashboard/annual-tax")({
   }),
   component: AnnualTaxPage,
 });
-
-const fmt = (n: number) =>
-  new Intl.NumberFormat("ar-DZ", {
-    style: "currency",
-    currency: "DZD",
-    maximumFractionDigits: 0,
-  }).format(n);
 
 function AnnualTaxPage() {
   const calcFn = useTypedServerFn(calcAnnualTax);

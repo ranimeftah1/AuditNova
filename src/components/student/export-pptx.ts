@@ -5,6 +5,7 @@ import { planProgress } from "@/lib/memo/content";
 import type { StudentFile } from "@/lib/student.functions";
 import type { Slide } from "@/lib/student/defense";
 import { allPairs, columnsOf, fitPoints, joinDigits, splitPoint } from "@/lib/student/slide-layout";
+import { loadPptx } from "@/lib/browser-libs";
 import { currentLang, tr } from "@/lib/tr";
 
 const NAVY = "001448";
@@ -30,7 +31,7 @@ type Run = PptxGenJS.TextProps;
  * Returns the titles of the slides left out because nothing is written on them.
  */
 export async function exportDefense(file: StudentFile): Promise<string[]> {
-  const { default: Pptx } = await import("pptxgenjs");
+  const { default: Pptx } = await loadPptx();
   const pptx = new Pptx();
   const rtl = currentLang() === "ar";
   const type = {

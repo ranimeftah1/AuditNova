@@ -1,4 +1,5 @@
 import { tr } from "@/lib/tr";
+import { loadXlsx } from "@/lib/browser-libs";
 
 export type AttachedFile = {
   id: string;
@@ -33,7 +34,7 @@ export function classifyFile(file: File): AttachedFile["kind"] | null {
 
 export async function parseSpreadsheetToText(file: File): Promise<string> {
   // The spreadsheet reader is large: it is downloaded when a file is attached.
-  const [XLSX, buf] = await Promise.all([import("xlsx"), file.arrayBuffer()]);
+  const [XLSX, buf] = await Promise.all([loadXlsx(), file.arrayBuffer()]);
   const wb = XLSX.read(buf, { type: "array" });
   const parts: string[] = [];
   for (const sheetName of wb.SheetNames) {

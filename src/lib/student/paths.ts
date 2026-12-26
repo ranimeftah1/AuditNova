@@ -376,7 +376,7 @@ export const PATHS: Record<GradPath, PathInfo> = {
             id: "p_file",
             title: "ابحث عن الأسبقية واكتب ملف البراءة",
             detail:
-              "سجّل ما وجدته في قواعد البراءات، ثم اكتب الوصف والمطالب والملخص. البحث الرسمي في INAPI يكلف 2 400 دج لكل موضوع.",
+              "سجّل ما وجدته في قواعد البراءات، ثم اكتب الوصف والمطالب والملخص. البحث الرسمي في INAPI يكلف 2\u00a0400 دج لكل موضوع.",
             tool: "patent",
             site: { name: "WIPO Patentscope", url: "https://patentscope.wipo.int" },
           },

@@ -6,6 +6,7 @@ import {
   fmtDzdAr,
   openPrintDocument,
 } from "@/lib/export-html-pdf";
+import { loadXlsx } from "@/lib/browser-libs";
 import { isTrainingMode } from "@/lib/training-mode";
 
 /** The taxe locale de solidarité, when this declaration is subject to it (older saved results have none). */
@@ -145,9 +146,10 @@ export function exportG50Excel(opts: {
   company: Record<string, string | number | null | undefined>;
   result: G50Result;
 }) {
-  import("xlsx").then((XLSX) => {
+  void loadXlsx().then((XLSX) => {
     const { company, result } = opts;
     const rows: (string | number)[][] = [
+      ...(isTrainingMode() ? [["تدريب — SPÉCIMEN"]] : []),
       ["AuditNova — Déclaration G50", result.period.label],
       ["Raison sociale", String(company.legal_name ?? "")],
       ["NIF", String(company.nif ?? "")],

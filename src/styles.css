@@ -101,6 +101,8 @@
 }
 
 .dark {
+  /* The browser's own parts (date icon, lists, scrollbars) follow the theme too. */
+  color-scheme: dark;
   --background: oklch(0.16 0.04 262);
   --foreground: oklch(0.98 0.005 250);
   --card: oklch(0.21 0.05 262);

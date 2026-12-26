@@ -7506,5 +7506,2749 @@
  "نقلها إلى «تم الرد عليها»": {
   "fr": "Marquer comme traité",
   "en": "Mark as answered"
+ },
+ "أضف ملاحظة": {
+  "fr": "Ajouter une remarque",
+  "en": "Add a note"
+ },
+ "اكتب للمشرف": {
+  "fr": "Écrire à l'encadrant",
+  "en": "Write to the supervisor"
+ },
+ "الملاحظات": {
+  "fr": "Remarques",
+  "en": "Notes"
+ },
+ "ملاحظاتك على هذا الجزء": {
+  "fr": "Vos remarques sur cette partie",
+  "en": "Your notes on this part"
+ },
+ "ملاحظات المشرف": {
+  "fr": "Remarques de l'encadrant",
+  "en": "Supervisor's notes"
+ },
+ "أعد فتحها": {
+  "fr": "Rouvrir",
+  "en": "Reopen"
+ },
+ "عولجت": {
+  "fr": "Traitée",
+  "en": "Dealt with"
+ },
+ "اكتب ملاحظة": {
+  "fr": "Écrire une remarque",
+  "en": "Write a note"
+ },
+ "ما الذي يجب تصحيحه أو توضيحه؟": {
+  "fr": "Que faut-il corriger ou préciser ?",
+  "en": "What should be corrected or made clearer?"
+ },
+ "رد على المشرف": {
+  "fr": "Répondre à l'encadrant",
+  "en": "Reply to the supervisor"
+ },
+ "أرسل الملاحظة": {
+  "fr": "Envoyer la remarque",
+  "en": "Send the note"
+ },
+ "عد إلى مساري": {
+  "fr": "Revenir à mon parcours",
+  "en": "Back to my path"
+ },
+ "ابدأ بعنوان المذكرة وموضوعها. تكتبهما مرة واحدة، وتستعملهما كل الأدوات.": {
+  "fr": "Commencez par le titre et le sujet du mémoire. Vous les écrivez une fois, tous les outils les reprennent.",
+  "en": "Start with the title and subject of the thesis. You write them once and every tool uses them."
+ },
+ "عنوان المذكرة": {
+  "fr": "Titre du mémoire",
+  "en": "Thesis title"
+ },
+ "الموضوع في سطرين أو ثلاثة": {
+  "fr": "Le sujet en deux ou trois lignes",
+  "en": "The subject in two or three lines"
+ },
+ "ماذا تدرس، أين، ولماذا يهم؟ المساعد الذكي يعتمد على هذا الوصف.": {
+  "fr": "Qu'étudiez-vous, où, et pourquoi est-ce important ? L'assistant s'appuie sur cette description.",
+  "en": "What are you studying, where, and why does it matter? The assistant relies on this description."
+ },
+ "احفظ العنوان": {
+  "fr": "Enregistrer le titre",
+  "en": "Save the title"
+ },
+ "عدّل العنوان": {
+  "fr": "Modifier le titre",
+  "en": "Edit the title"
+ },
+ "تحدّثت الشرائح من ملفك. ما عدّلته بيدك بقي كما هو.": {
+  "fr": "Diapositives mises à jour depuis votre dossier. Ce que vous avez modifié à la main n'a pas changé.",
+  "en": "Slides updated from your file. What you changed by hand stayed the same."
+ },
+ "نُزّل العرض دون الشرائح الفارغة: {{v0}}": {
+  "fr": "Présentation téléchargée sans les diapositives vides : {{v0}}",
+  "en": "Presentation downloaded without the empty slides: {{v0}}"
+ },
+ "لم يُنشأ ملف العرض. حاول مرة أخرى.": {
+  "fr": "Le fichier n'a pas été créé. Réessayez.",
+  "en": "The presentation file was not created. Try again."
+ },
+ "كل ما كتبته في ملفك يصبح شرائح: العنوان، المشكلة، السوق، الأرقام. ثم تعدّلها كما تريد وتنزّلها بصيغة PowerPoint.": {
+  "fr": "Tout ce que vous avez écrit devient des diapositives : titre, problème, marché, chiffres. Vous les modifiez ensuite et les téléchargez au format PowerPoint.",
+  "en": "Everything you wrote becomes slides: title, problem, market, figures. Then change them as you like and download them as PowerPoint."
+ },
+ "ابنِ الشرائح من ملفي": {
+  "fr": "Créer les diapositives depuis mon dossier",
+  "en": "Build the slides from my file"
+ },
+ "الوقت المسموح (دقيقة)": {
+  "fr": "Temps accordé (minutes)",
+  "en": "Time allowed (minutes)"
+ },
+ "{{v0}} شريحة تحتاج حوالي {{v1}} دقيقة: اختصر أو احذف بعضها.": {
+  "fr": "{{v0}} diapositives demandent environ {{v1}} minutes : raccourcissez ou supprimez-en.",
+  "en": "{{v0}} slides need about {{v1}} minutes: shorten or remove some."
+ },
+ "{{v0}} شريحة، حوالي {{v1}} دقيقة": {
+  "fr": "{{v0}} diapositives, environ {{v1}} minutes",
+  "en": "{{v0}} slides, about {{v1}} minutes"
+ },
+ "حدّث من ملفي": {
+  "fr": "Mettre à jour depuis mon dossier",
+  "en": "Update from my file"
+ },
+ "تدرّب بالوقت": {
+  "fr": "S'entraîner en temps réel",
+  "en": "Rehearse against the clock"
+ },
+ "نزّل PowerPoint": {
+  "fr": "Télécharger en PowerPoint",
+  "en": "Download PowerPoint"
+ },
+ "عنوان الشريحة {{v0}}": {
+  "fr": "Titre de la diapositive {{v0}}",
+  "en": "Title of slide {{v0}}"
+ },
+ "عنوان الشريحة": {
+  "fr": "Titre de la diapositive",
+  "en": "Slide title"
+ },
+ "قدّم الشريحة {{v0}}": {
+  "fr": "Avancer la diapositive {{v0}}",
+  "en": "Move slide {{v0}} earlier"
+ },
+ "أخّر الشريحة {{v0}}": {
+  "fr": "Reculer la diapositive {{v0}}",
+  "en": "Move slide {{v0}} later"
+ },
+ "احذف الشريحة {{v0}}": {
+  "fr": "Supprimer la diapositive {{v0}}",
+  "en": "Delete slide {{v0}}"
+ },
+ "ما ستقوله (لا يظهر على الشاشة)": {
+  "fr": "Ce que vous direz (n'apparaît pas à l'écran)",
+  "en": "What you will say (not shown on screen)"
+ },
+ "ملاحظات الشريحة {{v0}}": {
+  "fr": "Notes de la diapositive {{v0}}",
+  "en": "Notes of slide {{v0}}"
+ },
+ "أضف شريحة": {
+  "fr": "Ajouter une diapositive",
+  "en": "Add a slide"
+ },
+ "أسئلة تتوقعها من اللجنة": {
+  "fr": "Questions probables du jury",
+  "en": "Questions the jury may ask"
+ },
+ "الأولى سببها نقص في ملفك: أكمله أو حضّر الجواب. اكتب جواباً من سطرين لكل سؤال.": {
+  "fr": "Les premières viennent d'un manque dans votre dossier : complétez-le ou préparez la réponse. Écrivez deux lignes pour chaque question.",
+  "en": "The first ones come from a gap in your file: fill it or prepare the answer. Write two lines for each question."
+ },
+ "جوابك: {{v0}}": {
+  "fr": "Votre réponse : {{v0}}",
+  "en": "Your answer: {{v0}}"
+ },
+ "جوابك": {
+  "fr": "Votre réponse",
+  "en": "Your answer"
+ },
+ "قيد العمل": {
+  "fr": "En cours",
+  "en": "In progress"
+ },
+ "راجع": {
+  "fr": "Relire",
+  "en": "Review"
+ },
+ "تابع": {
+  "fr": "Continuer",
+  "en": "Continue"
+ },
+ "ابدأ": {
+  "fr": "Commencer",
+  "en": "Start"
+ },
+ "{{v0}} من {{v1}}": {
+  "fr": "{{v0}} sur {{v1}}",
+  "en": "{{v0}} of {{v1}}"
+ },
+ "ملاحظة من المشرف": {
+  "fr": "Une remarque de l'encadrant",
+  "en": "A note from the supervisor"
+ },
+ "{{v0}} ملاحظات من المشرف": {
+  "fr": "{{v0}} remarques de l'encadrant",
+  "en": "{{v0}} notes from the supervisor"
+ },
+ "ادعُ مشرفاً": {
+  "fr": "Inviter un encadrant",
+  "en": "Invite a supervisor"
+ },
+ "حوّل حسابي": {
+  "fr": "Convertir mon compte",
+  "en": "Convert my account"
+ },
+ "مؤسسة مصغّرة": {
+  "fr": "Micro-entreprise",
+  "en": "Micro-enterprise"
+ },
+ "مؤسسة ناشئة": {
+  "fr": "Startup",
+  "en": "Startup"
+ },
+ "تحويل حسابك إلى حساب مؤسسة": {
+  "fr": "Convertir votre compte en compte entreprise",
+  "en": "Turn your account into a company account"
+ },
+ "تنتقل معك مذكرتك ورسائلك وغرفك. وتُفتح لك الفواتير والأجور والتصريحات والمحاسب.": {
+  "fr": "Votre mémoire, vos messages et vos salles vous suivent. Factures, paie, déclarations et comptable s'ouvrent à vous.",
+  "en": "Your thesis, messages and rooms come with you. Invoices, payroll, tax returns and an accountant open up."
+ },
+ "تُحذف سجلات المؤسسة التدريبية حتى لا تختلط بحساباتك الحقيقية، وتختفي الدورات من قائمتك.": {
+  "fr": "Les écritures de l'entreprise d'entraînement sont effacées pour ne pas se mélanger à vos vrais comptes, et les cours quittent votre menu.",
+  "en": "The training company's records are deleted so they never mix with your real books, and courses leave your menu."
+ },
+ "نوع المؤسسة": {
+  "fr": "Type d'entreprise",
+  "en": "Type of company"
+ },
+ "ليس الآن": {
+  "fr": "Pas maintenant",
+  "en": "Not now"
+ },
+ "مسار التخرج": {
+  "fr": "Parcours de fin d'études",
+  "en": "Graduation path"
+ },
+ "غيّر المسار": {
+  "fr": "Changer de parcours",
+  "en": "Change path"
+ },
+ "تقدّم المسار": {
+  "fr": "Avancement du parcours",
+  "en": "Progress along the path"
+ },
+ "{{v0}} من {{v1}} خطوة": {
+  "fr": "{{v0}} étapes sur {{v1}}",
+  "en": "{{v0}} of {{v1}} steps"
+ },
+ "الخطوة القادمة: {{v0}}": {
+  "fr": "Prochaine étape : {{v0}}",
+  "en": "Next step: {{v0}}"
+ },
+ "اطبع الملف كاملاً": {
+  "fr": "Imprimer le dossier complet",
+  "en": "Print the whole file"
+ },
+ "كيف تريد أن تتخرج؟": {
+  "fr": "Comment voulez-vous terminer vos études ?",
+  "en": "How do you want to graduate?"
+ },
+ "يمكنك تغيير المسار في أي وقت. ما كتبته يبقى محفوظاً، وتجده إذا عدت.": {
+  "fr": "Vous pouvez changer de parcours à tout moment. Ce que vous avez écrit reste enregistré et vous attend.",
+  "en": "You can change path at any time. What you wrote stays saved and is there if you come back."
+ },
+ "اختر مسارك، وتظهر لك خطواته وأدواته. يمكنك تغييره لاحقاً دون أن تضيع عملك.": {
+  "fr": "Choisissez votre parcours : ses étapes et ses outils apparaissent. Vous pourrez en changer sans perdre votre travail.",
+  "en": "Choose your path and its steps and tools appear. You can change it later without losing your work."
+ },
+ "مساعدة على الاختيار": {
+  "fr": "Aide au choix",
+  "en": "Help choosing"
+ },
+ "متردد؟ أجب عن أربعة أسئلة على الأكثر، ونقترح عليك مساراً.": {
+  "fr": "Vous hésitez ? Répondez à quatre questions au plus et nous vous proposons un parcours.",
+  "en": "Not sure? Answer four questions at most and we suggest a path."
+ },
+ "ساعدني على الاختيار": {
+  "fr": "Aidez-moi à choisir",
+  "en": "Help me choose"
+ },
+ "نعم": {
+  "fr": "Oui",
+  "en": "Yes"
+ },
+ "لا": {
+  "fr": "Non",
+  "en": "No"
+ },
+ "نقترح عليك: {{v0}}": {
+  "fr": "Nous vous proposons : {{v0}}",
+  "en": "We suggest: {{v0}}"
+ },
+ "أجب من جديد": {
+  "fr": "Répondre à nouveau",
+  "en": "Answer again"
+ },
+ "يرافقك:": {
+  "fr": "Vous accompagne :",
+  "en": "Guided by:"
+ },
+ "تخرج بـ:": {
+  "fr": "Vous obtenez :",
+  "en": "You graduate with:"
+ },
+ "مسارك الحالي": {
+  "fr": "Votre parcours actuel",
+  "en": "Your current path"
+ },
+ "اختر هذا المسار": {
+  "fr": "Choisir ce parcours",
+  "en": "Choose this path"
+ },
+ "منتوج جديد": {
+  "fr": "Nouveau produit",
+  "en": "New product"
+ },
+ "خدمة جديدة": {
+  "fr": "Nouveau service",
+  "en": "New service"
+ },
+ "طريقة صنع أو عمل جديدة": {
+  "fr": "Nouveau procédé ou mode de travail",
+  "en": "New way of making or working"
+ },
+ "نموذج عمل جديد": {
+  "fr": "Nouveau modèle économique",
+  "en": "New business model"
+ },
+ "تقنية جديدة": {
+  "fr": "Nouvelle technologie",
+  "en": "New technology"
+ },
+ "المشكلة": {
+  "fr": "Le problème",
+  "en": "The problem"
+ },
+ "من يعيشها، كم مرة، وكم تكلفه اليوم؟": {
+  "fr": "Qui le vit, à quelle fréquence, et combien lui coûte-t-il aujourd'hui ?",
+  "en": "Who lives with it, how often, and what does it cost them today?"
+ },
+ "الحل": {
+  "fr": "La solution",
+  "en": "The solution"
+ },
+ "ماذا يفعل المشروع، خطوة بخطوة، من نظر الزبون؟": {
+  "fr": "Que fait le projet, étape par étape, du point de vue du client ?",
+  "en": "What does the project do, step by step, as the customer sees it?"
+ },
+ "نوع الابتكار": {
+  "fr": "Type d'innovation",
+  "en": "Type of innovation"
+ },
+ "ما الجديد مقارنة بالموجود": {
+  "fr": "Ce qui est nouveau par rapport à l'existant",
+  "en": "What is new compared with what exists"
+ },
+ "سمِّ أقرب حلين موجودين، وما الذي لا يفعلانه.": {
+  "fr": "Nommez les deux solutions les plus proches et ce qu'elles ne font pas.",
+  "en": "Name the two closest solutions and what they do not do."
+ },
+ "إمكانية النمو": {
+  "fr": "Potentiel de croissance",
+  "en": "Growth potential"
+ },
+ "كيف تنتقل من ولاية إلى كل الولايات؟ ما الذي لا يتضاعف مع الزبائن؟": {
+  "fr": "Comment passer d'une wilaya à toutes ? Qu'est-ce qui n'augmente pas avec le nombre de clients ?",
+  "en": "How do you go from one wilaya to all of them? What does not grow with the number of customers?"
+ },
+ "القيم المقترحة": {
+  "fr": "Valeurs proposées",
+  "en": "Value offered"
+ },
+ "ما الذي يربحه الزبون: وقت، مال، راحة، أمان؟": {
+  "fr": "Que gagne le client : temps, argent, confort, sécurité ?",
+  "en": "What does the customer gain: time, money, comfort, safety?"
+ },
+ "لجنة الوسم تطلب مؤهلات الفريق وخبرته.": {
+  "fr": "La commission du label demande les qualifications et l'expérience de l'équipe.",
+  "en": "The label committee asks for the team's qualifications and experience."
+ },
+ "التخصص والخبرة": {
+  "fr": "Spécialité et expérience",
+  "en": "Field and experience"
+ },
+ "دوره في المشروع": {
+  "fr": "Rôle dans le projet",
+  "en": "Role in the project"
+ },
+ "أضف عضواً": {
+  "fr": "Ajouter un membre",
+  "en": "Add a member"
+ },
+ "فكرة على الورق": {
+  "fr": "Idée sur le papier",
+  "en": "Idea on paper"
+ },
+ "رسم أو تصميم": {
+  "fr": "Dessin ou maquette graphique",
+  "en": "Drawing or design"
+ },
+ "مجسم أو واجهة دون وظائف": {
+  "fr": "Maquette ou interface sans fonctions",
+  "en": "Mock-up or interface without functions"
+ },
+ "يعمل في المخبر أو على الحاسوب": {
+  "fr": "Fonctionne au laboratoire ou sur ordinateur",
+  "en": "Works in the lab or on a computer"
+ },
+ "جرّبه مستعملون حقيقيون": {
+  "fr": "Testé par de vrais utilisateurs",
+  "en": "Tried by real users"
+ },
+ "أين وصل النموذج؟": {
+  "fr": "Où en est le prototype ?",
+  "en": "How far is the prototype?"
+ },
+ "ما الذي يعمل اليوم": {
+  "fr": "Ce qui fonctionne aujourd'hui",
+  "en": "What works today"
+ },
+ "صفه كما لو كنت تعرضه على اللجنة: ما الذي تضغط عليه، وماذا يحدث؟": {
+  "fr": "Décrivez-le comme si vous le montriez au jury : sur quoi appuyez-vous, et que se passe-t-il ?",
+  "en": "Describe it as if you were showing it to the jury: what do you press, and what happens?"
+ },
+ "رابط النموذج أو الفيديو": {
+  "fr": "Lien du prototype ou de la vidéo",
+  "en": "Link to the prototype or video"
+ },
+ "افتح الرابط": {
+  "fr": "Ouvrir le lien",
+  "en": "Open the link"
+ },
+ "التجارب": {
+  "fr": "Essais",
+  "en": "Trials"
+ },
+ "ثلاث تجارب مع أشخاص لا تعرفهم أقوى من عشر صفحات.": {
+  "fr": "Trois essais avec des inconnus valent mieux que dix pages.",
+  "en": "Three trials with people you do not know beat ten pages."
+ },
+ "ماذا جُرِّب": {
+  "fr": "Ce qui a été testé",
+  "en": "What was tried"
+ },
+ "مع من": {
+  "fr": "Avec qui",
+  "en": "With whom"
+ },
+ "النتيجة": {
+  "fr": "Résultat",
+  "en": "Result"
+ },
+ "أضف تجربة": {
+  "fr": "Ajouter un essai",
+  "en": "Add a trial"
+ },
+ "ما بقي إنجازه": {
+  "fr": "Ce qui reste à faire",
+  "en": "What is left to do"
+ },
+ "بالترتيب، الأهم أولاً.": {
+  "fr": "Dans l'ordre, le plus important d'abord.",
+  "en": "In order, the most important first."
+ },
+ "البحث عن الأسبقية": {
+  "fr": "Recherche d'antériorité",
+  "en": "Prior-art search"
+ },
+ "ابحث بكلمات فرنسية وإنجليزية. سجّل أقرب ما وجدته، وما الفرق مع اختراعك.": {
+  "fr": "Cherchez avec des mots français et anglais. Notez les résultats les plus proches et la différence avec votre invention.",
+  "en": "Search with French and English words. Note the closest results and how your invention differs."
+ },
+ "القاعدة": {
+  "fr": "Base",
+  "en": "Database"
+ },
+ "كلمات البحث": {
+  "fr": "Mots recherchés",
+  "en": "Search words"
+ },
+ "أقرب نتيجة ورقمها": {
+  "fr": "Résultat le plus proche et son numéro",
+  "en": "Closest result and its number"
+ },
+ "الفرق مع اختراعي": {
+  "fr": "Différence avec mon invention",
+  "en": "Difference from my invention"
+ },
+ "أضف نتيجة": {
+  "fr": "Ajouter un résultat",
+  "en": "Add a result"
+ },
+ "عنوان الاختراع": {
+  "fr": "Titre de l'invention",
+  "en": "Title of the invention"
+ },
+ "يصف الاختراع تقنياً، دون اسم تجاري.": {
+  "fr": "Décrit l'invention techniquement, sans nom commercial.",
+  "en": "Describes the invention technically, with no trade name."
+ },
+ "المجال التقني": {
+  "fr": "Domaine technique",
+  "en": "Technical field"
+ },
+ "إلى أي مجال ينتمي؟ مثال: أجهزة الري بالتنقيط.": {
+  "fr": "À quel domaine appartient-elle ? Exemple : dispositifs d'irrigation goutte à goutte.",
+  "en": "Which field does it belong to? Example: drip irrigation devices."
+ },
+ "حالة التقنية السابقة": {
+  "fr": "État de la technique",
+  "en": "State of the art"
+ },
+ "كيف تُحل المشكلة اليوم، وما عيوب ذلك؟": {
+  "fr": "Comment le problème est-il résolu aujourd'hui, et avec quels défauts ?",
+  "en": "How is the problem solved today, and with what drawbacks?"
+ },
+ "وصف الاختراع": {
+  "fr": "Description de l'invention",
+  "en": "Description of the invention"
+ },
+ "بتفصيل يسمح لشخص من المهنة بصنعه. اذكر أرقام الرسوم إن وُجدت.": {
+  "fr": "Assez détaillée pour qu'une personne du métier puisse la réaliser. Citez les numéros des dessins s'il y en a.",
+  "en": "Detailed enough for someone in the trade to make it. Mention the drawing numbers if there are any."
+ },
+ "المطالب": {
+  "fr": "Revendications",
+  "en": "Claims"
+ },
+ "هي ما تحميه البراءة. الأول عام ومستقل، وما بعده يضيف خاصية: «جهاز حسب المطلب 1، يتميز بـ…».": {
+  "fr": "C'est ce que le brevet protège. La première est générale et indépendante, les suivantes ajoutent une caractéristique : « Dispositif selon la revendication 1, caractérisé en ce que… ».",
+  "en": "This is what the patent protects. The first is general and independent; the next ones add a feature: \"Device according to claim 1, characterised in that…\"."
+ },
+ "خمسة عشر سطراً على الأكثر: المجال، المشكلة، الحل، الاستعمال.": {
+  "fr": "Quinze lignes au plus : domaine, problème, solution, usage.",
+  "en": "Fifteen lines at most: field, problem, solution, use."
+ },
+ "حوالي {{v0}} سطراً: INAPI يقبل {{v1}} على الأكثر.": {
+  "fr": "Environ {{v0}} lignes : l'INAPI en accepte {{v1}} au plus.",
+  "en": "About {{v0}} lines: INAPI accepts {{v1}} at most."
+ },
+ "حوالي {{v0}} من {{v1}} سطراً": {
+  "fr": "Environ {{v0}} lignes sur {{v1}}",
+  "en": "About {{v0}} of {{v1}} lines"
+ },
+ "قائمة الرسوم": {
+  "fr": "Liste des dessins",
+  "en": "List of drawings"
+ },
+ "كل رسم في سطر: رقمه وما يظهر فيه.": {
+  "fr": "Un dessin par ligne : son numéro et ce qu'il montre.",
+  "en": "One drawing per line: its number and what it shows."
+ },
+ "إنهاء": {
+  "fr": "Terminer",
+  "en": "End"
+ },
+ "السابقة": {
+  "fr": "Précédente",
+  "en": "Previous"
+ },
+ "انتهيت": {
+  "fr": "J'ai fini",
+  "en": "I'm done"
+ },
+ "التالية": {
+  "fr": "Suivante",
+  "en": "Next"
+ },
+ "تجاوزت الوقت بـ {{v0}}": {
+  "fr": "Temps dépassé de {{v0}}",
+  "en": "Over time by {{v0}}"
+ },
+ "انتهيت في {{v0}}، وبقي لك {{v1}}": {
+  "fr": "Terminé en {{v0}}, il vous restait {{v1}}",
+  "en": "Finished in {{v0}}, with {{v1}} left"
+ },
+ "عد إلى الشرائح": {
+  "fr": "Revenir aux diapositives",
+  "en": "Back to the slides"
+ },
+ "لم يبدأ": {
+  "fr": "Pas commencé",
+  "en": "Not started"
+ },
+ "قيد الكتابة": {
+  "fr": "En rédaction",
+  "en": "Being written"
+ },
+ "عند المشرف": {
+  "fr": "Chez l'encadrant",
+  "en": "With the supervisor"
+ },
+ "انتهى": {
+  "fr": "Terminé",
+  "en": "Finished"
+ },
+ "الإشكالية": {
+  "fr": "Problématique",
+  "en": "Research question"
+ },
+ "سؤال واحد. هل يمكن الإجابة عنه بمعطيات تستطيع الوصول إليها؟": {
+  "fr": "Une seule question. Peut-on y répondre avec des données auxquelles vous avez accès ?",
+  "en": "One question. Can it be answered with data you can get?"
+ },
+ "الأسئلة الفرعية": {
+  "fr": "Questions secondaires",
+  "en": "Sub-questions"
+ },
+ "ما يجب أن تعرفه لتجيب عن الإشكالية.": {
+  "fr": "Ce que vous devez savoir pour répondre à la problématique.",
+  "en": "What you need to know to answer the research question."
+ },
+ "الفرضيات": {
+  "fr": "Hypothèses",
+  "en": "Hypotheses"
+ },
+ "جواب مؤقت تثبته الدراسة أو تنفيه.": {
+  "fr": "Une réponse provisoire que l'étude confirme ou infirme.",
+  "en": "A provisional answer the study confirms or rejects."
+ },
+ "الأهداف": {
+  "fr": "Objectifs",
+  "en": "Aims"
+ },
+ "ماذا يصبح ممكناً بعد هذه الدراسة؟": {
+  "fr": "Qu'est-ce qui devient possible après cette étude ?",
+  "en": "What becomes possible after this study?"
+ },
+ "المنهج والأدوات": {
+  "fr": "Méthode et outils",
+  "en": "Method and tools"
+ },
+ "وصفي، تحليلي، دراسة حالة؟ وبأي أداة: استبيان، مقابلة، وثائق؟": {
+  "fr": "Descriptive, analytique, étude de cas ? Avec quel outil : questionnaire, entretien, documents ?",
+  "en": "Descriptive, analytical, case study? With which tool: survey, interview, documents?"
+ },
+ "ميدان الدراسة والعينة": {
+  "fr": "Terrain et échantillon",
+  "en": "Field and sample"
+ },
+ "أين، من، كم، وفي أي فترة؟": {
+  "fr": "Où, qui, combien, et sur quelle période ?",
+  "en": "Where, who, how many, and over what period?"
+ },
+ "الفصول وتواريخها": {
+  "fr": "Chapitres et échéances",
+  "en": "Chapters and dates"
+ },
+ "تاريخ لكل فصل يمنع تراكم الكتابة في آخر شهر.": {
+  "fr": "Une date par chapitre évite de tout écrire le dernier mois.",
+  "en": "A date for each chapter keeps the writing from piling up in the last month."
+ },
+ "عنوان الفصل {{v0}}": {
+  "fr": "Titre du chapitre {{v0}}",
+  "en": "Title of chapter {{v0}}"
+ },
+ "تاريخ الفصل {{v0}}": {
+  "fr": "Date du chapitre {{v0}}",
+  "en": "Date of chapter {{v0}}"
+ },
+ "حالة الفصل {{v0}}": {
+  "fr": "État du chapitre {{v0}}",
+  "en": "State of chapter {{v0}}"
+ },
+ "احذف الفصل {{v0}}": {
+  "fr": "Supprimer le chapitre {{v0}}",
+  "en": "Delete chapter {{v0}}"
+ },
+ "أضف فصلاً": {
+  "fr": "Ajouter un chapitre",
+  "en": "Add a chapter"
+ },
+ "كتاب": {
+  "fr": "Livre",
+  "en": "Book"
+ },
+ "مقال": {
+  "fr": "Article",
+  "en": "Article"
+ },
+ "مذكرة أو أطروحة": {
+  "fr": "Mémoire ou thèse",
+  "en": "Thesis or dissertation"
+ },
+ "نص قانوني": {
+  "fr": "Texte juridique",
+  "en": "Legal text"
+ },
+ "موقع": {
+  "fr": "Site web",
+  "en": "Website"
+ },
+ "المؤلف أو الهيئة": {
+  "fr": "Auteur ou organisme",
+  "en": "Author or body"
+ },
+ "الناشر أو المجلة أو الجامعة": {
+  "fr": "Éditeur, revue ou université",
+  "en": "Publisher, journal or university"
+ },
+ "الصفحات": {
+  "fr": "Pages",
+  "en": "Pages"
+ },
+ "ما استفدته منه، وفي أي صفحة": {
+  "fr": "Ce que vous en retenez, et à quelle page",
+  "en": "What you took from it, and on which page"
+ },
+ "احذف المرجع: {{v0}}": {
+  "fr": "Supprimer la référence : {{v0}}",
+  "en": "Delete the reference: {{v0}}"
+ },
+ "أضف مرجعاً": {
+  "fr": "Ajouter une référence",
+  "en": "Add a reference"
+ },
+ "قائمة المراجع كما تظهر في المذكرة": {
+  "fr": "La bibliographie telle qu'elle apparaît dans le mémoire",
+  "en": "The reference list as it appears in the thesis"
+ },
+ "نُسخت القائمة": {
+  "fr": "Liste copiée",
+  "en": "List copied"
+ },
+ "لم تُنسخ. حدّد النص وانسخه بيدك.": {
+  "fr": "Copie impossible. Sélectionnez le texte et copiez-le.",
+  "en": "Not copied. Select the text and copy it yourself."
+ },
+ "انسخ القائمة": {
+  "fr": "Copier la liste",
+  "en": "Copy the list"
+ },
+ "طريقة المؤلف والسنة. إذا طلبت كليتك طريقة أخرى، فعدّل القائمة بعد نسخها.": {
+  "fr": "Méthode auteur-date. Si votre faculté en demande une autre, adaptez la liste après l'avoir copiée.",
+  "en": "Author-date style. If your faculty asks for another one, change the list after copying it."
+ },
+ "مضى التاريخ": {
+  "fr": "Date passée",
+  "en": "The date has passed"
+ },
+ "غداً": {
+  "fr": "Demain",
+  "en": "Tomorrow"
+ },
+ "باقي {{v0}} يوماً": {
+  "fr": "Encore {{v0}} jours",
+  "en": "{{v0}} days left"
+ },
+ "مواعيدي": {
+  "fr": "Mes dates",
+  "en": "My dates"
+ },
+ "آخر أجل للتسجيل": {
+  "fr": "Date limite d'inscription",
+  "en": "Registration deadline"
+ },
+ "تاريخ المناقشة": {
+  "fr": "Date de soutenance",
+  "en": "Defence date"
+ },
+ "ليسانس": {
+  "fr": "Licence",
+  "en": "Bachelor's"
+ },
+ "ماستر": {
+  "fr": "Master",
+  "en": "Master's"
+ },
+ "مهندس دولة": {
+  "fr": "Ingénieur d'État",
+  "en": "State engineer"
+ },
+ "دكتوراه": {
+  "fr": "Doctorat",
+  "en": "Doctorate"
+ },
+ "صفحة الغلاف": {
+  "fr": "Page de garde",
+  "en": "Cover page"
+ },
+ "تظهر في الملف المطبوع وفي أول شريحة.": {
+  "fr": "Elle ouvre le dossier imprimé et la première diapositive.",
+  "en": "It opens the printed file and the first slide."
+ },
+ "الطلبة، كل اسم في سطر": {
+  "fr": "Étudiants, un nom par ligne",
+  "en": "Students, one name per line"
+ },
+ "الأستاذ المشرف": {
+  "fr": "Encadrant",
+  "en": "Supervising professor"
+ },
+ "الجامعة والكلية": {
+  "fr": "Université et faculté",
+  "en": "University and faculty"
+ },
+ "الشهادة": {
+  "fr": "Diplôme",
+  "en": "Degree"
+ },
+ "أجزاء الملف": {
+  "fr": "Parties du dossier",
+  "en": "Parts of the file"
+ },
+ "{{v0}} ملاحظات لم تُعالج": {
+  "fr": "{{v0}} remarques non traitées",
+  "en": "{{v0}} open notes"
+ },
+ "لم يكتب العنوان بعد": {
+  "fr": "Titre pas encore écrit",
+  "en": "No title yet"
+ },
+ "المناقشة: {{v0}}": {
+  "fr": "Soutenance : {{v0}}",
+  "en": "Defence: {{v0}}"
+ },
+ "لم يُكتب بعد.": {
+  "fr": "Pas encore écrit.",
+  "en": "Not written yet."
+ },
+ "وصلت الدعوة إلى المشرف": {
+  "fr": "L'invitation est arrivée chez l'encadrant",
+  "en": "The invitation has reached the supervisor"
+ },
+ "السلام عليكم، أدعوكم للإشراف على مذكرتي في AuditNova. أنشئوا حساب أستاذ مجاني بهذا البريد، وستجدون الدعوة في صفحة «الإشراف»: {{v0}}": {
+  "fr": "Bonjour, je vous invite à encadrer mon mémoire sur AuditNova. Créez un compte professeur gratuit avec cette adresse : l'invitation vous attend à la page « Encadrement » : {{v0}}",
+  "en": "Hello, I would like to invite you to supervise my thesis on AuditNova. Create a free professor account with this address and you will find the invitation on the \"Supervision\" page: {{v0}}"
+ },
+ "المشرف": {
+  "fr": "Encadrant",
+  "en": "Supervisor"
+ },
+ "يقرأ ملفك ويترك ملاحظاته. لا يستطيع تعديله.": {
+  "fr": "Il lit votre dossier et laisse ses remarques. Il ne peut rien modifier.",
+  "en": "Reads your file and leaves notes. Cannot change it."
+ },
+ "اعتذر عن الدعوة": {
+  "fr": "A décliné l'invitation",
+  "en": "Declined the invitation"
+ },
+ "إنهاء وصول {{v0}} إلى ملفي": {
+  "fr": "Mettre fin à l'accès de {{v0}} à mon dossier",
+  "en": "End {{v0}}'s access to my file"
+ },
+ "بريد المشرف": {
+  "fr": "E-mail de l'encadrant",
+  "en": "Supervisor's email"
+ },
+ "لا يوجد حساب بالعنوان {{v0}} بعد. أرسل له هذه الرسالة بنفسك:": {
+  "fr": "Aucun compte avec l'adresse {{v0}} pour l'instant. Envoyez-lui ce message vous-même :",
+  "en": "There is no account with the address {{v0}} yet. Send them this message yourself:"
+ },
+ "نُسخت الرسالة": {
+  "fr": "Message copié",
+  "en": "Message copied"
+ },
+ "انسخ الرسالة": {
+  "fr": "Copier le message",
+  "en": "Copy the message"
+ },
+ "خطة البحث": {
+  "fr": "Plan de recherche",
+  "en": "Research plan"
+ },
+ "الإشكالية أولاً، ثم الأسئلة والمنهج، ثم الفصول بتواريخها.": {
+  "fr": "La problématique d'abord, puis les questions et la méthode, puis les chapitres et leurs dates.",
+  "en": "The research question first, then the sub-questions and method, then the chapters with their dates."
+ },
+ "المراجع": {
+  "fr": "Références",
+  "en": "References"
+ },
+ "سجّل كل مرجع مرة واحدة. تُرتَّب القائمة وحدها وتُطبع مع المذكرة.": {
+  "fr": "Notez chaque référence une seule fois. La liste se trie seule et s'imprime avec le mémoire.",
+  "en": "Write each reference once. The list sorts itself and prints with the thesis."
+ },
+ "الجوانب الابتكارية": {
+  "fr": "Aspects innovants",
+  "en": "Innovation"
+ },
+ "ما المشكلة، ما الحل، وما الذي لا يفعله غيرك.": {
+  "fr": "Quel est le problème, quelle est la solution, et que ne font pas les autres.",
+  "en": "What the problem is, what the solution is, and what nobody else does."
+ },
+ "النموذج الأولي": {
+  "fr": "Prototype",
+  "en": "Prototype"
+ },
+ "ما الذي يعمل اليوم، من جرّبه، وماذا بقي.": {
+  "fr": "Ce qui fonctionne aujourd'hui, qui l'a essayé, et ce qui reste.",
+  "en": "What works today, who has tried it, and what is left."
+ },
+ "ملف البراءة": {
+  "fr": "Dossier de brevet",
+  "en": "Patent file"
+ },
+ "البحث عن الأسبقية أولاً، ثم أجزاء الملف كما يطلبها INAPI.": {
+  "fr": "La recherche d'antériorité d'abord, puis les parties du dossier demandées par l'INAPI.",
+  "en": "The prior-art search first, then the parts of the file INAPI asks for."
+ },
+ "عرض المناقشة": {
+  "fr": "Présentation de soutenance",
+  "en": "Defence presentation"
+ },
+ "شرائح مبنية على ما كتبته، وأسئلة تتوقعها من اللجنة.": {
+  "fr": "Des diapositives tirées de ce que vous avez écrit, et les questions probables du jury.",
+  "en": "Slides built from what you wrote, and the questions the jury may ask."
+ },
+ "مؤسسة تدريبية: ما تسجله هنا للتعلّم، ولا يصل إلى أي إدارة.": {
+  "fr": "Entreprise d'entraînement : ce que vous saisissez ici sert à apprendre et n'est envoyé à aucune administration.",
+  "en": "Training company: what you record here is for learning and is not sent to any authority."
+ },
+ "عد إلى وثائق الشهر": {
+  "fr": "Revenir aux pièces du mois",
+  "en": "Back to the month's papers"
+ },
+ "مذكرة تخرج": {
+  "fr": "Mémoire de fin d'études",
+  "en": "Graduation thesis"
+ },
+ "شهادة جامعية – مشروع مؤسسة اقتصادية": {
+  "fr": "Diplôme universitaire – projet d'entreprise économique",
+  "en": "University degree – business project"
+ },
+ "من إعداد": {
+  "fr": "Préparé par",
+  "en": "Prepared by"
+ },
+ "تحت إشراف": {
+  "fr": "Sous la direction de",
+  "en": "Supervised by"
+ },
+ "السنة الجامعية": {
+  "fr": "Année universitaire",
+  "en": "Academic year"
+ },
+ "المبيعات": {
+  "fr": "Ventes",
+  "en": "Sales"
+ },
+ "ملحق: نموذج العمل BMC": {
+  "fr": "Annexe : modèle économique BMC",
+  "en": "Appendix: Business Model Canvas"
+ },
+ "الشركاء": {
+  "fr": "Partenaires",
+  "en": "Partners"
+ },
+ "الأنشطة": {
+  "fr": "Activités",
+  "en": "Activities"
+ },
+ "الموارد": {
+  "fr": "Ressources",
+  "en": "Resources"
+ },
+ "القيمة المقترحة": {
+  "fr": "Proposition de valeur",
+  "en": "Value proposition"
+ },
+ "العلاقة مع الزبائن": {
+  "fr": "Relation client",
+  "en": "Customer relationships"
+ },
+ "القنوات": {
+  "fr": "Canaux",
+  "en": "Channels"
+ },
+ "خطة الفصول": {
+  "fr": "Plan des chapitres",
+  "en": "Chapter plan"
+ },
+ "الفصل": {
+  "fr": "Chapitre",
+  "en": "Chapter"
+ },
+ "تقديم المشروع": {
+  "fr": "Présentation du projet",
+  "en": "The project"
+ },
+ "الدراسة التقنية": {
+  "fr": "Étude technique",
+  "en": "Technical study"
+ },
+ "التكاليف والإيرادات": {
+  "fr": "Coûts et revenus",
+  "en": "Costs and revenue"
+ },
+ "الخطة المالية": {
+  "fr": "Plan financier",
+  "en": "Financial plan"
+ },
+ "التحليل الاستراتيجي للسوق": {
+  "fr": "Analyse stratégique du marché",
+  "en": "Strategic market analysis"
+ },
+ "خطة الإنتاج والتنظيم": {
+  "fr": "Plan de production et d'organisation",
+  "en": "Production and organisation plan"
+ },
+ "النموذج الأولي التجريبي": {
+  "fr": "Prototype expérimental",
+  "en": "Trial prototype"
+ },
+ "مذكرة تخرج: شهادة جامعية – مشروع مؤسسة اقتصادية": {
+  "fr": "Mémoire : diplôme universitaire – projet d'entreprise économique",
+  "en": "Thesis: university degree – business project"
+ },
+ "الجمهورية الجزائرية الديمقراطية الشعبية": {
+  "fr": "République algérienne démocratique et populaire",
+  "en": "People's Democratic Republic of Algeria"
+ },
+ "وزارة التعليم العالي والبحث العلمي": {
+  "fr": "Ministère de l'Enseignement supérieur et de la Recherche scientifique",
+  "en": "Ministry of Higher Education and Scientific Research"
+ },
+ "السنة الجامعية {{v0}}": {
+  "fr": "Année universitaire {{v0}}",
+  "en": "Academic year {{v0}}"
+ },
+ "هذه الصفحة مخصصة لحساب الطالب": {
+  "fr": "Cette page est réservée au compte étudiant",
+  "en": "This page is for student accounts"
+ },
+ "دعوات تنتظر جوابك": {
+  "fr": "Des invitations attendent votre réponse",
+  "en": "Invitations waiting for your answer"
+ },
+ "يدعوك الطالب ببريدك": {
+  "fr": "L'étudiant vous invite par votre e-mail",
+  "en": "The student invites you by email"
+ },
+ "اختر مسارك": {
+  "fr": "Choisissez votre parcours",
+  "en": "Choose your path"
+ },
+ "أكملت كل الخطوات": {
+  "fr": "Toutes les étapes sont faites",
+  "en": "Every step is done"
+ },
+ "اكتب تاريخ المناقشة": {
+  "fr": "Écrivez la date de soutenance",
+  "en": "Write the defence date"
+ },
+ "حتى تاريخ المناقشة": {
+  "fr": "Avant la soutenance",
+  "en": "Until the defence"
+ },
+ "واصل": {
+  "fr": "Continuez",
+  "en": "Keep going"
+ },
+ "جرّب أول تمرين": {
+  "fr": "Essayez un premier exercice",
+  "en": "Try a first exercise"
+ },
+ "تصفّح الدورات": {
+  "fr": "Parcourir les cours",
+  "en": "Browse the courses"
+ },
+ "المذكرة متاحة للمؤسسة المصغّرة وللطالب": {
+  "fr": "Le mémoire est ouvert à la micro-entreprise et à l'étudiant",
+  "en": "The thesis is open to micro-enterprises and students"
+ },
+ "الخطة المالية متاحة للمؤسسة الناشئة والمؤسسة المصغّرة والطالب": {
+  "fr": "Le plan financier est ouvert à la startup, à la micro-entreprise et à l'étudiant",
+  "en": "The financial plan is open to startups, micro-enterprises and students"
+ },
+ "الرجاء السماح بالنوافذ المنبثقة لتصدير PDF.": {
+  "fr": "Autorisez les fenêtres pop-up pour exporter en PDF.",
+  "en": "Allow pop-up windows to export the PDF."
+ },
+ "اختر أولاً مساراً ينتهي بمؤسسة أو براءة اختراع": {
+  "fr": "Choisissez d'abord un parcours qui mène à une entreprise ou à un brevet",
+  "en": "First choose a path that ends in a company or a patent"
+ },
+ "اكتب اسم المشروع أولاً: يصبح اسم مؤسستك": {
+  "fr": "Écrivez d'abord le nom du projet : il devient celui de votre entreprise",
+  "en": "Write the project's name first: it becomes your company's name"
+ },
+ "اكتب فكرة المشروع في بطاقة المشروع.": {
+  "fr": "Écrivez l'idée dans la fiche du projet.",
+  "en": "Write the idea in the project card."
+ },
+ "اكتب المشكلة والحل في «الجوانب الابتكارية».": {
+  "fr": "Écrivez le problème et la solution dans « Aspects innovants ».",
+  "en": "Write the problem and the solution in \"Innovation\"."
+ },
+ "اكتب ما الجديد في «الجوانب الابتكارية».": {
+  "fr": "Écrivez ce qui est nouveau dans « Aspects innovants ».",
+  "en": "Write what is new in \"Innovation\"."
+ },
+ "املأ «دراسة السوق».": {
+  "fr": "Remplissez « Étude de marché ».",
+  "en": "Fill in \"Market study\"."
+ },
+ "أضف المنافسين في «دراسة السوق».": {
+  "fr": "Ajoutez les concurrents dans « Étude de marché ».",
+  "en": "Add the competitors in \"Market study\"."
+ },
+ "املأ «نموذج العمل BMC».": {
+  "fr": "Remplissez « Modèle économique BMC ».",
+  "en": "Fill in \"Business Model Canvas\"."
+ },
+ "املأ «الدراسة التقنية».": {
+  "fr": "Remplissez « Étude technique ».",
+  "en": "Fill in \"Technical study\"."
+ },
+ "املأ «النموذج الأولي».": {
+  "fr": "Remplissez « Prototype ».",
+  "en": "Fill in \"Prototype\"."
+ },
+ "املأ «التكاليف والإيرادات».": {
+  "fr": "Remplissez « Coûts et revenus ».",
+  "en": "Fill in \"Costs and revenue\"."
+ },
+ "املأ «الخطة المالية».": {
+  "fr": "Remplissez « Plan financier ».",
+  "en": "Fill in \"Financial plan\"."
+ },
+ "املأ نقاط الضعف والتهديدات في «تحليل SWOT».": {
+  "fr": "Remplissez les faiblesses et les menaces dans « Analyse SWOT ».",
+  "en": "Fill in the weaknesses and threats in \"SWOT analysis\"."
+ },
+ "أضف رزنامة الانطلاق في «الدراسة التقنية».": {
+  "fr": "Ajoutez le calendrier de lancement dans « Étude technique ».",
+  "en": "Add the launch schedule in \"Technical study\"."
+ },
+ "اكتب الإشكالية في «خطة البحث».": {
+  "fr": "Écrivez la problématique dans « Plan de recherche ».",
+  "en": "Write the research question in \"Research plan\"."
+ },
+ "اكتب الأسئلة والفرضيات في «خطة البحث».": {
+  "fr": "Écrivez les questions et les hypothèses dans « Plan de recherche ».",
+  "en": "Write the sub-questions and hypotheses in \"Research plan\"."
+ },
+ "اكتب المنهج وميدان الدراسة في «خطة البحث».": {
+  "fr": "Écrivez la méthode et le terrain dans « Plan de recherche ».",
+  "en": "Write the method and field in \"Research plan\"."
+ },
+ "أضف الفصول في «خطة البحث».": {
+  "fr": "Ajoutez les chapitres dans « Plan de recherche ».",
+  "en": "Add the chapters in \"Research plan\"."
+ },
+ "اكتب هنا أهم ثلاث نتائج وصلت إليها.": {
+  "fr": "Écrivez ici vos trois résultats les plus importants.",
+  "en": "Write your three main results here."
+ },
+ "اكتب هنا ما تقترحه بناءً على النتائج.": {
+  "fr": "Écrivez ici ce que vous proposez au vu des résultats.",
+  "en": "Write here what you suggest from the results."
+ },
+ "اكتب هنا ما لم تستطع دراسته، ولماذا.": {
+  "fr": "Écrivez ici ce que vous n'avez pas pu étudier, et pourquoi.",
+  "en": "Write here what you could not study, and why."
+ },
+ "أضف المراجع في «المراجع».": {
+  "fr": "Ajoutez vos sources dans « Références ».",
+  "en": "Add your sources in \"References\"."
+ },
+ "سجّل بحثك عن الأسبقية في «ملف البراءة».": {
+  "fr": "Notez votre recherche d'antériorité dans « Dossier de brevet ».",
+  "en": "Record your prior-art search in \"Patent file\"."
+ },
+ "اكتب المطالب في «ملف البراءة».": {
+  "fr": "Écrivez les revendications dans « Dossier de brevet ».",
+  "en": "Write the claims in \"Patent file\"."
+ },
+ "اكتب هنا تاريخ الإيداع لدى INAPI ورقمه.": {
+  "fr": "Écrivez ici la date et le numéro du dépôt à l'INAPI.",
+  "en": "Write the date and number of the INAPI filing here."
+ },
+ "من إعداد: {{v0}}": {
+  "fr": "Préparé par : {{v0}}",
+  "en": "Prepared by: {{v0}}"
+ },
+ "تحت إشراف: {{v0}}": {
+  "fr": "Sous la direction de : {{v0}}",
+  "en": "Supervised by: {{v0}}"
+ },
+ "شكراً على إصغائكم": {
+  "fr": "Merci de votre attention",
+  "en": "Thank you for listening"
+ },
+ "الأسئلة والفرضيات": {
+  "fr": "Questions et hypothèses",
+  "en": "Questions and hypotheses"
+ },
+ "المنهج وميدان الدراسة": {
+  "fr": "Méthode et terrain d'étude",
+  "en": "Method and field"
+ },
+ "خطة المذكرة": {
+  "fr": "Plan du mémoire",
+  "en": "Outline of the thesis"
+ },
+ "أهم النتائج": {
+  "fr": "Principaux résultats",
+  "en": "Main results"
+ },
+ "التوصيات": {
+  "fr": "Recommandations",
+  "en": "Recommendations"
+ },
+ "حدود الدراسة": {
+  "fr": "Limites de l'étude",
+  "en": "Limits of the study"
+ },
+ "أهم المراجع": {
+  "fr": "Principales références",
+  "en": "Main references"
+ },
+ "لمن: {{v0}}": {
+  "fr": "Pour qui : {{v0}}",
+  "en": "For whom: {{v0}}"
+ },
+ "ماذا نقدم: {{v0}}": {
+  "fr": "Ce que nous offrons : {{v0}}",
+  "en": "What we offer: {{v0}}"
+ },
+ "كيف نربح: {{v0}}": {
+  "fr": "Comment nous gagnons : {{v0}}",
+  "en": "How we earn: {{v0}}"
+ },
+ "الفكرة": {
+  "fr": "L'idée",
+  "en": "The idea"
+ },
+ "ما الموجود اليوم": {
+  "fr": "Ce qui existe aujourd'hui",
+  "en": "What exists today"
+ },
+ "ما نطلب حمايته": {
+  "fr": "Ce que nous voulons protéger",
+  "en": "What we want to protect"
+ },
+ "وضع الإيداع": {
+  "fr": "Où en est le dépôt",
+  "en": "State of the filing"
+ },
+ "المشكلة والحل": {
+  "fr": "Le problème et la solution",
+  "en": "The problem and the solution"
+ },
+ "ما الجديد؟": {
+  "fr": "Quoi de neuf ?",
+  "en": "What is new?"
+ },
+ "المنافسون ومكاننا بينهم": {
+  "fr": "Les concurrents et notre place",
+  "en": "The competitors and our place among them"
+ },
+ "كيف نعمل": {
+  "fr": "Comment nous travaillons",
+  "en": "How we work"
+ },
+ "الأرقام كل شهر": {
+  "fr": "Les chiffres de chaque mois",
+  "en": "The figures of each month"
+ },
+ "الاستثمار للانطلاق: {{v0}}": {
+  "fr": "Investissement de départ : {{v0}}",
+  "en": "Start-up investment: {{v0}}"
+ },
+ "المبيعات: {{v0}}": {
+  "fr": "Ventes : {{v0}}",
+  "en": "Sales: {{v0}}"
+ },
+ "المصاريف: {{v0}}": {
+  "fr": "Dépenses : {{v0}}",
+  "en": "Costs: {{v0}}"
+ },
+ "ما يبقى: {{v0}}": {
+  "fr": "Ce qui reste : {{v0}}",
+  "en": "What is left: {{v0}}"
+ },
+ "استرجاع الاستثمار: حوالي {{v0}} شهراً": {
+  "fr": "Retour sur investissement : environ {{v0}} mois",
+  "en": "Payback: about {{v0}} months"
+ },
+ "خمس سنوات": {
+  "fr": "Cinq ans",
+  "en": "Five years"
+ },
+ "السنة {{v0}}: مبيعات {{v1}}، نتيجة {{v2}}": {
+  "fr": "Année {{v0}} : ventes {{v1}}, résultat {{v2}}",
+  "en": "Year {{v0}}: sales {{v1}}, result {{v2}}"
+ },
+ "المخاطر وكيف نواجهها": {
+  "fr": "Les risques et nos réponses",
+  "en": "The risks and how we meet them"
+ },
+ "الأشهر القادمة": {
+  "fr": "Les prochains mois",
+  "en": "The coming months"
+ },
+ "الشهر {{v0}}: {{v1}}": {
+  "fr": "Mois {{v0}} : {{v1}}",
+  "en": "Month {{v0}}: {{v1}}"
+ },
+ "ما فرضيتك؟ وهل أثبتتها النتائج أم نفتها؟": {
+  "fr": "Quelle est votre hypothèse ? Les résultats la confirment-ils ou non ?",
+  "en": "What is your hypothesis? Did the results confirm or reject it?"
+ },
+ "لا توجد فرضيات في خطة البحث.": {
+  "fr": "Aucune hypothèse dans le plan de recherche.",
+  "en": "There are no hypotheses in the research plan."
+ },
+ "كيف اخترت العينة أو المؤسسة، ولماذا؟": {
+  "fr": "Comment avez-vous choisi l'échantillon ou l'entreprise, et pourquoi ?",
+  "en": "How did you choose the sample or the company, and why?"
+ },
+ "ميدان الدراسة غير مكتوب.": {
+  "fr": "Le terrain d'étude n'est pas écrit.",
+  "en": "The field of study is not written."
+ },
+ "ما أحدث مرجع اعتمدت عليه؟": {
+  "fr": "Quelle est la référence la plus récente que vous utilisez ?",
+  "en": "What is the most recent source you relied on?"
+ },
+ "أقل من عشرة مراجع مسجلة.": {
+  "fr": "Moins de dix références enregistrées.",
+  "en": "Fewer than ten references recorded."
+ },
+ "لماذا اخترت هذا الموضوع الآن؟": {
+  "fr": "Pourquoi ce sujet maintenant ?",
+  "en": "Why did you choose this subject now?"
+ },
+ "ما الذي تضيفه دراستك إلى ما سبقها؟": {
+  "fr": "Qu'apporte votre étude par rapport aux précédentes ?",
+  "en": "What does your study add to earlier ones?"
+ },
+ "لماذا هذا المنهج وليس غيره؟": {
+  "fr": "Pourquoi cette méthode et pas une autre ?",
+  "en": "Why this method and not another?"
+ },
+ "ما حدود دراستك؟ وما الذي كنت ستفعله لو كان لك وقت أكثر؟": {
+  "fr": "Quelles sont les limites de votre étude ? Qu'auriez-vous fait avec plus de temps ?",
+  "en": "What are the limits of your study? What would you have done with more time?"
+ },
+ "من يستفيد من نتائجك، وكيف يطبقها؟": {
+  "fr": "À qui servent vos résultats, et comment les appliquer ?",
+  "en": "Who benefits from your results, and how do they apply them?"
+ },
+ "كم زبوناً محتملاً عندك، ومن أين جاء الرقم؟": {
+  "fr": "Combien de clients potentiels avez-vous, et d'où vient ce chiffre ?",
+  "en": "How many potential customers do you have, and where does the number come from?"
+ },
+ "لا يوجد رقم في حجم السوق.": {
+  "fr": "Aucun chiffre dans la taille du marché.",
+  "en": "There is no number in the market size."
+ },
+ "من يبيع هذا اليوم لزبونك؟": {
+  "fr": "Qui vend cela aujourd'hui à votre client ?",
+  "en": "Who sells this to your customer today?"
+ },
+ "لا يوجد منافس مسجل.": {
+  "fr": "Aucun concurrent enregistré.",
+  "en": "No competitor is recorded."
+ },
+ "متى يتوقف المشروع عن الخسارة؟": {
+  "fr": "Quand le projet cesse-t-il de perdre de l'argent ?",
+  "en": "When does the project stop losing money?"
+ },
+ "المصاريف الشهرية أكبر من المبيعات.": {
+  "fr": "Les dépenses mensuelles dépassent les ventes.",
+  "en": "Monthly costs are higher than sales."
+ },
+ "كيف تقنع البنك بمدة استرجاع طويلة؟": {
+  "fr": "Comment convaincre la banque avec un retour aussi long ?",
+  "en": "How do you convince the bank with such a long payback?"
+ },
+ "استرجاع الاستثمار يأخذ أكثر من خمس سنوات.": {
+  "fr": "Le retour sur investissement dépasse cinq ans.",
+  "en": "Payback takes more than five years."
+ },
+ "ما مصاريفك الثابتة كل شهر؟": {
+  "fr": "Quelles sont vos charges fixes chaque mois ?",
+  "en": "What are your fixed costs each month?"
+ },
+ "المصاريف الشهرية فارغة.": {
+  "fr": "Les dépenses mensuelles sont vides.",
+  "en": "The monthly costs are empty."
+ },
+ "كم وحدة تبيع لتغطي مصاريفك؟": {
+  "fr": "Combien d'unités vendre pour couvrir vos dépenses ?",
+  "en": "How many units must you sell to cover your costs?"
+ },
+ "الخطة المالية فارغة.": {
+  "fr": "Le plan financier est vide.",
+  "en": "The financial plan is empty."
+ },
+ "من جرّب النموذج الأولي، وماذا قال؟": {
+  "fr": "Qui a essayé le prototype, et qu'en a-t-il dit ?",
+  "en": "Who tried the prototype, and what did they say?"
+ },
+ "لا توجد نتيجة تجربة مسجلة.": {
+  "fr": "Aucun résultat d'essai enregistré.",
+  "en": "No trial result is recorded."
+ },
+ "ما الجديد مقارنة بالحلول الموجودة؟": {
+  "fr": "Qu'y a-t-il de nouveau par rapport aux solutions existantes ?",
+  "en": "What is new compared with existing solutions?"
+ },
+ "خانة «ما الجديد» فارغة.": {
+  "fr": "La case « Ce qui est nouveau » est vide.",
+  "en": "The \"What is new\" box is empty."
+ },
+ "ماذا تفعل إذا قلّدك منافس أكبر منك؟": {
+  "fr": "Que faites-vous si un concurrent plus grand vous copie ?",
+  "en": "What do you do if a bigger competitor copies you?"
+ },
+ "كيف تصل إلى عشرة أضعاف الزبائن دون عشرة أضعاف المصاريف؟": {
+  "fr": "Comment atteindre dix fois plus de clients sans dix fois plus de dépenses ?",
+  "en": "How do you reach ten times the customers without ten times the costs?"
+ },
+ "من في الفريق يستطيع بناء المنتج، ومن يستطيع بيعه؟": {
+  "fr": "Qui dans l'équipe sait construire le produit, et qui sait le vendre ?",
+  "en": "Who in the team can build the product, and who can sell it?"
+ },
+ "ما أقرب براءة إلى اختراعك، وما الفرق؟": {
+  "fr": "Quel est le brevet le plus proche du vôtre, et quelle est la différence ?",
+  "en": "Which patent is closest to your invention, and what is the difference?"
+ },
+ "أقل من ثلاث نتائج في البحث عن الأسبقية.": {
+  "fr": "Moins de trois résultats dans la recherche d'antériorité.",
+  "en": "Fewer than three results in the prior-art search."
+ },
+ "ما الذي تحميه بالضبط؟": {
+  "fr": "Que protégez-vous exactement ?",
+  "en": "What exactly are you protecting?"
+ },
+ "المطالب قليلة أو فارغة.": {
+  "fr": "Les revendications sont trop peu nombreuses ou vides.",
+  "en": "The claims are few or empty."
+ },
+ "هل أودعت الطلب لدى INAPI؟ وما رقمه؟": {
+  "fr": "Avez-vous déposé la demande à l'INAPI ? Sous quel numéro ?",
+  "en": "Have you filed the application with INAPI? What is its number?"
+ },
+ "من سيستعمل الاختراع أو يشتري رخصته؟": {
+  "fr": "Qui utilisera l'invention ou en achètera la licence ?",
+  "en": "Who will use the invention or buy a licence?"
+ },
+ "ماذا تفعل في أول ثلاثة أشهر؟": {
+  "fr": "Que faites-vous les trois premiers mois ?",
+  "en": "What do you do in the first three months?"
+ },
+ "ما الرخص أو الاعتمادات التي يحتاجها النشاط؟": {
+  "fr": "Quelles autorisations ou agréments l'activité demande-t-elle ?",
+  "en": "Which permits or approvals does the activity need?"
+ },
+ "ماذا لو كانت مبيعاتك نصف ما توقعت؟": {
+  "fr": "Et si vos ventes étaient deux fois plus faibles que prévu ?",
+  "en": "What if your sales were half of what you expect?"
+ },
+ "كيف تموّل المشروع، وكم تضع من مالك؟": {
+  "fr": "Comment financez-vous le projet, et combien apportez-vous ?",
+  "en": "How do you fund the project, and how much of your own money goes in?"
+ },
+ "من هو أول زبون سيدفع لك؟": {
+  "fr": "Qui est le premier client qui vous paiera ?",
+  "en": "Who is the first customer who will pay you?"
+ },
+ "تدرّب على العرض بالوقت": {
+  "fr": "Répétez la présentation en temps réel",
+  "en": "Rehearse the presentation against the clock"
+ },
+ "مرتان على الأقل، والثانية أمام شخص لا يعرف موضوعك.": {
+  "fr": "Deux fois au moins, la seconde devant quelqu'un qui ne connaît pas votre sujet.",
+  "en": "At least twice, the second time in front of someone who does not know your subject."
+ },
+ "سجّل مشروعك في جامعتك": {
+  "fr": "Inscrivez votre projet à l'université",
+  "en": "Register your project at your university"
+ },
+ "المسار هو «شهادة جامعية – مشروع مؤسسة اقتصادية» (القرار 1275 المعدّل بالقرار 008). كل جامعة تحدد آخر أجل: اكتبه في بطاقتك.": {
+  "fr": "Le dispositif s'appelle « Diplôme universitaire – projet d'entreprise économique » (décision 1275 modifiée par la décision 008). Chaque université fixe sa date limite : notez-la dans votre fiche.",
+  "en": "The scheme is called \"University degree – business project\" (decision 1275 amended by decision 008). Each university sets its own deadline: write it in your card."
+ },
+ "ادعُ الأستاذ المشرف إلى ملفك": {
+  "fr": "Invitez votre encadrant à lire votre dossier",
+  "en": "Invite your supervisor to your file"
+ },
+ "يقرأ عملك من حسابه ويترك ملاحظة على كل جزء. لا يراه أحد غيره.": {
+  "fr": "Il lit votre travail depuis son compte et laisse une remarque sur chaque partie. Personne d'autre ne le voit.",
+  "en": "They read your work from their own account and leave a note on each part. Nobody else sees it."
+ },
+ "مسار أكاديمي": {
+  "fr": "Parcours académique",
+  "en": "Academic path"
+ },
+ "موضوع تريد تعميقه أو دراسة ميدانية تنجزها.": {
+  "fr": "Un sujet à approfondir ou une étude de terrain à mener.",
+  "en": "A subject to explore in depth or a field study to carry out."
+ },
+ "الأستاذ المشرف والقسم": {
+  "fr": "L'encadrant et le département",
+  "en": "The supervisor and the department"
+ },
+ "التحضير": {
+  "fr": "Préparation",
+  "en": "Preparation"
+ },
+ "اكتب الإشكالية وخطة البحث": {
+  "fr": "Écrivez la problématique et le plan de recherche",
+  "en": "Write the research question and plan"
+ },
+ "سؤال واحد واضح، تستطيع الوصول إلى المعطيات التي تجيب عنه.": {
+  "fr": "Une seule question claire, avec des données que vous pouvez obtenir.",
+  "en": "One clear question, with data you can actually get."
+ },
+ "سجّل الموضوع في القسم": {
+  "fr": "Déposez le sujet au département",
+  "en": "Register the subject with the department"
+ },
+ "اطلب الاستمارة من إدارة القسم، واكتب آخر أجل في بطاقتك.": {
+  "fr": "Demandez le formulaire à l'administration du département et notez la date limite dans votre fiche.",
+  "en": "Ask the department office for the form, and write the deadline in your card."
+ },
+ "البحث والكتابة": {
+  "fr": "Recherche et rédaction",
+  "en": "Research and writing"
+ },
+ "سجّل المراجع وأنت تقرأ": {
+  "fr": "Notez vos références au fil des lectures",
+  "en": "Record references as you read"
+ },
+ "تُرتَّب قائمة المراجع وحدها، ولا تضيع عليك صفحة في آخر أسبوع.": {
+  "fr": "La bibliographie se trie seule, et vous ne cherchez pas une page la dernière semaine.",
+  "en": "The list sorts itself, and you do not hunt for a page in the last week."
+ },
+ "اجمع معطيات الدراسة": {
+  "fr": "Recueillez les données de l'étude",
+  "en": "Collect the data of the study"
+ },
+ "استبيان أو مقابلات أو وثائق مؤسسة. خذ موافقة المؤسسة كتابياً قبل ذكر اسمها أو أرقامها.": {
+  "fr": "Questionnaire, entretiens ou documents d'entreprise. Obtenez l'accord écrit de l'entreprise avant de citer son nom ou ses chiffres.",
+  "en": "Survey, interviews or company documents. Get the company's written agreement before quoting its name or figures."
+ },
+ "اكتب الفصول وأرسلها واحداً بعد الآخر": {
+  "fr": "Rédigez les chapitres et envoyez-les un par un",
+  "en": "Write the chapters and send them one by one"
+ },
+ "لا تنتظر نهاية المذكرة لتطلب رأي المشرف.": {
+  "fr": "N'attendez pas la fin du mémoire pour demander l'avis de l'encadrant.",
+  "en": "Do not wait until the end to ask for the supervisor's opinion."
+ },
+ "قبل الإيداع": {
+  "fr": "Avant le dépôt",
+  "en": "Before handing in"
+ },
+ "راجع كل اقتباس ومصدره": {
+  "fr": "Vérifiez chaque citation et sa source",
+  "en": "Check every quotation and its source"
+ },
+ "القرار 1082 المتعلق بالسرقة العلمية يشمل نقل فكرة أو فقرة دون ذكر صاحبها، وقد يؤدي إلى إلغاء المناقشة.": {
+  "fr": "La décision 1082 sur le plagiat vise aussi la reprise d'une idée ou d'un passage sans citer l'auteur. Elle peut faire annuler la soutenance.",
+  "en": "Decision 1082 on plagiarism also covers taking an idea or passage without naming its author. It can cancel the defence."
+ },
+ "وقّع التصريح الشرفي بالنزاهة العلمية": {
+  "fr": "Signez la déclaration sur l'honneur d'intégrité scientifique",
+  "en": "Sign the declaration of academic integrity"
+ },
+ "نموذجه عند إدارة القسم، ويوضع مع المذكرة.": {
+  "fr": "Le modèle est au département ; elle se joint au mémoire.",
+  "en": "The department has the form; it goes with the thesis."
+ },
+ "اضبط الشكل حسب دليل كليتك": {
+  "fr": "Mettez en forme selon le guide de votre faculté",
+  "en": "Follow your faculty's layout guide"
+ },
+ "الواجهة، الهوامش، ترقيم الصفحات والجداول.": {
+  "fr": "Page de garde, marges, numéros de pages et tableaux.",
+  "en": "Cover, margins, page and table numbers."
+ },
+ "المناقشة": {
+  "fr": "Soutenance",
+  "en": "Defence"
+ },
+ "حضّر العرض وأجوبة اللجنة": {
+  "fr": "Préparez la présentation et les réponses au jury",
+  "en": "Prepare the presentation and your answers to the jury"
+ },
+ "المنصة تبني الشرائح مما كتبته، وأنت تعدّلها.": {
+  "fr": "La plateforme crée les diapositives à partir de vos textes, et vous les modifiez.",
+  "en": "The platform builds the slides from what you wrote, and you edit them."
+ },
+ "أودع النسخة النهائية بعد التصحيح": {
+  "fr": "Déposez la version finale corrigée",
+  "en": "Hand in the corrected final version"
+ },
+ "بعد إدخال ملاحظات اللجنة.": {
+  "fr": "Après avoir intégré les remarques du jury.",
+  "en": "After adding the jury's remarks."
+ },
+ "نشاط له زبائن في منطقتك، حتى لو لم يكن جديداً.": {
+  "fr": "Une activité qui a des clients dans votre région, même si elle n'est pas nouvelle.",
+  "en": "An activity with customers in your area, even if it is not new."
+ },
+ "مركز تطوير المقاولاتية (CDE)": {
+  "fr": "Centre de développement de l'entrepreneuriat (CDE)",
+  "en": "Entrepreneurship development centre (CDE)"
+ },
+ "شهادتك الجامعية وشهادة مشروع مؤسسة اقتصادية": {
+  "fr": "Votre diplôme et l'attestation de projet d'entreprise économique",
+  "en": "Your degree and a business project certificate"
+ },
+ "التسجيل والتكوين": {
+  "fr": "Inscription et formation",
+  "en": "Registration and training"
+ },
+ "تابع تكوين مركز تطوير المقاولاتية": {
+  "fr": "Suivez la formation du centre d'entrepreneuriat",
+  "en": "Take the entrepreneurship centre's training"
+ },
+ "احتفظ بشهادة التكوين: تطلبها وكالة NESDA بعد التخرج.": {
+  "fr": "Gardez l'attestation : la NESDA la demande après le diplôme.",
+  "en": "Keep the certificate: NESDA asks for it after you graduate."
+ },
+ "كم زبوناً، كم ينفق، ومن يبيع له اليوم.": {
+  "fr": "Combien de clients, combien dépensent-ils, et qui leur vend aujourd'hui.",
+  "en": "How many customers, how much they spend, and who sells to them today."
+ },
+ "ما يقويك وما يضعفك، وما يأتي من خارج المشروع.": {
+  "fr": "Ce qui vous renforce, ce qui vous freine, et ce qui vient de l'extérieur.",
+  "en": "What strengthens you, what weakens you, and what comes from outside."
+ },
+ "المشروع كله في صفحة واحدة.": {
+  "fr": "Tout le projet sur une seule page.",
+  "en": "The whole project on one page."
+ },
+ "المحل والمعدات والعمال ورزنامة الانطلاق.": {
+  "fr": "Local, équipements, personnel et calendrier de lancement.",
+  "en": "Premises, equipment, staff and launch schedule."
+ },
+ "كم تحتاج لتبدأ، وماذا يبقى كل شهر.": {
+  "fr": "De combien avez-vous besoin pour démarrer, et que reste-t-il chaque mois.",
+  "en": "How much you need to start, and what is left each month."
+ },
+ "الخطة المالية لخمس سنوات": {
+  "fr": "Plan financier sur cinq ans",
+  "en": "Five-year financial plan"
+ },
+ "النتيجة كل سنة ونقطة التعادل.": {
+  "fr": "Le résultat de chaque année et le seuil de rentabilité.",
+  "en": "The result of each year and the break-even point."
+ },
+ "بعد التخرج": {
+  "fr": "Après le diplôme",
+  "en": "After graduation"
+ },
+ "أودع ملف التمويل لدى NESDA": {
+  "fr": "Déposez le dossier de financement à la NESDA",
+  "en": "Submit the funding file to NESDA"
+ },
+ "قيمة المشروع لا تتجاوز 10 ملايين دينار. التسجيل على موقع الوكالة بعد شهادة CDE.": {
+  "fr": "Projet de 10 millions de dinars au plus. L'inscription se fait sur le site de l'agence, après l'attestation du CDE.",
+  "en": "Projects up to 10 million dinars. You register on the agency's site once you have the CDE certificate."
+ },
+ "بطاقة التعريف البيومترية، الوجهان": {
+  "fr": "Carte d'identité biométrique, recto verso",
+  "en": "Biometric ID card, both sides"
+ },
+ "الشهادة الجامعية": {
+  "fr": "Le diplôme universitaire",
+  "en": "The university degree"
+ },
+ "شهادة التكوين من مركز تطوير المقاولاتية": {
+  "fr": "L'attestation de formation du centre d'entrepreneuriat",
+  "en": "The training certificate of the entrepreneurship centre"
+ },
+ "الدراسة التقنية الاقتصادية: اطبعها من ملفك هنا": {
+  "fr": "L'étude technico-économique : imprimez-la depuis votre dossier ici",
+  "en": "The technical and economic study: print it from your file here"
+ },
+ "حوّل حسابك إلى حساب مؤسسة": {
+  "fr": "Convertissez votre compte en compte entreprise",
+  "en": "Turn your account into a company account"
+ },
+ "مذكرتك تنتقل معك، وتُفتح لك الفواتير والتصريحات والمحاسب.": {
+  "fr": "Votre mémoire vous suit ; factures, déclarations et comptable s'ouvrent à vous.",
+  "en": "Your thesis comes with you, and invoices, tax returns and an accountant open up."
+ },
+ "فكرة جديدة يمكن أن تكبر بسرعة خارج منطقتك.": {
+  "fr": "Une idée nouvelle qui peut grandir vite au-delà de votre région.",
+  "en": "A new idea that can grow fast beyond your area."
+ },
+ "حاضنة أعمال الجامعة": {
+  "fr": "L'incubateur de l'université",
+  "en": "The university incubator"
+ },
+ "التسجيل والفريق": {
+  "fr": "Inscription et équipe",
+  "en": "Registration and team"
+ },
+ "كوّن الفريق": {
+  "fr": "Formez l'équipe",
+  "en": "Build the team"
+ },
+ "من طالبين إلى ستة عادةً، من تخصصات تكمل بعضها. اسأل حاضنة جامعتك عن العدد المقبول.": {
+  "fr": "De deux à six étudiants en général, aux spécialités complémentaires. Demandez à l'incubateur le nombre accepté.",
+  "en": "Usually two to six students with complementary fields. Ask your incubator which number it accepts."
+ },
+ "ملف المشروع": {
+  "fr": "Dossier du projet",
+  "en": "Project file"
+ },
+ "المشكلة، الحل، وما الجديد مقارنة بالموجود.": {
+  "fr": "Le problème, la solution, et ce qui est nouveau.",
+  "en": "The problem, the solution, and what is new compared with what exists."
+ },
+ "القطاع، المنافسون، وكيف تصل إلى الزبون.": {
+  "fr": "Le secteur, les concurrents et l'accès au client.",
+  "en": "The sector, the competitors, and how you reach the customer."
+ },
+ "كيف يخلق المشروع قيمة وكيف يربح.": {
+  "fr": "Comment le projet crée de la valeur et comment il gagne.",
+  "en": "How the project creates value and how it earns."
+ },
+ "خطوات الإنتاج، التموين، اليد العاملة، الشركاء.": {
+  "fr": "Étapes de production, approvisionnement, main-d'œuvre, partenaires.",
+  "en": "Production steps, supply, workforce, partners."
+ },
+ "ما الذي يعمل اليوم، من جرّبه، وماذا قال.": {
+  "fr": "Ce qui fonctionne aujourd'hui, qui l'a essayé et ce qu'il en a dit.",
+  "en": "What works today, who tried it, and what they said."
+ },
+ "الوسم والمناقشة": {
+  "fr": "Label et soutenance",
+  "en": "Label and defence"
+ },
+ "اطلب وسم «مشروع مبتكر»": {
+  "fr": "Demandez le label « projet innovant »",
+  "en": "Apply for the \"innovative project\" label"
+ },
+ "يُطلب على بوابة startup.dz باسم الأشخاص، قبل إنشاء الشركة (المرسوم التنفيذي 20-254).": {
+  "fr": "La demande se fait sur startup.dz au nom des personnes, avant la création de la société (décret exécutif 20-254).",
+  "en": "Apply on startup.dz in the founders' names, before the company is created (executive decree 20-254)."
+ },
+ "عرض عن المشروع وجوانب الابتكار فيه": {
+  "fr": "Une présentation du projet et de ses aspects innovants",
+  "en": "A presentation of the project and its innovation"
+ },
+ "ما يثبت إمكانية نمو قوية: نموذج العمل والخطة المالية": {
+  "fr": "Ce qui prouve un fort potentiel de croissance : modèle économique et plan financier",
+  "en": "Proof of strong growth potential: business model and financial plan"
+ },
+ "مؤهلات الفريق وخبرته": {
+  "fr": "Les qualifications et l'expérience de l'équipe",
+  "en": "The team's qualifications and experience"
+ },
+ "شهادات الملكية الفكرية والجوائز، إن وُجدت": {
+  "fr": "Titres de propriété intellectuelle et prix, s'il y en a",
+  "en": "Intellectual property titles and prizes, if any"
+ },
+ "ملفك ينتقل معك، ويمكنك عرضه على المستثمرين.": {
+  "fr": "Votre dossier vous suit et vous pouvez le montrer aux investisseurs.",
+  "en": "Your file comes with you and you can show it to investors."
+ },
+ "براءة اختراع": {
+  "fr": "Brevet d'invention",
+  "en": "Patent"
+ },
+ "جهاز أو تركيبة أو طريقة صنع جديدة يمكن أن ينسخها غيرك.": {
+  "fr": "Un appareil, une composition ou un procédé nouveau que d'autres pourraient copier.",
+  "en": "A new device, compound or manufacturing process that others could copy."
+ },
+ "مركز الدعم التكنولوجي والابتكار (CATI)": {
+  "fr": "Centre d'appui à la technologie et à l'innovation (CATI)",
+  "en": "Technology and innovation support centre (CATI)"
+ },
+ "شهادتك الجامعية وملف براءة مودع لدى INAPI": {
+  "fr": "Votre diplôme et un dossier de brevet déposé à l'INAPI",
+  "en": "Your degree and a patent file lodged with INAPI"
+ },
+ "قبل كل شيء": {
+  "fr": "Avant tout",
+  "en": "Before anything else"
+ },
+ "لا تنشر تفاصيل اختراعك قبل الإيداع": {
+  "fr": "Ne publiez pas les détails de votre invention avant le dépôt",
+  "en": "Do not publish the details of your invention before filing"
+ },
+ "النشر أو العرض العلني قد يُسقط شرط الجدة. اطلب تعهداً بالسرية ممن تطلعه على التفاصيل.": {
+  "fr": "Une publication ou une démonstration publique peut détruire la nouveauté. Faites signer un engagement de confidentialité à ceux à qui vous montrez les détails.",
+  "en": "Publishing or showing it in public can destroy its novelty. Ask anyone who sees the details to sign a confidentiality agreement."
+ },
+ "ابحث عن الأسبقية واكتب ملف البراءة": {
+  "fr": "Cherchez l'antériorité et rédigez le dossier de brevet",
+  "en": "Search the prior art and write the patent file"
+ },
+ "سجّل ما وجدته في قواعد البراءات، ثم اكتب الوصف والمطالب والملخص. البحث الرسمي في INAPI يكلف 2 400 دج لكل موضوع.": {
+  "fr": "Notez ce que vous trouvez dans les bases de brevets, puis rédigez la description, les revendications et l'abrégé. La recherche officielle à l'INAPI coûte 2 400 DA par sujet.",
+  "en": "Record what you find in the patent databases, then write the description, claims and abstract. INAPI's official search costs 2,400 DA per subject."
+ },
+ "ما الذي يعمل اليوم، وما نتائج التجارب.": {
+  "fr": "Ce qui fonctionne aujourd'hui et les résultats des essais.",
+  "en": "What works today, and the results of the trials."
+ },
+ "من يشتري الاختراع أو يستعمله، وكيف يصل إليه.": {
+  "fr": "Qui achète ou utilise l'invention, et comment elle lui parvient.",
+  "en": "Who buys or uses the invention, and how it reaches them."
+ },
+ "الإيداع والمناقشة": {
+  "fr": "Dépôt et soutenance",
+  "en": "Filing and defence"
+ },
+ "ترجم الوصف إلى الفرنسية": {
+  "fr": "Traduisez la description en français",
+  "en": "Translate the description into French"
+ },
+ "يُطلب نسختان مترجمتان مع النص العربي.": {
+  "fr": "Deux exemplaires traduits sont demandés avec le texte arabe.",
+  "en": "Two translated copies are required with the Arabic text."
+ },
+ "أودع الطلب لدى INAPI": {
+  "fr": "Déposez la demande à l'INAPI",
+  "en": "File the application with INAPI"
+ },
+ "افتح حساباً على الموقع، ثم سلّم الملف في الجزائر العاصمة أو أقرب ملحقة.": {
+  "fr": "Créez un compte sur le site, puis remettez le dossier à Alger ou à l'antenne la plus proche.",
+  "en": "Open an account on the site, then hand in the file in Algiers or at the nearest branch."
+ },
+ "استمارة الإيداع، 4 نسخ موقّعة": {
+  "fr": "Formulaire de dépôt, 4 exemplaires signés",
+  "en": "Filing form, 4 signed copies"
+ },
+ "الوصف والمطالب بالعربية، مع نسختين بالفرنسية": {
+  "fr": "Description et revendications en arabe, avec deux exemplaires en français",
+  "en": "Description and claims in Arabic, with two copies in French"
+ },
+ "الملخص، 15 سطراً كحد أقصى": {
+  "fr": "Abrégé, 15 lignes au plus",
+  "en": "Abstract, 15 lines at most"
+ },
+ "الرسوم إذا كانت لازمة لفهم الاختراع، نسختان": {
+  "fr": "Dessins s'ils sont nécessaires à la compréhension, deux exemplaires",
+  "en": "Drawings if needed to understand the invention, two copies"
+ },
+ "وصل دفع الرسوم": {
+  "fr": "Reçu du paiement des taxes",
+  "en": "Receipt for the fees"
+ },
+ "خذ معك ما يثبت الإيداع: اللجنة تسأل عنه.": {
+  "fr": "Apportez la preuve du dépôt : le jury la demande.",
+  "en": "Bring proof of the filing: the jury asks for it."
+ },
+ "إذا أردت استغلال الاختراع بنفسك.": {
+  "fr": "Si vous voulez exploiter l'invention vous-même.",
+  "en": "If you want to use the invention yourself."
+ },
+ "هل عندك فكرة منتج أو خدمة تريد بيعها؟": {
+  "fr": "Avez-vous une idée de produit ou de service à vendre ?",
+  "en": "Do you have an idea for a product or service you want to sell?"
+ },
+ "هل فيها شيء جديد لا يوجد في السوق الجزائرية؟": {
+  "fr": "Contient-elle quelque chose qui n'existe pas sur le marché algérien ?",
+  "en": "Is there something in it that does not exist on the Algerian market?"
+ },
+ "هل الجديد جهاز أو تركيبة أو طريقة صنع يمكن أن ينسخها غيرك؟": {
+  "fr": "La nouveauté est-elle un appareil, une composition ou un procédé que d'autres pourraient copier ?",
+  "en": "Is the new part a device, a compound or a process that others could copy?"
+ },
+ "هل يمكن أن تخدم زبائن في كل الولايات دون أن تكبر مصاريفك بنفس السرعة؟": {
+  "fr": "Pouvez-vous servir des clients dans toutes les wilayas sans que vos dépenses augmentent aussi vite ?",
+  "en": "Can you serve customers in every wilaya without your costs growing as fast?"
+ },
+ "لا يوجد مشروع للبيع: مذكرة بحث تناسبك أكثر.": {
+  "fr": "Pas de projet à vendre : un mémoire de recherche vous convient mieux.",
+  "en": "No project to sell: a research thesis suits you better."
+ },
+ "نشاط معروف له زبائن: هذا هو مجال المؤسسة المصغّرة.": {
+  "fr": "Une activité connue qui a des clients : c'est le domaine de la micro-entreprise.",
+  "en": "A known activity with customers: this is what a micro-enterprise is for."
+ },
+ "ما يمكن نسخه يُحمى أولاً، ثم تبني المؤسسة عليه.": {
+  "fr": "Ce qui peut être copié se protège d'abord, l'entreprise se construit ensuite.",
+  "en": "What can be copied is protected first, then you build the company on it."
+ },
+ "فكرة جديدة وتكبر بسرعة: هذا تعريف المؤسسة الناشئة.": {
+  "fr": "Une idée nouvelle qui grandit vite : c'est la définition d'une startup.",
+  "en": "A new idea that grows fast: that is what a startup is."
+ },
+ "فكرة جديدة لكن نموها محلي: ابدأ بمؤسسة مصغّرة.": {
+  "fr": "Une idée nouvelle mais une croissance locale : commencez par une micro-entreprise.",
+  "en": "A new idea with local growth: start with a micro-enterprise."
+ },
+ "{{v0}}: {{v1}} دج": {
+  "fr": "{{v0}} : {{v1}} DA",
+  "en": "{{v0}}: {{v1}} DA"
+ },
+ "فاتورة وTVA": {
+  "fr": "Facture et TVA",
+  "en": "Invoice and VAT"
+ },
+ "من المبلغ خارج الرسم إلى المبلغ الإجمالي.": {
+  "fr": "Du montant hors taxe au montant total.",
+  "en": "From the amount before tax to the total."
+ },
+ "مؤسسة تبيع {{v0}} وحدة بسعر {{v1}} دج للوحدة خارج الرسم.": {
+  "fr": "Une entreprise vend {{v0}} unités à {{v1}} DA l'unité, hors taxe.",
+  "en": "A company sells {{v0}} units at {{v1}} DA each, before tax."
+ },
+ "المنتوج خاضع لـ TVA بمعدل {{v0}}.": {
+  "fr": "Le produit est soumis à la TVA au taux de {{v0}}.",
+  "en": "The product carries VAT at {{v0}}."
+ },
+ "المبلغ خارج الرسم (HT)": {
+  "fr": "Montant hors taxe (HT)",
+  "en": "Amount before tax (HT)"
+ },
+ "المبلغ الإجمالي (TTC)": {
+  "fr": "Montant total (TTC)",
+  "en": "Total amount (TTC)"
+ },
+ "القيد المحاسبي للفاتورة": {
+  "fr": "L'écriture comptable de la facture",
+  "en": "The journal entry of an invoice"
+ },
+ "اختر حسابات SCF الصحيحة.": {
+  "fr": "Choisissez les bons comptes du SCF.",
+  "en": "Choose the right SCF accounts."
+ },
+ "بضاعة": {
+  "fr": "marchandises",
+  "en": "goods"
+ },
+ "منتجات من صنعها": {
+  "fr": "produits fabriqués par elle",
+  "en": "products it makes"
+ },
+ "خدمة": {
+  "fr": "un service",
+  "en": "a service"
+ },
+ "مواد أولية": {
+  "fr": "matières premières",
+  "en": "raw materials"
+ },
+ "الحساب المدين بالمبلغ TTC": {
+  "fr": "Compte débité du montant TTC",
+  "en": "Account debited with the TTC amount"
+ },
+ "الحساب الدائن بالمبلغ HT": {
+  "fr": "Compte crédité du montant HT",
+  "en": "Account credited with the HT amount"
+ },
+ "الحساب الدائن بمبلغ TVA": {
+  "fr": "Compte crédité du montant de la TVA",
+  "en": "Account credited with the VAT"
+ },
+ "الحساب المدين بالمبلغ HT": {
+  "fr": "Compte débité du montant HT",
+  "en": "Account debited with the HT amount"
+ },
+ "الحساب المدين بمبلغ TVA": {
+  "fr": "Compte débité du montant de la TVA",
+  "en": "Account debited with the VAT"
+ },
+ "الحساب الدائن بالمبلغ TTC": {
+  "fr": "Compte crédité du montant TTC",
+  "en": "Account credited with the TTC amount"
+ },
+ "مؤسسة باعت على الحساب {{v0}} بمبلغ {{v1}} دج خارج الرسم، TVA 19%.": {
+  "fr": "Une entreprise a vendu à crédit : {{v0}}, pour {{v1}} DA hors taxe, TVA 19 %.",
+  "en": "A company sold on credit: {{v0}}, for {{v1}} DA before tax, VAT 19%."
+ },
+ "مؤسسة اشترت على الحساب {{v0}} بمبلغ {{v1}} دج خارج الرسم، TVA 19%.": {
+  "fr": "Une entreprise a acheté à crédit : {{v0}}, pour {{v1}} DA hors taxe, TVA 19 %.",
+  "en": "A company bought on credit: {{v0}}, for {{v1}} DA before tax, VAT 19%."
+ },
+ "ما حسابات القيد؟": {
+  "fr": "Quels sont les comptes de l'écriture ?",
+  "en": "Which accounts does the entry use?"
+ },
+ "الزبون مدين بكل المبلغ (ح/411)": {
+  "fr": "Le client doit la totalité (c/411)",
+  "en": "The customer owes the whole amount (a/c 411)"
+ },
+ "الإيراد خارج الرسم (ح/{{v0}})": {
+  "fr": "Le produit hors taxe (c/{{v0}})",
+  "en": "The income before tax (a/c {{v0}})"
+ },
+ "TVA المحصّلة، دين للدولة (ح/4457)": {
+  "fr": "TVA collectée, due à l'État (c/4457)",
+  "en": "VAT collected, owed to the State (a/c 4457)"
+ },
+ "المشتريات خارج الرسم (ح/{{v0}})": {
+  "fr": "Les achats hors taxe (c/{{v0}})",
+  "en": "The purchase before tax (a/c {{v0}})"
+ },
+ "TVA القابلة للاسترجاع (ح/4456)": {
+  "fr": "TVA récupérable (c/4456)",
+  "en": "Recoverable VAT (a/c 4456)"
+ },
+ "المورد دائن بكل المبلغ (ح/401)": {
+  "fr": "La totalité est due au fournisseur (c/401)",
+  "en": "The whole amount is owed to the supplier (a/c 401)"
+ },
+ "نقطة التعادل": {
+  "fr": "Seuil de rentabilité",
+  "en": "Break-even point"
+ },
+ "كم وحدة تبيع لتغطي مصاريفك.": {
+  "fr": "Combien d'unités vendre pour couvrir vos charges.",
+  "en": "How many units to sell to cover your costs."
+ },
+ "المصاريف الثابتة في الشهر: {{v0}} دج.": {
+  "fr": "Charges fixes du mois : {{v0}} DA.",
+  "en": "Fixed costs for the month: {{v0}} DA."
+ },
+ "تكلفة الوحدة المتغيرة {{v0}} دج، وسعر بيعها {{v1}} دج.": {
+  "fr": "Coût variable unitaire {{v0}} DA, prix de vente {{v1}} DA.",
+  "en": "Variable cost per unit {{v0}} DA, selling price {{v1}} DA."
+ },
+ "الهامش على الوحدة": {
+  "fr": "Marge par unité",
+  "en": "Margin per unit"
+ },
+ "عدد الوحدات عند التعادل": {
+  "fr": "Nombre d'unités au seuil",
+  "en": "Units at break-even"
+ },
+ "رقم الأعمال عند هذا العدد": {
+  "fr": "Chiffre d'affaires à ce niveau",
+  "en": "Turnover at that number"
+ },
+ "الهامش": {
+  "fr": "La marge",
+  "en": "The margin"
+ },
+ "العدد: {{v0}}، ويُدوَّر إلى الأعلى: {{v1}} وحدة": {
+  "fr": "Le nombre : {{v0}}, arrondi au-dessus : {{v1}} unités",
+  "en": "The number: {{v0}}, rounded up: {{v1}} units"
+ },
+ "من الأجر الخام إلى الصافي": {
+  "fr": "Du salaire brut au net",
+  "en": "From gross to net pay"
+ },
+ "اقتطاع CNAS وIRG على الأجور.": {
+  "fr": "Retenues CNAS et IRG sur salaires.",
+  "en": "CNAS and IRG deductions on wages."
+ },
+ "الأساس الخاضع للضريبة": {
+  "fr": "Base imposable",
+  "en": "Taxable base"
+ },
+ "الأساس لا يتجاوز {{v0}} دج: الأجر معفى من IRG.": {
+  "fr": "La base ne dépasse pas {{v0}} DA : le salaire est exonéré d'IRG.",
+  "en": "The base is not above {{v0}} DA: the wage is exempt from IRG."
+ },
+ "IRG حسب السلم": {
+  "fr": "IRG selon le barème",
+  "en": "IRG from the scale"
+ },
+ "التخفيض 40%، بين {{v0}} و{{v1}} دج: {{v2}} دج": {
+  "fr": "Abattement de 40 %, entre {{v0}} et {{v1}} DA : {{v2}} DA",
+  "en": "Allowance of 40%, between {{v0}} and {{v1}} DA: {{v2}} DA"
+ },
+ "تخفيض ثانٍ لأن الأساس بين {{v0}} و{{v1}} دج: {{v2}}": {
+  "fr": "Second abattement car la base est entre {{v0}} et {{v1}} DA : {{v2}}",
+  "en": "Second allowance because the base is between {{v0}} and {{v1}} DA: {{v2}}"
+ },
+ "IRG المقتطع": {
+  "fr": "IRG retenu",
+  "en": "IRG withheld"
+ },
+ "الصافي": {
+  "fr": "Le net",
+  "en": "Net pay"
+ },
+ "عامل أجره الخام في الشهر {{v0}} دج.": {
+  "fr": "Un salarié a un salaire brut mensuel de {{v0}} DA.",
+  "en": "An employee's gross monthly wage is {{v0}} DA."
+ },
+ "حصة العامل في CNAS": {
+  "fr": "Part du salarié à la CNAS",
+  "en": "Employee's CNAS share"
+ },
+ "الأجر الصافي": {
+  "fr": "Salaire net",
+  "en": "Net wage"
+ },
+ "TVA الشهر": {
+  "fr": "TVA du mois",
+  "en": "VAT of the month"
+ },
+ "ما يُدفع، أو الرصيد الذي ينتقل إلى الشهر القادم.": {
+  "fr": "Ce qui est à payer, ou le crédit reporté au mois suivant.",
+  "en": "What is payable, or the credit carried to next month."
+ },
+ "مبيعات الشهر {{v0}} دج خارج الرسم، ومشترياته {{v1}} دج، وكلها بمعدل 19%.": {
+  "fr": "Ventes du mois {{v0}} DA hors taxe, achats {{v1}} DA, le tout à 19 %.",
+  "en": "Sales of the month {{v0}} DA before tax, purchases {{v1}} DA, all at 19%."
+ },
+ "رصيد TVA المنقول من الشهر الماضي: {{v0}} دج.": {
+  "fr": "Crédit de TVA reporté du mois précédent : {{v0}} DA.",
+  "en": "VAT credit brought forward from last month: {{v0}} DA."
+ },
+ "لا يوجد رصيد منقول من الشهر الماضي.": {
+  "fr": "Aucun crédit reporté du mois précédent.",
+  "en": "No credit brought forward from last month."
+ },
+ "TVA المحصّلة": {
+  "fr": "TVA collectée",
+  "en": "VAT collected"
+ },
+ "TVA القابلة للاسترجاع": {
+  "fr": "TVA récupérable",
+  "en": "Recoverable VAT"
+ },
+ "الرصيد المنقول إلى الشهر القادم": {
+  "fr": "Crédit reporté au mois suivant",
+  "en": "Credit carried to next month"
+ },
+ "الفرق بعد الرصيد السابق": {
+  "fr": "Différence après le crédit précédent",
+  "en": "Difference after the earlier credit"
+ },
+ "الفرق موجب: يُدفع مع G50 قبل 20 من الشهر الموالي.": {
+  "fr": "Différence positive : à payer avec le G50 avant le 20 du mois suivant.",
+  "en": "A positive difference is paid with the G50 before the 20th of the next month."
+ },
+ "الفرق سالب أو معدوم: لا شيء يُدفع، والباقي رصيد للشهر القادم.": {
+  "fr": "Différence négative ou nulle : rien à payer, le reste est un crédit pour le mois suivant.",
+  "en": "A negative or zero difference: nothing to pay, the rest is a credit for next month."
+ },
+ "الاهتلاك الخطي": {
+  "fr": "Amortissement linéaire",
+  "en": "Straight-line depreciation"
+ },
+ "قسط السنة والقيمة المحاسبية الصافية.": {
+  "fr": "Dotation de l'année et valeur nette comptable.",
+  "en": "The yearly charge and the net book value."
+ },
+ "تجهيز كلفته {{v0}} دج، مدة استعماله {{v1}} سنوات.": {
+  "fr": "Un équipement de {{v0}} DA, durée d'utilisation {{v1}} ans.",
+  "en": "Equipment costing {{v0}} DA, useful life {{v1}} years."
+ },
+ "دخل الخدمة في أول يوم من الشهر {{v0}}.": {
+  "fr": "Mis en service le premier jour du mois {{v0}}.",
+  "en": "Put into service on the first day of month {{v0}}."
+ },
+ "قسط سنة كاملة": {
+  "fr": "Dotation d'une année complète",
+  "en": "Charge for a full year"
+ },
+ "قسط السنة الأولى": {
+  "fr": "Dotation de la première année",
+  "en": "Charge for the first year"
+ },
+ "القيمة الصافية في نهاية السنة الثانية": {
+  "fr": "Valeur nette à la fin de la deuxième année",
+  "en": "Net value at the end of the second year"
+ },
+ "القسط السنوي": {
+  "fr": "Dotation annuelle",
+  "en": "Yearly charge"
+ },
+ "السنة الأولى، حسب عدد الأشهر": {
+  "fr": "Première année, selon le nombre de mois",
+  "en": "First year, by number of months"
+ },
+ "القيمة الصافية": {
+  "fr": "Valeur nette",
+  "en": "Net value"
+ },
+ "الضريبة الجزافية الوحيدة": {
+  "fr": "Impôt forfaitaire unique",
+  "en": "Single flat-rate tax (IFU)"
+ },
+ "IFU على رقم الأعمال، والدفع على ثلاث مرات.": {
+  "fr": "IFU sur le chiffre d'affaires, payé en trois fois.",
+  "en": "IFU on turnover, paid in three parts."
+ },
+ "إنتاج وبيع السلع": {
+  "fr": "Production et vente de biens",
+  "en": "Making and selling goods"
+ },
+ "خدمات": {
+  "fr": "Services",
+  "en": "Services"
+ },
+ "مقاول ذاتي": {
+  "fr": "Auto-entrepreneur",
+  "en": "Auto-entrepreneur"
+ },
+ "مؤسسة خاضعة للضريبة الجزافية، نشاطها: {{v0}}.": {
+  "fr": "Une entreprise soumise à l'IFU, activité : {{v0}}.",
+  "en": "A company under the IFU, activity: {{v0}}."
+ },
+ "رقم أعمال السنة {{v0}} دج.": {
+  "fr": "Chiffre d'affaires de l'année : {{v0}} DA.",
+  "en": "Turnover of the year: {{v0}} DA."
+ },
+ "الضريبة الواجبة": {
+  "fr": "Impôt dû",
+  "en": "Tax due"
+ },
+ "ما يُدفع قبل 30 جوان": {
+  "fr": "À payer avant le 30 juin",
+  "en": "Payable before 30 June"
+ },
+ "الدفعة الأولى إذا قُسّمت (50%)": {
+  "fr": "Premier versement en cas de fractionnement (50 %)",
+  "en": "First part if split (50%)"
+ },
+ "النتيجة أقل من الحد الأدنى: تُدفع {{v0}} دج مرة واحدة.": {
+  "fr": "Le résultat est sous le minimum : {{v0}} DA à payer en une fois.",
+  "en": "The result is under the minimum: {{v0}} DA is paid in one go."
+ },
+ "النتيجة أكبر من الحد الأدنى ({{v0}} دج): تبقى كما هي.": {
+  "fr": "Le résultat dépasse le minimum ({{v0}} DA) : il reste tel quel.",
+  "en": "The result is above the minimum ({{v0}} DA): it stays as it is."
+ },
+ "الحد الأدنى لا يُقسَّم.": {
+  "fr": "Le minimum ne se fractionne pas.",
+  "en": "The minimum is not split."
+ },
+ "50% مع التصريح G12، ثم 25% في سبتمبر و25% في ديسمبر.": {
+  "fr": "50 % avec le G12, puis 25 % en septembre et 25 % en décembre.",
+  "en": "50% with the G12 return, then 25% in September and 25% in December."
+ },
+ "الضريبة على أرباح الشركات": {
+  "fr": "Impôt sur les bénéfices des sociétés",
+  "en": "Corporate income tax (IBS)"
+ },
+ "المعدل حسب النشاط، ثم المبلغ.": {
+  "fr": "Le taux selon l'activité, puis le montant.",
+  "en": "The rate for the activity, then the amount."
+ },
+ "إنتاج السلع": {
+  "fr": "Production de biens",
+  "en": "Making goods"
+ },
+ "البناء والأشغال العمومية": {
+  "fr": "Bâtiment et travaux publics",
+  "en": "Building and public works"
+ },
+ "التجارة": {
+  "fr": "Commerce",
+  "en": "Trade"
+ },
+ "شركة نشاطها: {{v0}}. ربحها المحاسبي قبل الضريبة {{v1}} دج.": {
+  "fr": "Une société, activité : {{v0}}. Bénéfice comptable avant impôt : {{v1}} DA.",
+  "en": "A company, activity: {{v0}}. Accounting profit before tax: {{v1}} DA."
+ },
+ "فيه مصاريف غير قابلة للخصم جبائياً بمبلغ {{v0}} دج.": {
+  "fr": "Il comprend {{v0}} DA de charges non déductibles fiscalement.",
+  "en": "It includes {{v0}} DA of costs that are not deductible for tax."
+ },
+ "الربح الجبائي": {
+  "fr": "Bénéfice fiscal",
+  "en": "Taxable profit"
+ },
+ "معدل IBS": {
+  "fr": "Taux de l'IBS",
+  "en": "IBS rate"
+ },
+ "مبلغ IBS": {
+  "fr": "Montant de l'IBS",
+  "en": "IBS amount"
+ },
+ "المعدلات: 19% للإنتاج، 23% للبناء والأشغال العمومية، 26% للباقي.": {
+  "fr": "Taux : 19 % pour la production, 23 % pour le BTP, 26 % pour le reste.",
+  "en": "Rates: 19% for production, 23% for building and public works, 26% for the rest."
+ },
+ "رأس المال العامل والاحتياج": {
+  "fr": "Fonds de roulement et besoin",
+  "en": "Working capital and requirement"
+ },
+ "FR وBFR والخزينة الصافية من الميزانية.": {
+  "fr": "FR, BFR et trésorerie nette à partir du bilan.",
+  "en": "FR, BFR and net cash from the balance sheet."
+ },
+ "الأموال الدائمة {{v0}} دج، والأصول الثابتة {{v1}} دج.": {
+  "fr": "Capitaux permanents {{v0}} DA, actifs immobilisés {{v1}} DA.",
+  "en": "Permanent funds {{v0}} DA, fixed assets {{v1}} DA."
+ },
+ "المخزون {{v0}} دج، الزبائن {{v1}} دج، الموردون {{v2}} دج.": {
+  "fr": "Stocks {{v0}} DA, clients {{v1}} DA, fournisseurs {{v2}} DA.",
+  "en": "Stock {{v0}} DA, customers {{v1}} DA, suppliers {{v2}} DA."
+ },
+ "اكتب النتيجة السالبة بعلامة ناقص.": {
+  "fr": "Écrivez un résultat négatif avec le signe moins.",
+  "en": "Write a negative result with a minus sign."
+ },
+ "رأس المال العامل (FR)": {
+  "fr": "Fonds de roulement (FR)",
+  "en": "Working capital (FR)"
+ },
+ "احتياج رأس المال العامل (BFR)": {
+  "fr": "Besoin en fonds de roulement (BFR)",
+  "en": "Working capital requirement (BFR)"
+ },
+ "الخزينة الصافية": {
+  "fr": "Trésorerie nette",
+  "en": "Net cash"
+ },
+ "FR، الأموال الدائمة ناقص الأصول الثابتة": {
+  "fr": "FR, capitaux permanents moins actifs immobilisés",
+  "en": "FR, permanent funds minus fixed assets"
+ },
+ "BFR، المخزون زائد الزبائن ناقص الموردين": {
+  "fr": "BFR, stocks plus clients moins fournisseurs",
+  "en": "BFR, stock plus customers minus suppliers"
+ },
+ "الخزينة الصافية، FR ناقص BFR": {
+  "fr": "Trésorerie nette, FR moins BFR",
+  "en": "Net cash, FR minus BFR"
+ },
+ "اكتب عنوان العمل وفكرته أولاً (سطران يكفيان)": {
+  "fr": "Écrivez d'abord le titre du travail et son idée (deux lignes suffisent)",
+  "en": "Write the title of the work and its idea first (two lines are enough)"
+ },
+ "مؤسسة الواحة للتوزيع (تدريب)": {
+  "fr": "Entreprise El Waha Distribution (entraînement)",
+  "en": "El Waha Distribution (training)"
+ },
+ "شركة الهضاب للجملة": {
+  "fr": "Société El Hidhab de gros",
+  "en": "El Hidhab Wholesale"
+ },
+ "أوانٍ منزلية، كرتونة": {
+  "fr": "Articles ménagers, carton",
+  "en": "Household goods, carton"
+ },
+ "محل النور": {
+  "fr": "Magasin Ennour",
+  "en": "Ennour Store"
+ },
+ "نقل السهول": {
+  "fr": "Transport Es-Souhoul",
+  "en": "Es-Souhoul Transport"
+ },
+ "نقل البضاعة إلى المخزن": {
+  "fr": "Transport de marchandises vers le dépôt",
+  "en": "Carriage of goods to the warehouse"
+ },
+ "مؤسسة الأمل": {
+  "fr": "Entreprise El Amel",
+  "en": "El Amel Company"
+ },
+ "منتوج خاضع للمعدل المخفض 9%": {
+  "fr": "Produit soumis au taux réduit de 9 %",
+  "en": "Product taxed at the reduced rate of 9%"
+ },
+ "سعيد بن عمر": {
+  "fr": "Saïd Benamar",
+  "en": "Said Benamar"
+ },
+ "بائع": {
+  "fr": "Vendeur",
+  "en": "Salesperson"
+ },
+ "نوال حمدي": {
+  "fr": "Nawal Hamdi",
+  "en": "Nawal Hamdi"
+ },
+ "مسيّرة المخزن": {
+  "fr": "Responsable du dépôt",
+  "en": "Warehouse manager"
+ },
+ "هذه فاتورة بيع: غيّر نوع الفاتورة.": {
+  "fr": "C'est une facture de vente : changez le type de facture.",
+  "en": "This is a sales invoice: change the invoice type."
+ },
+ "هذه فاتورة شراء: غيّر نوع الفاتورة.": {
+  "fr": "C'est une facture d'achat : changez le type de facture.",
+  "en": "This is a purchase invoice: change the invoice type."
+ },
+ "راجع تاريخ الفاتورة.": {
+  "fr": "Vérifiez la date de la facture.",
+  "en": "Check the invoice date."
+ },
+ "المبلغ خارج الرسم لا يطابق الوثيقة.": {
+  "fr": "Le montant hors taxe ne correspond pas à la pièce.",
+  "en": "The amount before tax does not match the paper."
+ },
+ "المبلغ صحيح، لكن معدل TVA غير صحيح.": {
+  "fr": "Le montant est bon, mais le taux de TVA est faux.",
+  "en": "The amount is right, but the VAT rate is wrong."
+ },
+ "المبالغ صحيحة، لكن طبيعة الفاتورة (بضاعة أو خدمة) غير صحيحة.": {
+  "fr": "Les montants sont bons, mais la nature de la facture (marchandise ou service) est fausse.",
+  "en": "The amounts are right, but the nature of the invoice (goods or service) is wrong."
+ },
+ "راجع الأجر الخام.": {
+  "fr": "Vérifiez le salaire brut.",
+  "en": "Check the gross wage."
+ },
+ "افتح G50 لشهر مارس 2026 وحدّثه من الفواتير والأجور، ثم احفظه.": {
+  "fr": "Ouvrez le G50 de mars 2026, actualisez-le depuis les factures et la paie, puis enregistrez-le.",
+  "en": "Open the G50 for March 2026, refresh it from the invoices and payroll, then save it."
+ },
+ "صحّح الفواتير والكشوف أولاً، ثم حدّث التصريح.": {
+  "fr": "Corrigez d'abord les factures et les bulletins, puis actualisez la déclaration.",
+  "en": "Correct the invoices and payslips first, then refresh the return."
+ },
+ "رصيد ح/411 أو ح/401 لا يطابق مجموع الفواتير.": {
+  "fr": "Le solde du c/411 ou du c/401 ne correspond pas au total des factures.",
+  "en": "The balance of a/c 411 or 401 does not match the total of the invoices."
+ },
+ "اكتب بريد المشرف، لا بريدك أنت": {
+  "fr": "Écrivez l'e-mail de l'encadrant, pas le vôtre",
+  "en": "Write the supervisor's email, not your own"
+ },
+ "يمكنك دعوة ثلاثة مشرفين كحد أقصى": {
+  "fr": "Vous pouvez inviter trois encadrants au plus",
+  "en": "You can invite three supervisors at most"
+ },
+ "دعوة للإشراف على مذكرة": {
+  "fr": "Invitation à encadrer un mémoire",
+  "en": "Invitation to supervise a thesis"
+ },
+ "هذه الدعوة لم تعد متاحة": {
+  "fr": "Cette invitation n'est plus disponible",
+  "en": "This invitation is no longer available"
+ },
+ "قبل المشرف دعوتك": {
+  "fr": "L'encadrant a accepté votre invitation",
+  "en": "The supervisor accepted your invitation"
+ },
+ "اعتذر المشرف عن دعوتك": {
+  "fr": "L'encadrant a décliné votre invitation",
+  "en": "The supervisor declined your invitation"
+ },
+ "لا تشرف على هذه المذكرة": {
+  "fr": "Vous n'encadrez pas ce mémoire",
+  "en": "You do not supervise this thesis"
+ },
+ "لم تُضف الملاحظة. تأكد من أنك ما زلت مشرفاً على هذا الملف.": {
+  "fr": "La remarque n'a pas été ajoutée. Vérifiez que vous encadrez toujours ce dossier.",
+  "en": "The note was not added. Check that you still supervise this file."
+ },
+ "ملاحظة جديدة من المشرف": {
+  "fr": "Nouvelle remarque de l'encadrant",
+  "en": "New note from the supervisor"
+ },
+ "رد من صاحب المذكرة": {
+  "fr": "Réponse de l'auteur du mémoire",
+  "en": "Reply from the thesis owner"
+ },
+ "تدريب — SPÉCIMEN": {
+  "fr": "ENTRAÎNEMENT — SPÉCIMEN",
+  "en": "TRAINING — SPECIMEN"
+ },
+ "التمارين": {
+  "fr": "Exercices",
+  "en": "Exercises"
+ },
+ "المؤسسة التدريبية": {
+  "fr": "Entreprise d'entraînement",
+  "en": "Training company"
+ },
+ "الإشراف على المذكرات": {
+  "fr": "Encadrement des mémoires",
+  "en": "Thesis supervision"
+ },
+ "هذه الأداة غير موجودة.": {
+  "fr": "Cet outil n'existe pas.",
+  "en": "This tool does not exist."
+ },
+ "عد إلى مسار التخرج": {
+  "fr": "Revenir au parcours de fin d'études",
+  "en": "Back to the graduation path"
+ },
+ "مسار التخرج — AuditNova": {
+  "fr": "Parcours de fin d'études — AuditNova",
+  "en": "Graduation path — AuditNova"
+ },
+ "تعذّر فتح ملفك. تأكد من الاتصال ثم حاول مرة أخرى.": {
+  "fr": "Impossible d'ouvrir votre dossier. Vérifiez la connexion puis réessayez.",
+  "en": "Your file could not be opened. Check your connection and try again."
+ },
+ "من السنة الأولى إلى المناقشة: تمارين، مؤسسة تدريبية، ومسار تخرجك خطوة بخطوة.": {
+  "fr": "De la première année à la soutenance : exercices, entreprise d'entraînement et parcours pas à pas.",
+  "en": "From first year to the defence: exercises, a training company and your graduation path, step by step."
+ },
+ "خطوات مسار التخرج": {
+  "fr": "Étapes du parcours",
+  "en": "Graduation path steps"
+ },
+ "أيام قبل المناقشة": {
+  "fr": "Jours avant la soutenance",
+  "en": "Days until the defence"
+ },
+ "تمارين صحيحة": {
+  "fr": "Exercices réussis",
+  "en": "Exercises solved"
+ },
+ "الدورات المسجّلة": {
+  "fr": "Cours suivis",
+  "en": "Courses joined"
+ },
+ "بحث، مؤسسة مصغّرة، مؤسسة ناشئة أو براءة اختراع.": {
+  "fr": "Recherche, micro-entreprise, startup ou brevet.",
+  "en": "Research, micro-enterprise, startup or patent."
+ },
+ "فواتير، أجور، ضرائب ومالية، بأرقام جديدة كل مرة.": {
+  "fr": "Factures, paie, impôts et finance, avec de nouveaux chiffres à chaque fois.",
+  "en": "Invoices, wages, taxes and finance, with new figures every time."
+ },
+ "أمسك محاسبة شهر كامل بالأدوات الحقيقية.": {
+  "fr": "Tenez la comptabilité d'un mois entier avec les vrais outils.",
+  "en": "Keep the books of a whole month with the real tools."
+ },
+ "اختر مسار تخرجك": {
+  "fr": "Choisissez votre parcours de fin d'études",
+  "en": "Choose your graduation path"
+ },
+ "حل أول تمرين": {
+  "fr": "Résolvez un premier exercice",
+  "en": "Solve a first exercise"
+ },
+ "سجّل أول فاتورة في المؤسسة التدريبية": {
+  "fr": "Enregistrez une première facture de l'entreprise d'entraînement",
+  "en": "Record the first invoice of the training company"
+ },
+ "انشر دروسك، أجب على طلبات التسجيل، وأشرف على مذكرات طلابك.": {
+  "fr": "Publiez vos cours, répondez aux inscriptions et encadrez les mémoires de vos étudiants.",
+  "en": "Publish your lessons, answer enrolment requests and supervise your students' theses."
+ },
+ "مذكرات تشرف عليها": {
+  "fr": "Mémoires encadrés",
+  "en": "Theses you supervise"
+ },
+ "اقرأ كل جزء واترك ملاحظتك عليه.": {
+  "fr": "Lisez chaque partie et laissez votre remarque.",
+  "en": "Read each part and leave your note on it."
+ },
+ "التمارين — AuditNova": {
+  "fr": "Exercices — AuditNova",
+  "en": "Exercises — AuditNova"
+ },
+ "الأساسيات": {
+  "fr": "Les bases",
+  "en": "The basics"
+ },
+ "المستوى الثاني": {
+  "fr": "Niveau deux",
+  "en": "Level two"
+ },
+ "المستوى الثالث": {
+  "fr": "Niveau trois",
+  "en": "Level three"
+ },
+ "أرقام جديدة في كل مرة، وتصحيح مع الحل المفصّل. القواعد جزائرية، سنة 2026.": {
+  "fr": "De nouveaux chiffres à chaque fois, corrigés avec la solution détaillée. Règles algériennes, année 2026.",
+  "en": "New figures every time, marked with the full solution. Algerian rules, year 2026."
+ },
+ "{{v0}} صحيحة من {{v1}}": {
+  "fr": "{{v0}} réussis sur {{v1}}",
+  "en": "{{v0}} right out of {{v1}}"
+ },
+ "لم تجرّبه بعد": {
+  "fr": "Pas encore essayé",
+  "en": "Not tried yet"
+ },
+ "{{v0}} متتالية": {
+  "fr": "{{v0}} de suite",
+  "en": "{{v0}} in a row"
+ },
+ "كل التمارين": {
+  "fr": "Tous les exercices",
+  "en": "All exercises"
+ },
+ "صحيح": {
+  "fr": "Juste",
+  "en": "Correct"
+ },
+ "خطأ": {
+  "fr": "Faux",
+  "en": "Wrong"
+ },
+ "اختر جواباً.": {
+  "fr": "Choisissez une réponse.",
+  "en": "Choose an answer."
+ },
+ "اكتب رقماً، مثل 12500 أو 12500,50.": {
+  "fr": "Écrivez un nombre, comme 12500 ou 12500,50.",
+  "en": "Write a number, such as 12500 or 12500.50."
+ },
+ "الجواب: {{v0}}": {
+  "fr": "Réponse : {{v0}}",
+  "en": "Answer: {{v0}}"
+ },
+ "تحقق من أجوبتي": {
+  "fr": "Vérifier mes réponses",
+  "en": "Check my answers"
+ },
+ "أرني الحل": {
+  "fr": "Voir la solution",
+  "en": "Show me the solution"
+ },
+ "كل الأجوبة صحيحة": {
+  "fr": "Toutes les réponses sont justes",
+  "en": "Every answer is right"
+ },
+ "{{v0}} من {{v1}} صحيحة": {
+  "fr": "{{v0}} justes sur {{v1}}",
+  "en": "{{v0}} of {{v1}} right"
+ },
+ "تمرين آخر": {
+  "fr": "Un autre exercice",
+  "en": "Another exercise"
+ },
+ "كل المذكرات": {
+  "fr": "Tous les mémoires",
+  "en": "All theses"
+ },
+ "الإشراف — AuditNova": {
+  "fr": "Encadrement — AuditNova",
+  "en": "Supervision — AuditNova"
+ },
+ "الإشراف": {
+  "fr": "Encadrement",
+  "en": "Supervision"
+ },
+ "المذكرات التي تتابعها: تقرأ كل جزء وتترك ملاحظتك عليه.": {
+  "fr": "Les mémoires que vous suivez : lisez chaque partie et laissez votre remarque.",
+  "en": "The theses you follow: read each part and leave your note on it."
+ },
+ "تعذّر التحميل. تأكد من الاتصال ثم حاول مرة أخرى.": {
+  "fr": "Chargement impossible. Vérifiez la connexion puis réessayez.",
+  "en": "Could not load. Check your connection and try again."
+ },
+ "{{v0}} يدعوك للإشراف على مذكرته.": {
+  "fr": "{{v0}} vous invite à encadrer son mémoire.",
+  "en": "{{v0}} invites you to supervise their thesis."
+ },
+ "اقبل الإشراف": {
+  "fr": "Accepter l'encadrement",
+  "en": "Accept"
+ },
+ "اعتذر": {
+  "fr": "Décliner",
+  "en": "Decline"
+ },
+ "ما كُتب من الملف": {
+  "fr": "Ce qui est écrit dans le dossier",
+  "en": "How much of the file is written"
+ },
+ "لا توجد مذكرات تشرف عليها بعد.": {
+  "fr": "Vous n'encadrez aucun mémoire pour l'instant.",
+  "en": "You do not supervise any thesis yet."
+ },
+ "يدعوك الطالب ببريدك من صفحة «مسار التخرج»، فتظهر دعوته هنا. لا يصل إلى ملفه أحد لم يدعه.": {
+  "fr": "L'étudiant vous invite avec votre e-mail depuis « Parcours de fin d'études » et son invitation apparaît ici. Personne d'autre n'accède à son dossier.",
+  "en": "A student invites you by email from \"Graduation path\", and the invitation appears here. Nobody they did not invite can reach their file."
+ },
+ "المؤسسة التدريبية — AuditNova": {
+  "fr": "Entreprise d'entraînement — AuditNova",
+  "en": "Training company — AuditNova"
+ },
+ "المؤسسة التدريبية فارغة من جديد": {
+  "fr": "L'entreprise d'entraînement est de nouveau vide",
+  "en": "The training company is empty again"
+ },
+ "أنت محاسب «{{v0}}» لشهر مارس 2026. سجّل وثائق الشهر بنفس الأدوات التي تستعملها المؤسسات، ثم صرّح وتحقق.": {
+  "fr": "Vous êtes le comptable de « {{v0}} » pour mars 2026. Enregistrez les pièces du mois avec les mêmes outils que les entreprises, puis déclarez et vérifiez.",
+  "en": "You are the accountant of \"{{v0}}\" for March 2026. Record the month's papers with the same tools companies use, then file the return and check."
+ },
+ "تحقق من عملي": {
+  "fr": "Vérifier mon travail",
+  "en": "Check my work"
+ },
+ "ابدأ من الصفر": {
+  "fr": "Repartir de zéro",
+  "en": "Start over"
+ },
+ "أنهيت الشهر: كل الوثائق مسجلة والتصريح صحيح.": {
+  "fr": "Mois terminé : toutes les pièces sont enregistrées et la déclaration est juste.",
+  "en": "The month is done: every paper is recorded and the return is right."
+ },
+ "{{v0}} من {{v1}} مهام صحيحة": {
+  "fr": "{{v0}} tâches justes sur {{v1}}",
+  "en": "{{v0}} of {{v1}} tasks right"
+ },
+ "سجّل الفواتير الأربع": {
+  "fr": "Enregistrez les quatre factures",
+  "en": "Record the four invoices"
+ },
+ "أنشئ كشفي الأجر": {
+  "fr": "Créez les deux bulletins de paie",
+  "en": "Create the two payslips"
+ },
+ "أجر شهر مارس 2026": {
+  "fr": "Salaire de mars 2026",
+  "en": "Wage for March 2026"
+ },
+ "العامل": {
+  "fr": "Salarié",
+  "en": "Employee"
+ },
+ "احفظ تصريح G50 لشهر مارس": {
+  "fr": "Enregistrez le G50 de mars",
+  "en": "Save the G50 return for March"
+ },
+ "اختر الفترة 2026 / مارس. تُجلب الأسطر من فواتيرك وكشوفك. لا يوجد رصيد TVA سابق ولا تسبيق IBS.": {
+  "fr": "Choisissez la période 2026 / mars. Les lignes viennent de vos factures et bulletins. Pas de crédit de TVA antérieur ni d'acompte IBS.",
+  "en": "Choose the period 2026 / March. The lines come from your invoices and payslips. There is no earlier VAT credit and no IBS advance."
+ },
+ "اقرأ ميزان المراجعة": {
+  "fr": "Lisez la balance",
+  "en": "Read the trial balance"
+ },
+ "القيود كُتبت من الفواتير. تأكد أن رصيد الزبائن ح/411 يساوي مبيعاتك TTC، ورصيد الموردين ح/401 يساوي مشترياتك TTC.": {
+  "fr": "Les écritures viennent des factures. Vérifiez que le solde clients c/411 égale vos ventes TTC, et le solde fournisseurs c/401 vos achats TTC.",
+  "en": "The entries were made from the invoices. Check that the customers' balance (a/c 411) equals your sales incl. tax, and the suppliers' balance (a/c 401) your purchases incl. tax."
+ },
+ "تبدأ من الصفر؟": {
+  "fr": "Repartir de zéro ?",
+  "en": "Start over?"
+ },
+ "تُحذف كل الفواتير وكشوف الأجر وتصاريح G50 والقيود المسجلة في حسابك. لا يمكن استرجاعها.": {
+  "fr": "Toutes les factures, bulletins, déclarations G50 et écritures de votre compte seront supprimés, sans retour possible.",
+  "en": "Every invoice, payslip, G50 return and journal entry in your account is deleted. They cannot be brought back."
+ },
+ "احتفظ بعملي": {
+  "fr": "Garder mon travail",
+  "en": "Keep my work"
+ },
+ "احذف السجلات": {
+  "fr": "Supprimer les écritures",
+  "en": "Delete the records"
+ },
+ "افتح الأداة": {
+  "fr": "Ouvrir l'outil",
+  "en": "Open the tool"
+ },
+ "لم يُسجَّل بعد": {
+  "fr": "Pas encore enregistré",
+  "en": "Not recorded yet"
+ },
+ "فاتورة رقم": {
+  "fr": "Facture n°",
+  "en": "Invoice no."
+ },
+ "البائع": {
+  "fr": "Vendeur",
+  "en": "Seller"
+ },
+ "{{v0}} × {{v1}} دج": {
+  "fr": "{{v0}} × {{v1}} DA",
+  "en": "{{v0}} × {{v1}} DA"
  }
 }

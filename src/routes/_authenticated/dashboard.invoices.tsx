@@ -40,6 +40,7 @@ import type { InvoiceNature } from "@/lib/tax/constants";
 import { exportInvoiceExcel, exportInvoicePdf } from "@/lib/tax/export-invoice-pdf";
 import { useOwnerArg } from "@/lib/acting-client";
 import { tr } from "@/lib/tr";
+import { fmtMoney as fmt } from "@/lib/format-time";
 
 export const Route = createFileRoute("/_authenticated/dashboard/invoices")({
   head: () => ({
@@ -47,13 +48,6 @@ export const Route = createFileRoute("/_authenticated/dashboard/invoices")({
   }),
   component: InvoicesPage,
 });
-
-const fmt = (n: number) =>
-  new Intl.NumberFormat("ar-DZ", {
-    style: "currency",
-    currency: "DZD",
-    maximumFractionDigits: 0,
-  }).format(n);
 
 type InvoiceType = "sale" | "purchase";
 
