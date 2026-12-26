@@ -9,8 +9,9 @@ export function parseAmount(raw: string): number {
   const digits = raw
     .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
     .replace(/[^\d.,]/g, "");
-  // A single separator followed by one or two digits is a decimal; the rest is grouping.
-  const decimal = digits.match(/^(\d+)[.,](\d{1,2})$/);
+  // One separator is a decimal point before one or two digits ("1,5"), and wherever
+  // it cannot group thousands ("0,125", "1234.567"). The rest is grouping.
+  const decimal = digits.match(/^(\d+)[.,](\d{1,2})$/) ?? digits.match(/^(0+|\d{4,})[.,](\d+)$/);
   const n = decimal ? Number(`${decimal[1]}.${decimal[2]}`) : Number(digits.replace(/[.,]/g, ""));
   return Number.isFinite(n) ? Math.min(n, 1e9 * 1000) : 0;
 }

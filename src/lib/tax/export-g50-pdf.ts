@@ -1,178 +1,151 @@
-import type { G50Result } from "./calculations";
-import {
-  buildPrintHtml,
-  escapeHtml,
-  fmtDzd,
-  fmtDzdAr,
-  openPrintDocument,
-} from "@/lib/export-html-pdf";
+import type { Company } from "@/components/invoices/model";
 import { loadXlsx } from "@/lib/browser-libs";
+import { num } from "@/lib/dz";
+import { buildPrintHtml, escapeHtml, openPrintDocument } from "@/lib/export-html-pdf";
+import { companyBlock, PAPER } from "@/lib/tax/paper";
 import { isTrainingMode } from "@/lib/training-mode";
+import type { G50Result } from "./calculations";
 
-/** The taxe locale de solidarité, when this declaration is subject to it (older saved results have none). */
-function applicableTls(result: G50Result) {
-  return result.tls && result.tls.amount > 0 ? result.tls : null;
+const period = (r: G50Result) =>
+  r.period.quarterly
+    ? `T${r.period.month / 3} ${r.period.year}`
+    : `${String(r.period.month).padStart(2, "0")}/${r.period.year}`;
+
+/** What is due, line by line; only the lines this return really has. */
+function lines(r: G50Result): [string, number][] {
+  const advance = r.ibs.tax === "irg" ? "Acompte IRG sur bénéfices" : "Acompte IBS";
+  return (
+    [
+      ["TVA à payer – TVA الواجبة", Math.max(0, r.tva.net)],
+      ["IRG retenu sur salaires – IRG المقتطع من الأجور", r.payroll.totalIrg],
+      [`${advance} – التسبيق على الأرباح`, r.ibs.acompte],
+      ["Taxe locale de solidarité – الرسم المحلي للتضامن", r.tls?.amount ?? 0],
+    ] as [string, number][]
+  ).filter(([, n], i) => i === 0 || n > 0);
 }
 
-export function exportG50Pdf(opts: {
-  company: Record<string, string | number | null | undefined>;
-  result: G50Result;
-}) {
-  const { company, result } = opts;
-  const date = new Date().toLocaleString("ar-DZ");
-  const tls = applicableTls(result);
-
-  const tvaRows = result.tva.lines
+/** A worksheet to copy onto the official form. It says so, and does not look like the form. */
+export function exportG50Pdf({ company, result }: { company: Company; result: G50Result }) {
+  const { tva, payroll } = result;
+  const tvaRows = tva.lines
     .map(
-      (l) => `
-    <tr>
-      <td>${escapeHtml(l.label)}</td>
-      <td>${l.type === "collectee" ? "Collectée" : "Déductible"}</td>
-      <td>${(l.rate * 100).toFixed(0)}%</td>
-      <td>${fmtDzd(l.baseHt)}</td>
-      <td>${fmtDzd(l.tvaAmount)}</td>
-    </tr>`,
+      (l) => `<tr>
+        <td><bdi>${escapeHtml(l.label)}</bdi></td>
+        <td>${l.type === "collectee" ? "Collectée" : "Déductible"}</td>
+        <td class="n">${Math.round(l.rate * 100)}%</td>
+        <td class="n">${num(l.baseHt)}</td>
+        <td class="n">${num(l.tvaAmount)}</td>
+      </tr>`,
     )
     .join("");
-
-  const payrollRows = result.payroll.lines
+  const payRows = payroll.lines
     .map(
-      (l) => `
-    <tr>
-      <td>${escapeHtml(l.employeeName)}</td>
-      <td>${escapeHtml(l.matricule ?? "—")}</td>
-      <td>${fmtDzd(l.grossSalary)}</td>
-      <td>${fmtDzd(l.cnasEmployee)}</td>
-      <td>${fmtDzd(l.irg)}</td>
-      <td>${fmtDzd(l.netSalary)}</td>
-    </tr>`,
+      (l) => `<tr>
+        <td><bdi>${escapeHtml(l.employeeName)}</bdi></td>
+        <td class="n">${num(l.grossSalary)}</td>
+        <td class="n">${num(l.cnasEmployee)}</td>
+        <td class="n">${num(l.taxableBase)}</td>
+        <td class="n">${num(l.irg)}</td>
+      </tr>`,
     )
     .join("");
-
+  const sum = (name: string, n: number) => `<tr><td>${name}</td><td class="n">${num(n)}</td></tr>`;
   const body = `
-  <div class="header-official">
-    <h1>الجمهورية الجزائرية الديمقراطية الشعبية</h1>
-    <h1 style="font-size:12px;margin-top:4px">République Algérienne Démocratique et Populaire</h1>
-    <h2>تصريح G50 الشهري — Déclaration mensuelle G50</h2>
-    <div class="meta">
-      الفترة / Période: <strong>${result.period.month}/${result.period.year}</strong>
-      &nbsp;|&nbsp;
-      آجال الإيداع / Échéance: <strong class="ltr">${result.deadline}</strong>
+  <div class="paper">
+    <div class="top">
+      <div>
+        <h1>Préparation du G50 – ورقة تحضير G50</h1>
+        <div>Ce document n'est pas le formulaire officiel G n° 50. هذه ليست الاستمارة الرسمية.</div>
+      </div>
+      <div class="ref">
+        <div><strong>Période – الفترة : <span class="ltr">${period(result)}</span></strong></div>
+        <div>À déposer avant le – آخر أجل : <span class="ltr">${escapeHtml(result.deadline)}</span></div>
+      </div>
     </div>
-  </div>
-
-  <div class="box">
-    <p><strong>الاسم القانوني:</strong> ${escapeHtml(String(company.legal_name ?? "—"))}</p>
-    <p><strong>الاسم التجاري:</strong> ${escapeHtml(String(company.trade_name ?? "—"))}</p>
-    <p>
-      <strong>NIF:</strong> <span class="ltr">${escapeHtml(String(company.nif ?? "—"))}</span>
-      &nbsp;|&nbsp; <strong>NIS:</strong> <span class="ltr">${escapeHtml(String(company.nis ?? "—"))}</span>
-      &nbsp;|&nbsp; <strong>RC:</strong> <span class="ltr">${escapeHtml(String(company.rc ?? "—"))}</span>
-      &nbsp;|&nbsp; <strong>AI:</strong> <span class="ltr">${escapeHtml(String(company.ai ?? "—"))}</span>
-    </p>
-    <p><strong>العنوان:</strong> ${escapeHtml(String(company.address ?? "—"))}</p>
-  </div>
-
-  <h3>I. ضريبة القيمة المضافة — TVA</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>الوصف</th>
-        <th>النوع</th>
-        <th>المعدل</th>
-        <th>القاعدة HT (DZD)</th>
-        <th>مبلغ TVA (DZD)</th>
-      </tr>
-    </thead>
-    <tbody>${tvaRows || '<tr><td colspan="5">—</td></tr>'}</tbody>
-  </table>
-  <div class="summary-grid">
-    <div class="summary-box"><strong>TVA collectée</strong>${fmtDzdAr(result.tva.collectee)}</div>
-    <div class="summary-box"><strong>TVA déductible</strong>${fmtDzdAr(result.tva.deductible)}</div>
-    <div class="summary-box" style="grid-column:span 2"><strong>TVA nette à payer</strong>${fmtDzdAr(Math.max(0, result.tva.net))}</div>
-  </div>
-
-  <h3>II. الأجور — IRG / CNAS</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>الموظف</th>
-        <th>Matricule</th>
-        <th>Brut</th>
-        <th>CNAS 9%</th>
-        <th>IRG</th>
-        <th>Net</th>
-      </tr>
-    </thead>
-    <tbody>${payrollRows || '<tr><td colspan="6">—</td></tr>'}</tbody>
-  </table>
-  <div class="summary-grid">
-    <div class="summary-box"><strong>إجمالي الأجور</strong>${fmtDzdAr(result.payroll.totalGross)}</div>
-    <div class="summary-box"><strong>IRG المقتطع</strong>${fmtDzdAr(result.payroll.totalIrg)}</div>
-    <div class="summary-box"><strong>CNAS أجير</strong>${fmtDzdAr(result.payroll.totalCnasEmployee)}</div>
-    <div class="summary-box"><strong>CNAS صاحب العمل</strong>${fmtDzdAr(result.payroll.totalCnasEmployer)}</div>
-  </div>
-
-  <h3>III. Acompte IBS${tls ? " — IV. Taxe locale de solidarité" : ""}</h3>
-  <div class="summary-grid">
-    <div class="summary-box">
-      <strong>IBS acompte (${(result.ibs.rate * 100).toFixed(0)}% — ${result.ibs.regime})</strong>
-      ${fmtDzdAr(result.ibs.acompte)}
-    </div>${
-      tls
-        ? `
-    <div class="summary-box">
-      <strong>Taxe locale de solidarité (${(tls.rate * 100).toFixed(1)}% — ${tls.activity === "pipeline" ? "Transport par canalisation" : "Activités minières"})</strong>
-      Base: ${fmtDzd(tls.base)} DZD — Montant: ${fmtDzdAr(tls.amount)}
-    </div>`
+    <div class="box" style="margin:16px 0">${companyBlock(company)}</div>
+    ${
+      tvaRows
+        ? `<h3>TVA</h3>
+    <table>
+      <thead><tr><th>Opérations – العمليات</th><th>Nature</th><th class="n">Taux</th><th class="n">Base HT (DA)</th><th class="n">TVA (DA)</th></tr></thead>
+      <tbody>${tvaRows}</tbody>
+    </table>
+    <table class="sum">
+      ${sum("TVA collectée", tva.collectee)}
+      ${sum("TVA déductible", tva.deductible)}
+      ${tva.creditCarried ? sum("Précompte antérieur – الرصيد السابق", tva.creditCarried) : ""}
+      ${tva.creditToCarry ? sum("Précompte à reporter – الرصيد المرحّل", tva.creditToCarry) : ""}
+    </table>`
         : ""
     }
-  </div>
-
-  <div class="total">المجموع المستحق للإيداع: ${fmtDzdAr(result.totalDue)}</div>
-
-  <div class="footer">
-    <p>تم إنشاء هذا المستند بواسطة AuditNova — ${date}</p>
-    <p>الحسابات مبرمجة (Hardcoded Rules) وفق القواعد الضريبية الجزائرية. يُرجى المراجعة قبل الإيداع الرسمي لدى مصالح الضرائب (DGI).</p>
-    <p><em>هذا المستند ملخص G50 وليس النموذج الرسمي Jibayatic.</em></p>
+    ${
+      payRows
+        ? `<h3>IRG / Salaires – الأجور</h3>
+    <table>
+      <thead><tr><th>Salarié – العامل</th><th class="n">Brut (DA)</th><th class="n">CNAS 9%</th><th class="n">Imposable</th><th class="n">IRG</th></tr></thead>
+      <tbody>${payRows}</tbody>
+    </table>`
+        : ""
+    }
+    <h3>À payer – الواجب دفعه</h3>
+    <table class="sum">
+      ${lines(result)
+        .map(([name, n]) => sum(name, n))
+        .join("")}
+      <tr class="due"><td>Total – المجموع</td><td class="n">${num(result.totalDue)} DA</td></tr>
+    </table>
   </div>`;
-
   openPrintDocument(
-    buildPrintHtml({ title: `G50 ${result.period.label}`, body, training: isTrainingMode() }),
+    buildPrintHtml({
+      title: `G50 ${result.period.label}`,
+      body,
+      lang: "fr",
+      dir: "ltr",
+      extraStyles: PAPER,
+      training: isTrainingMode(),
+    }),
   );
 }
 
-export function exportG50Excel(opts: {
-  company: Record<string, string | number | null | undefined>;
-  result: G50Result;
-}) {
+export function exportG50Excel({ company, result }: { company: Company; result: G50Result }) {
   void loadXlsx().then((XLSX) => {
-    const { company, result } = opts;
+    const { tva, payroll } = result;
     const rows: (string | number)[][] = [
       ...(isTrainingMode() ? [["تدريب — SPÉCIMEN"]] : []),
-      ["AuditNova — Déclaration G50", result.period.label],
-      ["Raison sociale", String(company.legal_name ?? "")],
-      ["NIF", String(company.nif ?? "")],
-      ["Période", `${result.period.month}/${result.period.year}`],
-      ["Échéance", result.deadline],
+      ["Préparation du G50", period(result)],
+      ["Raison sociale", company?.legal_name ?? ""],
+      ["NIF", company?.nif ?? ""],
+      ["À déposer avant le", result.deadline],
       [],
-      ["Section", "Montant (DZD)"],
-      ["TVA collectée", result.tva.collectee],
-      ["TVA déductible", result.tva.deductible],
-      ["TVA nette", Math.max(0, result.tva.net)],
-      ["IRG salaires", result.payroll.totalIrg],
-      ["CNAS salarié", result.payroll.totalCnasEmployee],
-      ["CNAS employeur", result.payroll.totalCnasEmployer],
-      ["Acompte IBS", result.ibs.acompte],
-      ...(applicableTls(result) ? [["Taxe locale de solidarité", result.tls.amount]] : []),
-      ["TOTAL", result.totalDue],
+      ["Opérations", "Nature", "Taux", "Base HT", "TVA"],
+      ...tva.lines.map((l) => [
+        l.label,
+        l.type === "collectee" ? "Collectée" : "Déductible",
+        l.rate,
+        l.baseHt,
+        l.tvaAmount,
+      ]),
+      [],
+      ["Salarié", "Brut", "CNAS 9%", "Imposable", "IRG"],
+      ...payroll.lines.map((l) => [
+        l.employeeName,
+        l.grossSalary,
+        l.cnasEmployee,
+        l.taxableBase,
+        l.irg,
+      ]),
+      [],
+      ["À payer", "Montant (DA)"],
+      ["TVA collectée", tva.collectee],
+      ["TVA déductible", tva.deductible],
+      ["Précompte antérieur", tva.creditCarried ?? 0],
+      ...lines(result),
+      ["Total", result.totalDue],
     ];
     const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws["!cols"] = [48, 16, 14, 16, 16].map((wch) => ({ wch }));
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "G50");
-    XLSX.writeFile(
-      wb,
-      `G50_${result.period.year}-${String(result.period.month).padStart(2, "0")}.xlsx`,
-    );
+    XLSX.writeFile(wb, `G50_${result.period.label}.xlsx`);
   });
 }

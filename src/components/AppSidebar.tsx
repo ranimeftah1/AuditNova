@@ -51,6 +51,7 @@ import {
   Store,
   MessageSquareText,
   CreditCard,
+  CalendarClock,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import type { LucideIcon } from "lucide-react";
@@ -62,7 +63,13 @@ import { setActingClient } from "@/lib/acting-client";
 
 type AccountType = "enterprise" | "professional" | "academic" | "investor";
 
-type Item = { titleKey: string; url: string; icon: LucideIcon };
+type Item = {
+  titleKey: string;
+  url: string;
+  icon: LucideIcon;
+  /** Another page reached from the same item. */
+  also?: string;
+};
 
 const SHARED: Item[] = [
   { titleKey: "sidebar.home", url: "/dashboard", icon: LayoutDashboard },
@@ -108,9 +115,21 @@ const TAX: Item[] = [
   { titleKey: "sidebar.payroll", url: "/dashboard/payroll", icon: Wallet },
   { titleKey: "sidebar.invoices", url: "/dashboard/invoices", icon: Receipt },
   { titleKey: "sidebar.scf", url: "/dashboard/scf", icon: BookOpen },
-  { titleKey: "sidebar.annualTax", url: "/dashboard/annual-tax", icon: Scale },
+  {
+    titleKey: "sidebar.annualTax",
+    url: "/dashboard/annual-tax",
+    icon: Scale,
+    also: "/dashboard/ifu",
+  },
   { titleKey: "sidebar.legalLibrary", url: "/dashboard/legal-library", icon: BookMarked },
 ];
+
+/** What is due and when: a company's own dates, or those of every client. */
+const DEADLINES: Item = {
+  titleKey: "sidebar.deadlines",
+  url: "/dashboard/deadlines",
+  icon: CalendarClock,
+};
 
 /** Companies choose and follow the accountant who works on their file. */
 const MY_ACCOUNTANT: Item = {
@@ -193,13 +212,13 @@ function groupsOf(type: AccountType, subtype: string | null | undefined): Group[
   }
   if (type === "enterprise") {
     return [
-      { titleKey: "sidebar.taxModule", items: [...TAX, MY_ACCOUNTANT] },
+      { titleKey: "sidebar.taxModule", items: [DEADLINES, ...TAX, MY_ACCOUNTANT] },
       own(enterpriseItems(subtype)),
     ];
   }
   if (type === "professional") {
     return [
-      { titleKey: "sidebar.taxModule", items: TAX },
+      { titleKey: "sidebar.taxModule", items: [DEADLINES, ...TAX] },
       own([...BY_TYPE.professional, ...(subtype === "Business Mentor" ? [SUPERVISION] : [])]),
     ];
   }
@@ -288,7 +307,7 @@ export function AppSidebar({
                   <SidebarMenuItem key={i.url}>
                     <SidebarMenuButton
                       asChild
-                      isActive={path === i.url || path.startsWith(`${i.url}/`)}
+                      isActive={path === i.url || path === i.also || path.startsWith(`${i.url}/`)}
                     >
                       <Link to={i.url}>
                         <i.icon className="h-4 w-4" />

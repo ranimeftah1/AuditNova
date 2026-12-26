@@ -11,7 +11,8 @@ import {
 } from "@/lib/student/defense";
 import { GRAD_PATHS, guidePath, PATHS, stepsOf } from "@/lib/student/paths";
 import { isRight, readNumber, seeded, TOPICS } from "@/lib/student/practice";
-import { calcAnnualDepreciation, calcIfu } from "@/lib/student/rules";
+import { calcAnnualDepreciation } from "@/lib/student/rules";
+import { calcIfu } from "@/lib/tax/ifu";
 import {
   abstractLines,
   emptyWork,

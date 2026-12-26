@@ -20,6 +20,8 @@ import { fmtDate } from "@/lib/format-time";
 import { resetTraining, trainingState } from "@/lib/practice.functions";
 import {
   TRAINING_COMPANY,
+  TRAINING_STOCK,
+  trainingAnswers,
   TRAINING_INVOICES,
   TRAINING_SLIPS,
   totalsOf,
@@ -174,6 +176,23 @@ function TrainingPage() {
               )}
             </p>
             <State task={of("balance")} />
+          </Stage>
+
+          <Stage number={5} title={tr("اجرد المخزون وأقفل الشهر")} to="/dashboard/scf">
+            <p>
+              {tr(
+                "في 31 مارس بقيت في المخزن {{v0}} كرتونة من الأواني، اشتريت الواحدة بـ {{v1}} دج. اكتب قيمتها في «إقفال الشهر» ثم أقفل مارس: تصبح بقية المشتريات تكلفة ما بعته.",
+                { v0: TRAINING_STOCK.quantity, v1: dz(TRAINING_STOCK.unitPrice) },
+              )}
+            </p>
+            {of("closing")?.state === "done" && (
+              <p>
+                {tr("النتيجة قبل الضريبة في «النتيجة والميزانية»: {{v0}} دج.", {
+                  v0: dz(trainingAnswers().result),
+                })}
+              </p>
+            )}
+            <State task={of("closing")} />
           </Stage>
         </>
       )}

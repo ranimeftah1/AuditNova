@@ -2,8 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requireSmeAccount } from "@/lib/enterprise-access";
 import { z } from "zod";
-import type { Database, TablesUpdate } from "@/integrations/supabase/types";
+import type { Database } from "@/integrations/supabase/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { countPressing } from "@/lib/deadlines.functions";
 import { byDate, growthOf, monthly, type Period } from "@/lib/period-math";
 
 const smeAuth = [requireSupabaseAuth, requireSmeAccount] as const;
@@ -13,7 +14,6 @@ export const smeServiceIds = [
   "risk",
   "kpi",
   "internal-control",
-  "legal-compliance",
   "ai-assistant",
 ] as const;
 
@@ -29,17 +29,6 @@ export const CONTROL_QUESTION_IDS = [
   "it_access",
   "documentation",
 ] as const;
-
-function throwIfSmeDbError(error: { message: string } | null): void {
-  if (!error) return;
-  if (
-    error.message.includes("sme_compliance_obligations") ||
-    error.message.includes("sme_control_assessments")
-  ) {
-    throw new Error("طبّق migration sme_services على Supabase ثم أعد المحاولة");
-  }
-  throw new Error(error.message);
-}
 
 async function loadContext(supabase: SupabaseClient<Database>, userId: string) {
   const [{ data: company }, { data: periods }, { data: risks }, { data: audits }] =
@@ -66,31 +55,6 @@ async function loadContext(supabase: SupabaseClient<Database>, userId: string) {
     audits: audits ?? [],
   };
 }
-
-function nextDueDate(dueDay: number, frequency: string): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = now.getMonth();
-  const day = Math.min(dueDay, 28);
-  let due = new Date(y, m, day);
-  if (due <= now) {
-    if (frequency === "monthly") due = new Date(y, m + 1, day);
-    else if (frequency === "quarterly") due = new Date(y, m + 3, day);
-    else due = new Date(y + 1, 0, day);
-  }
-  return due.toISOString().slice(0, 10);
-}
-
-const DEFAULT_OBLIGATIONS = [
-  { title: "تصريح G50 الشهري", category: "tax", frequency: "monthly", due_day: 20 },
-  { title: "CNAS — الاشتراكات الاجتماعية", category: "social", frequency: "monthly", due_day: 15 },
-  { title: "CASNOS — التأمين الذاتي", category: "social", frequency: "monthly", due_day: 15 },
-  { title: "Bilan fiscal السنوي", category: "tax", frequency: "annual", due_day: 30 },
-  { title: "DAS — تصريح المرتبات السنوي", category: "tax", frequency: "annual", due_day: 31 },
-  { title: "G4 — تصريح TVA", category: "tax", frequency: "monthly", due_day: 20 },
-  { title: "تجديد السجل التجاري", category: "legal", frequency: "annual", due_day: 31 },
-  { title: "مراجعة عقود الموردين", category: "legal", frequency: "quarterly", due_day: 10 },
-];
 
 function computeKpiMetrics(periods: Period[], employees: number | null) {
   const sorted = byDate(periods) as Array<Period & Record<string, unknown>>;
@@ -301,13 +265,7 @@ export async function smeFigures(supabase: SupabaseClient<Database>, userId: str
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId);
 
-  let dueObligations = 0;
-  const { count, error: oblErr } = await supabase
-    .from("sme_compliance_obligations")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId)
-    .in("status", ["pending", "overdue"]);
-  if (!oblErr) dueObligations = count ?? 0;
+  const dueObligations = await countPressing(supabase, userId);
 
   let controlScore: number | null = null;
   const { data: latestControl, error: ctrlErr } = await supabase
@@ -446,7 +404,6 @@ export const getLatestControlAssessment = createServerFn({ method: "GET" })
       .limit(1)
       .maybeSingle();
     if (error?.message.includes("sme_control_assessments")) return { assessment: null };
-    throwIfSmeDbError(error);
     return { assessment: data };
   });
 
@@ -505,73 +462,9 @@ export const runInternalControlAssessment = createServerFn({ method: "POST" })
       })
       .select()
       .single();
-    throwIfSmeDbError(error);
     if (error) throw new Error(error.message);
 
     return { assessment: row, totalScore, report };
-  });
-
-export const listSmeObligations = createServerFn({ method: "GET" })
-  .middleware([...smeAuth])
-  .handler(async ({ context }) => {
-    const { data, error } = await context.supabase
-      .from("sme_compliance_obligations")
-      .select("*")
-      .eq("user_id", context.userId)
-      .order("next_due_date", { ascending: true });
-    if (error?.message.includes("sme_compliance_obligations")) return { obligations: [] };
-    throwIfSmeDbError(error);
-    return { obligations: data ?? [] };
-  });
-
-export const seedSmeObligations = createServerFn({ method: "POST" })
-  .middleware([...smeAuth])
-  .handler(async ({ context }) => {
-    const { supabase, userId } = context;
-    const { count } = await supabase
-      .from("sme_compliance_obligations")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", userId);
-    if ((count ?? 0) > 0) return { ok: true, seeded: false };
-
-    const rows = DEFAULT_OBLIGATIONS.map((o) => ({
-      user_id: userId,
-      title: o.title,
-      category: o.category,
-      frequency: o.frequency,
-      due_day: o.due_day,
-      next_due_date: nextDueDate(o.due_day, o.frequency),
-      status: "pending",
-    }));
-    const { error } = await supabase.from("sme_compliance_obligations").insert(rows);
-    throwIfSmeDbError(error);
-    if (error) throw new Error(error.message);
-    return { ok: true, seeded: true, count: rows.length };
-  });
-
-export const updateSmeObligation = createServerFn({ method: "POST" })
-  .middleware([...smeAuth])
-  .inputValidator((d) =>
-    z
-      .object({
-        id: z.string().uuid(),
-        status: z.enum(["pending", "done", "overdue"]).optional(),
-        notes: z.string().max(500).optional(),
-      })
-      .parse(d),
-  )
-  .handler(async ({ data, context }) => {
-    const patch: TablesUpdate<"sme_compliance_obligations"> = {};
-    if (data.status) patch.status = data.status;
-    if (data.notes !== undefined) patch.notes = data.notes;
-    const { error } = await context.supabase
-      .from("sme_compliance_obligations")
-      .update(patch)
-      .eq("id", data.id)
-      .eq("user_id", context.userId);
-    throwIfSmeDbError(error);
-    if (error) throw new Error(error.message);
-    return { ok: true };
   });
 
 export const askSmeAssistant = createServerFn({ method: "POST" })

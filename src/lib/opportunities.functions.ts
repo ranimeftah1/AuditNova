@@ -100,7 +100,7 @@ const UpsertSchema = z.object({
   company_name: z.string().min(1).max(255),
   sector: z.string().max(120).nullable().optional(),
   stage: z.string().max(60).nullable().optional(),
-  wilaya_code: z.number().int().min(1).max(58).nullable().optional(),
+  wilaya_code: z.number().int().min(1).max(69).nullable().optional(),
   ticket_size_dzd: z.number().nonnegative().nullable().optional(),
   valuation_dzd: z.number().nonnegative().nullable().optional(),
   revenue_dzd: z.number().nullable().optional(),

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -14,9 +14,6 @@ import {
   getSmeKpiDashboard,
   getLatestControlAssessment,
   runInternalControlAssessment,
-  listSmeObligations,
-  seedSmeObligations,
-  updateSmeObligation,
   askSmeAssistant,
 } from "@/lib/sme.functions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,7 +23,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import { AssistantSilent, assistantSilent } from "@/components/AssistantSilent";
 import { RunError } from "@/components/RunError";
 import { codeWord } from "@/lib/code-words";
@@ -43,6 +40,8 @@ export const Route = createFileRoute("/_authenticated/dashboard/sme/$service")({
 function SmeServicePage() {
   const { service } = Route.useParams();
   const { t } = useTranslation();
+  // The calendar of this service is now a page for every company.
+  if (service === "legal-compliance") return <Navigate to="/dashboard/deadlines" replace />;
   if (!smeServiceIds.includes(service as ServiceId)) {
     return <div className="p-8 text-destructive">{tr("خدمة غير موجودة")}</div>;
   }
@@ -64,7 +63,6 @@ function SmeServicePage() {
       {id === "risk" && <RiskPanel />}
       {id === "kpi" && <KpiPanel />}
       {id === "internal-control" && <InternalControlPanel />}
-      {id === "legal-compliance" && <LegalCompliancePanel />}
       {id === "ai-assistant" && <AssistantPanel />}
     </div>
   );
@@ -496,79 +494,6 @@ function InternalControlPanel() {
           </CardContent>
         </Card>
       )}
-    </div>
-  );
-}
-
-function LegalCompliancePanel() {
-  const { t } = useTranslation();
-  const qc = useQueryClient();
-  const listFn = useTypedServerFn(listSmeObligations);
-  const seedFn = useTypedServerFn(seedSmeObligations);
-  const updateFn = useTypedServerFn(updateSmeObligation);
-  const { data, isLoading } = useQuery({ queryKey: ["sme-obligations"], queryFn: () => listFn() });
-
-  const seed = useMutation({
-    mutationFn: () => seedFn(),
-    onSuccess: () => {
-      toast.success(t("sme.compliance.seeded"));
-      qc.invalidateQueries({ queryKey: ["sme-obligations"] });
-      qc.invalidateQueries({ queryKey: ["sme-overview"] });
-    },
-    onError: (e: Error) => toast.error(tr(e.message)),
-  });
-
-  const markDone = useMutation({
-    mutationFn: (id: string) => updateFn({ id, status: "done" }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["sme-obligations"] }),
-  });
-
-  const obligations = data?.obligations ?? [];
-
-  return (
-    <div className="space-y-4">
-      {obligations.length === 0 && (
-        <Button onClick={() => seed.mutate()} disabled={seed.isPending}>
-          {t("sme.compliance.initCalendar")}
-        </Button>
-      )}
-      {isLoading && <p>{t("common.loading")}</p>}
-      <div className="space-y-2">
-        {obligations.map(
-          (o: {
-            id: string;
-            title: string;
-            category: string;
-            next_due_date: string | null;
-            status: string;
-            frequency: string;
-          }) => (
-            <Card key={o.id}>
-              <CardContent className="p-4 flex justify-between gap-3 items-start">
-                <div>
-                  <div className="flex gap-2 items-center mb-1">
-                    <Badge variant="outline">{codeWord(o.category)}</Badge>
-                    <Badge variant={o.status === "overdue" ? "destructive" : "secondary"}>
-                      {codeWord(o.status)}
-                    </Badge>
-                    {o.status === "done" && <CheckCircle2 className="h-4 w-4 text-green-600" />}
-                  </div>
-                  <p className="font-medium">{o.title}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {o.next_due_date ? `${t("sme.compliance.due")}: ${o.next_due_date}` : ""} ·{" "}
-                    {codeWord(o.frequency)}
-                  </p>
-                </div>
-                {o.status !== "done" && (
-                  <Button size="sm" variant="outline" onClick={() => markDone.mutate(o.id)}>
-                    {t("sme.compliance.done")}
-                  </Button>
-                )}
-              </CardContent>
-            </Card>
-          ),
-        )}
-      </div>
     </div>
   );
 }

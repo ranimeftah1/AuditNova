@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { resolveChatModel } from "@/lib/ai-model.server";
 import type { Database } from "@/integrations/supabase/types";
+import { closestTexts, RULES_CHECKED, rulesForAssistant } from "@/lib/tax/rules-2026";
 
 const SYSTEM_PROMPT = `أنت "مساعد AuditNova" — خبير ذكاء اصطناعي متخصص في:
 
@@ -20,8 +21,7 @@ const SYSTEM_PROMPT = `أنت "مساعد AuditNova" — خبير ذكاء اص�
 - استشهد بالمعايير والمواد القانونية بدقة عند توفرها.
 - إذا كان السؤال خارج تخصصك، وضّح ذلك واقترح استشارة مختص.
 - لا تخترع أرقاماً أو معايير وهمية.
-- IRG على الأجور (المادة 104 من قانون الضرائب المباشرة، ساري منذ جانفي 2022 وما تبدلش في قانون المالية 2026): الدخل الخاضع = الأجر الخام − اشتراك العامل CNAS 9%؛ السلم السنوي 0% حتى 240 000 دج، 23% حتى 480 000، 27% حتى 960 000، 30% حتى 1 920 000، 33% حتى 3 840 000، و35% فوق ذلك (يُقسم على 12 شهرياً)؛ تخفيض 40% من مبلغ الضريبة بين 1 000 و1 500 دج شهرياً؛ إعفاء كلي حتى 30 000 دج خاضعة شهرياً، وتخفيض ثانٍ بين 30 001 و35 000 دج (IRG = IRG بعد التخفيض × 137/51 − 27925/8). نسب IBS: 19% لإنتاج السلع، 23% للبناء والأشغال العمومية والري والسياحة والحمامات المعدنية (ما عدا وكالات الأسفار)، 26% للأنشطة الأخرى.
-- الرسم على النشاط المهني (TAP) أُلغي لكل المكلفين ابتداءً من 1 جانفي 2024 (المادة 14 من قانون المالية 2024)، فلا تحسبه ولا تذكره كرسم ساري. يطبق مكانه الرسم المحلي للتضامن فقط على نقل المحروقات بالأنابيب (3%) والأنشطة المنجمية (1.5%) من رقم الأعمال خارج الرسم (المادة 15 من قانون المالية 2024).
+- قواعد الجباية الجزائرية المكتوبة أدناه راجعناها على النصوص: اعتمد عليها قبل معرفتك العامة، واذكر المرجع الموجود بين قوسين. إذا سُئلت عن رقم أو أجل لا يوجد فيها ولست متأكداً منه، قل ذلك ووجّه السائل إلى المديرية العامة للضرائب أو إلى محاسبه.
 - كن مختصراً وعملياً في الإجابات البسيطة، ومفصلاً في التحليلات المعقدة.`;
 
 /** Turns a model/provider error into a short message the user can act on. */
@@ -117,64 +117,21 @@ export const Route = createFileRoute("/api/chat")({
 
           const { model, modelId } = resolveChatModel();
 
-          let ragContext = "";
-          const lastUserText =
-            lastMessage?.parts
-              ?.map((p) => (p.type === "text" ? p.text : ""))
-              .join(" ")
-              .toLowerCase() ?? "";
-          if (lastUserText) {
-            try {
-              const { TAX_KNOWLEDGE_SNIPPETS, LEGAL_DOCUMENTS_MOCK } =
-                await import("@/lib/tax/mock-data");
-              const localHits = TAX_KNOWLEDGE_SNIPPETS.filter((s) =>
-                lastUserText.includes(s.id.split("-")[0]),
-              );
-              let dbHits: { title: string; content: string }[] = [];
-              if (process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY) {
-                const sb = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-                  auth: { persistSession: false, autoRefreshToken: false },
-                });
-                const { data: docs } = await sb
-                  .from("tax_legal_documents")
-                  .select("title,content,category")
-                  .eq("is_published", true)
-                  .limit(5);
-                dbHits = (docs ?? []).filter(
-                  (d) =>
-                    lastUserText.includes(d.category.toLowerCase()) ||
-                    d.content
-                      .toLowerCase()
-                      .split(" ")
-                      .some((w) => w.length > 4 && lastUserText.includes(w)),
-                );
-              }
-              if (dbHits.length === 0) {
-                dbHits = LEGAL_DOCUMENTS_MOCK.filter(
-                  (d) =>
-                    lastUserText.includes(d.category.toLowerCase()) ||
-                    d.title
-                      .toLowerCase()
-                      .split(" ")
-                      .some((w) => w.length > 3 && lastUserText.includes(w)),
-                ).map((d) => ({ title: d.title, content: d.content }));
-              }
-              const snippets = [
-                ...localHits.map((s) => `### ${s.title}\n${s.content}`),
-                ...dbHits.map((d) => `### ${d.title}\n${d.content}`),
-              ];
-              if (snippets.length > 0) {
-                ragContext = `\n\n**Contexte RAG (textes fiscaux/juridiques pertinents):**\n${snippets.join("\n\n")}`;
-              }
-            } catch {
-              const { TAX_KNOWLEDGE_SNIPPETS } = await import("@/lib/tax/mock-data");
-              const localHits = TAX_KNOWLEDGE_SNIPPETS.filter((s) =>
-                lastUserText.includes(s.id.split("-")[0]),
-              );
-              if (localHits.length > 0) {
-                ragContext = `\n\n**Contexte RAG local:**\n${localHits.map((s) => s.content).join("\n")}`;
-              }
-            }
+          // The rules the tools apply go with every question; texts added by the
+          // administration only when they share words with it.
+          const question =
+            lastMessage?.parts?.map((p) => (p.type === "text" ? p.text : "")).join(" ") ?? "";
+          let ragContext = `\n\n**قواعد 2026 (آخر مراجعة ${RULES_CHECKED}):**\n${rulesForAssistant()}`;
+          const { data: texts } = await supabase
+            .from("tax_legal_documents")
+            .select("title,content,keywords")
+            .eq("is_published", true)
+            .limit(100);
+          const extra = closestTexts(question, texts ?? []);
+          if (extra.length) {
+            ragContext += `\n\n**نصوص من مكتبة المنصة:**\n${extra
+              .map((d) => `### ${d.title}\n${d.content}`)
+              .join("\n\n")}`;
           }
 
           // A failed reply used to be saved with no content; such empty messages are

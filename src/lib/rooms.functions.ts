@@ -99,10 +99,12 @@ async function liveG50(db: Db, owner: string, year: number, month: number) {
   const m = await readG50Month(db, owner, year, month);
   const input = liveG50Input({
     year,
-    month,
+    month: m.period.last,
     saved: (m.declaration?.input_data as unknown as G50Input | null) ?? null,
     sources: m.sources,
     credit: m.tvaCreditCarried,
+    quarterly: m.tax.quarterly,
+    advance: m.tax.advance ?? undefined,
   });
   const result = calcG50(input);
   const saved = (m.declaration?.computed_data as unknown as G50Result | null) ?? null;
@@ -531,8 +533,8 @@ export const getRoomFile = createServerFn({ method: "GET" })
         .from("tax_invoices")
         .select("id,invoice_number,invoice_date,invoice_type,seller_name,buyer_name,totals")
         .eq("user_id", owner)
-        .gte("invoice_date", `${periodKey(year, month)}-01`)
-        .lte("invoice_date", monthEnd(year, month))
+        .gte("invoice_date", `${periodKey(year, g.period.first)}-01`)
+        .lte("invoice_date", monthEnd(year, g.period.last))
         .order("invoice_date", { ascending: false })
         .limit(100);
       if (error) throw new Error(error.message);

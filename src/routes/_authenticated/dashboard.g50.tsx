@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -30,7 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
-import { getCompany } from "@/lib/enterprise.functions";
+import { useCompany } from "@/lib/use-company";
 import {
   getG50Month,
   getMockG50Data,
@@ -38,12 +38,25 @@ import {
   saveG50Declaration,
 } from "@/lib/tax.functions";
 import type { G50Input, G50Result, TvaLineInput, PayrollInput } from "@/lib/tax/calculations";
-import { calcG50, calcTvaSummary, roundDzd, sanitizeG50Lines } from "@/lib/tax/calculations";
+import {
+  advanceYear,
+  calcG50,
+  calcTvaSummary,
+  NEW_COMPANY_BASE,
+  roundDzd,
+  sanitizeG50Lines,
+} from "@/lib/tax/calculations";
 import { exportG50Excel, exportG50Pdf } from "@/lib/tax/export-g50-pdf";
 import { useOwnerArg, useActingClient } from "@/lib/acting-client";
 import { requestG50Approval } from "@/lib/client-access.functions";
+import type { CompanyTax } from "@/lib/company-tax";
+import type { IbsRegime } from "@/lib/tax/constants";
+import { Checkbox } from "@/components/ui/checkbox";
 import { tr } from "@/lib/tr";
-import { fmtMoney as fmt } from "@/lib/format-time";
+import { fmtMoney as fmt, fmtMonth } from "@/lib/format-time";
+import { Field } from "@/components/Field";
+import { NumberInput } from "@/components/memo/NumberInput";
+import { dz } from "@/lib/dz";
 
 const STATUS_LABELS: Record<string, string> = {
   draft: "مسودة",
@@ -88,7 +101,6 @@ const signed = (n: number) => `${n > 0 ? "+" : ""}${fmt(n)}`;
 
 function G50Page() {
   const qc = useQueryClient();
-  const getCo = useTypedServerFn(getCompany);
   const monthFn = useTypedServerFn(getG50Month);
   const save = useTypedServerFn(saveG50Declaration);
   const mockFn = useTypedServerFn(getMockG50Data);
@@ -97,10 +109,6 @@ function G50Page() {
 
   const ownerArg = useOwnerArg();
   const acting = useActingClient();
-  const { data: companyData } = useQuery({
-    queryKey: ["company", ownerArg.ownerId ?? "me"],
-    queryFn: () => getCo(ownerArg),
-  });
   const { data: listData } = useQuery({
     queryKey: ["g50-list", ownerArg.ownerId ?? "me"],
     queryFn: () => listFn(ownerArg),
@@ -155,6 +163,13 @@ function G50Page() {
 
   const declaration = monthData?.declaration ?? null;
   const sources = monthData?.sources;
+  const tax = monthData?.tax;
+  const quarterly = Boolean(tax?.quarterly);
+  // A quarter is kept under its last month.
+  const last = monthData?.period.last;
+  useEffect(() => {
+    if (quarterly && last) setMonth(last);
+  }, [quarterly, last]);
 
   // What changed in the invoices and payslips since this declaration was saved.
   const drift = useMemo(() => {
@@ -196,7 +211,7 @@ function G50Page() {
   const result: G50Result | null = useMemo(() => {
     if (!validPeriod) return null;
     const { ownerId: _o, ...input } = buildPayload();
-    return calcG50(input as G50Input);
+    return calcG50({ ...input, quarterly, advance: tax?.advance ?? undefined } as G50Input);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     validPeriod,
@@ -210,6 +225,8 @@ function G50Page() {
     ibsBase,
     previousIbs,
     creditCarried,
+    quarterly,
+    tax?.advance,
   ]);
 
   // Agreement between the declaration and the month's invoices.
@@ -229,8 +246,7 @@ function G50Page() {
       );
       qc.invalidateQueries({ queryKey: ["g50-list"] });
       qc.invalidateQueries({ queryKey: ["g50-month"] });
-      qc.invalidateQueries({ queryKey: ["scf-entries"] });
-      qc.invalidateQueries({ queryKey: ["scf-balance"] });
+      qc.invalidateQueries({ queryKey: ["scf-books"] });
     },
     onError: (e: Error) => toast.error(tr(e.message)),
   });
@@ -264,7 +280,7 @@ function G50Page() {
     onError: (e: Error) => toast.error(tr(e.message)),
   });
 
-  const company = companyData?.company ?? {};
+  const company = useCompany();
 
   return (
     <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6">
@@ -272,10 +288,12 @@ function G50Page() {
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Calculator className="h-7 w-7 text-primary" />
-            {tr("تصريح G50 الشهري")}
+            {quarterly ? tr("تصريح G50 كل ثلاثة أشهر") : tr("تصريح G50 الشهري")}
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
-            {tr("يتعبّى من فواتير وأجور الشهر، ويمكنك إضافة أسطر يدوية.")}
+            {quarterly
+              ? tr("يتعبّى من فواتير وأجور الثلاثي حسب نظامك في بطاقة المؤسسة.")
+              : tr("يتعبّى من فواتير وأجور الشهر، ويمكنك إضافة أسطر يدوية.")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -304,24 +322,32 @@ function G50Page() {
 
       {result && (
         <div className="grid sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-3">
-          <Card>
-            <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">{tr("TVA الصافية")}</p>
-              <p className="text-xl font-bold">{fmt(Math.max(0, result.tva.net))}</p>
-            </CardContent>
-          </Card>
+          {tax?.vat !== false && (
+            <Card>
+              <CardContent className="pt-4">
+                <p className="text-xs text-muted-foreground">{tr("TVA الصافية")}</p>
+                <p className="text-xl font-bold">{fmt(Math.max(0, result.tva.net))}</p>
+              </CardContent>
+            </Card>
+          )}
           <Card>
             <CardContent className="pt-4">
               <p className="text-xs text-muted-foreground">{tr("IRG على الأجور")}</p>
               <p className="text-xl font-bold">{fmt(result.payroll.totalIrg)}</p>
             </CardContent>
           </Card>
-          <Card>
-            <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">{tr("تسبيق IBS")}</p>
-              <p className="text-xl font-bold">{fmt(result.ibs.acompte)}</p>
-            </CardContent>
-          </Card>
+          {Boolean(result.ibs.number) && (
+            <Card>
+              <CardContent className="pt-4">
+                <p className="text-xs text-muted-foreground">
+                  {result.ibs.tax === "irg"
+                    ? tr("تسبيق IRG على الأرباح")
+                    : tr("التسبيق {{v0}} على IBS", { v0: result.ibs.number })}
+                </p>
+                <p className="text-xl font-bold">{fmt(result.ibs.acompte)}</p>
+              </CardContent>
+            </Card>
+          )}
           {result.tls?.amount ? (
             <Card>
               <CardContent className="pt-4">
@@ -382,7 +408,7 @@ function G50Page() {
         </div>
       )}
 
-      {agreement && (
+      {agreement && Boolean(monthData?.counts.invoices || result?.tva.lines.length) && (
         <div className="flex flex-wrap items-start gap-2 rounded-lg border p-3 text-sm">
           {agreement.collectee === 0 && agreement.deductible === 0 ? (
             <>
@@ -426,155 +452,177 @@ function G50Page() {
         </div>
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{tr("الفترة")}</CardTitle>
-        </CardHeader>
-        <CardContent className="grid sm:grid-cols-2 gap-4">
-          <div>
-            <Label>{tr("السنة")}</Label>
-            <Input
-              type="number"
-              value={year}
-              onChange={(e) => setYear(Number(e.target.value))}
-              className="mt-1"
-            />
-          </div>
-          <div>
-            <Label>{tr("الشهر")}</Label>
-            <Input
-              type="number"
-              min={1}
-              max={12}
-              value={month}
-              onChange={(e) => setMonth(Number(e.target.value))}
-              className="mt-1"
-            />
-          </div>
-        </CardContent>
-      </Card>
+      <div className="grid max-w-md grid-cols-2 gap-4">
+        <Field id="g50-year" label={tr("السنة")}>
+          <Select value={String(year)} onValueChange={(v) => v && setYear(Number(v))}>
+            <SelectTrigger id="g50-year">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {yearsAround(year).map((y) => (
+                <SelectItem key={y} value={String(y)}>
+                  {y}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field id="g50-month" label={quarterly ? tr("الثلاثي") : tr("الشهر")}>
+          <Select value={String(month)} onValueChange={(v) => v && setMonth(Number(v))}>
+            <SelectTrigger id="g50-month">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {(quarterly ? [3, 6, 9, 12] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).map((m) => (
+                <SelectItem key={m} value={String(m)}>
+                  {quarterly
+                    ? tr("الثلاثي {{v0}}", { v0: m / 3 })
+                    : fmtMonth(year, m).replace(/\s*\d{4}\s*/, "")}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      </div>
 
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>TVA</CardTitle>
-          <Button
-            size="sm"
-            variant="outline"
-            aria-label={tr("إضافة سطر TVA يدوي")}
-            onClick={() => setTvaLines([...tvaLines, { ...emptyTva(), source: "manual" }])}
-          >
-            <Plus className="h-4 w-4" />
-          </Button>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {tvaLines.length === 0 && (
-            <p className="text-sm text-muted-foreground">
-              {tr(
-                "لا توجد فواتير لهذا الشهر. سجّل فواتير البيع والشراء في صفحة الفواتير، أو أضف سطراً يدوياً بـ +.",
-              )}
-            </p>
-          )}
-          {tvaLines.map((line, i) => (
-            <div key={i} className="grid md:grid-cols-5 gap-2 items-end">
-              <div className="md:col-span-2">
-                <Label className="flex items-center gap-2">
-                  {tr("الوصف")}
-                  <Badge variant={fromData(line) ? "secondary" : "outline"} className="font-normal">
-                    {fromData(line) ? tr("من الفواتير") : tr("يدوي")}
-                  </Badge>
-                </Label>
-                <Input
-                  readOnly={fromData(line)}
-                  value={fromData(line) ? tr(line.label) : line.label}
-                  onChange={(e) => {
-                    const n = [...tvaLines];
-                    n[i] = { ...line, label: e.target.value };
-                    setTvaLines(n);
-                  }}
-                  className="mt-1"
-                />
-              </div>
-              <div>
-                <Label>{tr("الأساس خارج الرسم")}</Label>
-                <Input
-                  type="number"
-                  readOnly={fromData(line)}
-                  value={line.baseHt || ""}
-                  onChange={(e) => {
-                    const n = [...tvaLines];
-                    n[i] = { ...line, baseHt: Number(e.target.value) };
-                    setTvaLines(n);
-                  }}
-                  className="mt-1"
-                />
-              </div>
-              <div>
-                <Label>{tr("النسبة")}</Label>
-                <Select
-                  disabled={fromData(line)}
-                  value={line.rateKey}
-                  onValueChange={(v) => {
-                    const n = [...tvaLines];
-                    n[i] = { ...line, rateKey: v as TvaLineInput["rateKey"] };
-                    setTvaLines(n);
-                  }}
-                >
-                  <SelectTrigger className="mt-1">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="standard">19%</SelectItem>
-                    <SelectItem value="reduced">9%</SelectItem>
-                    <SelectItem value="exempt">0%</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="flex gap-2">
-                <Select
-                  disabled={fromData(line)}
-                  value={line.type}
-                  onValueChange={(v) => {
-                    const n = [...tvaLines];
-                    n[i] = { ...line, type: v as "collectee" | "deductible" };
-                    setTvaLines(n);
-                  }}
-                >
-                  <SelectTrigger className="mt-6">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="collectee">{tr("محصّلة")}</SelectItem>
-                    <SelectItem value="deductible">{tr("قابلة للخصم")}</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  className="mt-6"
-                  onClick={() => setTvaLines(tvaLines.filter((_, j) => j !== i))}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          ))}
-          <div className="grid md:grid-cols-5 gap-2 items-end border-t pt-3">
-            <div className="md:col-span-2">
-              <Label htmlFor="tva-credit">{tr("رصيد TVA المرحّل من الشهر السابق")}</Label>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                {tr("يُعبّأ من تصريح الشهر السابق ويُخصم من TVA المستحقة.")}
+      {tax?.vat === false ? (
+        <p className="rounded-lg border p-4">
+          {tr(
+            "نظامك جزافي: لا TVA في هذا التصريح، بل IRG المقتطع من الأجور فقط. ضريبتك على رقم الأعمال في صفحة IFU.",
+          )}{" "}
+          <Link to="/dashboard/ifu" className="font-medium text-primary underline">
+            {tr("افتح صفحة IFU")}
+          </Link>
+        </p>
+      ) : (
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle>TVA</CardTitle>
+            <Button
+              size="sm"
+              variant="outline"
+              aria-label={tr("إضافة سطر TVA يدوي")}
+              onClick={() => setTvaLines([...tvaLines, { ...emptyTva(), source: "manual" }])}
+            >
+              <Plus className="h-4 w-4" />
+            </Button>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {tvaLines.length === 0 && (
+              <p className="text-sm text-muted-foreground">
+                {tr(
+                  "لا توجد فواتير لهذا الشهر. سجّل فواتير البيع والشراء في صفحة الفواتير، أو أضف سطراً يدوياً بـ +.",
+                )}
               </p>
+            )}
+            {tvaLines.map((line, i) => (
+              <div key={i} className="grid md:grid-cols-5 gap-2 items-end">
+                <div className="md:col-span-2">
+                  <Label className="flex items-center gap-2">
+                    {tr("الوصف")}
+                    <Badge
+                      variant={fromData(line) ? "secondary" : "outline"}
+                      className="font-normal"
+                    >
+                      {fromData(line) ? tr("من الفواتير") : tr("يدوي")}
+                    </Badge>
+                  </Label>
+                  <Input
+                    readOnly={fromData(line)}
+                    value={fromData(line) ? tr(line.label) : line.label}
+                    onChange={(e) => {
+                      const n = [...tvaLines];
+                      n[i] = { ...line, label: e.target.value };
+                      setTvaLines(n);
+                    }}
+                    className="mt-1"
+                  />
+                </div>
+                <div>
+                  <Label>{tr("الأساس خارج الرسم")}</Label>
+                  <NumberInput
+                    readOnly={fromData(line)}
+                    value={line.baseHt}
+                    onChange={(baseHt) => {
+                      const n = [...tvaLines];
+                      n[i] = { ...line, baseHt };
+                      setTvaLines(n);
+                    }}
+                    className="mt-1"
+                  />
+                </div>
+                <div>
+                  <Label>{tr("النسبة")}</Label>
+                  <Select
+                    disabled={fromData(line)}
+                    value={line.rateKey}
+                    onValueChange={(v) => {
+                      const n = [...tvaLines];
+                      n[i] = { ...line, rateKey: v as TvaLineInput["rateKey"] };
+                      setTvaLines(n);
+                    }}
+                  >
+                    <SelectTrigger className="mt-1">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="standard">19%</SelectItem>
+                      <SelectItem value="reduced">9%</SelectItem>
+                      <SelectItem value="exempt">0%</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex gap-2">
+                  <Select
+                    disabled={fromData(line)}
+                    value={line.type}
+                    onValueChange={(v) => {
+                      const n = [...tvaLines];
+                      n[i] = { ...line, type: v as "collectee" | "deductible" };
+                      setTvaLines(n);
+                    }}
+                  >
+                    <SelectTrigger className="mt-6">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="collectee">{tr("محصّلة")}</SelectItem>
+                      <SelectItem value="deductible">{tr("قابلة للخصم")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="mt-6"
+                    aria-label={tr("احذف السطر {{v0}}", { v0: i + 1 })}
+                    onClick={() => setTvaLines(tvaLines.filter((_, j) => j !== i))}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+            <div className="grid md:grid-cols-5 gap-2 items-end border-t pt-3">
+              <div className="md:col-span-2">
+                <Label htmlFor="tva-credit">{tr("رصيد TVA المرحّل من الشهر السابق")}</Label>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {tr("يُعبّأ من تصريح الشهر السابق ويُخصم من TVA المستحقة.")}
+                </p>
+              </div>
+              <NumberInput id="tva-credit" value={creditCarried} onChange={setCreditCarried} />
             </div>
-            <Input
-              id="tva-credit"
-              type="number"
-              min={0}
-              value={creditCarried || ""}
-              onChange={(e) => setCreditCarried(Math.max(0, Number(e.target.value)))}
-            />
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      )}
+
+      {Number(monthData?.stampDuty) > 0 && (
+        <p className="rounded-lg bg-warning/10 p-3 text-sm">
+          {tr(
+            "قبضت من زبائنك نقداً {{v0}} دج كطابع مخالصة. يُدفع للضرائب في خانته الخاصة، وهو غير محسوب في المجموع أعلاه.",
+            { v0: dz(Number(monthData?.stampDuty)) },
+          )}
+        </p>
+      )}
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
@@ -608,6 +656,7 @@ function G50Page() {
                   </Badge>
                 </Label>
                 <Input
+                  dir="auto"
                   readOnly={fromData(line)}
                   value={line.employeeName}
                   onChange={(e) => {
@@ -633,13 +682,12 @@ function G50Page() {
               </div>
               <div>
                 <Label>{tr("الأجر الخام")}</Label>
-                <Input
-                  type="number"
+                <NumberInput
                   readOnly={fromData(line)}
-                  value={line.grossSalary || ""}
-                  onChange={(e) => {
+                  value={line.grossSalary}
+                  onChange={(grossSalary) => {
                     const n = [...payrollLines];
-                    n[i] = { ...line, grossSalary: Number(e.target.value) };
+                    n[i] = { ...line, grossSalary };
                     setPayrollLines(n);
                   }}
                   className="mt-1"
@@ -648,6 +696,7 @@ function G50Page() {
               <Button
                 size="icon"
                 variant="ghost"
+                aria-label={tr("احذف السطر {{v0}}", { v0: i + 1 })}
                 onClick={() => setPayrollLines(payrollLines.filter((_, j) => j !== i))}
               >
                 <Trash2 className="h-4 w-4" />
@@ -657,77 +706,61 @@ function G50Page() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{tr("IBS والرسم المحلي للتضامن")}</CardTitle>
-        </CardHeader>
-        <CardContent className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div>
-            <Label>{tr("الرسم المحلي للتضامن")}</Label>
-            <Select
-              value={tlsActivity}
-              onValueChange={(v) => setTlsActivity(v as typeof tlsActivity)}
+      {tax && (
+        <AdvanceBlock
+          year={year}
+          month={month}
+          tax={tax}
+          result={result}
+          regime={ibsRegime}
+          setRegime={setIbsRegime}
+          base={ibsBase}
+          setBase={setIbsBase}
+          previous={previousIbs}
+          setPrevious={setPreviousIbs}
+        />
+      )}
+
+      {tax?.vat !== false && (
+        <Card>
+          <CardHeader>
+            <CardTitle>{tr("الرسم المحلي للتضامن")}</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-2">
+            <Field
+              id="tls"
+              label={tr("النشاط")}
+              help={tr("يخص الأنشطة المنجمية ونقل المحروقات بالأنابيب فقط (CIDTA 231 مكرر).")}
             >
-              <SelectTrigger className="mt-1">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="none">{tr("غير معني (أغلب الأنشطة)")}</SelectItem>
-                <SelectItem value="mining">{tr("الأنشطة المنجمية (1.5%)")}</SelectItem>
-                <SelectItem value="pipeline">{tr("نقل المحروقات بالأنابيب (3%)")}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div>
-            <Label>{tr("أساس الرسم المحلي للتضامن (رقم الأعمال خارج الرسم)")}</Label>
-            <Input
-              type="number"
-              value={tlsActivity === "none" ? "" : tlsBase || ""}
-              onChange={(e) => setTlsBase(Number(e.target.value))}
-              disabled={tlsActivity === "none"}
-              className="mt-1"
-            />
-          </div>
-          <div>
-            <Label>{tr("نظام IBS")}</Label>
-            <Select value={ibsRegime} onValueChange={(v) => setIbsRegime(v as typeof ibsRegime)}>
-              <SelectTrigger className="mt-1">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="production">{tr("19% — إنتاج السلع")}</SelectItem>
-                <SelectItem value="construction">
-                  {tr("23% — البناء والأشغال العمومية والري والسياحة")}
-                </SelectItem>
-                <SelectItem value="standard">{tr("26% — الأنشطة الأخرى")}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div>
-            <Label>{tr("IBS للسنة السابقة")}</Label>
-            <Input
-              type="number"
-              value={previousIbs || ""}
-              onChange={(e) => setPreviousIbs(Number(e.target.value))}
-              className="mt-1"
-              placeholder={tr("لحساب التسبيق 1/12")}
-            />
-          </div>
-        </CardContent>
-      </Card>
+              <Select
+                value={tlsActivity}
+                onValueChange={(v) => v && setTlsActivity(v as typeof tlsActivity)}
+              >
+                <SelectTrigger id="tls">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">{tr("غير معني (أغلب الأنشطة)")}</SelectItem>
+                  <SelectItem value="mining">{tr("الأنشطة المنجمية (1.5%)")}</SelectItem>
+                  <SelectItem value="pipeline">{tr("نقل المحروقات بالأنابيب (3%)")}</SelectItem>
+                </SelectContent>
+              </Select>
+            </Field>
+            {tlsActivity !== "none" && (
+              <Field id="tls-base" label={tr("رقم الأعمال خارج الرسم (دج)")}>
+                <NumberInput id="tls-base" value={tlsBase} onChange={setTlsBase} />
+              </Field>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {result && (
         <div className="flex flex-wrap gap-2">
-          <Button
-            variant="outline"
-            onClick={() => exportG50Pdf({ company: company as Record<string, string>, result })}
-          >
+          <Button variant="outline" onClick={() => exportG50Pdf({ company, result })}>
             <Download className="h-4 w-4 me-1" /> PDF
           </Button>
-          <Button
-            variant="outline"
-            onClick={() => exportG50Excel({ company: company as Record<string, string>, result })}
-          >
+          <Button variant="outline" onClick={() => exportG50Excel({ company, result })}>
             <FileSpreadsheet className="h-4 w-4 me-1" /> Excel
           </Button>
         </div>
@@ -783,5 +816,135 @@ function G50Page() {
         </Card>
       )}
     </div>
+  );
+}
+
+const yearsAround = (year: number) => {
+  const now = new Date().getFullYear();
+  return [...new Set([now + 1, now, now - 1, now - 2, now - 3, year])].sort((a, b) => b - a);
+};
+
+/** The advance payment on profit: three times a year for a company, twice for a natural person. */
+function AdvanceBlock({
+  year,
+  month,
+  tax,
+  result,
+  regime,
+  setRegime,
+  base,
+  setBase,
+  previous,
+  setPrevious,
+}: {
+  year: number;
+  month: number;
+  tax: CompanyTax;
+  result: G50Result | null;
+  regime: IbsRegime;
+  setRegime: (r: IbsRegime) => void;
+  base: number;
+  setBase: (n: number) => void;
+  previous: number;
+  setPrevious: (n: number) => void;
+}) {
+  // A company without a closed year pays on its capital.
+  const [isNew, setIsNew] = useState(false);
+  const newCompany = isNew || (base > 0 && !previous);
+  if (!tax.advance) return null;
+  const irg = tax.advance === "irg";
+  const number = result?.ibs.number ?? 0;
+  const title = irg ? tr("تسبيق IRG على الأرباح") : tr("تسبيق IBS");
+  if (!number) {
+    return (
+      <p className="rounded-lg border p-4">
+        <strong>{title}:</strong>{" "}
+        {tax.quarterly
+          ? tr("لا يدخل في تصريح الثلاثي. يُدفع قبل 20 مارس وقبل 20 جوان.")
+          : irg
+            ? tr("لا شيء هذا الشهر. تسبيقان في السنة، مع تصريحَي فيفري وماي.")
+            : tr("لا شيء هذا الشهر. ثلاثة في السنة، مع تصاريح فيفري وماي وأكتوبر.")}
+      </p>
+    );
+  }
+  const reference = advanceYear(year, month);
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        <p className="text-sm text-muted-foreground">
+          {irg
+            ? tr("التسبيق {{v0}} من 2: 30% من ضريبة سنة {{v1}} (CIDTA 355).", {
+                v0: number,
+                v1: reference,
+              })
+            : tr("التسبيق {{v0}} من 3: 30% من ضريبة سنة {{v1}} (CIDTA 356).", {
+                v0: number,
+                v1: reference,
+              })}
+        </p>
+      </CardHeader>
+      <CardContent className="grid gap-4 sm:grid-cols-2">
+        {!newCompany && (
+          <Field
+            id="reference-tax"
+            label={
+              irg
+                ? tr("IRG على أرباح سنة {{v0}} (دج)", { v0: reference })
+                : tr("IBS سنة {{v0}} (دج)", { v0: reference })
+            }
+            help={
+              number === 1
+                ? tr("ضريبة السنة الماضية لم تُصرَّح بعد. يُسوَّى الفرق مع التسبيق الثاني.")
+                : undefined
+            }
+          >
+            <NumberInput id="reference-tax" value={previous} onChange={setPrevious} />
+          </Field>
+        )}
+        {!irg && newCompany && (
+          <>
+            <Field
+              id="capital-base"
+              label={tr("رأس المال (دج)")}
+              help={tr("مؤسسة دون سنة مقفلة: الضريبة تُحسب على 5% من رأس المال.")}
+            >
+              <NumberInput
+                id="capital-base"
+                value={roundDzd(base / NEW_COMPANY_BASE)}
+                onChange={(n) => setBase(roundDzd(n * NEW_COMPANY_BASE))}
+              />
+            </Field>
+            <Field id="ibs-rate" label={tr("نسبة IBS")}>
+              <Select value={regime} onValueChange={(v) => v && setRegime(v as IbsRegime)}>
+                <SelectTrigger id="ibs-rate">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="production">{tr("19% — إنتاج السلع")}</SelectItem>
+                  <SelectItem value="construction">
+                    {tr("23% — البناء والأشغال العمومية والري والسياحة")}
+                  </SelectItem>
+                  <SelectItem value="standard">{tr("26% — الأنشطة الأخرى")}</SelectItem>
+                </SelectContent>
+              </Select>
+            </Field>
+          </>
+        )}
+        {!irg && (
+          <label className="flex items-center gap-2 sm:col-span-2">
+            <Checkbox
+              checked={newCompany}
+              onCheckedChange={(on) => {
+                setIsNew(Boolean(on));
+                setPrevious(0);
+                setBase(on ? roundDzd(tax.capital * NEW_COMPANY_BASE) : 0);
+              }}
+            />
+            {tr("مؤسسة جديدة: لا سنة مقفلة بعد")}
+          </label>
+        )}
+      </CardContent>
+    </Card>
   );
 }

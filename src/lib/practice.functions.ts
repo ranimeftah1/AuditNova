@@ -37,7 +37,7 @@ export const trainingState = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
     const { year, month } = TRAINING_PERIOD;
-    const [invoices, slips, g50, entries] = await Promise.all([
+    const [invoices, slips, g50, entries, closing] = await Promise.all([
       supabase
         .from("tax_invoices")
         .select("invoice_number,invoice_date,invoice_type,nature,totals")
@@ -59,8 +59,15 @@ export const trainingState = createServerFn({ method: "GET" })
         .from("scf_journal_entries")
         .select("scf_journal_lines(account_code,debit,credit)")
         .eq("user_id", userId),
+      supabase
+        .from("month_closings")
+        .select("stock_goods")
+        .eq("user_id", userId)
+        .eq("period_year", year)
+        .eq("period_month", month)
+        .maybeSingle(),
     ]);
-    const failed = invoices.error ?? slips.error ?? g50.error ?? entries.error;
+    const failed = invoices.error ?? slips.error ?? g50.error ?? entries.error ?? closing.error;
     if (failed) throw new Error(failed.message);
     const balance = (code: string) =>
       (entries.data ?? [])
@@ -93,6 +100,7 @@ export const trainingState = createServerFn({ method: "GET" })
         : null,
       clients: balance("411"),
       suppliers: -balance("401"),
+      closing: closing.data ? { stock: Number(closing.data.stock_goods) } : null,
     };
     return { tasks: checkTraining(records) };
   });

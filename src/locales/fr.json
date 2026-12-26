@@ -184,7 +184,7 @@
     "payroll": "Fiches de paie",
     "invoices": "Factures",
     "scf": "Comptabilité SCF",
-    "annualTax": "Bilan fiscal",
+    "annualTax": "Impôt annuel",
     "legalLibrary": "Bibliothèque juridique",
     "teaching": "Publier des cours",
     "enrollments": "Demandes d'inscription",
@@ -198,7 +198,8 @@
     "supervision": "Encadrement",
     "myStudies": "Mes études",
     "trainingTools": "Outils de l'entreprise d'entraînement",
-    "catalogue": "Catalogue des cours"
+    "catalogue": "Catalogue des cours",
+    "deadlines": "Échéances"
   },
   "footer": {
     "rights": "© {{year}} AuditNova. Tous droits réservés.",
@@ -397,7 +398,7 @@
       "auditReports": "Rapports d'audit",
       "riskAlerts": "Alertes risques",
       "controlScore": "Score contrôle interne",
-      "dueObligations": "Obligations dues",
+      "dueObligations": "Échéances proches ou dépassées",
       "loadError": "Échec du chargement",
       "retry": "Réessayer"
     },
@@ -423,9 +424,8 @@
         "longDesc": "Le score vient de vos réponses ; l'assistant rédige forces, faiblesses et plan d'amélioration."
       },
       "legal-compliance": {
-        "title": "Calendrier des obligations",
-        "desc": "Les échéances fiscales, CNAS et CASNOS.",
-        "longDesc": "Chaque échéance avec sa référence. Cochez ce qui est déposé."
+        "title": "Échéances fiscales et sociales",
+        "desc": "Ce qu'il faut déclarer et payer, et quand, selon la fiche de votre entreprise."
       },
       "ai-assistant": {
         "title": "Assistant du dirigeant",
@@ -496,12 +496,6 @@
       "strengths": "Forces",
       "weaknesses": "Faiblesses",
       "actionPlan": "Plan d'amélioration"
-    },
-    "compliance": {
-      "initCalendar": "Activer le calendrier des obligations",
-      "seeded": "Calendrier de conformité créé",
-      "due": "Échéance",
-      "done": "Fait"
     },
     "assistant": {
       "hint": "Posez des questions sur vos KPI, risques ou l'amélioration de la performance...",
@@ -617,10 +611,10 @@
       "title": "Calculs fiscaux algériens à jour pour 2026",
       "g50": "Déclaration G50 mensuelle et date limite de paiement",
       "irg": "IRG sur salaires selon le barème et les abattements en vigueur",
-      "ibs": "Acomptes IBS aux taux de 19 %, 23 % et 26 %",
+      "ibs": "Les trois acomptes IBS, aux taux de 19 %, 23 % et 26 %",
       "payroll": "Fiches de paie et cotisations CNAS",
       "scf": "Écritures comptables selon le plan SCF",
-      "invoices": "Factures conformes avec TVA à 19 % et 9 %"
+      "invoices": "Factures aux mentions du décret 05-468, TVA à 19 % et 9 %"
     },
     "product": {
       "title": "Votre G50 prêt en quelques minutes",
@@ -628,14 +622,14 @@
       "rules": "Calcul automatique selon les règles en vigueur",
       "export": "Export PDF et Excel prêt à imprimer",
       "history": "Toutes vos déclarations au même endroit",
-      "cardTitle": "G50 — décembre 2026",
+      "cardTitle": "G50 — octobre 2026",
       "sample": "Exemple issu des données de démonstration",
       "tva": "TVA nette",
       "irg": "IRG sur salaires",
-      "ibs": "Acompte IBS",
+      "ibs": "Troisième acompte IBS",
       "total": "Total dû",
-      "deadline": "Date limite : 20 janvier 2027",
-      "pdf": "PDF prêt pour le dépôt",
+      "deadline": "Date limite : 20 novembre 2026",
+      "pdf": "Feuille de préparation prête à imprimer",
       "currency": "DA"
     },
     "roles": {

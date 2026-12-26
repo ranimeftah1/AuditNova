@@ -184,7 +184,7 @@
     "payroll": "Payroll Slips",
     "invoices": "Invoices",
     "scf": "SCF Accounting",
-    "annualTax": "Annual Tax",
+    "annualTax": "Annual tax",
     "legalLibrary": "Legal Library",
     "teaching": "Publish lessons",
     "enrollments": "Enrollment requests",
@@ -198,7 +198,8 @@
     "supervision": "Supervision",
     "myStudies": "My studies",
     "trainingTools": "Training company tools",
-    "catalogue": "Course catalogue"
+    "catalogue": "Course catalogue",
+    "deadlines": "Deadlines"
   },
   "footer": {
     "rights": "© {{year}} AuditNova. All rights reserved.",
@@ -397,7 +398,7 @@
       "auditReports": "Audit reports",
       "riskAlerts": "Risk alerts",
       "controlScore": "Internal control score",
-      "dueObligations": "Due obligations",
+      "dueObligations": "Deadlines near or missed",
       "loadError": "Failed to load data",
       "retry": "Retry"
     },
@@ -423,9 +424,8 @@
         "longDesc": "The score comes from your answers; the assistant writes strengths, weaknesses and a plan."
       },
       "legal-compliance": {
-        "title": "Obligations calendar",
-        "desc": "Tax, CNAS and CASNOS deadlines.",
-        "longDesc": "Each deadline with its reference. Tick what you have filed."
+        "title": "Tax and social deadlines",
+        "desc": "What to file and pay, and when, from your company card."
       },
       "ai-assistant": {
         "title": "Manager's assistant",
@@ -496,12 +496,6 @@
       "strengths": "Strengths",
       "weaknesses": "Weaknesses",
       "actionPlan": "Improvement plan"
-    },
-    "compliance": {
-      "initCalendar": "Activate obligation calendar",
-      "seeded": "Compliance calendar created",
-      "due": "Due",
-      "done": "Done"
     },
     "assistant": {
       "hint": "Ask about your financial KPIs, risks, or how to improve performance...",
@@ -617,10 +611,10 @@
       "title": "Algerian tax calculations, up to date for 2026",
       "g50": "Monthly G50 return and payment deadline",
       "irg": "Salary IRG with the current brackets and abatements",
-      "ibs": "IBS instalments at 19%, 23% and 26%",
+      "ibs": "The three IBS instalments, at 19%, 23% and 26%",
       "payroll": "Payslips and CNAS contributions",
       "scf": "Journal entries under the SCF chart of accounts",
-      "invoices": "Compliant invoices with VAT at 19% and 9%"
+      "invoices": "Invoices with the details of decree 05-468, VAT at 19% and 9%"
     },
     "product": {
       "title": "Your G50 ready in minutes",
@@ -628,14 +622,14 @@
       "rules": "Automatic calculation under the rules in force",
       "export": "PDF and Excel export, ready to print",
       "history": "All your returns in one place",
-      "cardTitle": "G50 — December 2026",
+      "cardTitle": "G50 — October 2026",
       "sample": "Example from the demo data",
       "tva": "Net VAT",
       "irg": "Salary IRG",
-      "ibs": "IBS instalment",
+      "ibs": "Third IBS instalment",
       "total": "Total due",
-      "deadline": "Deadline: 20 January 2027",
-      "pdf": "PDF ready to file",
+      "deadline": "Deadline: 20 November 2026",
+      "pdf": "Preparation sheet ready to print",
       "currency": "DZD"
     },
     "roles": {

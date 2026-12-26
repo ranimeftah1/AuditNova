@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useWilayas } from "@/components/WilayaSelect";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, useMemo } from "react";
 import { toast } from "sonner";
@@ -52,6 +53,7 @@ const fmt = (n: number | null | undefined) =>
   typeof n === "number" && Number.isFinite(n) ? fmtMoney(n) : "—";
 
 function DiscoveryPage() {
+  const { wilayaName } = useWilayas();
   const qc = useQueryClient();
   const discover = useTypedServerFn(discoverCompanies);
   const facets = useTypedServerFn(getDiscoveryFacets);
@@ -148,7 +150,7 @@ function DiscoveryPage() {
               <SelectItem value={ANY}>{tr("كل الولايات")}</SelectItem>
               {(facetsQ.data?.wilayas ?? []).map((w) => (
                 <SelectItem key={w} value={String(w)}>
-                  {tr("ولاية {{v0}}", { v0: w })}
+                  {wilayaName(w)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -197,6 +199,7 @@ function CompanyCard({
   onAdd: () => void;
   adding: boolean;
 }) {
+  const { wilayaName } = useWilayas();
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -237,7 +240,7 @@ function CompanyCard({
           </div>
           <div className="flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5" />
-            {c.wilaya_code ? tr("ولاية {{v0}}", { v0: c.wilaya_code }) : "—"}
+            {wilayaName(c.wilaya_code) || "—"}
           </div>
           {c.employees_count != null && (
             <div className="flex items-center gap-1.5">

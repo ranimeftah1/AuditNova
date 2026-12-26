@@ -262,7 +262,7 @@ export function RoomFilePanel({
     { key: "net", label: tr("TVA الواجب دفعها"), strong: true },
     { key: "creditToCarry", label: tr("رصيد يُرحّل للشهر القادم"), show: f.creditToCarry > 0 },
     { key: "irg", label: tr("IRG المقتطع من الأجور") },
-    { key: "ibs", label: tr("تسبيق IBS"), show: f.ibs > 0 },
+    { key: "ibs", label: tr("التسبيق على الأرباح"), show: f.ibs > 0 },
     { key: "tls", label: tr("الرسم المحلي للتضامن"), show: f.tls > 0 },
   ];
   const state = fileState(file);

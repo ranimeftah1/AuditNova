@@ -52,18 +52,24 @@ export type G50Input = {
   month: number;
   tvaLines: TvaLineInput[];
   payrollLines: PayrollInput[];
+  /** The return covers the quarter that ends with this month (simplified regime, IFU employers). */
+  quarterly?: boolean;
   /** "none" for every activity except mining and pipeline transport of hydrocarbons. */
   tlsActivity: TlsActivity;
   tlsBase: number;
+  /** Which tax on profit is paid in advance: IBS for companies, IRG for a natural person. */
+  advance?: AdvanceTax;
   ibsRegime: IbsRegime;
+  /** Taxable profit taken as the base when no tax is known yet: 5% of the capital of a new company. */
   ibsBase: number;
+  /** Tax of the last closed year. */
   previousIbsAnnual?: number;
   /** TVA credit brought forward from the previous month (précompte). */
   tvaCreditCarried?: number;
 };
 
 export type G50Result = {
-  period: { year: number; month: number; label: string };
+  period: { year: number; month: number; label: string; quarterly?: boolean };
   deadline: string;
   tva: {
     collectee: number;
@@ -85,8 +91,21 @@ export type G50Result = {
     lines: PayrollResult[];
   };
   tls: { activity: TlsActivity; base: number; rate: number; amount: number };
-  ibs: { base: number; rate: number; acompte: number; regime: IbsRegime };
+  ibs: Advance;
   totalDue: number;
+};
+
+export type AdvanceTax = "ibs" | "irg";
+export type Advance = {
+  base: number;
+  rate: number;
+  acompte: number;
+  regime: IbsRegime;
+  /** The three below are missing from declarations saved before the instalments were dated. */
+  tax?: AdvanceTax;
+  /** 1, 2 or 3; 0 in a month without an instalment. */
+  number?: number;
+  yearTax?: number;
 };
 
 export type InvoiceLineInput = {
@@ -101,7 +120,17 @@ export type InvoiceTotals = {
   totalHt: number;
   totalTva: number;
   totalTtc: number;
+  /** Cash only. Invoices saved before it existed do not have it. */
+  stampDuty?: number;
+  /** What is really paid: total with tax, plus the stamp duty. */
+  totalToPay?: number;
+  /** A purchase of a flat-rate company: its TVA is not recovered, it belongs to the cost. */
+  vatLost?: boolean;
 };
+
+/** What an invoice asks for, whenever it was saved. */
+export const toPay = (t: Partial<InvoiceTotals> | null | undefined): number =>
+  Number(t?.totalToPay ?? t?.totalTtc ?? 0) || 0;
 
 export function roundDzd(n: number): number {
   return Math.round(n * 100) / 100;
@@ -182,12 +211,55 @@ export function calcTls(base: number, activity: TlsActivity) {
   return { activity, base: applied, rate, amount: roundDzd(applied * rate) };
 }
 
-export function calcIbsAcompte(base: number, regime: IbsRegime, previousIbsAnnual?: number) {
-  const rate = IBS_RATES[regime];
-  if (previousIbsAnnual && previousIbsAnnual > 0) {
-    return { base, rate, acompte: roundDzd(previousIbsAnnual / 12), regime };
-  }
-  return { base: roundDzd(base), rate, acompte: roundDzd((base * rate) / 12), regime };
+/**
+ * Advance payments on the tax on profit: 30% of the tax of the last closed year,
+ * before 20 March, 20 June and 20 November for IBS (CIDTA art. 356), and before
+ * 20 March and 20 June for the IRG of a natural person (art. 355). Each one goes
+ * with the return of the month before, so only these months carry it.
+ */
+export const ADVANCE_RATE = 0.3;
+export const ADVANCE_MONTHS: Record<AdvanceTax, readonly number[]> = {
+  ibs: [2, 5, 10],
+  irg: [2, 5],
+};
+/** A company without a closed year pays on 5% of its capital (art. 356-4). */
+export const NEW_COMPANY_BASE = 0.05;
+
+export function calcAdvance(
+  g: Pick<
+    G50Input,
+    "month" | "quarterly" | "advance" | "ibsRegime" | "ibsBase" | "previousIbsAnnual"
+  >,
+): Advance {
+  const tax = g.advance ?? "ibs";
+  const rate = IBS_RATES[g.ibsRegime];
+  const number = g.quarterly ? 0 : ADVANCE_MONTHS[tax].indexOf(g.month) + 1;
+  const known = Math.max(0, g.previousIbsAnnual ?? 0);
+  const yearTax = roundDzd(known || (tax === "ibs" ? Math.max(0, g.ibsBase) * rate : 0));
+  return {
+    base: roundDzd(g.ibsBase),
+    rate,
+    regime: g.ibsRegime,
+    tax,
+    number,
+    yearTax,
+    acompte: number ? roundDzd(yearTax * ADVANCE_RATE) : 0,
+  };
+}
+
+/** The first instalment is paid before last year's return is filed: it rests on the year before. */
+export const advanceYear = (year: number, month: number) => (month === 2 ? year - 2 : year - 1);
+
+/** The months one return covers, and the return just before it. */
+export function g50Span(year: number, month: number, quarterly: boolean) {
+  const first = quarterly ? Math.floor((month - 1) / 3) * 3 + 1 : month;
+  const last = quarterly ? first + 2 : month;
+  return {
+    first,
+    last,
+    quarter: Math.floor((month - 1) / 3) + 1,
+    previous: first === 1 ? { year: year - 1, month: 12 } : { year, month: first - 1 },
+  };
 }
 
 export function g50Deadline(year: number, month: number): string {
@@ -230,11 +302,16 @@ export function calcG50(input: G50Input): G50Result {
     totalNet: roundDzd(payrollLines.reduce((s, l) => s + l.netSalary, 0)),
   };
   const tls = calcTls(input.tlsBase ?? 0, input.tlsActivity ?? "none");
-  const ibs = calcIbsAcompte(input.ibsBase, input.ibsRegime, input.previousIbsAnnual);
+  const ibs = calcAdvance(input);
   const totalDue = roundDzd(tva.net + payroll.totalIrg + tls.amount + ibs.acompte);
   const monthLabel = `${input.year}-${String(input.month).padStart(2, "0")}`;
   return {
-    period: { year: input.year, month: input.month, label: monthLabel },
+    period: {
+      year: input.year,
+      month: input.month,
+      label: monthLabel,
+      ...(input.quarterly ? { quarterly: true } : {}),
+    },
     deadline: g50Deadline(input.year, input.month),
     tva,
     payroll,
@@ -244,17 +321,36 @@ export function calcG50(input: G50Input): G50Result {
   };
 }
 
-export function calcInvoiceTotals(lines: InvoiceLineInput[]): InvoiceTotals {
+/**
+ * Stamp duty on a sum paid in cash (Code du timbre, art. 100, amended by the
+ * finance law for 2025, art. 46): nothing up to 300 DA, then 1, 1.50 or 2 DA for
+ * each 100 DA, a started 100 counting as whole, on the full amount. At least 5 DA.
+ */
+export function stampDuty(amount: number): number {
+  if (amount <= 300) return 0;
+  const perHundred = amount <= 30_000 ? 1 : amount <= 100_000 ? 1.5 : 2;
+  return Math.max(5, roundDzd(Math.ceil(amount / 100) * perHundred));
+}
+
+export function calcInvoiceTotals(
+  lines: InvoiceLineInput[],
+  { cash = false, vatLost = false } = {},
+): InvoiceTotals {
   const computed = lines.map((line) => {
     const rate = TVA_RATES[line.tvaRateKey];
     const ht = roundDzd(line.quantity * line.unitPrice);
     const tva = roundDzd(ht * rate);
     return { ...line, ht, tva, ttc: roundDzd(ht + tva), rate };
   });
+  const totalTtc = roundDzd(computed.reduce((s, l) => s + l.ttc, 0));
+  const stamp = cash ? stampDuty(totalTtc) : 0;
   return {
     lines: computed,
     totalHt: roundDzd(computed.reduce((s, l) => s + l.ht, 0)),
     totalTva: roundDzd(computed.reduce((s, l) => s + l.tva, 0)),
-    totalTtc: roundDzd(computed.reduce((s, l) => s + l.ttc, 0)),
+    totalTtc,
+    stampDuty: stamp,
+    totalToPay: roundDzd(totalTtc + stamp),
+    ...(vatLost ? { vatLost } : {}),
   };
 }

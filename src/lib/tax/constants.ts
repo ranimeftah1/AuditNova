@@ -63,17 +63,23 @@ export const G50_DEADLINE_DAY = 20;
 
 export const SCF_ACCOUNT_CLASSES = trDeep([
   { class: 1, labelAr: "حسابات رأس المال", labelFr: "Comptes de capitaux" },
-  { class: 2, labelAr: "حسابات الالتزامات", labelFr: "Comptes de passif" },
-  { class: 3, labelAr: "حسابات الأصول", labelFr: "Comptes d'actif" },
-  { class: 4, labelAr: "حسابات الطرف الثالث", labelFr: "Comptes de tiers" },
-  { class: 5, labelAr: "حسابات المالية", labelFr: "Comptes financiers" },
-  { class: 6, labelAr: "حسابات المصاريف", labelFr: "Comptes de charges" },
-  { class: 7, labelAr: "حسابات الإيرادات", labelFr: "Comptes de produits" },
+  { class: 2, labelAr: "حسابات التثبيتات", labelFr: "Comptes d'immobilisations" },
+  {
+    class: 3,
+    labelAr: "حسابات المخزونات والحسابات الجارية",
+    labelFr: "Comptes de stocks et en-cours",
+  },
+  { class: 4, labelAr: "حسابات الغير", labelFr: "Comptes de tiers" },
+  { class: 5, labelAr: "الحسابات المالية", labelFr: "Comptes financiers" },
+  { class: 6, labelAr: "حسابات الأعباء", labelFr: "Comptes de charges" },
+  { class: 7, labelAr: "حسابات المنتجات", labelFr: "Comptes de produits" },
 ] as const);
 
 /** Default chart of accounts (Algerian SCF) — the accounts the platform writes to. */
 export const SCF_DEFAULT_ACCOUNTS = [
   { code: "101", label: "Capital émis", class: 1 },
+  { code: "30", label: "Stocks de marchandises", class: 3 },
+  { code: "31", label: "Matières premières et fournitures", class: 3 },
   { code: "380", label: "Achats de marchandises", class: 3 },
   { code: "381", label: "Achats de matières premières", class: 3 },
   { code: "401", label: "Fournisseurs de stocks et services", class: 4 },
@@ -85,11 +91,15 @@ export const SCF_DEFAULT_ACCOUNTS = [
   { code: "4457", label: "TVA collectée", class: 4 },
   { code: "44551", label: "TVA à décaisser", class: 4 },
   { code: "44567", label: "Crédit de TVA à reporter", class: 4 },
+  { code: "447", label: "Autres impôts, taxes et versements assimilés", class: 4 },
   { code: "512", label: "Banque", class: 5 },
   { code: "53", label: "Caisse", class: 5 },
+  { code: "600", label: "Achats de marchandises vendues", class: 6 },
+  { code: "601", label: "Matières premières consommées", class: 6 },
   { code: "604", label: "Achats d'études et de prestations de services", class: 6 },
   { code: "631", label: "Rémunérations du personnel", class: 6 },
   { code: "635", label: "Cotisations aux organismes sociaux", class: 6 },
+  { code: "645", label: "Autres impôts et taxes (hors impôts sur les résultats)", class: 6 },
   { code: "700", label: "Ventes de marchandises", class: 7 },
   { code: "701", label: "Ventes de produits finis", class: 7 },
   { code: "706", label: "Prestations de services", class: 7 },

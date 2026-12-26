@@ -3,7 +3,8 @@ export const ltr = (text: string) => `\u2066${text}\u2069`;
 
 /** 12 500 or 12 500,50: grouped by three, two decimals only when there are some. */
 export const num = (n: number) =>
-  n.toLocaleString("fr-DZ", {
+  // Zero has no sign: "-0" is how a computer writes "nothing taken away".
+  (n || 0).toLocaleString("fr-DZ", {
     minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
     maximumFractionDigits: 2,
   });

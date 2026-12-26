@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
+import { NextDeadlines } from "@/components/deadlines/NextDeadlines";
 import { getAccount } from "@/lib/session";
 import { isStartup, isMicroEnterprise, isSme } from "@/lib/enterprise-access";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
@@ -137,7 +138,7 @@ const CONTENT: Record<
       { label: "تقارير التدقيق", value: "0", hint: "سجّل أول مهمة تدقيق", icon: FileText },
       { label: "تنبيهات المخاطر", value: "0", hint: "لا تنبيهات حالياً", icon: ShieldAlert },
       { label: "درجة الرقابة", value: "—", hint: "قيّم الرقابة الداخلية", icon: Gauge },
-      { label: "التزامات مستحقة", value: "0", hint: "رزنامة الالتزامات", icon: Scale },
+      { label: "آجال قريبة أو متأخرة", value: "0", hint: "خلال 10 أيام", icon: Scale },
     ],
     actions: [
       {
@@ -154,7 +155,7 @@ const CONTENT: Record<
       },
       {
         title: "أدوات المؤسسة",
-        desc: "المخاطر، المؤشرات، الرقابة والالتزامات.",
+        desc: "المخاطر، المؤشرات والرقابة الداخلية.",
         to: "/dashboard/sme",
         icon: Briefcase,
       },
@@ -423,6 +424,10 @@ function DashboardHome() {
             ))}
           </div>
         </section>
+
+        {(accountType === "enterprise" || accountType === "professional") && profile && (
+          <NextDeadlines clients={accountType === "professional"} />
+        )}
 
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">

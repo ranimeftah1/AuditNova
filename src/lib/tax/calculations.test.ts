@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   calcG50,
-  calcIbsAcompte,
+  advanceYear,
+  calcAdvance,
+  g50Span,
+  NEW_COMPANY_BASE,
   calcInvoiceTotals,
   calcIrgFromTaxable,
   calcIrgMonthly,
@@ -74,15 +77,52 @@ describe("TVA", () => {
   });
 });
 
-describe("IBS instalments (art. 150)", () => {
-  it("uses 19%, 23% and 26% of the base, divided by 12", () => {
-    expect(calcIbsAcompte(3_300_000, "production").acompte).toBe(52_250);
-    expect(calcIbsAcompte(3_300_000, "construction").acompte).toBe(63_250);
-    expect(calcIbsAcompte(3_300_000, "standard").acompte).toBe(71_500);
+describe("advance payments on profit (CIDTA 355 and 356)", () => {
+  const g = {
+    month: 10,
+    ibsRegime: "standard" as const,
+    ibsBase: 0,
+    previousIbsAnnual: 858_000,
+  };
+  it("30% of last year's IBS, with the returns filed in March, June and November only", () => {
+    const months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+    expect(months.filter((month) => calcAdvance({ ...g, month }).acompte > 0)).toEqual([2, 5, 10]);
+    expect(calcAdvance(g)).toMatchObject({ number: 3, yearTax: 858_000, acompte: 257_400 });
   });
+  it("a new company pays on 5% of its capital, at its own rate", () => {
+    const base = 1_000_000 * NEW_COMPANY_BASE;
+    const at = (ibsRegime: "production" | "construction" | "standard") =>
+      calcAdvance({ ...g, previousIbsAnnual: 0, ibsBase: base, ibsRegime }).acompte;
+    expect([at("production"), at("construction"), at("standard")]).toEqual([2850, 3450, 3900]);
+  });
+  it("a natural person pays two, and none goes with a quarterly return", () => {
+    expect(calcAdvance({ ...g, advance: "irg" }).acompte).toBe(0);
+    expect(calcAdvance({ ...g, advance: "irg", month: 5 })).toMatchObject({
+      number: 2,
+      acompte: 257_400,
+    });
+    expect(calcAdvance({ ...g, month: 2, quarterly: true }).acompte).toBe(0);
+  });
+  it("the first instalment rests on the year before the last one", () => {
+    expect(advanceYear(2027, 2)).toBe(2025);
+    expect(advanceYear(2027, 5)).toBe(2026);
+  });
+});
 
-  it("uses one twelfth of last year's IBS when it is known", () => {
-    expect(calcIbsAcompte(0, "standard", 858_000).acompte).toBe(71_500);
+describe("the months of a return", () => {
+  it("one month, or the quarter around it", () => {
+    expect(g50Span(2026, 1, false)).toMatchObject({
+      first: 1,
+      last: 1,
+      previous: { year: 2025, month: 12 },
+    });
+    expect(g50Span(2026, 11, true)).toEqual({
+      first: 10,
+      last: 12,
+      quarter: 4,
+      previous: { year: 2026, month: 9 },
+    });
+    expect(g50Span(2026, 3, true).previous).toEqual({ year: 2025, month: 12 });
   });
 });
 
