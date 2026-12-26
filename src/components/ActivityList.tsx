@@ -15,7 +15,7 @@ const PHRASES: Record<string, string> = {
   "delete:tax_invoices": "حذف فاتورة",
   "delete:payroll_slips": "حذف كشف أجر",
   "delete:scf_journal_entries": "حذف قيداً محاسبياً",
-  "insert:invoice_payments": "سجّل دفعة",
+  "insert:invoice_payments": "أضاف دفعة",
   "delete:invoice_payments": "حذف دفعة",
   "insert:month_closings": "أقفل شهراً",
   "delete:month_closings": "أعاد فتح شهر",

@@ -255,7 +255,7 @@ function CompanyPage() {
       </Group>
 
       <Group title={tr("العنوان والاتصال")}>
-        <Field id="address" label={tr("العنوان")} className="sm:col-span-2">
+        <Field id="address" label={tr("عنوان المؤسسة")} className="sm:col-span-2">
           {text("address", { maxLength: 500 })}
         </Field>
         <Field id="wilaya" label={tr("الولاية")}>

@@ -322,7 +322,7 @@ export function InvoiceEditor({
             onChange={(e) => patch({ party_nis: e.target.value })}
           />
         </Field>
-        <Field id="address" label={tr("العنوان")}>
+        <Field id="address" label={sale ? tr("عنوان الزبون") : tr("عنوان المورّد")}>
           <Input
             id="address"
             dir="auto"

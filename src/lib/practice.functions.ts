@@ -67,8 +67,7 @@ export const trainingState = createServerFn({ method: "GET" })
         .eq("period_month", month)
         .maybeSingle(),
     ]);
-    const failed =
-      invoices.error ?? slips.error ?? g50.error ?? entries.error ?? closing.error;
+    const failed = invoices.error ?? slips.error ?? g50.error ?? entries.error ?? closing.error;
     if (failed) throw new Error(failed.message);
     const balance = (code: string) =>
       (entries.data ?? [])

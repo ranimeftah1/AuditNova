@@ -123,7 +123,7 @@ function ScfPage() {
             </Select>
           </div>
           <div className="w-44 space-y-1.5">
-            <Label htmlFor="books-month">{tr("المدة")}</Label>
+            <Label htmlFor="books-month">{tr("الفترة")}</Label>
             <Select value={String(month)} onValueChange={(v) => v && setMonth(Number(v))}>
               <SelectTrigger id="books-month">
                 <SelectValue />

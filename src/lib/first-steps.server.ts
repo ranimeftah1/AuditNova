@@ -26,7 +26,9 @@ export async function firstSteps(
 
   // The tax regime is what the deadlines and the returns are worked out from.
   const card = (): Query =>
-    mine("companies").neq("nif", "").not("tax_regime" as "id", "is", null);
+    mine("companies")
+      .neq("nif", "")
+      .not("tax_regime" as "id", "is", null);
   const invoice = (): Query => mine("tax_invoices");
   const steps = ((): [string, string, Query][] => {
     if (account.type === "professional") {

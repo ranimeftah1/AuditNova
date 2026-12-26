@@ -64,7 +64,7 @@ export function missingFromCard(co: Company): string[] {
   if (!co) return ["بطاقة المؤسسة"];
   const legal = co.legal_form;
   return [
-    [!co.address, "العنوان"],
+    [!co.address, "عنوان المؤسسة"],
     [!co.contact_phone, "الهاتف"],
     [!legal, "الشكل القانوني"],
     [!co.activity, "طبيعة النشاط"],

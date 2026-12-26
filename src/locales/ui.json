@@ -11840,8 +11840,8 @@
   "en": "Questions before you subscribe"
  },
  "سجّل دفعة": {
-  "fr": "a enregistré un paiement",
-  "en": "recorded a payment"
+  "fr": "Enregistrer un paiement",
+  "en": "Record a payment"
  },
  "حذف دفعة": {
   "fr": "a supprimé un paiement",
@@ -12266,10 +12266,6 @@
  "افتح": {
   "fr": "Ouvrir",
   "en": "Open"
- },
- "تراجع: {{v0}}": {
-  "fr": "Annuler : {{v0}}",
-  "en": "Undo: {{v0}}"
  },
  "تم: {{v0}}": {
   "fr": "Fait : {{v0}}",
@@ -14054,5 +14050,29 @@
  "حي الواحة، بسكرة": {
   "fr": "Cité El Waha, Biskra",
   "en": "Cité El Waha, Biskra"
+ },
+ "أضاف دفعة": {
+  "fr": "a ajouté un paiement",
+  "en": "added a payment"
+ },
+ "عنوان الزبون": {
+  "fr": "Adresse du client",
+  "en": "Customer's address"
+ },
+ "عنوان المورّد": {
+  "fr": "Adresse du fournisseur",
+  "en": "Supplier's address"
+ },
+ "عنوان المؤسسة": {
+  "fr": "Adresse de l'entreprise",
+  "en": "Company address"
+ },
+ "ألغِ العلامة": {
+  "fr": "Décocher",
+  "en": "Untick"
+ },
+ "ألغِ علامة: {{v0}}": {
+  "fr": "Décocher : {{v0}}",
+  "en": "Untick: {{v0}}"
  }
 }

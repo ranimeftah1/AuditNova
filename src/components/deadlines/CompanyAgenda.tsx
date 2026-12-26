@@ -111,13 +111,13 @@ export function CompanyAgenda() {
         disabled={mark.isPending}
         aria-label={
           d.state === "done"
-            ? tr("تراجع: {{v0}}", { v0: titleOf(d) })
+            ? tr("ألغِ علامة: {{v0}}", { v0: titleOf(d) })
             : tr("تم: {{v0}}", { v0: titleOf(d) })
         }
         onClick={() => mark.mutate({ key: d.key, on: d.state !== "done", ...ownerArg })}
       >
         {d.state === "done" ? <RotateCcw aria-hidden /> : <Check aria-hidden />}
-        {d.state === "done" ? tr("تراجع") : tr("تم")}
+        {d.state === "done" ? tr("ألغِ العلامة") : tr("تم")}
       </Button>
       {d.state !== "done" && (
         <DropdownMenu>
