@@ -3,10 +3,12 @@ import { ArrowRight, Check, Printer } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { ChapterComments } from "@/components/memo/ChapterComments";
 import { SHORT_NAMES } from "@/components/memo/chapters";
 import { useProjectMemo } from "@/components/memo/memo-context";
 import { SaveNote } from "@/components/memo/SaveNote";
 import { SuggestButton } from "@/components/memo/SuggestButton";
+import { useAccount } from "@/hooks/use-account";
 import { MEMO_CHAPTERS, type MemoChapter } from "@/lib/memo/content";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
@@ -71,12 +73,15 @@ export function ChapterShell({ chapter, children }: { chapter: MemoChapter; chil
   const before = MEMO_CHAPTERS[at - 1];
   const after = MEMO_CHAPTERS[at + 1];
   const { done, total } = progress[chapter];
+  // The student's chapters belong to a path; the micro-enterprise's to the memo itself.
+  const student = useAccount()?.profile?.account_type === "academic";
+  const home = student ? "/dashboard/graduation" : "/dashboard/cde";
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 p-4 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <Button asChild variant="ghost" size="sm" className="-ms-2 min-w-0 max-w-full">
-          <Link to="/dashboard/cde">
+          <Link to={home}>
             <ArrowRight className="me-1 h-4 w-4 shrink-0 ltr:rotate-180" />
             <bdi className="truncate">{memo.project.title || tr("المذكرة")}</bdi>
           </Link>
@@ -109,6 +114,7 @@ export function ChapterShell({ chapter, children }: { chapter: MemoChapter; chil
         />
       </header>
       {children}
+      <ChapterComments chapter={chapter} />
       <footer className="flex flex-wrap justify-between gap-2 border-t pt-4">
         {before ? (
           <Button asChild variant="ghost">
@@ -126,7 +132,7 @@ export function ChapterShell({ chapter, children }: { chapter: MemoChapter; chil
               <ArrowRight className="ms-1 h-4 w-4 rtl:rotate-180" />
             </Link>
           ) : (
-            <Link to="/dashboard/cde">{tr("عد إلى المذكرة")}</Link>
+            <Link to={home}>{student ? tr("عد إلى مساري") : tr("عد إلى المذكرة")}</Link>
           )}
         </Button>
       </footer>

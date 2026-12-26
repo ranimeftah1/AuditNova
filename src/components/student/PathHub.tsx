@@ -8,7 +8,7 @@ import { SaveNote } from "@/components/memo/SaveNote";
 import { CoverCard, DatesCard } from "@/components/student/StudentCards";
 import { SupervisorCard, useSupervisors } from "@/components/student/SupervisorCard";
 import { useMemoComments } from "@/components/memo/ChapterComments";
-import { pathProgress, stepDone, useStudentFile } from "@/components/student/student-context";
+import { useStudentFile } from "@/components/student/student-context";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { graduateToCompany } from "@/lib/student.functions";
 import { PATHS, type Step } from "@/lib/student/paths";
+import { pathProgress, stepDone } from "@/lib/student/progress";
 import { clearAccountCache } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
@@ -55,7 +56,7 @@ function StepRow({
 }) {
   const store = useStudentFile();
   const { journey } = store.file;
-  const { done, part } = stepDone(step, store, supervised);
+  const { done, part } = stepDone(step, store.progress, supervised);
   const [starting, setStarting] = useState(false);
   const automatic = Boolean(step.chapter || step.tool || (step.supervisor && supervised));
 
@@ -222,7 +223,7 @@ export function PathHub({ onChange }: { onChange: () => void }) {
   const { data: comments } = useMemoComments();
   const path = journey.path!;
   const info = PATHS[path];
-  const { done, total, next } = pathProgress(store, supervised);
+  const { done, total, next } = pathProgress(store.progress, supervised);
   const open = (id: string | undefined) =>
     (comments ?? []).filter((c) => c.chapter === id && !c.mine && !c.resolved_at).length;
 

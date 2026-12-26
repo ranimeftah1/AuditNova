@@ -2,8 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { draftsSettled, useDrafts, type SaveState } from "@/hooks/use-drafts";
-import { memoProgress, saveMemoProject, type MemoProject } from "@/lib/cde.functions";
-import type { MemoChapter } from "@/lib/memo/content";
+import { saveMemoProject, type MemoProject } from "@/lib/cde.functions";
 import {
   getStudentFile,
   saveJourney,
@@ -12,20 +11,13 @@ import {
   type Journey,
   type StudentFile,
 } from "@/lib/student.functions";
-import { stepsOf, type Step } from "@/lib/student/paths";
-import {
-  fillWork,
-  STUDENT_TOOLS,
-  workProgress,
-  type StudentTool,
-  type StudentWorks,
-} from "@/lib/student/works";
+import { progressOfFile, type FileProgress } from "@/lib/student/progress";
+import { fillWork, type StudentTool, type StudentWorks } from "@/lib/student/works";
 import { tr } from "@/lib/tr";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 
 const KEY = ["student-file"];
 
-type Progress = { done: number; total: number };
 type StudentStore = {
   file: StudentFile;
   setJourney: (patch: Partial<Journey>) => void;
@@ -33,8 +25,7 @@ type StudentStore = {
   saveProject: (project: MemoProject) => Promise<void>;
   suggest: (tool: "research" | "innovation") => Promise<void>;
   suggesting: StudentTool | null;
-  tools: Record<StudentTool, Progress>;
-  chapters: Record<MemoChapter, Progress>;
+  progress: FileProgress;
   saveState: SaveState;
   saveNow: () => void;
 };
@@ -135,10 +126,7 @@ export function StudentProvider({
         saveProject,
         suggest,
         suggesting,
-        tools: Object.fromEntries(
-          STUDENT_TOOLS.map((t) => [t, workProgress(t, file.works[t])]),
-        ) as Record<StudentTool, Progress>,
-        chapters: memoProgress(file.memo),
+        progress: progressOfFile(file),
         saveState: drafts.state,
         saveNow: () => void drafts.flush(),
       }}
@@ -146,34 +134,4 @@ export function StudentProvider({
       {children}
     </Context.Provider>
   );
-}
-
-/** Whether a step is done: by its own work, by the supervisor's answer, or ticked by hand. */
-export function stepDone(
-  step: Step,
-  store: Pick<StudentStore, "file" | "tools" | "chapters">,
-  supervised: boolean,
-): { done: boolean; part: Progress | null } {
-  if (step.chapter) {
-    const part = store.chapters[step.chapter];
-    return { done: part.done === part.total, part };
-  }
-  if (step.tool) {
-    const part = store.tools[step.tool];
-    return { done: part.done === part.total, part };
-  }
-  if (step.supervisor && supervised) return { done: true, part: null };
-  return { done: store.file.journey.stepsDone.includes(step.id), part: null };
-}
-
-export function pathProgress(
-  store: Pick<StudentStore, "file" | "tools" | "chapters">,
-  supervised: boolean,
-) {
-  const { path } = store.file.journey;
-  if (!path) return { done: 0, total: 0, next: undefined as Step | undefined };
-  // Becoming a company is an open door, not a duty: it does not hold the path back.
-  const steps = stepsOf(path).filter((s) => !s.start);
-  const left = steps.filter((s) => !stepDone(s, store, supervised).done);
-  return { done: steps.length - left.length, total: steps.length, next: left[0] };
 }

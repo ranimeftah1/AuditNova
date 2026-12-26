@@ -6,6 +6,7 @@ import {
   fmtDzdAr,
   openPrintDocument,
 } from "@/lib/export-html-pdf";
+import { isTrainingMode } from "@/lib/training-mode";
 
 export function exportInvoicePdf(opts: {
   invoiceNumber: string;
@@ -86,7 +87,9 @@ export function exportInvoicePdf(opts: {
     <p>فاتورة مطابقة للمعايير الجزائرية (NIF, NIS, RC, AI).</p>
   </div>`;
 
-  openPrintDocument(buildPrintHtml({ title: `Facture ${opts.invoiceNumber}`, body }));
+  openPrintDocument(
+    buildPrintHtml({ title: `Facture ${opts.invoiceNumber}`, body, training: isTrainingMode() }),
+  );
 }
 
 export function exportInvoiceExcel(opts: {
@@ -98,6 +101,7 @@ export function exportInvoiceExcel(opts: {
 }) {
   import("xlsx").then((XLSX) => {
     const rows: (string | number)[][] = [
+      ...(isTrainingMode() ? [["تدريب — SPÉCIMEN"]] : []),
       ["Facture", opts.invoiceNumber],
       ["Date", opts.invoiceDate],
       ["Vendeur", opts.seller.name ?? ""],

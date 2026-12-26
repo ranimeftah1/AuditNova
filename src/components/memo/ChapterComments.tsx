@@ -33,6 +33,7 @@ export function ChapterComments({ chapter, ownerId }: { chapter: string; ownerId
   const resolveFn = useTypedServerFn(setCommentResolved);
   const deleteFn = useTypedServerFn(deleteMemoComment);
   const [body, setBody] = useState("");
+  const [writing, setWriting] = useState(false);
   const refresh = () => qc.invalidateQueries({ queryKey: ["memo-comments", ownerId ?? "me"] });
   const failed = (e: Error) => toast.error(tr(e.message));
 
@@ -40,6 +41,7 @@ export function ChapterComments({ chapter, ownerId }: { chapter: string; ownerId
     mutationFn: () => addFn({ ownerId, chapter, body }),
     onSuccess: () => {
       setBody("");
+      setWriting(false);
       return refresh();
     },
     onError: failed,
@@ -108,19 +110,31 @@ export function ChapterComments({ chapter, ownerId }: { chapter: string; ownerId
           ))}
         </ul>
       )}
-      <div className="space-y-2">
-        <Textarea
-          aria-label={tr("اكتب ملاحظة")}
-          placeholder={ownerId ? tr("ما الذي يجب تصحيحه أو توضيحه؟") : tr("رد على المشرف")}
-          rows={2}
-          maxLength={3000}
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
-        />
-        <Button size="sm" disabled={!body.trim() || add.isPending} onClick={() => add.mutate()}>
-          {tr("أرسل الملاحظة")}
+      {writing ? (
+        <div className="space-y-2">
+          <Textarea
+            autoFocus
+            aria-label={tr("اكتب ملاحظة")}
+            placeholder={ownerId ? tr("ما الذي يجب تصحيحه أو توضيحه؟") : tr("رد على المشرف")}
+            rows={3}
+            maxLength={3000}
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+          />
+          <div className="flex gap-2">
+            <Button size="sm" disabled={!body.trim() || add.isPending} onClick={() => add.mutate()}>
+              {tr("أرسل الملاحظة")}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setWriting(false)}>
+              {tr("إلغاء")}
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <Button size="sm" variant="outline" onClick={() => setWriting(true)}>
+          {ownerId ? tr("أضف ملاحظة") : tr("اكتب للمشرف")}
         </Button>
-      </div>
+      )}
     </section>
   );
 }

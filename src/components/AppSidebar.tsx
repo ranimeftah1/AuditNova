@@ -46,10 +46,15 @@ import {
   ClipboardCheck,
   UsersRound,
   DoorOpen,
+  Milestone,
+  Target,
+  Store,
+  MessageSquareText,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import type { LucideIcon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { isProfessor } from "@/lib/academic-access";
 import { isStartup, isMicroEnterprise, isSme } from "@/lib/enterprise-access";
 import { tr, trDeep } from "@/lib/tr";
 import { setActingClient } from "@/lib/acting-client";
@@ -68,7 +73,7 @@ const SHARED: Item[] = [
   { titleKey: "dashboard.documents", url: "/dashboard/documents", icon: FileText },
 ];
 
-const BY_TYPE: Record<AccountType, Item[]> = {
+const BY_TYPE: Record<Exclude<AccountType, "academic">, Item[]> = {
   enterprise: [
     { titleKey: "sidebar.company", url: "/dashboard/company", icon: Building2 },
     { titleKey: "sidebar.myListings", url: "/dashboard/my-listings", icon: FolderKanban },
@@ -88,7 +93,6 @@ const BY_TYPE: Record<AccountType, Item[]> = {
     { titleKey: "sidebar.reports", url: "/dashboard/reports", icon: FileText },
     { titleKey: "sidebar.appointments", url: "/dashboard/appointments", icon: Bell },
   ],
-  academic: [],
   investor: [
     { titleKey: "sidebar.discovery", url: "/dashboard/discovery", icon: Search },
     { titleKey: "sidebar.evaluation", url: "/dashboard/evaluation", icon: Gauge },
@@ -114,8 +118,21 @@ const MY_ACCOUNTANT: Item = {
   icon: UserCheck,
 };
 
+/** Reading and commenting on the memos of students who invited you. */
+const SUPERVISION: Item = {
+  titleKey: "sidebar.supervision",
+  url: "/dashboard/supervision",
+  icon: MessageSquareText,
+};
+
+const STUDENT_PATH: Item[] = [
+  { titleKey: "sidebar.graduation", url: "/dashboard/graduation", icon: Milestone },
+  { titleKey: "sidebar.practice", url: "/dashboard/practice", icon: Target },
+  { titleKey: "sidebar.training", url: "/dashboard/training", icon: Store },
+];
+
 const ACADEMIC_STUDENT: Item[] = [
-  { titleKey: "sidebar.learning", url: "/dashboard/learning", icon: BookOpen },
+  { titleKey: "sidebar.catalogue", url: "/dashboard/learning", icon: BookOpen },
   { titleKey: "sidebar.courses", url: "/dashboard/courses", icon: GraduationCap },
   { titleKey: "sidebar.quizzes", url: "/dashboard/quizzes", icon: Sparkles },
   { titleKey: "sidebar.certificates", url: "/dashboard/certificates", icon: Award },
@@ -123,15 +140,11 @@ const ACADEMIC_STUDENT: Item[] = [
 ];
 
 const ACADEMIC_PROFESSOR: Item[] = [
+  SUPERVISION,
   { titleKey: "sidebar.teaching", url: "/dashboard/teaching", icon: PenLine },
   { titleKey: "sidebar.enrollments", url: "/dashboard/enrollments", icon: UserCheck },
   { titleKey: "sidebar.learning", url: "/dashboard/learning", icon: BookOpen },
 ];
-
-function academicItems(subtype: string | null | undefined): Item[] {
-  if (subtype === "Professor") return ACADEMIC_PROFESSOR;
-  return ACADEMIC_STUDENT;
-}
 
 const CDE_HUB: Item = {
   titleKey: "sidebar.cdeHub",
@@ -163,6 +176,35 @@ function enterpriseItems(subtype: string | null | undefined): Item[] {
   return BY_TYPE.enterprise;
 }
 
+type Group = { titleKey: string; items: Item[] };
+
+/** What each account has under the shared pages, in order. */
+function groupsOf(type: AccountType, subtype: string | null | undefined): Group[] {
+  const own = (items: Item[]): Group => ({ titleKey: `accounts.${type}.title`, items });
+  if (type === "academic") {
+    if (isProfessor(subtype)) return [own(ACADEMIC_PROFESSOR)];
+    return [
+      { titleKey: "sidebar.myStudies", items: STUDENT_PATH },
+      // The same tools as a company, on the records of the training company.
+      { titleKey: "sidebar.trainingTools", items: TAX },
+      { titleKey: "sidebar.learning", items: ACADEMIC_STUDENT },
+    ];
+  }
+  if (type === "enterprise") {
+    return [
+      { titleKey: "sidebar.taxModule", items: [...TAX, MY_ACCOUNTANT] },
+      own(enterpriseItems(subtype)),
+    ];
+  }
+  if (type === "professional") {
+    return [
+      { titleKey: "sidebar.taxModule", items: TAX },
+      own([...BY_TYPE.professional, ...(subtype === "Business Mentor" ? [SUPERVISION] : [])]),
+    ];
+  }
+  return [own(BY_TYPE[type])];
+}
+
 const ADMIN_ITEMS: { label: string; url: string; icon: LucideIcon }[] = trDeep([
   { label: "لوحة الأدمين", url: "/dashboard/admin", icon: ShieldCheck },
   { label: "مخطط قاعدة البيانات", url: "/dashboard/schema", icon: Database },
@@ -185,13 +227,6 @@ export function AppSidebar({
   useEffect(() => {
     setSide(i18n.language?.startsWith("ar") ? "right" : "left");
   }, [i18n.language]);
-  const items =
-    accountType === "academic"
-      ? academicItems(accountSubtype)
-      : accountType === "enterprise"
-        ? enterpriseItems(accountSubtype)
-        : (BY_TYPE[accountType] ?? BY_TYPE.enterprise);
-
   return (
     <Sidebar collapsible="icon" side={side}>
       <SidebarHeader>
@@ -245,14 +280,17 @@ export function AppSidebar({
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {(accountType === "enterprise" || accountType === "professional") && (
-          <SidebarGroup>
-            <SidebarGroupLabel>{t("sidebar.taxModule")}</SidebarGroupLabel>
+        {groupsOf(accountType, accountSubtype).map((g) => (
+          <SidebarGroup key={g.titleKey}>
+            <SidebarGroupLabel>{t(g.titleKey)}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {(accountType === "enterprise" ? [...TAX, MY_ACCOUNTANT] : TAX).map((i) => (
+                {g.items.map((i) => (
                   <SidebarMenuItem key={i.url}>
-                    <SidebarMenuButton asChild isActive={path === i.url}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={path === i.url || path.startsWith(`${i.url}/`)}
+                    >
                       <Link to={i.url}>
                         <i.icon className="h-4 w-4" />
                         <span>{t(i.titleKey)}</span>
@@ -263,25 +301,7 @@ export function AppSidebar({
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
-        )}
-
-        <SidebarGroup>
-          <SidebarGroupLabel>{t(`accounts.${accountType}.title`)}</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {items.map((i) => (
-                <SidebarMenuItem key={i.url}>
-                  <SidebarMenuButton asChild isActive={path === i.url}>
-                    <Link to={i.url}>
-                      <i.icon className="h-4 w-4" />
-                      <span>{t(i.titleKey)}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        ))}
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>

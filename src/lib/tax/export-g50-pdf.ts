@@ -6,6 +6,7 @@ import {
   fmtDzdAr,
   openPrintDocument,
 } from "@/lib/export-html-pdf";
+import { isTrainingMode } from "@/lib/training-mode";
 
 /** The taxe locale de solidarité, when this declaration is subject to it (older saved results have none). */
 function applicableTls(result: G50Result) {
@@ -135,7 +136,9 @@ export function exportG50Pdf(opts: {
     <p><em>هذا المستند ملخص G50 وليس النموذج الرسمي Jibayatic.</em></p>
   </div>`;
 
-  openPrintDocument(buildPrintHtml({ title: `G50 ${result.period.label}`, body }));
+  openPrintDocument(
+    buildPrintHtml({ title: `G50 ${result.period.label}`, body, training: isTrainingMode() }),
+  );
 }
 
 export function exportG50Excel(opts: {

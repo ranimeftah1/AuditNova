@@ -42,7 +42,7 @@ const CAN_SUGGEST: StudentTool[] = ["research", "innovation"];
 export function ToolShell({ tool, children }: { tool: StudentTool; children: ReactNode }) {
   const store = useStudentFile();
   const { memo } = store.file;
-  const { done, total } = store.tools[tool];
+  const { done, total } = store.progress.tools[tool];
   const name = TOOL_NAMES[tool];
   return (
     <div className="mx-auto max-w-6xl space-y-5 p-4 md:p-6">

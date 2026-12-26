@@ -364,7 +364,14 @@
     "startupHub": "خدمات المؤسسات الناشئة",
     "cdeHub": "مذكرة CDE",
     "smeHub": "خدمات المؤسسات الصغيرة والمتوسطة",
-    "myAccountant": "محاسبي"
+    "myAccountant": "محاسبي",
+    "graduation": "مسار التخرج",
+    "practice": "التمارين",
+    "training": "المؤسسة التدريبية",
+    "supervision": "الإشراف على المذكرات",
+    "myStudies": "دراستي",
+    "trainingTools": "أدوات المؤسسة التدريبية",
+    "catalogue": "تصفّح الدورات"
   },
   "footer": {
     "rights": "© {{year}} AuditNova. جميع الحقوق محفوظة.",

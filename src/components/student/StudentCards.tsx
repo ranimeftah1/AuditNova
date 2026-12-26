@@ -3,15 +3,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { StudentInfo } from "@/lib/student.functions";
+import { daysLeft } from "@/lib/student/progress";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
-
-/** Whole days from today to a date, in the reader's own calendar. */
-export function daysLeft(date: string, now = new Date()): number {
-  const [y, m, d] = date.split("-").map(Number);
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((Date.UTC(y, m - 1, d) - today) / 86_400_000);
-}
 
 export function countdown(date: string): { text: string; soon: boolean } {
   const n = daysLeft(date);

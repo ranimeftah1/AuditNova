@@ -364,7 +364,14 @@
     "startupHub": "Services Startup",
     "cdeHub": "Mémoire CDE",
     "smeHub": "Services SME",
-    "myAccountant": "Mon comptable"
+    "myAccountant": "Mon comptable",
+    "graduation": "Parcours de fin d'études",
+    "practice": "Exercices",
+    "training": "Entreprise d'entraînement",
+    "supervision": "Encadrement",
+    "myStudies": "Mes études",
+    "trainingTools": "Outils de l'entreprise d'entraînement",
+    "catalogue": "Catalogue des cours"
   },
   "footer": {
     "rights": "© {{year}} AuditNova. Tous droits réservés.",
