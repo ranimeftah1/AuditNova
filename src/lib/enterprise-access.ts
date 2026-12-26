@@ -2,6 +2,7 @@ import { redirect } from "@tanstack/react-router";
 import { createMiddleware } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { supabase } from "@/integrations/supabase/client";
+import { isProfessor } from "@/lib/academic-access";
 import { getAccount } from "@/lib/session";
 import { tr } from "@/lib/tr";
 
@@ -22,11 +23,23 @@ export function isSme(subtype: string | null | undefined) {
   return subtype === "SME";
 }
 
+/** The six chapters of the memo: for a micro-enterprise, and for a student who prepares one. */
 export function hasCdeAccess(
   accountType: string | null | undefined,
   subtype: string | null | undefined,
 ) {
-  return accountType === "enterprise" && isMicroEnterprise(subtype);
+  return (
+    (accountType === "enterprise" && isMicroEnterprise(subtype)) ||
+    (accountType === "academic" && !isProfessor(subtype))
+  );
+}
+
+/** The five-year plan: whoever has the memo, and the startup. */
+export function hasPlanAccess(
+  accountType: string | null | undefined,
+  subtype: string | null | undefined,
+) {
+  return hasCdeAccess(accountType, subtype) || (accountType === "enterprise" && isStartup(subtype));
 }
 
 export function isEnterprise(accountType: string | null | undefined) {
@@ -101,7 +114,17 @@ export const requireCdeAccount = createMiddleware({ type: "function" })
     if (!supabaseClient || !userId) throw new Error("Unauthorized");
     const profile = await loadProfile(supabaseClient, userId);
     if (!hasCdeAccess(profile?.account_type, profile?.account_subtype)) {
-      throw new Error(tr("مذكرة CDE متاحة لحساب Micro Enterprise فقط"));
+      throw new Error(tr("المذكرة متاحة للمؤسسة المصغّرة وللطالب"));
+    }
+    return next({ context: { enterpriseProfile: profile } });
+  });
+
+export const requirePlanAccount = createMiddleware({ type: "function" })
+  .middleware([requireSupabaseAuth])
+  .server(async ({ next, context }) => {
+    const profile = await loadProfile(context.supabase, context.userId);
+    if (!hasPlanAccess(profile?.account_type, profile?.account_subtype)) {
+      throw new Error(tr("الخطة المالية متاحة للمؤسسة الناشئة والمؤسسة المصغّرة والطالب"));
     }
     return next({ context: { enterpriseProfile: profile } });
   });

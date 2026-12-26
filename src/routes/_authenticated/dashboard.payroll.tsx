@@ -19,6 +19,7 @@ import { calcPayrollLine } from "@/lib/tax/calculations";
 import { exportPayrollPdf } from "@/lib/tax/export-payroll-pdf";
 import { useOwnerArg } from "@/lib/acting-client";
 import { tr } from "@/lib/tr";
+import { fmtMoney as fmt } from "@/lib/format-time";
 
 export const Route = createFileRoute("/_authenticated/dashboard/payroll")({
   head: () => ({
@@ -26,13 +27,6 @@ export const Route = createFileRoute("/_authenticated/dashboard/payroll")({
   }),
   component: PayrollPage,
 });
-
-const fmt = (n: number) =>
-  new Intl.NumberFormat("ar-DZ", {
-    style: "currency",
-    currency: "DZD",
-    maximumFractionDigits: 0,
-  }).format(n);
 
 function PayrollPage() {
   const qc = useQueryClient();

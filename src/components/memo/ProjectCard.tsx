@@ -7,16 +7,41 @@ import { Textarea } from "@/components/ui/textarea";
 import type { MemoProject } from "@/lib/cde.functions";
 import { tr } from "@/lib/tr";
 
+/** The words of the form; a research memo has a subject where a project has an idea. */
+const WORDS = {
+  project: {
+    start: "ابدأ باسم المشروع وفكرته. تكتبهما مرة واحدة، وتستعملهما كل الأدوات.",
+    title: "اسم المشروع",
+    summary: "الفكرة في سطرين أو ثلاثة",
+    help: "ماذا تبيع، لمن، وأين؟ المساعد الذكي يعتمد على هذا الوصف.",
+    save: "احفظ المشروع",
+    begin: "ابدأ المذكرة",
+    edit: "عدّل المشروع",
+  },
+  research: {
+    start: "ابدأ بعنوان المذكرة وموضوعها. تكتبهما مرة واحدة، وتستعملهما كل الأدوات.",
+    title: "عنوان المذكرة",
+    summary: "الموضوع في سطرين أو ثلاثة",
+    help: "ماذا تدرس، أين، ولماذا يهم؟ المساعد الذكي يعتمد على هذا الوصف.",
+    save: "احفظ العنوان",
+    begin: "ابدأ المذكرة",
+    edit: "عدّل العنوان",
+  },
+} as const;
+
 /** The project itself, written once for every tool: its name and the idea behind it. */
 export function ProjectCard({
   project,
   onSave,
+  words = "project",
   children,
 }: {
   project: MemoProject;
   onSave: (project: MemoProject) => Promise<unknown>;
+  words?: keyof typeof WORDS;
   children?: ReactNode;
 }) {
+  const say = WORDS[words];
   const named = project.title.trim().length > 0;
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<MemoProject | null>(null);
@@ -42,13 +67,9 @@ export function ProjectCard({
     <section className="rounded-2xl bg-secondary p-5 text-secondary-foreground md:p-7">
       {open ? (
         <form onSubmit={(e) => void submit(e)} className="max-w-3xl space-y-4">
-          {!named && (
-            <p className="text-lg font-semibold">
-              {tr("ابدأ باسم المشروع وفكرته. تكتبهما مرة واحدة، وتستعملهما كل الأدوات.")}
-            </p>
-          )}
+          {!named && <p className="text-lg font-semibold">{tr(say.start)}</p>}
           <div className="space-y-1.5">
-            <Label htmlFor="project-title">{tr("اسم المشروع")}</Label>
+            <Label htmlFor="project-title">{tr(say.title)}</Label>
             <Input
               id="project-title"
               dir="auto"
@@ -61,7 +82,7 @@ export function ProjectCard({
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="project-summary">{tr("الفكرة في سطرين أو ثلاثة")}</Label>
+            <Label htmlFor="project-summary">{tr(say.summary)}</Label>
             <Textarea
               id="project-summary"
               dir="auto"
@@ -73,7 +94,7 @@ export function ProjectCard({
               onChange={(e) => setDraft({ ...form, summary: e.target.value })}
             />
             <p id="project-summary-help" className="text-sm opacity-80">
-              {tr("ماذا تبيع، لمن، وأين؟ المساعد الذكي يعتمد على هذا الوصف.")}
+              {tr(say.help)}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -83,7 +104,7 @@ export function ProjectCard({
               className="bg-white text-slate-900 hover:bg-white/90 focus-visible:ring-white"
             >
               {saving && <Loader2 className="me-1 h-4 w-4 animate-spin" />}
-              {named ? tr("احفظ المشروع") : tr("ابدأ المذكرة")}
+              {tr(named ? say.save : say.begin)}
             </Button>
             {named && (
               <Button
@@ -122,7 +143,7 @@ export function ProjectCard({
               className="shrink-0 border-white/40 bg-transparent text-inherit hover:bg-white/10 hover:text-inherit"
               onClick={() => setEditing(true)}
             >
-              <Pencil className="me-1 h-3.5 w-3.5" /> {tr("عدّل المشروع")}
+              <Pencil className="me-1 h-3.5 w-3.5" /> {tr(say.edit)}
             </Button>
           </div>
           {children}

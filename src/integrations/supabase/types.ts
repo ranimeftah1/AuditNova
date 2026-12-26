@@ -1530,6 +1530,66 @@ export type Database = {
           },
         ];
       };
+      memo_comments: {
+        Row: {
+          author_id: string;
+          body: string;
+          chapter: string;
+          created_at: string;
+          id: string;
+          owner_id: string;
+          resolved_at: string | null;
+        };
+        Insert: {
+          author_id: string;
+          body: string;
+          chapter: string;
+          created_at?: string;
+          id?: string;
+          owner_id: string;
+          resolved_at?: string | null;
+        };
+        Update: {
+          author_id?: string;
+          body?: string;
+          chapter?: string;
+          created_at?: string;
+          id?: string;
+          owner_id?: string;
+          resolved_at?: string | null;
+        };
+        Relationships: [];
+      };
+      memo_supervisors: {
+        Row: {
+          created_at: string;
+          decided_at: string | null;
+          id: string;
+          invite_email: string;
+          owner_id: string;
+          status: string;
+          supervisor_id: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          decided_at?: string | null;
+          id?: string;
+          invite_email: string;
+          owner_id: string;
+          status?: string;
+          supervisor_id?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          decided_at?: string | null;
+          id?: string;
+          invite_email?: string;
+          owner_id?: string;
+          status?: string;
+          supervisor_id?: string | null;
+        };
+        Relationships: [];
+      };
       message_feedback: {
         Row: {
           comment: string | null;
@@ -1816,6 +1876,36 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      practice_scores: {
+        Row: {
+          attempts: number;
+          best_streak: number;
+          correct: number;
+          streak: number;
+          topic: string;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          attempts?: number;
+          best_streak?: number;
+          correct?: number;
+          streak?: number;
+          topic: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          attempts?: number;
+          best_streak?: number;
+          correct?: number;
+          streak?: number;
+          topic?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
       };
       pro_analyses: {
         Row: {
@@ -2680,6 +2770,63 @@ export type Database = {
         };
         Relationships: [];
       };
+      student_journeys: {
+        Row: {
+          created_at: string;
+          defense_on: string | null;
+          graduated_at: string | null;
+          info: Json;
+          path: string | null;
+          register_by: string | null;
+          steps_done: string[];
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          defense_on?: string | null;
+          graduated_at?: string | null;
+          info?: Json;
+          path?: string | null;
+          register_by?: string | null;
+          steps_done?: string[];
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          defense_on?: string | null;
+          graduated_at?: string | null;
+          info?: Json;
+          path?: string | null;
+          register_by?: string | null;
+          steps_done?: string[];
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      student_works: {
+        Row: {
+          content: Json;
+          module: string;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          content?: Json;
+          module: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          content?: Json;
+          module?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       subscriptions: {
         Row: {
           created_at: string;
@@ -2956,6 +3103,10 @@ export type Database = {
           read_ct: number;
         }[];
       };
+      record_practice: {
+        Args: { _correct: boolean; _topic: string };
+        Returns: unknown;
+      };
       replace_source_entry: {
         Args: {
           p_entry: Json;
@@ -2969,6 +3120,10 @@ export type Database = {
       };
       room_allows: {
         Args: { _room: string; _user: string };
+        Returns: boolean;
+      };
+      supervises: {
+        Args: { _owner: string };
         Returns: boolean;
       };
       voice_leave: {

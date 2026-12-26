@@ -1,9 +1,9 @@
-import { tr } from "@/lib/tr";
+import { dateLocale, tr } from "@/lib/tr";
 
 type Line = { account_code: string; label?: string | null; debit: number; credit: number };
 
 const num = (n: number) =>
-  n ? new Intl.NumberFormat("ar-DZ", { minimumFractionDigits: 2 }).format(n) : "";
+  n ? new Intl.NumberFormat(dateLocale(), { minimumFractionDigits: 2 }).format(n) : "";
 
 /** Lines of a journal entry: account, wording, debit, credit. */
 export function EntryLines({ lines, labels }: { lines: Line[]; labels?: Map<string, string> }) {

@@ -101,6 +101,8 @@
 }
 
 .dark {
+  /* The browser's own parts (date icon, lists, scrollbars) follow the theme too. */
+  color-scheme: dark;
   --background: oklch(0.16 0.04 262);
   --foreground: oklch(0.98 0.005 250);
   --card: oklch(0.21 0.05 262);
@@ -201,5 +203,61 @@
   .hub-node,
   .hub-flow {
     animation: none;
+  }
+}
+
+/* A chapter shown as it prints (print-memo.ts), inside a page. */
+.memo-html {
+  overflow-x: auto;
+  overflow-wrap: break-word;
+  h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  h4 {
+    margin: 1rem 0 0.25rem;
+    font-weight: 700;
+  }
+  h4:first-child {
+    margin-top: 0;
+  }
+  .text {
+    white-space: pre-wrap;
+  }
+  ul,
+  ol {
+    padding-inline-start: 1.25rem;
+  }
+  ul {
+    list-style: disc;
+  }
+  ol {
+    list-style: decimal;
+  }
+  table {
+    width: 100%;
+    margin: 0.5rem 0;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th,
+  td {
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.6rem;
+    text-align: start;
+    vertical-align: top;
+  }
+  th,
+  tfoot td {
+    background: var(--muted);
+    font-weight: 600;
+  }
+  .canvas {
+    min-width: 44rem;
+    table-layout: fixed;
+  }
+  .canvas strong {
+    display: block;
   }
 }

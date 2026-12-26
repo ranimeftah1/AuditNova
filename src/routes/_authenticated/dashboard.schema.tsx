@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import mermaid from "mermaid";
 import { Database, Download, FileText, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { buildPrintHtml, openPrintDocument } from "@/lib/export-html-pdf";
 import { ensureAdmin } from "@/lib/admin-access";
+import { loadMermaid } from "@/lib/browser-libs";
 import { tr, trDeep, dateLocale } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/schema")({
@@ -139,14 +139,16 @@ function SchemaPage() {
   useEffect(() => {
     let mounted = true;
     const isDark = document.documentElement.classList.contains("dark");
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: isDark ? "dark" : "default",
-      securityLevel: "loose",
-      er: { useMaxWidth: false },
-    });
-    mermaid
-      .render("erd-graph", ERD)
+    loadMermaid()
+      .then(({ default: mermaid }) => {
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: isDark ? "dark" : "default",
+          securityLevel: "loose",
+          er: { useMaxWidth: false },
+        });
+        return mermaid.render("erd-graph", ERD);
+      })
       .then(({ svg }) => {
         if (mounted) setSvg(svg);
       })

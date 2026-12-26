@@ -32,6 +32,9 @@ import {
   BarChart3,
   Grid3x3,
   Wallet,
+  Milestone,
+  Target,
+  Store,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { tr, trDeep } from "@/lib/tr";
@@ -249,31 +252,31 @@ const CONTENT: Record<
     tasks: ["أضف عميلك الأول", "ادعُ زملاءك إلى ورشة التدقيق", "حدّد قالب تقريرك الافتراضي"],
   },
   academic: {
-    tagline: "تعلّم التدقيق والمحاسبة الجزائرية بدورات تفاعلية وشهادات معتمدة.",
+    tagline: "من السنة الأولى إلى المناقشة: تمارين، مؤسسة تدريبية، ومسار تخرجك خطوة بخطوة.",
     stats: [
-      { label: "الدورات المُسجَّلة", value: "0", hint: "تصفّح المسارات", icon: BookOpen },
-      { label: "نسبة التقدم", value: "0%", hint: "ابدأ أول درس", icon: TrendingUp },
-      { label: "اختبارات مكتملة", value: "0", hint: "لا اختبارات بعد", icon: CheckCircle2 },
-      { label: "الشهادات", value: "0", hint: "اربح شهادتك الأولى", icon: Award },
+      { label: "خطوات مسار التخرج", value: "—", hint: "اختر مسارك", icon: Milestone },
+      { label: "أيام قبل المناقشة", value: "—", hint: "اكتب تاريخ المناقشة", icon: Clock },
+      { label: "تمارين صحيحة", value: "0", hint: "جرّب أول تمرين", icon: CheckCircle2 },
+      { label: "الدورات المسجّلة", value: "0", hint: "تصفّح الدورات", icon: BookOpen },
     ],
     actions: [
       {
-        title: "مركز التعلم",
-        desc: "تصفّح المسارات وفق تخصصك.",
-        to: "/dashboard/learning",
-        icon: BookOpen,
+        title: "مسار التخرج",
+        desc: "بحث، مؤسسة مصغّرة، مؤسسة ناشئة أو براءة اختراع.",
+        to: "/dashboard/graduation",
+        icon: Milestone,
       },
       {
-        title: "الدورات",
-        desc: "ابدأ دورة جديدة في التدقيق أو SCF.",
-        to: "/dashboard/courses",
-        icon: GraduationCap,
+        title: "التمارين",
+        desc: "فواتير، أجور، ضرائب ومالية، بأرقام جديدة كل مرة.",
+        to: "/dashboard/practice",
+        icon: Target,
       },
       {
-        title: "الاختبارات",
-        desc: "قِس فهمك بعد كل وحدة.",
-        to: "/dashboard/quizzes",
-        icon: Sparkles,
+        title: "المؤسسة التدريبية",
+        desc: "أمسك محاسبة شهر كامل بالأدوات الحقيقية.",
+        to: "/dashboard/training",
+        icon: Store,
       },
       {
         title: "المساعد الذكي",
@@ -282,21 +285,23 @@ const CONTENT: Record<
         icon: Bot,
       },
     ],
-    tasks: [
-      "اختر مسارك الأكاديمي (تدقيق / SCF / جباية)",
-      "أكمل أول وحدة تعليمية",
-      "اجتز اختبار التقييم الأولي",
-    ],
+    tasks: ["اختر مسار تخرجك", "حل أول تمرين", "سجّل أول فاتورة في المؤسسة التدريبية"],
   },
   academicProfessor: {
-    tagline: "انشر دروسك، وافِ على طلبات التسجيل، وتابع تقدّم طلابك.",
+    tagline: "انشر دروسك، أجب على طلبات التسجيل، وأشرف على مذكرات طلابك.",
     stats: [
-      { label: "دورات منشورة", value: "0", hint: "أنشئ دورتك الأولى", icon: BookOpen },
+      { label: "مذكرات تشرف عليها", value: "0", hint: "يدعوك الطالب ببريدك", icon: BookMarked },
       { label: "طلبات معلّقة", value: "0", hint: "راجع طلبات التسجيل", icon: Clock },
-      { label: "اختبارات", value: "0", hint: "أنشئ اختباراً للطلاب", icon: CheckCircle2 },
+      { label: "دورات منشورة", value: "0", hint: "أنشئ دورتك الأولى", icon: BookOpen },
       { label: "الطلاب", value: "0", hint: "—", icon: Users },
     ],
     actions: [
+      {
+        title: "الإشراف على المذكرات",
+        desc: "اقرأ كل جزء واترك ملاحظتك عليه.",
+        to: "/dashboard/supervision",
+        icon: BookMarked,
+      },
       {
         title: "نشر الدروس",
         desc: "أنشئ دورة بعنوان وملخص وتخصص ومستوى.",
@@ -308,12 +313,6 @@ const CONTENT: Record<
         desc: "اقبل أو ارفض طلبات الطلاب.",
         to: "/dashboard/enrollments",
         icon: Users,
-      },
-      {
-        title: "مركز التعلم",
-        desc: "تصفّح كتالوج الدورات.",
-        to: "/dashboard/learning",
-        icon: BookOpen,
       },
       {
         title: "المساعد الذكي",

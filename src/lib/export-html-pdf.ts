@@ -105,6 +105,12 @@ export const PDF_PRINT_STYLES = `
     border-bottom: 1px solid #e5e7eb;
   }
   .amount-row:last-child { border-bottom: none; font-weight: 700; background: #eff6ff; }
+  .training-mark {
+    position: fixed; inset: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px; font-weight: 700; color: rgba(190, 30, 30, 0.16);
+    transform: rotate(-30deg); pointer-events: none;
+  }
   @media print { .no-print { display: none !important; } body { padding: 0; } }
   .print-btn {
     position: fixed; top: 12px; left: 12px;
@@ -137,6 +143,8 @@ export function buildPrintHtml(opts: {
   body: string;
   autoPrint?: boolean;
   pageSize?: string;
+  /** A paper of the training company: marked across every page, so it cannot pass for a real one. */
+  training?: boolean;
 }) {
   const lang = opts.lang ?? "ar";
   const dir = opts.dir ?? "rtl";
@@ -155,6 +163,7 @@ export function buildPrintHtml(opts: {
 </head>
 <body>
   <button class="print-btn no-print" onclick="window.print()">طباعة / حفظ PDF</button>
+  ${opts.training ? '<div class="training-mark" aria-hidden="true">تدريب — SPÉCIMEN</div>' : ""}
   ${opts.body}
   ${autoPrint ? '<script>window.addEventListener("load", () => setTimeout(() => window.print(), 500));</script>' : ""}
 </body>

@@ -4,6 +4,8 @@ import { memoProgress, readMemo } from "@/lib/cde.functions";
 import { isMicroEnterprise, isSme, isStartup } from "@/lib/enterprise-access";
 import { smeFigures } from "@/lib/sme.functions";
 import { startupFigures } from "@/lib/startup.functions";
+import { daysLeft, pathProgress, progressOfFile } from "@/lib/student/progress";
+import { readStudentFile } from "@/lib/student.functions";
 
 /** The figures come in the order of the labels in `dashboard.index.tsx`, for each account. */
 export type DashboardStat = { value: string; hint: string };
@@ -80,30 +82,26 @@ export const getDashboardStats = createServerFn({ method: "GET" })
         ).size;
       }
 
-      let quizzesCount = 0;
-      if (courseIds.length) {
-        const { data: quizzes } = await supabase
-          .from("lms_quizzes")
-          .select("id,source")
-          .in("course_id", courseIds);
-        quizzesCount = (quizzes ?? []).filter(
-          (q) => (q as { source?: string }).source !== "ai",
-        ).length;
-      }
+      const { data: guided } = await supabase
+        .from("memo_supervisors")
+        .select("status")
+        .in("status", ["pending", "active"])
+        .neq("owner_id", userId);
+      const invited = (guided ?? []).filter((g) => g.status === "pending").length;
 
       return {
         stats: [
           {
-            value: String(coursesCount),
-            hint: coursesCount ? "دوراتك المنشورة" : "أنشئ دورتك الأولى",
+            value: String((guided ?? []).length - invited),
+            hint: invited ? "دعوات تنتظر جوابك" : "يدعوك الطالب ببريدك",
           },
           {
             value: String(pendingCount),
             hint: pendingCount ? "بانتظار مراجعتك" : "لا طلبات معلّقة",
           },
           {
-            value: String(quizzesCount),
-            hint: quizzesCount ? "اختبارات منشورة" : "أنشئ اختباراً للطلاب",
+            value: String(coursesCount),
+            hint: coursesCount ? "دوراتك المنشورة" : "أنشئ دورتك الأولى",
           },
           { value: String(studentsCount), hint: studentsCount ? "طلاب مقبولون" : "لا طلاب بعد" },
         ] satisfies DashboardStat[],
@@ -111,43 +109,42 @@ export const getDashboardStats = createServerFn({ method: "GET" })
     }
 
     if (accountType === "academic") {
-      const { data: enrollments } = await supabase
-        .from("lms_enrollments")
-        .select("progress_pct,status")
-        .eq("user_id", userId);
-      const approved = (enrollments ?? []).filter((e) => {
-        const st = (e as { status?: string }).status;
-        return st === "approved" || !st;
-      });
-      const enrolledCount = approved.length;
-      const avgProgress =
-        enrolledCount === 0
-          ? 0
-          : Math.round(approved.reduce((s, e) => s + (e.progress_pct ?? 0), 0) / enrolledCount);
-
-      const { count: quizDone } = await supabase
-        .from("lms_quiz_attempts")
-        .select("id", { count: "exact", head: true })
-        .eq("user_id", userId)
-        .eq("passed", true);
-
-      const { count: certCount } = await supabase
-        .from("lms_certificates")
-        .select("id", { count: "exact", head: true })
-        .eq("user_id", userId);
-
+      const [file, guides, scores, enrollments] = await Promise.all([
+        readStudentFile(supabase, userId),
+        supabase
+          .from("memo_supervisors")
+          .select("id", { count: "exact", head: true })
+          .eq("owner_id", userId)
+          .eq("status", "active"),
+        supabase.from("practice_scores").select("correct").eq("user_id", userId),
+        supabase
+          .from("lms_enrollments")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", userId)
+          .eq("status", "approved"),
+      ]);
+      const { path, defenseOn } = file.journey;
+      const at = pathProgress(progressOfFile(file), (guides.count ?? 0) > 0);
+      const left = defenseOn ? daysLeft(defenseOn) : null;
+      const correct = (scores.data ?? []).reduce((s, r) => s + r.correct, 0);
+      const enrolled = enrollments.count ?? 0;
       return {
         stats: [
-          { value: String(enrolledCount), hint: enrolledCount ? "دورات مسجّلة" : "تصفّح المسارات" },
-          { value: `${avgProgress}%`, hint: avgProgress ? "متوسط تقدّمك" : "ابدأ أول درس" },
           {
-            value: String(quizDone ?? 0),
-            hint: (quizDone ?? 0) ? "اختبارات ناجحة" : "لا اختبارات بعد",
+            value: path ? `${at.done}/${at.total}` : "—",
+            hint: !path ? "اختر مسارك" : at.next ? at.next.title : "أكملت كل الخطوات",
           },
           {
-            value: String(certCount ?? 0),
-            hint: (certCount ?? 0) ? "شهادات ممنوحة" : "اربح شهادتك الأولى",
+            value: left !== null && left >= 0 ? String(left) : "—",
+            hint:
+              left === null
+                ? "اكتب تاريخ المناقشة"
+                : left >= 0
+                  ? "حتى تاريخ المناقشة"
+                  : "مضى التاريخ",
           },
+          { value: String(correct), hint: correct ? "واصل" : "جرّب أول تمرين" },
+          { value: String(enrolled), hint: enrolled ? "دورات مسجّلة" : "تصفّح الدورات" },
         ] satisfies DashboardStat[],
       };
     }

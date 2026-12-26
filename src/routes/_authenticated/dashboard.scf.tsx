@@ -27,14 +27,15 @@ import {
   upsertJournalEntry,
 } from "@/lib/tax.functions";
 import { useOwnerArg } from "@/lib/acting-client";
-import { tr } from "@/lib/tr";
+import { dateLocale, tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/scf")({
   head: () => ({ meta: [{ title: "SCF — AuditNova" }, { name: "robots", content: "noindex" }] }),
   component: ScfPage,
 });
 
-const fmt = (n: number) => new Intl.NumberFormat("ar-DZ", { minimumFractionDigits: 2 }).format(n);
+const fmt = (n: number) =>
+  new Intl.NumberFormat(dateLocale(), { minimumFractionDigits: 2 }).format(n);
 
 const SOURCE_LABELS: Record<string, string> = {
   invoice: "آلي — من فاتورة",

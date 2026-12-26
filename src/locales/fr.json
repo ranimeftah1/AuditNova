@@ -325,6 +325,7 @@
     "allMarkedRead": "Toutes les notifications ont été marquées comme lues"
   },
   "sidebar": {
+    "home": "Accueil",
     "community": "Communauté AuditNova",
     "rooms": "Salles de travail",
     "overview": "Vue d'ensemble",
@@ -364,7 +365,14 @@
     "startupHub": "Services Startup",
     "cdeHub": "Mémoire CDE",
     "smeHub": "Services SME",
-    "myAccountant": "Mon comptable"
+    "myAccountant": "Mon comptable",
+    "graduation": "Parcours de fin d'études",
+    "practice": "Exercices",
+    "training": "Entreprise d'entraînement",
+    "supervision": "Encadrement",
+    "myStudies": "Mes études",
+    "trainingTools": "Outils de l'entreprise d'entraînement",
+    "catalogue": "Catalogue des cours"
   },
   "footer": {
     "rights": "© {{year}} AuditNova. Tous droits réservés.",
@@ -806,8 +814,8 @@
         "flow": "Dossier de due diligence"
       },
       "academic": {
-        "name": "Université et incubateur",
-        "flow": "Cours et certificats"
+        "name": "L'université",
+        "flow": "Mémoires et cours"
       }
     },
     "compliance": {
@@ -863,11 +871,11 @@
         "cta": "Compte investisseur"
       },
       "academic": {
-        "title": "Université et incubateur",
+        "title": "L'université",
         "who": "Enseignants, étudiants et chercheurs",
-        "f1": "Création et publication de cours et de quiz",
-        "f2": "Suivi des inscriptions et de la progression",
-        "f3": "Certificats numériques vérifiables",
+        "f1": "Parcours de fin d'études : recherche, entreprise ou brevet",
+        "f2": "Exercices et entreprise d'entraînement avec les vrais outils",
+        "f3": "Le professeur publie ses cours et encadre les mémoires",
         "cta": "Compte académique"
       }
     },

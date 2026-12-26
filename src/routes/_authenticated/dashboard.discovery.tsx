@@ -32,6 +32,7 @@ import {
   type CompanyListing,
 } from "@/lib/discovery.functions";
 import { tr } from "@/lib/tr";
+import { fmtMoney } from "@/lib/format-time";
 
 export const Route = createFileRoute("/_authenticated/dashboard/discovery")({
   head: () => ({
@@ -48,13 +49,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/discovery")({
 
 const ANY = "__any__";
 const fmt = (n: number | null | undefined) =>
-  typeof n === "number" && Number.isFinite(n)
-    ? new Intl.NumberFormat("ar-DZ", {
-        style: "currency",
-        currency: "DZD",
-        maximumFractionDigits: 0,
-      }).format(n)
-    : "—";
+  typeof n === "number" && Number.isFinite(n) ? fmtMoney(n) : "—";
 
 function DiscoveryPage() {
   const qc = useQueryClient();

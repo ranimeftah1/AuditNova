@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { hasCdeAccess, isStartup, requireEnterpriseAccount } from "@/lib/enterprise-access";
+import { requirePlanAccount } from "@/lib/enterprise-access";
 import {
   computeFinancialPlan,
   financialPlanSchema,
@@ -8,8 +7,6 @@ import {
   type FinancialPlanInput,
 } from "@/lib/financial-plan";
 import { z } from "zod";
-
-const planAuth = [requireSupabaseAuth, requireEnterpriseAccount] as const;
 
 const aiPlanSchema = z.object({
   projectTitle: z.string(),
@@ -69,22 +66,9 @@ function withIds(raw: z.infer<typeof aiPlanSchema>): FinancialPlanInput {
   });
 }
 
-function assertFinancialPlanAccess(accountType: string, subtype: string | null) {
-  if (accountType !== "enterprise") throw new Error("الخطة المالية متاحة لحسابات المؤسسات فقط");
-  if (!isStartup(subtype) && !hasCdeAccess(accountType, subtype)) {
-    throw new Error("الخطة المالية متاحة لـ Startup و Micro Enterprise (CDE) فقط");
-  }
-}
-
 export const getFinancialPlan = createServerFn({ method: "GET" })
-  .middleware([...planAuth])
+  .middleware([requirePlanAccount])
   .handler(async ({ context }) => {
-    const profile = context.enterpriseProfile as {
-      account_type: string;
-      account_subtype: string | null;
-    };
-    assertFinancialPlanAccess(profile.account_type, profile.account_subtype);
-
     const { data, error } = await context.supabase
       .from("financial_plans")
       .select("*")
@@ -102,15 +86,9 @@ export const getFinancialPlan = createServerFn({ method: "GET" })
   });
 
 export const saveFinancialPlan = createServerFn({ method: "POST" })
-  .middleware([...planAuth])
+  .middleware([requirePlanAccount])
   .inputValidator((d) => financialPlanSchema.parse(d))
   .handler(async ({ data, context }) => {
-    const profile = context.enterpriseProfile as {
-      account_type: string;
-      account_subtype: string | null;
-    };
-    assertFinancialPlanAccess(profile.account_type, profile.account_subtype);
-
     const report = computeFinancialPlan(data);
     const { data: row, error } = await context.supabase
       .from("financial_plans")
@@ -135,7 +113,7 @@ export const saveFinancialPlan = createServerFn({ method: "POST" })
   });
 
 export const generateFinancialPlanDraft = createServerFn({ method: "POST" })
-  .middleware([...planAuth])
+  .middleware([requirePlanAccount])
   .inputValidator((d) =>
     z
       .object({
@@ -144,13 +122,7 @@ export const generateFinancialPlanDraft = createServerFn({ method: "POST" })
       })
       .parse(d),
   )
-  .handler(async ({ data, context }) => {
-    const profile = context.enterpriseProfile as {
-      account_type: string;
-      account_subtype: string | null;
-    };
-    assertFinancialPlanAccess(profile.account_type, profile.account_subtype);
-
+  .handler(async ({ data }) => {
     let draft: FinancialPlanInput | null = null;
 
     try {

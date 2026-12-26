@@ -325,6 +325,7 @@
     "allMarkedRead": "All notifications marked as read"
   },
   "sidebar": {
+    "home": "Home",
     "community": "AuditNova Community",
     "rooms": "Work rooms",
     "overview": "Overview",
@@ -364,7 +365,14 @@
     "startupHub": "Startup Services",
     "cdeHub": "CDE Thesis",
     "smeHub": "SME Services",
-    "myAccountant": "My accountant"
+    "myAccountant": "My accountant",
+    "graduation": "Graduation path",
+    "practice": "Exercises",
+    "training": "Training company",
+    "supervision": "Supervision",
+    "myStudies": "My studies",
+    "trainingTools": "Training company tools",
+    "catalogue": "Course catalogue"
   },
   "footer": {
     "rights": "© {{year}} AuditNova. All rights reserved.",
@@ -806,8 +814,8 @@
         "flow": "Due diligence file"
       },
       "academic": {
-        "name": "University & incubator",
-        "flow": "Courses & certificates"
+        "name": "University",
+        "flow": "Theses and courses"
       }
     },
     "compliance": {
@@ -863,11 +871,11 @@
         "cta": "Investor account"
       },
       "academic": {
-        "title": "University & incubator",
+        "title": "University",
         "who": "Professors, students and researchers",
-        "f1": "Create and publish courses and quizzes",
-        "f2": "Follow enrolments and student progress",
-        "f3": "Verifiable digital certificates",
+        "f1": "Graduation path: research, company or patent",
+        "f2": "Exercises and a training company with the real tools",
+        "f3": "Professors publish courses and supervise theses",
         "cta": "Academic account"
       }
     },

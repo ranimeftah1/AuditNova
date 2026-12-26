@@ -3,7 +3,7 @@
  * Written against Algerian Law 18-07 on personal data, as amended by Law 25-11 (2025).
  * Bump LEGAL_VERSION whenever the text changes: signup stores the version the user accepted.
  */
-export const LEGAL_VERSION = "2026-12-26";
+export const LEGAL_VERSION = "2026-12-27";
 export const LEGAL_CONTACT_EMAIL = "ranimeftah1@gmail.com";
 
 export type LegalSection = { h: string; p?: string[]; list?: string[] };
@@ -15,7 +15,7 @@ const E = LEGAL_CONTACT_EMAIL;
 export const PRIVACY: Record<Lang, LegalDoc> = {
   ar: {
     title: "سياسة الخصوصية",
-    updated: "آخر تحديث: 26 ديسمبر 2026",
+    updated: "آخر تحديث: 27 ديسمبر 2026",
     intro:
       "توضح هذه السياسة كيف تجمع منصة AuditNova معطياتك الشخصية وتستعملها وتحميها، طبقاً للقانون رقم 18-07 المتعلق بحماية الأشخاص الطبيعيين في مجال معالجة المعطيات ذات الطابع الشخصي، المعدّل والمتمّم بالقانون رقم 25-11.",
     sections: [
@@ -34,6 +34,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "محتوى المحادثات مع المساعد الذكي والملفات التي ترفعها.",
           "ما تكتبه في مجتمع أوديتنوفا (منشورات، ردود، تصويت) وفي الغرف (رسائل، قرارات، محاضر).",
           "صوتك في الغرف إذا دخلت بالميكروفون: ينتقل مباشرة ومشفّراً بين متصفحات الأعضاء. لا نسجّله ولا نحتفظ به.",
+          "ملف الطالب: مسار التخرج وما تكتبه فيه، ونتائج التمارين. لا يراه إلا أنت، والمشرف الذي تدعوه ما دمت لم تُنهِ وصوله.",
           "ما تكتبه في صفحة «اتصل بنا»: اسمك وبريدك ورسالتك.",
           "معطيات تقنية ضرورية لتشغيل الخدمة: جلسة الدخول، اللغة والمظهر المحفوظان في متصفحك.",
         ],
@@ -101,7 +102,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
   },
   fr: {
     title: "Politique de confidentialité",
-    updated: "Dernière mise à jour : 26 décembre 2026",
+    updated: "Dernière mise à jour : 27 décembre 2026",
     intro:
       "Cette politique explique comment AuditNova collecte, utilise et protège vos données personnelles, conformément à la loi n° 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée et complétée par la loi n° 25-11.",
     sections: [
@@ -120,6 +121,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Contenu des échanges avec l'assistant IA et fichiers que vous déposez.",
           "Ce que vous écrivez dans la Communauté AuditNova (publications, réponses, votes) et dans les salles de travail (messages, décisions, procès-verbaux).",
           "Votre voix dans les salles, si vous activez le micro : elle circule en direct et chiffrée entre les navigateurs des membres. Nous ne l'enregistrons pas et ne la conservons pas.",
+          "Le dossier de l'étudiant : parcours de fin d'études, travaux écrits et résultats des exercices. Vous seul le voyez, avec l'encadrant que vous invitez tant que vous ne mettez pas fin à son accès.",
           "Ce que vous écrivez sur la page « Contact » : votre nom, votre e-mail et votre message.",
           "Données techniques nécessaires au service : session de connexion, langue et thème enregistrés dans votre navigateur.",
         ],
@@ -187,7 +189,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
   },
   en: {
     title: "Privacy policy",
-    updated: "Last updated: 26 December 2026",
+    updated: "Last updated: 27 December 2026",
     intro:
       "This policy explains how AuditNova collects, uses and protects your personal data, in line with Algerian Law No. 18-07 on the protection of natural persons in the processing of personal data, as amended by Law No. 25-11.",
     sections: [
@@ -206,6 +208,7 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
           "Conversations with the AI assistant and files you upload.",
           "What you write in the AuditNova Community (posts, replies, votes) and in work rooms (messages, decisions, minutes).",
           "Your voice in the rooms, if you turn on the microphone: it travels live and encrypted between the members' browsers. We do not record or keep it.",
+          "The student file: your graduation path, what you write along it and your exercise results. Only you see it, and the supervisor you invite until you end their access.",
           "What you write on the contact page: your name, email and message.",
           "Technical data needed to run the service: sign-in session, language and theme stored in your browser.",
         ],

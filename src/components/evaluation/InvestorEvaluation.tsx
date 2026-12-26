@@ -58,6 +58,7 @@ import {
   type UpsertOpportunityInput,
 } from "@/lib/opportunities.functions";
 import { tr, trDeep } from "@/lib/tr";
+import { fmtMoney } from "@/lib/format-time";
 
 type Recommendation = "go" | "hold" | "no_go" | "pending";
 type Status = "screening" | "due_diligence" | "negotiation" | "closed" | "passed";
@@ -78,12 +79,6 @@ const STATUS_LABEL: Record<Status, string> = trDeep({
 });
 
 const STAGES = ["Seed", "Series A", "Series B", "Growth", "Mature"];
-
-const dzd = new Intl.NumberFormat("ar-DZ", {
-  style: "currency",
-  currency: "DZD",
-  maximumFractionDigits: 0,
-});
 
 export function InvestorEvaluation() {
   const qc = useQueryClient();
@@ -192,7 +187,7 @@ export function InvestorEvaluation() {
         />
         <StatCard
           label={tr("حجم الصفقات")}
-          value={s ? dzd.format(s.totalTicket) : "—"}
+          value={s ? fmtMoney(s.totalTicket) : "—"}
           hint={tr("مجموع تذاكر الاستثمار")}
           icon={<Wallet className="h-5 w-5" />}
           accent="primary"
@@ -397,13 +392,13 @@ function OpportunityCard({
           <div>
             <div className="text-muted-foreground">{tr("تذكرة الاستثمار")}</div>
             <div className="font-medium">
-              {row.ticket_size_dzd != null ? dzd.format(Number(row.ticket_size_dzd)) : "—"}
+              {row.ticket_size_dzd != null ? fmtMoney(Number(row.ticket_size_dzd)) : "—"}
             </div>
           </div>
           <div>
             <div className="text-muted-foreground">{tr("التقييم")}</div>
             <div className="font-medium">
-              {row.valuation_dzd != null ? dzd.format(Number(row.valuation_dzd)) : "—"}
+              {row.valuation_dzd != null ? fmtMoney(Number(row.valuation_dzd)) : "—"}
             </div>
           </div>
         </div>

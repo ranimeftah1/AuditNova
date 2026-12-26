@@ -6,6 +6,7 @@ import {
   fmtDzdAr,
   openPrintDocument,
 } from "@/lib/export-html-pdf";
+import { isTrainingMode } from "@/lib/training-mode";
 
 export function exportPayrollPdf(opts: {
   slip: PayrollResult & {
@@ -53,5 +54,11 @@ export function exportPayrollPdf(opts: {
     <p>الحسابات مبرمجة وفق قواعد CNAS/IRG الجزائرية. يُرجى المراجعة قبل الاستعمال الرسمي.</p>
   </div>`;
 
-  openPrintDocument(buildPrintHtml({ title: `Paie ${s.period_year}-${s.period_month}`, body }));
+  openPrintDocument(
+    buildPrintHtml({
+      title: `Paie ${s.period_year}-${s.period_month}`,
+      body,
+      training: isTrainingMode(),
+    }),
+  );
 }

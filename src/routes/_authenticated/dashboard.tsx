@@ -9,7 +9,9 @@ import { getAccount, type Account } from "@/lib/session";
 import { tr } from "@/lib/tr";
 import { ConsentGate } from "@/components/ConsentGate";
 import { ActingClientBanner } from "@/components/ActingClientBanner";
+import { TrainingBanner } from "@/components/student/TrainingBanner";
 import { setActingClient } from "@/lib/acting-client";
+import { setTrainingMode } from "@/lib/training-mode";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -29,6 +31,7 @@ function DashboardLayout() {
     void getAccount().then((a) => {
       setAccount(a);
       if (a?.profile && a.profile.account_type !== "professional") setActingClient(null);
+      setTrainingMode(a?.profile?.account_type === "academic");
     });
   }, []);
 
@@ -74,6 +77,7 @@ function DashboardLayout() {
             </div>
           </header>
           <ActingClientBanner enabled={accountType === "professional"} />
+          <TrainingBanner enabled={accountType === "academic"} />
           <main className="flex-1 min-h-0">
             <Outlet />
           </main>

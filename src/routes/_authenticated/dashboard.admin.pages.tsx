@@ -102,11 +102,15 @@ const GROUPS: { title: string; note?: string; pages: PageEntry[] }[] = trDeep([
   {
     title: "حساب أكاديمي",
     pages: [
+      { path: "/dashboard/graduation", name: "مسار التخرج", who: "طالب" },
+      { path: "/dashboard/practice", name: "التمارين", who: "طالب" },
+      { path: "/dashboard/training", name: "المؤسسة التدريبية", who: "طالب" },
       { path: "/dashboard/learning", name: "التعلم" },
       { path: "/dashboard/courses", name: "الدورات", who: "طالب" },
       { path: "/dashboard/quizzes", name: "الاختبارات", who: "طالب" },
       { path: "/dashboard/certificates", name: "الشهادات", who: "طالب" },
       { path: "/dashboard/progress", name: "التقدم", who: "طالب" },
+      { path: "/dashboard/supervision", name: "الإشراف على المذكرات", who: "Professor" },
       { path: "/dashboard/teaching", name: "التدريس (إنشاء الدورات)", who: "Professor" },
       { path: "/dashboard/enrollments", name: "طلبات التسجيل", who: "Professor" },
     ],

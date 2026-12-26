@@ -24,7 +24,9 @@ import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardWorkspaceRouteImport } from './routes/_authenticated/dashboard.workspace'
+import { Route as AuthenticatedDashboardTrainingRouteImport } from './routes/_authenticated/dashboard.training'
 import { Route as AuthenticatedDashboardTeachingRouteImport } from './routes/_authenticated/dashboard.teaching'
+import { Route as AuthenticatedDashboardSupervisionRouteImport } from './routes/_authenticated/dashboard.supervision'
 import { Route as AuthenticatedDashboardStartupRouteImport } from './routes/_authenticated/dashboard.startup'
 import { Route as AuthenticatedDashboardSmeRouteImport } from './routes/_authenticated/dashboard.sme'
 import { Route as AuthenticatedDashboardSchemaRouteImport } from './routes/_authenticated/dashboard.schema'
@@ -34,6 +36,7 @@ import { Route as AuthenticatedDashboardReportsRouteImport } from './routes/_aut
 import { Route as AuthenticatedDashboardQuizzesRouteImport } from './routes/_authenticated/dashboard.quizzes'
 import { Route as AuthenticatedDashboardProgressRouteImport } from './routes/_authenticated/dashboard.progress'
 import { Route as AuthenticatedDashboardPrivacyRouteImport } from './routes/_authenticated/dashboard.privacy'
+import { Route as AuthenticatedDashboardPracticeRouteImport } from './routes/_authenticated/dashboard.practice'
 import { Route as AuthenticatedDashboardPortfolioRouteImport } from './routes/_authenticated/dashboard.portfolio'
 import { Route as AuthenticatedDashboardPayrollRouteImport } from './routes/_authenticated/dashboard.payroll'
 import { Route as AuthenticatedDashboardNotificationsRouteImport } from './routes/_authenticated/dashboard.notifications'
@@ -45,6 +48,7 @@ import { Route as AuthenticatedDashboardKpiRouteImport } from './routes/_authent
 import { Route as AuthenticatedDashboardInvoicesRouteImport } from './routes/_authenticated/dashboard.invoices'
 import { Route as AuthenticatedDashboardInvestmentRouteImport } from './routes/_authenticated/dashboard.investment'
 import { Route as AuthenticatedDashboardHealthRouteImport } from './routes/_authenticated/dashboard.health'
+import { Route as AuthenticatedDashboardGraduationRouteImport } from './routes/_authenticated/dashboard.graduation'
 import { Route as AuthenticatedDashboardG50RouteImport } from './routes/_authenticated/dashboard.g50'
 import { Route as AuthenticatedDashboardEvaluationRouteImport } from './routes/_authenticated/dashboard.evaluation'
 import { Route as AuthenticatedDashboardEnrollmentsRouteImport } from './routes/_authenticated/dashboard.enrollments'
@@ -70,9 +74,11 @@ import { Route as AuthenticatedDashboardRoomsIndexRouteImport } from './routes/_
 import { Route as AuthenticatedDashboardAiChatIndexRouteImport } from './routes/_authenticated/dashboard.ai-chat.index'
 import { Route as AuthenticatedDashboardAdminIndexRouteImport } from './routes/_authenticated/dashboard.admin.index'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
+import { Route as AuthenticatedDashboardSupervisionOwnerIdRouteImport } from './routes/_authenticated/dashboard.supervision.$ownerId'
 import { Route as AuthenticatedDashboardStartupServiceRouteImport } from './routes/_authenticated/dashboard.startup.$service'
 import { Route as AuthenticatedDashboardSmeServiceRouteImport } from './routes/_authenticated/dashboard.sme.$service'
 import { Route as AuthenticatedDashboardRoomsRoomIdRouteImport } from './routes/_authenticated/dashboard.rooms.$roomId'
+import { Route as AuthenticatedDashboardGraduationToolRouteImport } from './routes/_authenticated/dashboard.graduation.$tool'
 import { Route as AuthenticatedDashboardCoursesSlugRouteImport } from './routes/_authenticated/dashboard.courses.$slug'
 import { Route as AuthenticatedDashboardCdeModuleRouteImport } from './routes/_authenticated/dashboard.cde.$module'
 import { Route as AuthenticatedDashboardAiChatThreadIdRouteImport } from './routes/_authenticated/dashboard.ai-chat.$threadId'
@@ -159,10 +165,22 @@ const AuthenticatedDashboardWorkspaceRoute =
     path: '/workspace',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardTrainingRoute =
+  AuthenticatedDashboardTrainingRouteImport.update({
+    id: '/training',
+    path: '/training',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const AuthenticatedDashboardTeachingRoute =
   AuthenticatedDashboardTeachingRouteImport.update({
     id: '/teaching',
     path: '/teaching',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardSupervisionRoute =
+  AuthenticatedDashboardSupervisionRouteImport.update({
+    id: '/supervision',
+    path: '/supervision',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardStartupRoute =
@@ -217,6 +235,12 @@ const AuthenticatedDashboardPrivacyRoute =
   AuthenticatedDashboardPrivacyRouteImport.update({
     id: '/privacy',
     path: '/privacy',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardPracticeRoute =
+  AuthenticatedDashboardPracticeRouteImport.update({
+    id: '/practice',
+    path: '/practice',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardPortfolioRoute =
@@ -283,6 +307,12 @@ const AuthenticatedDashboardHealthRoute =
   AuthenticatedDashboardHealthRouteImport.update({
     id: '/health',
     path: '/health',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardGraduationRoute =
+  AuthenticatedDashboardGraduationRouteImport.update({
+    id: '/graduation',
+    path: '/graduation',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardG50Route =
@@ -435,6 +465,12 @@ const LovableEmailQueueProcessRoute =
     path: '/lovable/email/queue/process',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedDashboardSupervisionOwnerIdRoute =
+  AuthenticatedDashboardSupervisionOwnerIdRouteImport.update({
+    id: '/$ownerId',
+    path: '/$ownerId',
+    getParentRoute: () => AuthenticatedDashboardSupervisionRoute,
+  } as any)
 const AuthenticatedDashboardStartupServiceRoute =
   AuthenticatedDashboardStartupServiceRouteImport.update({
     id: '/$service',
@@ -452,6 +488,12 @@ const AuthenticatedDashboardRoomsRoomIdRoute =
     id: '/rooms/$roomId',
     path: '/rooms/$roomId',
     getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardGraduationToolRoute =
+  AuthenticatedDashboardGraduationToolRouteImport.update({
+    id: '/$tool',
+    path: '/$tool',
+    getParentRoute: () => AuthenticatedDashboardGraduationRoute,
   } as any)
 const AuthenticatedDashboardCoursesSlugRoute =
   AuthenticatedDashboardCoursesSlugRouteImport.update({
@@ -542,6 +584,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/enrollments': typeof AuthenticatedDashboardEnrollmentsRoute
   '/dashboard/evaluation': typeof AuthenticatedDashboardEvaluationRoute
   '/dashboard/g50': typeof AuthenticatedDashboardG50Route
+  '/dashboard/graduation': typeof AuthenticatedDashboardGraduationRouteWithChildren
   '/dashboard/health': typeof AuthenticatedDashboardHealthRoute
   '/dashboard/investment': typeof AuthenticatedDashboardInvestmentRoute
   '/dashboard/invoices': typeof AuthenticatedDashboardInvoicesRoute
@@ -553,6 +596,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
   '/dashboard/payroll': typeof AuthenticatedDashboardPayrollRoute
   '/dashboard/portfolio': typeof AuthenticatedDashboardPortfolioRoute
+  '/dashboard/practice': typeof AuthenticatedDashboardPracticeRoute
   '/dashboard/privacy': typeof AuthenticatedDashboardPrivacyRoute
   '/dashboard/progress': typeof AuthenticatedDashboardProgressRoute
   '/dashboard/quizzes': typeof AuthenticatedDashboardQuizzesRoute
@@ -562,7 +606,9 @@ export interface FileRoutesByFullPath {
   '/dashboard/schema': typeof AuthenticatedDashboardSchemaRoute
   '/dashboard/sme': typeof AuthenticatedDashboardSmeRouteWithChildren
   '/dashboard/startup': typeof AuthenticatedDashboardStartupRouteWithChildren
+  '/dashboard/supervision': typeof AuthenticatedDashboardSupervisionRouteWithChildren
   '/dashboard/teaching': typeof AuthenticatedDashboardTeachingRoute
+  '/dashboard/training': typeof AuthenticatedDashboardTrainingRoute
   '/dashboard/workspace': typeof AuthenticatedDashboardWorkspaceRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/admin/content': typeof AuthenticatedDashboardAdminContentRoute
@@ -574,9 +620,11 @@ export interface FileRoutesByFullPath {
   '/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
   '/dashboard/courses/$slug': typeof AuthenticatedDashboardCoursesSlugRoute
+  '/dashboard/graduation/$tool': typeof AuthenticatedDashboardGraduationToolRoute
   '/dashboard/rooms/$roomId': typeof AuthenticatedDashboardRoomsRoomIdRoute
   '/dashboard/sme/$service': typeof AuthenticatedDashboardSmeServiceRoute
   '/dashboard/startup/$service': typeof AuthenticatedDashboardStartupServiceRoute
+  '/dashboard/supervision/$ownerId': typeof AuthenticatedDashboardSupervisionOwnerIdRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/dashboard/admin/': typeof AuthenticatedDashboardAdminIndexRoute
   '/dashboard/ai-chat/': typeof AuthenticatedDashboardAiChatIndexRoute
@@ -613,6 +661,7 @@ export interface FileRoutesByTo {
   '/dashboard/enrollments': typeof AuthenticatedDashboardEnrollmentsRoute
   '/dashboard/evaluation': typeof AuthenticatedDashboardEvaluationRoute
   '/dashboard/g50': typeof AuthenticatedDashboardG50Route
+  '/dashboard/graduation': typeof AuthenticatedDashboardGraduationRouteWithChildren
   '/dashboard/health': typeof AuthenticatedDashboardHealthRoute
   '/dashboard/investment': typeof AuthenticatedDashboardInvestmentRoute
   '/dashboard/invoices': typeof AuthenticatedDashboardInvoicesRoute
@@ -624,6 +673,7 @@ export interface FileRoutesByTo {
   '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
   '/dashboard/payroll': typeof AuthenticatedDashboardPayrollRoute
   '/dashboard/portfolio': typeof AuthenticatedDashboardPortfolioRoute
+  '/dashboard/practice': typeof AuthenticatedDashboardPracticeRoute
   '/dashboard/privacy': typeof AuthenticatedDashboardPrivacyRoute
   '/dashboard/progress': typeof AuthenticatedDashboardProgressRoute
   '/dashboard/quizzes': typeof AuthenticatedDashboardQuizzesRoute
@@ -633,7 +683,9 @@ export interface FileRoutesByTo {
   '/dashboard/schema': typeof AuthenticatedDashboardSchemaRoute
   '/dashboard/sme': typeof AuthenticatedDashboardSmeRouteWithChildren
   '/dashboard/startup': typeof AuthenticatedDashboardStartupRouteWithChildren
+  '/dashboard/supervision': typeof AuthenticatedDashboardSupervisionRouteWithChildren
   '/dashboard/teaching': typeof AuthenticatedDashboardTeachingRoute
+  '/dashboard/training': typeof AuthenticatedDashboardTrainingRoute
   '/dashboard/workspace': typeof AuthenticatedDashboardWorkspaceRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/admin/content': typeof AuthenticatedDashboardAdminContentRoute
@@ -645,9 +697,11 @@ export interface FileRoutesByTo {
   '/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
   '/dashboard/courses/$slug': typeof AuthenticatedDashboardCoursesSlugRoute
+  '/dashboard/graduation/$tool': typeof AuthenticatedDashboardGraduationToolRoute
   '/dashboard/rooms/$roomId': typeof AuthenticatedDashboardRoomsRoomIdRoute
   '/dashboard/sme/$service': typeof AuthenticatedDashboardSmeServiceRoute
   '/dashboard/startup/$service': typeof AuthenticatedDashboardStartupServiceRoute
+  '/dashboard/supervision/$ownerId': typeof AuthenticatedDashboardSupervisionOwnerIdRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/dashboard/admin': typeof AuthenticatedDashboardAdminIndexRoute
   '/dashboard/ai-chat': typeof AuthenticatedDashboardAiChatIndexRoute
@@ -689,6 +743,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/enrollments': typeof AuthenticatedDashboardEnrollmentsRoute
   '/_authenticated/dashboard/evaluation': typeof AuthenticatedDashboardEvaluationRoute
   '/_authenticated/dashboard/g50': typeof AuthenticatedDashboardG50Route
+  '/_authenticated/dashboard/graduation': typeof AuthenticatedDashboardGraduationRouteWithChildren
   '/_authenticated/dashboard/health': typeof AuthenticatedDashboardHealthRoute
   '/_authenticated/dashboard/investment': typeof AuthenticatedDashboardInvestmentRoute
   '/_authenticated/dashboard/invoices': typeof AuthenticatedDashboardInvoicesRoute
@@ -700,6 +755,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute
   '/_authenticated/dashboard/payroll': typeof AuthenticatedDashboardPayrollRoute
   '/_authenticated/dashboard/portfolio': typeof AuthenticatedDashboardPortfolioRoute
+  '/_authenticated/dashboard/practice': typeof AuthenticatedDashboardPracticeRoute
   '/_authenticated/dashboard/privacy': typeof AuthenticatedDashboardPrivacyRoute
   '/_authenticated/dashboard/progress': typeof AuthenticatedDashboardProgressRoute
   '/_authenticated/dashboard/quizzes': typeof AuthenticatedDashboardQuizzesRoute
@@ -709,7 +765,9 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/schema': typeof AuthenticatedDashboardSchemaRoute
   '/_authenticated/dashboard/sme': typeof AuthenticatedDashboardSmeRouteWithChildren
   '/_authenticated/dashboard/startup': typeof AuthenticatedDashboardStartupRouteWithChildren
+  '/_authenticated/dashboard/supervision': typeof AuthenticatedDashboardSupervisionRouteWithChildren
   '/_authenticated/dashboard/teaching': typeof AuthenticatedDashboardTeachingRoute
+  '/_authenticated/dashboard/training': typeof AuthenticatedDashboardTrainingRoute
   '/_authenticated/dashboard/workspace': typeof AuthenticatedDashboardWorkspaceRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/_authenticated/dashboard/admin/content': typeof AuthenticatedDashboardAdminContentRoute
@@ -721,9 +779,11 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
   '/_authenticated/dashboard/cde/$module': typeof AuthenticatedDashboardCdeModuleRoute
   '/_authenticated/dashboard/courses/$slug': typeof AuthenticatedDashboardCoursesSlugRoute
+  '/_authenticated/dashboard/graduation/$tool': typeof AuthenticatedDashboardGraduationToolRoute
   '/_authenticated/dashboard/rooms/$roomId': typeof AuthenticatedDashboardRoomsRoomIdRoute
   '/_authenticated/dashboard/sme/$service': typeof AuthenticatedDashboardSmeServiceRoute
   '/_authenticated/dashboard/startup/$service': typeof AuthenticatedDashboardStartupServiceRoute
+  '/_authenticated/dashboard/supervision/$ownerId': typeof AuthenticatedDashboardSupervisionOwnerIdRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/_authenticated/dashboard/admin/': typeof AuthenticatedDashboardAdminIndexRoute
   '/_authenticated/dashboard/ai-chat/': typeof AuthenticatedDashboardAiChatIndexRoute
@@ -765,6 +825,7 @@ export interface FileRouteTypes {
     | '/dashboard/enrollments'
     | '/dashboard/evaluation'
     | '/dashboard/g50'
+    | '/dashboard/graduation'
     | '/dashboard/health'
     | '/dashboard/investment'
     | '/dashboard/invoices'
@@ -776,6 +837,7 @@ export interface FileRouteTypes {
     | '/dashboard/notifications'
     | '/dashboard/payroll'
     | '/dashboard/portfolio'
+    | '/dashboard/practice'
     | '/dashboard/privacy'
     | '/dashboard/progress'
     | '/dashboard/quizzes'
@@ -785,7 +847,9 @@ export interface FileRouteTypes {
     | '/dashboard/schema'
     | '/dashboard/sme'
     | '/dashboard/startup'
+    | '/dashboard/supervision'
     | '/dashboard/teaching'
+    | '/dashboard/training'
     | '/dashboard/workspace'
     | '/dashboard/'
     | '/dashboard/admin/content'
@@ -797,9 +861,11 @@ export interface FileRouteTypes {
     | '/dashboard/ai-chat/$threadId'
     | '/dashboard/cde/$module'
     | '/dashboard/courses/$slug'
+    | '/dashboard/graduation/$tool'
     | '/dashboard/rooms/$roomId'
     | '/dashboard/sme/$service'
     | '/dashboard/startup/$service'
+    | '/dashboard/supervision/$ownerId'
     | '/lovable/email/queue/process'
     | '/dashboard/admin/'
     | '/dashboard/ai-chat/'
@@ -836,6 +902,7 @@ export interface FileRouteTypes {
     | '/dashboard/enrollments'
     | '/dashboard/evaluation'
     | '/dashboard/g50'
+    | '/dashboard/graduation'
     | '/dashboard/health'
     | '/dashboard/investment'
     | '/dashboard/invoices'
@@ -847,6 +914,7 @@ export interface FileRouteTypes {
     | '/dashboard/notifications'
     | '/dashboard/payroll'
     | '/dashboard/portfolio'
+    | '/dashboard/practice'
     | '/dashboard/privacy'
     | '/dashboard/progress'
     | '/dashboard/quizzes'
@@ -856,7 +924,9 @@ export interface FileRouteTypes {
     | '/dashboard/schema'
     | '/dashboard/sme'
     | '/dashboard/startup'
+    | '/dashboard/supervision'
     | '/dashboard/teaching'
+    | '/dashboard/training'
     | '/dashboard/workspace'
     | '/dashboard'
     | '/dashboard/admin/content'
@@ -868,9 +938,11 @@ export interface FileRouteTypes {
     | '/dashboard/ai-chat/$threadId'
     | '/dashboard/cde/$module'
     | '/dashboard/courses/$slug'
+    | '/dashboard/graduation/$tool'
     | '/dashboard/rooms/$roomId'
     | '/dashboard/sme/$service'
     | '/dashboard/startup/$service'
+    | '/dashboard/supervision/$ownerId'
     | '/lovable/email/queue/process'
     | '/dashboard/admin'
     | '/dashboard/ai-chat'
@@ -911,6 +983,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/enrollments'
     | '/_authenticated/dashboard/evaluation'
     | '/_authenticated/dashboard/g50'
+    | '/_authenticated/dashboard/graduation'
     | '/_authenticated/dashboard/health'
     | '/_authenticated/dashboard/investment'
     | '/_authenticated/dashboard/invoices'
@@ -922,6 +995,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/notifications'
     | '/_authenticated/dashboard/payroll'
     | '/_authenticated/dashboard/portfolio'
+    | '/_authenticated/dashboard/practice'
     | '/_authenticated/dashboard/privacy'
     | '/_authenticated/dashboard/progress'
     | '/_authenticated/dashboard/quizzes'
@@ -931,7 +1005,9 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/schema'
     | '/_authenticated/dashboard/sme'
     | '/_authenticated/dashboard/startup'
+    | '/_authenticated/dashboard/supervision'
     | '/_authenticated/dashboard/teaching'
+    | '/_authenticated/dashboard/training'
     | '/_authenticated/dashboard/workspace'
     | '/_authenticated/dashboard/'
     | '/_authenticated/dashboard/admin/content'
@@ -943,9 +1019,11 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/ai-chat/$threadId'
     | '/_authenticated/dashboard/cde/$module'
     | '/_authenticated/dashboard/courses/$slug'
+    | '/_authenticated/dashboard/graduation/$tool'
     | '/_authenticated/dashboard/rooms/$roomId'
     | '/_authenticated/dashboard/sme/$service'
     | '/_authenticated/dashboard/startup/$service'
+    | '/_authenticated/dashboard/supervision/$ownerId'
     | '/lovable/email/queue/process'
     | '/_authenticated/dashboard/admin/'
     | '/_authenticated/dashboard/ai-chat/'
@@ -1075,11 +1153,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardWorkspaceRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/training': {
+      id: '/_authenticated/dashboard/training'
+      path: '/training'
+      fullPath: '/dashboard/training'
+      preLoaderRoute: typeof AuthenticatedDashboardTrainingRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/_authenticated/dashboard/teaching': {
       id: '/_authenticated/dashboard/teaching'
       path: '/teaching'
       fullPath: '/dashboard/teaching'
       preLoaderRoute: typeof AuthenticatedDashboardTeachingRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/supervision': {
+      id: '/_authenticated/dashboard/supervision'
+      path: '/supervision'
+      fullPath: '/dashboard/supervision'
+      preLoaderRoute: typeof AuthenticatedDashboardSupervisionRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/startup': {
@@ -1143,6 +1235,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/dashboard/privacy'
       preLoaderRoute: typeof AuthenticatedDashboardPrivacyRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/practice': {
+      id: '/_authenticated/dashboard/practice'
+      path: '/practice'
+      fullPath: '/dashboard/practice'
+      preLoaderRoute: typeof AuthenticatedDashboardPracticeRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/portfolio': {
@@ -1220,6 +1319,13 @@ declare module '@tanstack/react-router' {
       path: '/health'
       fullPath: '/dashboard/health'
       preLoaderRoute: typeof AuthenticatedDashboardHealthRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/graduation': {
+      id: '/_authenticated/dashboard/graduation'
+      path: '/graduation'
+      fullPath: '/dashboard/graduation'
+      preLoaderRoute: typeof AuthenticatedDashboardGraduationRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/g50': {
@@ -1397,6 +1503,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/dashboard/supervision/$ownerId': {
+      id: '/_authenticated/dashboard/supervision/$ownerId'
+      path: '/$ownerId'
+      fullPath: '/dashboard/supervision/$ownerId'
+      preLoaderRoute: typeof AuthenticatedDashboardSupervisionOwnerIdRouteImport
+      parentRoute: typeof AuthenticatedDashboardSupervisionRoute
+    }
     '/_authenticated/dashboard/startup/$service': {
       id: '/_authenticated/dashboard/startup/$service'
       path: '/$service'
@@ -1417,6 +1530,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/rooms/$roomId'
       preLoaderRoute: typeof AuthenticatedDashboardRoomsRoomIdRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/graduation/$tool': {
+      id: '/_authenticated/dashboard/graduation/$tool'
+      path: '/$tool'
+      fullPath: '/dashboard/graduation/$tool'
+      preLoaderRoute: typeof AuthenticatedDashboardGraduationToolRouteImport
+      parentRoute: typeof AuthenticatedDashboardGraduationRoute
     }
     '/_authenticated/dashboard/courses/$slug': {
       id: '/_authenticated/dashboard/courses/$slug'
@@ -1564,6 +1684,21 @@ const AuthenticatedDashboardCoursesRouteWithChildren =
     AuthenticatedDashboardCoursesRouteChildren,
   )
 
+interface AuthenticatedDashboardGraduationRouteChildren {
+  AuthenticatedDashboardGraduationToolRoute: typeof AuthenticatedDashboardGraduationToolRoute
+}
+
+const AuthenticatedDashboardGraduationRouteChildren: AuthenticatedDashboardGraduationRouteChildren =
+  {
+    AuthenticatedDashboardGraduationToolRoute:
+      AuthenticatedDashboardGraduationToolRoute,
+  }
+
+const AuthenticatedDashboardGraduationRouteWithChildren =
+  AuthenticatedDashboardGraduationRoute._addFileChildren(
+    AuthenticatedDashboardGraduationRouteChildren,
+  )
+
 interface AuthenticatedDashboardSmeRouteChildren {
   AuthenticatedDashboardSmeServiceRoute: typeof AuthenticatedDashboardSmeServiceRoute
 }
@@ -1594,6 +1729,21 @@ const AuthenticatedDashboardStartupRouteWithChildren =
     AuthenticatedDashboardStartupRouteChildren,
   )
 
+interface AuthenticatedDashboardSupervisionRouteChildren {
+  AuthenticatedDashboardSupervisionOwnerIdRoute: typeof AuthenticatedDashboardSupervisionOwnerIdRoute
+}
+
+const AuthenticatedDashboardSupervisionRouteChildren: AuthenticatedDashboardSupervisionRouteChildren =
+  {
+    AuthenticatedDashboardSupervisionOwnerIdRoute:
+      AuthenticatedDashboardSupervisionOwnerIdRoute,
+  }
+
+const AuthenticatedDashboardSupervisionRouteWithChildren =
+  AuthenticatedDashboardSupervisionRoute._addFileChildren(
+    AuthenticatedDashboardSupervisionRouteChildren,
+  )
+
 interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardAccountantRoute: typeof AuthenticatedDashboardAccountantRoute
   AuthenticatedDashboardAdminRoute: typeof AuthenticatedDashboardAdminRouteWithChildren
@@ -1616,6 +1766,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardEnrollmentsRoute: typeof AuthenticatedDashboardEnrollmentsRoute
   AuthenticatedDashboardEvaluationRoute: typeof AuthenticatedDashboardEvaluationRoute
   AuthenticatedDashboardG50Route: typeof AuthenticatedDashboardG50Route
+  AuthenticatedDashboardGraduationRoute: typeof AuthenticatedDashboardGraduationRouteWithChildren
   AuthenticatedDashboardHealthRoute: typeof AuthenticatedDashboardHealthRoute
   AuthenticatedDashboardInvestmentRoute: typeof AuthenticatedDashboardInvestmentRoute
   AuthenticatedDashboardInvoicesRoute: typeof AuthenticatedDashboardInvoicesRoute
@@ -1627,6 +1778,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardNotificationsRoute: typeof AuthenticatedDashboardNotificationsRoute
   AuthenticatedDashboardPayrollRoute: typeof AuthenticatedDashboardPayrollRoute
   AuthenticatedDashboardPortfolioRoute: typeof AuthenticatedDashboardPortfolioRoute
+  AuthenticatedDashboardPracticeRoute: typeof AuthenticatedDashboardPracticeRoute
   AuthenticatedDashboardPrivacyRoute: typeof AuthenticatedDashboardPrivacyRoute
   AuthenticatedDashboardProgressRoute: typeof AuthenticatedDashboardProgressRoute
   AuthenticatedDashboardQuizzesRoute: typeof AuthenticatedDashboardQuizzesRoute
@@ -1636,7 +1788,9 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardSchemaRoute: typeof AuthenticatedDashboardSchemaRoute
   AuthenticatedDashboardSmeRoute: typeof AuthenticatedDashboardSmeRouteWithChildren
   AuthenticatedDashboardStartupRoute: typeof AuthenticatedDashboardStartupRouteWithChildren
+  AuthenticatedDashboardSupervisionRoute: typeof AuthenticatedDashboardSupervisionRouteWithChildren
   AuthenticatedDashboardTeachingRoute: typeof AuthenticatedDashboardTeachingRoute
+  AuthenticatedDashboardTrainingRoute: typeof AuthenticatedDashboardTrainingRoute
   AuthenticatedDashboardWorkspaceRoute: typeof AuthenticatedDashboardWorkspaceRoute
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
   AuthenticatedDashboardRoomsRoomIdRoute: typeof AuthenticatedDashboardRoomsRoomIdRoute
@@ -1676,6 +1830,8 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
     AuthenticatedDashboardEvaluationRoute:
       AuthenticatedDashboardEvaluationRoute,
     AuthenticatedDashboardG50Route: AuthenticatedDashboardG50Route,
+    AuthenticatedDashboardGraduationRoute:
+      AuthenticatedDashboardGraduationRouteWithChildren,
     AuthenticatedDashboardHealthRoute: AuthenticatedDashboardHealthRoute,
     AuthenticatedDashboardInvestmentRoute:
       AuthenticatedDashboardInvestmentRoute,
@@ -1691,6 +1847,7 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
       AuthenticatedDashboardNotificationsRoute,
     AuthenticatedDashboardPayrollRoute: AuthenticatedDashboardPayrollRoute,
     AuthenticatedDashboardPortfolioRoute: AuthenticatedDashboardPortfolioRoute,
+    AuthenticatedDashboardPracticeRoute: AuthenticatedDashboardPracticeRoute,
     AuthenticatedDashboardPrivacyRoute: AuthenticatedDashboardPrivacyRoute,
     AuthenticatedDashboardProgressRoute: AuthenticatedDashboardProgressRoute,
     AuthenticatedDashboardQuizzesRoute: AuthenticatedDashboardQuizzesRoute,
@@ -1701,7 +1858,10 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
     AuthenticatedDashboardSmeRoute: AuthenticatedDashboardSmeRouteWithChildren,
     AuthenticatedDashboardStartupRoute:
       AuthenticatedDashboardStartupRouteWithChildren,
+    AuthenticatedDashboardSupervisionRoute:
+      AuthenticatedDashboardSupervisionRouteWithChildren,
     AuthenticatedDashboardTeachingRoute: AuthenticatedDashboardTeachingRoute,
+    AuthenticatedDashboardTrainingRoute: AuthenticatedDashboardTrainingRoute,
     AuthenticatedDashboardWorkspaceRoute: AuthenticatedDashboardWorkspaceRoute,
     AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
     AuthenticatedDashboardRoomsRoomIdRoute:

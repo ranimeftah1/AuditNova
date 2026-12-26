@@ -10,7 +10,7 @@ type YearTuple = [number, number, number, number, number];
 type Keys<R, V> = { [K in keyof R]: R[K] extends V ? K : never }[keyof R] & string;
 
 export type Column<R> =
-  | { kind: "text"; key: Keys<R, string>; label: string; hint?: string }
+  | { kind: "text"; key: Keys<R, string>; label: string; hint?: string; maxLength?: number }
   | { kind: "number"; key: Keys<R, number>; label: string; min?: number; max?: number }
   | { kind: "years"; key: Keys<R, YearTuple>; max?: number }
   | { kind: "result"; label: string; of: (row: R) => ReactNode };
@@ -121,7 +121,7 @@ export function RowTable<R extends object>({
                   {c.kind === "text" ? (
                     <Input
                       dir="auto"
-                      maxLength={120}
+                      maxLength={c.maxLength ?? 120}
                       placeholder={c.hint}
                       value={row[c.key] as unknown as string}
                       onChange={(e) => set(i, { [c.key]: e.target.value } as Partial<R>)}

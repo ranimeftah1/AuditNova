@@ -43,6 +43,7 @@ import { exportG50Excel, exportG50Pdf } from "@/lib/tax/export-g50-pdf";
 import { useOwnerArg, useActingClient } from "@/lib/acting-client";
 import { requestG50Approval } from "@/lib/client-access.functions";
 import { tr } from "@/lib/tr";
+import { fmtMoney as fmt } from "@/lib/format-time";
 
 const STATUS_LABELS: Record<string, string> = {
   draft: "مسودة",
@@ -62,13 +63,6 @@ export const Route = createFileRoute("/_authenticated/dashboard/g50")({
   }),
   component: G50Page,
 });
-
-const fmt = (n: number) =>
-  new Intl.NumberFormat("ar-DZ", {
-    style: "currency",
-    currency: "DZD",
-    maximumFractionDigits: 0,
-  }).format(n);
 
 const emptyTva = (): TvaLineInput => ({
   label: "",

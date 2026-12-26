@@ -6,6 +6,7 @@ import { chapterFigure, ChapterPreview } from "@/components/memo/ChapterPreview"
 import { SHORT_NAMES } from "@/components/memo/chapters";
 import { useProjectMemo } from "@/components/memo/memo-context";
 import { ProjectCard } from "@/components/memo/ProjectCard";
+import { SupervisorCard } from "@/components/student/SupervisorCard";
 import { MEMO_CHAPTERS } from "@/lib/memo/content";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
@@ -121,6 +122,9 @@ export function MemoHub() {
           );
         })}
       </ol>
+      <div className="max-w-md">
+        <SupervisorCard />
+      </div>
     </div>
   );
 }
