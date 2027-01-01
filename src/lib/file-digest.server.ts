@@ -22,7 +22,9 @@ export async function readFileDigest(
     allRows((from, to) =>
       db
         .from("tax_invoices")
-        .select("id,invoice_type,invoice_date,due_date,nature,seller_name,buyer_name,totals")
+        .select(
+          "id,invoice_type,invoice_date,due_date,nature,credit_of,seller_name,buyer_name,totals",
+        )
         .eq("user_id", owner)
         .gte("invoice_date", `${year - 2}-01-01`)
         .lte("invoice_date", today)

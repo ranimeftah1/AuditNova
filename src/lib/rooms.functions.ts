@@ -4,7 +4,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { INVOICE_NATURES } from "@/lib/tax/constants";
-import { calcG50, type G50Input, type G50Result, type InvoiceTotals } from "@/lib/tax/calculations";
+import {
+  calcG50,
+  signOf,
+  type G50Input,
+  type G50Result,
+  type InvoiceTotals,
+} from "@/lib/tax/calculations";
 import { monthEnd, periodKey } from "@/lib/tax/journal";
 import { readG50Month, resolveOwner, saveG50For, saveInvoiceFor } from "@/lib/tax.functions";
 import { decideApprovalFor, requestApprovalFor } from "@/lib/client-access.functions";
@@ -531,7 +537,9 @@ export const getRoomFile = createServerFn({ method: "GET" })
     if (editor) {
       const { data: rows, error } = await context.supabase
         .from("tax_invoices")
-        .select("id,invoice_number,invoice_date,invoice_type,seller_name,buyer_name,totals")
+        .select(
+          "id,credit_of,invoice_number,invoice_date,invoice_type,seller_name,buyer_name,totals",
+        )
         .eq("user_id", owner)
         .gte("invoice_date", `${periodKey(year, g.period.first)}-01`)
         .lte("invoice_date", monthEnd(year, g.period.last))
@@ -546,8 +554,8 @@ export const getRoomFile = createServerFn({ method: "GET" })
           date: r.invoice_date,
           type: r.invoice_type as "sale" | "purchase",
           party: (r.invoice_type === "purchase" ? r.seller_name : r.buyer_name) ?? "",
-          ht: totals?.totalHt ?? 0,
-          tva: totals?.totalTva ?? 0,
+          ht: signOf(r) * (totals?.totalHt ?? 0),
+          tva: signOf(r) * (totals?.totalTva ?? 0),
         };
       });
     }

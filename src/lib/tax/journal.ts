@@ -5,6 +5,7 @@
  */
 import {
   roundDzd,
+  signOf,
   toPay,
   type G50Result,
   type InvoiceTotals,
@@ -61,6 +62,8 @@ export type InvoiceForEntry = {
   nature: InvoiceNature;
   counterparty: string;
   totals: InvoiceTotals;
+  /** A credit note: the same accounts, the other way round. */
+  credit?: boolean;
 };
 
 /** Suppliers of assets have their own account (404). */
@@ -89,8 +92,18 @@ export function buildInvoiceEntry(inv: InvoiceForEntry): BuiltEntry {
   return {
     entry_date: inv.invoice_date,
     reference: inv.invoice_number,
-    description: `${inv.invoice_type === "sale" ? "Facture de vente" : "Facture d'achat"} ${inv.invoice_number} — ${inv.counterparty}`,
-    lines: nonZero(lines),
+    description: `${
+      inv.credit
+        ? inv.invoice_type === "sale"
+          ? "Avoir accordé"
+          : "Avoir reçu"
+        : inv.invoice_type === "sale"
+          ? "Facture de vente"
+          : "Facture d'achat"
+    } ${inv.invoice_number} — ${inv.counterparty}`,
+    lines: nonZero(
+      inv.credit ? lines.map((l) => ({ ...l, debit: l.credit, credit: l.debit })) : lines,
+    ),
   };
 }
 
@@ -196,6 +209,7 @@ export function creditFromPrevious(computed: unknown): number {
 type InvoiceForG50 = {
   id?: string;
   invoice_type: string;
+  credit_of?: string | null;
   totals: unknown;
 };
 type SlipForG50 = {
@@ -219,7 +233,7 @@ export function deriveG50Sources(invoices: InvoiceForG50[], slips: SlipForG50[])
     const lines = (totals?.lines ?? []) as InvoiceTotals["lines"];
     for (const l of lines) {
       const k = `${type}:${l.tvaRateKey}`;
-      bases.set(k, roundDzd((bases.get(k) ?? 0) + Number(l.ht)));
+      bases.set(k, roundDzd((bases.get(k) ?? 0) + signOf(inv) * Number(l.ht)));
       if (inv.id) papers.set(k, (papers.get(k) ?? new Set<string>()).add(inv.id));
     }
   }
@@ -228,12 +242,14 @@ export function deriveG50Sources(invoices: InvoiceForG50[], slips: SlipForG50[])
     for (const rateKey of RATE_ORDER) {
       const baseHt = bases.get(`${type}:${rateKey}`);
       if (baseHt === undefined) continue;
-      const what = type === "collectee" ? "مبيعات الشهر" : "مشتريات الشهر";
+      // More taken away than invoiced: the difference counts on the other side.
+      const over = baseHt < 0;
+      const what = over ? "فواتير إنقاص" : type === "collectee" ? "مبيعات الشهر" : "مشتريات الشهر";
       tvaLines.push({
         label: `${what} — ${RATE_LABEL[rateKey]}`,
-        baseHt,
+        baseHt: Math.abs(baseHt),
         rateKey,
-        type,
+        type: over ? (type === "collectee" ? "deductible" : "collectee") : type,
         source: "invoices",
         ...(papers.has(`${type}:${rateKey}`)
           ? { invoiceIds: [...papers.get(`${type}:${rateKey}`)!] }

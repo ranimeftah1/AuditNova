@@ -8,6 +8,7 @@ import {
   g50Deadline,
   g50Span,
   roundDzd,
+  signOf,
   type G50Input,
   type InvoiceTotals,
 } from "@/lib/tax/calculations";
@@ -16,7 +17,7 @@ import type { ReviewFacts, ReviewInvoice } from "@/lib/tax/g50-review";
 import { monthEnd, periodKey } from "@/lib/tax/journal";
 
 const COLUMNS =
-  "id,invoice_number,invoice_type,invoice_date,created_at,payment_method,seller_name,seller_nif,seller_rc,seller_address,buyer_name,buyer_nif,buyer_rc,buyer_address,totals";
+  "id,credit_of,invoice_number,invoice_type,invoice_date,created_at,payment_method,seller_name,seller_nif,seller_rc,seller_address,buyer_name,buyer_nif,buyer_rc,buyer_address,totals";
 const today = () => new Date(Date.now() + 3_600_000).toISOString().slice(0, 10);
 
 /** What the review of a return needs, read with the rights of the caller. */
@@ -81,9 +82,9 @@ export const getG50Review = createServerFn({ method: "GET" })
         rc: buy ? i.seller_rc : i.buyer_rc,
         address: buy ? i.seller_address : i.buyer_address,
         method: i.payment_method,
-        ht: Number(t?.totalHt ?? 0),
-        tva: Number(t?.totalTva ?? 0),
-        ttc: Number(t?.totalTtc ?? 0),
+        ht: signOf(i) * Number(t?.totalHt ?? 0),
+        tva: signOf(i) * Number(t?.totalTva ?? 0),
+        ttc: signOf(i) * Number(t?.totalTtc ?? 0),
         exempt: roundDzd(
           (t?.lines ?? [])
             .filter((l) => l.tvaRateKey === "exempt")
@@ -126,7 +127,7 @@ export const getG50Review = createServerFn({ method: "GET" })
     };
     const omitted = tax.vat
       ? old.filter((i) => {
-          if (i.type !== "purchase" || i.vatLost || !i.tva || counted.has(i.id)) return false;
+          if (i.type !== "purchase" || i.vatLost || i.tva <= 0 || counted.has(i.id)) return false;
           const its = returnOf(i.date);
           return Boolean(its && (its.listed || i.createdAt > its.savedAt));
         })

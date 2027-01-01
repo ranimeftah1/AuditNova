@@ -7,6 +7,7 @@ export async function eraseTraining(db: SupabaseClient<Database>, userId: string
   for (const table of [
     // First, or a closed month would keep its papers. Payments go with their invoice.
     "month_closings",
+    "company_assets",
     "tax_invoices",
     "payroll_slips",
     "g50_declarations",

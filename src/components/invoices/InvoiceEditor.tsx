@@ -80,10 +80,12 @@ export function InvoiceEditor({
   const lines = f.lines
     .filter((l) => l.description.trim() || l.unitPrice)
     .map((l) => (noVat ? { ...l, tvaRateKey: "exempt" as const } : l));
+  const credit = Boolean(f.credit_of);
   const totals = calcInvoiceTotals(lines, {
-    cash: f.payment_method === "cash",
+    cash: !credit && f.payment_method === "cash",
     purchase: !sale,
     vatLost: !sale && isIfu(company?.tax_regime),
+    date: f.invoice_date,
   });
   const entry = buildInvoiceEntry({
     invoice_number: f.invoice_number,
@@ -92,6 +94,7 @@ export function InvoiceEditor({
     nature: f.nature,
     counterparty: f.party_name || "—",
     totals,
+    credit,
   });
 
   const errors = {
@@ -106,7 +109,7 @@ export function InvoiceEditor({
       (lines.some((l) => !l.description.trim()) && tr("كل سطر يحتاج وصفاً.")),
   };
   const blocked = Object.values(errors).some(Boolean);
-  const card = sale ? missingFromCard(company) : [];
+  const card = sale && !credit ? missingFromCard(company) : [];
 
   const save = useMutation({
     mutationFn: () => {
@@ -128,7 +131,8 @@ export function InvoiceEditor({
         invoice_type: f.invoice_type,
         nature: f.nature,
         due_date: f.due_date || null,
-        payment_method: f.payment_method || null,
+        payment_method: credit ? null : f.payment_method || null,
+        credit_of: f.credit_of ?? null,
         seller_name: seller.name,
         seller_nif: seller.nif,
         seller_address: seller.address,
@@ -170,12 +174,24 @@ export function InvoiceEditor({
       className="space-y-6 rounded-xl border bg-card p-5"
     >
       <h2 className="text-lg font-bold">
-        {f.id ? tr("تعديل الفاتورة {{v0}}", { v0: f.invoice_number }) : tr("فاتورة جديدة")}
+        {credit
+          ? tr("فاتورة إنقاص (avoir) للفاتورة {{v0}}", { v0: f.corrects ?? "" })
+          : f.id
+            ? tr("تعديل الفاتورة {{v0}}", { v0: f.invoice_number })
+            : tr("فاتورة جديدة")}
       </h2>
+      {credit && (
+        <p className="text-muted-foreground">
+          {tr(
+            "اترك ما أُلغي أو رُدّ فقط، بكميته وسعره. الفاتورة الأصلية تبقى كما سُلّمت، وهذه تُنقص منها.",
+          )}
+        </p>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Field id="type" label={tr("النوع")}>
           <Select
+            disabled={credit}
             value={f.invoice_type}
             onValueChange={(v) =>
               v &&
@@ -238,56 +254,60 @@ export function InvoiceEditor({
             onChange={(e) => e.target.value && patch({ invoice_date: e.target.value })}
           />
         </Field>
-        <Field id="due" label={tr("أجل الدفع")} error={errors.due}>
-          <Input
-            id="due"
-            type="date"
-            aria-invalid={Boolean(errors.due)}
-            value={f.due_date}
-            onChange={(e) => patch({ due_date: e.target.value })}
-          />
-          <div className="mt-1 flex gap-3 text-sm">
-            {[0, 30, 60].map((n) => (
-              <button
-                key={n}
-                type="button"
-                className="rounded font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                onClick={() => patch({ due_date: addDays(f.invoice_date, n) })}
+        {!credit && (
+          <>
+            <Field id="due" label={tr("أجل الدفع")} error={errors.due}>
+              <Input
+                id="due"
+                type="date"
+                aria-invalid={Boolean(errors.due)}
+                value={f.due_date}
+                onChange={(e) => patch({ due_date: e.target.value })}
+              />
+              <div className="mt-1 flex gap-3 text-sm">
+                {[0, 30, 60].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    className="rounded font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    onClick={() => patch({ due_date: addDays(f.invoice_date, n) })}
+                  >
+                    {n === 0 ? tr("نفس اليوم") : tr("{{v0}} يوماً", { v0: n })}
+                  </button>
+                ))}
+              </div>
+            </Field>
+            <Field
+              id="method"
+              label={tr("طريقة الدفع")}
+              help={
+                f.payment_method !== "cash"
+                  ? undefined
+                  : totals.vatLost && !isIfu(company?.tax_regime)
+                    ? tr(
+                        "فوق 1 000 000 دج نقداً، TVA لا تُخصم وتدخل في التكلفة (المادة 30). إن دُفع المبلغ في حساب المورّد فاختر «تحويل».",
+                      )
+                    : tr("الدفع نقداً يضيف طابع المخالصة (المادة 100 من قانون الطابع).")
+              }
+            >
+              <Select
+                value={f.payment_method}
+                onValueChange={(v) => v && patch({ payment_method: v as PaymentMethod })}
               >
-                {n === 0 ? tr("نفس اليوم") : tr("{{v0}} يوماً", { v0: n })}
-              </button>
-            ))}
-          </div>
-        </Field>
-        <Field
-          id="method"
-          label={tr("طريقة الدفع")}
-          help={
-            f.payment_method !== "cash"
-              ? undefined
-              : totals.vatLost && !isIfu(company?.tax_regime)
-                ? tr(
-                    "فوق 1 000 000 دج نقداً، TVA لا تُخصم وتدخل في التكلفة (المادة 30). إن دُفع المبلغ في حساب المورّد فاختر «تحويل».",
-                  )
-                : tr("الدفع نقداً يضيف طابع المخالصة (المادة 100 من قانون الطابع).")
-          }
-        >
-          <Select
-            value={f.payment_method}
-            onValueChange={(v) => v && patch({ payment_method: v as PaymentMethod })}
-          >
-            <SelectTrigger id="method">
-              <SelectValue placeholder={tr("اختر")} />
-            </SelectTrigger>
-            <SelectContent>
-              {PAYMENT_METHODS.map((m) => (
-                <SelectItem key={m} value={m}>
-                  {tr(METHOD_NAMES[m])}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Field>
+                <SelectTrigger id="method">
+                  <SelectValue placeholder={tr("اختر")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {PAYMENT_METHODS.map((m) => (
+                    <SelectItem key={m} value={m}>
+                      {tr(METHOD_NAMES[m])}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+          </>
+        )}
       </div>
 
       <fieldset className="grid gap-4 border-t pt-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -467,7 +487,12 @@ export function InvoiceEditor({
           {(totals.stampDuty ?? 0) > 0 && (
             <Sum label={tr("طابع المخالصة")} n={totals.stampDuty ?? 0} />
           )}
-          <Sum label={tr("المبلغ الواجب دفعه")} n={toPay(totals)} paper={paper?.toPay} strong />
+          <Sum
+            label={credit ? tr("المبلغ الذي يُنقَص") : tr("المبلغ الواجب دفعه")}
+            n={toPay(totals)}
+            paper={paper?.toPay}
+            strong
+          />
         </dl>
       </div>
 

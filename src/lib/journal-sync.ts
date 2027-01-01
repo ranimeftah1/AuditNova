@@ -20,7 +20,7 @@ import {
 } from "@/lib/tax/journal";
 
 type Db = SupabaseClient<Database>;
-type SourceType = "invoice" | "payroll" | "g50" | "payment" | "stock";
+type SourceType = "invoice" | "payroll" | "g50" | "payment" | "stock" | "assets";
 
 export async function writeSourceEntry(
   db: Db,
@@ -47,6 +47,7 @@ type InvoiceRow = {
   invoice_date: string;
   invoice_type: string;
   nature?: string | null;
+  credit_of?: string | null;
   seller_name: string;
   buyer_name: string;
   totals: unknown;
@@ -61,6 +62,7 @@ export async function syncInvoiceEntry(db: Db, owner: string, inv: InvoiceRow) {
     nature: (inv.nature ?? "goods") as InvoiceNature,
     counterparty: type === "sale" ? inv.buyer_name : inv.seller_name,
     totals: inv.totals as InvoiceTotals,
+    credit: Boolean(inv.credit_of),
   });
   await writeSourceEntry(db, owner, "invoice", inv.id, inv.id, built);
 }
@@ -160,7 +162,7 @@ export async function syncAllEntries(db: Db, owner: string) {
     db
       .from("tax_invoices")
       .select(
-        "id, invoice_number, invoice_date, invoice_type, nature, seller_name, buyer_name, totals",
+        "id, invoice_number, invoice_date, invoice_type, nature, credit_of, seller_name, buyer_name, totals",
       )
       .eq("user_id", owner)
       .limit(1000),

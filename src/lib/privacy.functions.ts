@@ -58,6 +58,8 @@ const OWNED: [table: string, column: string][] = [
   ["scf_accounts", "user_id"],
   ["scf_journal_entries", "user_id"],
   ["month_closings", "user_id"],
+  ["company_assets", "user_id"],
+  ["activity_log", "owner_id"],
   ["ifu_years", "user_id"],
   ["deadline_marks", "user_id"],
   ["audit_reports", "user_id"],

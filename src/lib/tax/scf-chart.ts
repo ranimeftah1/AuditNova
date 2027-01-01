@@ -29,6 +29,15 @@ export const SCF_CHART: [code: string, fr: string, ar: string][] = [
   ["275", "Dépôts et cautionnements versés", "ودائع وكفالات مدفوعة"],
   ["280", "Amortissement des immobilisations incorporelles", "اهتلاك التثبيتات المعنوية"],
   ["281", "Amortissement des immobilisations corporelles", "اهتلاك التثبيتات العينية"],
+  ["2804", "Amortissement des logiciels", "اهتلاك البرمجيات"],
+  ["2805", "Amortissement des concessions, brevets et licences", "اهتلاك البراءات والرخص"],
+  ["2813", "Amortissement des constructions", "اهتلاك المباني"],
+  ["2815", "Amortissement du matériel et outillage", "اهتلاك المعدات والأدوات"],
+  [
+    "2818",
+    "Amortissement des autres immobilisations corporelles",
+    "اهتلاك التثبيتات العينية الأخرى",
+  ],
   ["29", "Pertes de valeur sur immobilisations", "خسائر القيمة عن التثبيتات"],
   ["30", "Stocks de marchandises", "المخزون من البضائع"],
   ["31", "Matières premières et fournitures", "المواد الأولية واللوازم"],
@@ -154,6 +163,13 @@ export const SCF_CHART: [code: string, fr: string, ar: string][] = [
     "استرجاعات خسائر القيمة، الأصول الجارية",
   ],
 ];
+
+/** French names: the company's own first, then those of the chart. */
+export const accountNames = (own: { code: string; label: string }[]) =>
+  new Map([
+    ...SCF_CHART.map(([code, fr]) => [code, fr] as const),
+    ...own.map((a) => [a.code, a.label] as const),
+  ]);
 
 const AR = new Map(SCF_CHART.map(([code, , ar]) => [code, ar]));
 /** The Arabic name of an account, when it is one of the chart's. */

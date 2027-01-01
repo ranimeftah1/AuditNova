@@ -56,10 +56,11 @@ const blank = (number: string): InvoiceForm => ({
   lines: [emptyLine()],
 });
 
-const formOf = ({ invoice: i }: InvoiceView): InvoiceForm => {
+const formOf = ({ invoice: i, corrects }: InvoiceView): InvoiceForm => {
   const sale = isSale(i);
   return {
     id: i.id,
+    ...(i.credit_of ? { credit_of: i.credit_of, corrects: corrects?.invoice_number ?? "" } : {}),
     invoice_type: sale ? "sale" : "purchase",
     nature: i.nature as InvoiceNature,
     invoice_number: i.invoice_number,
@@ -74,6 +75,19 @@ const formOf = ({ invoice: i }: InvoiceView): InvoiceForm => {
     lines: (i.lines as InvoiceLineInput[] | null) ?? [emptyLine()],
   };
 };
+
+/** A credit note starts as a copy of its invoice: what stays valid is removed from it. */
+const creditOf = (v: InvoiceView, number: string): InvoiceForm => ({
+  ...formOf(v),
+  id: undefined,
+  credit_of: v.invoice.id,
+  corrects: v.invoice.invoice_number,
+  // A supplier gives his own number to the credit note he sends.
+  invoice_number: isSale(v.invoice) ? number : "",
+  invoice_date: todayIso(),
+  due_date: "",
+  payment_method: "",
+});
 
 function InvoicesPage() {
   const qc = useQueryClient();
@@ -176,7 +190,11 @@ function InvoicesPage() {
             </div>
           )}
           <InvoiceEditor
-            key={papers.active ? `paper-${papers.at}` : (form.id ?? form.invoice_number)}
+            key={
+              papers.active
+                ? `paper-${papers.at}`
+                : (form.id ?? form.credit_of ?? form.invoice_number)
+            }
             start={form}
             company={company}
             paper={papers.paper?.totals}
@@ -203,6 +221,7 @@ function InvoicesPage() {
             onEdit={(v) => open(formOf(v))}
             onPay={setPaying}
             onRemind={setReminding}
+            onCredit={(v) => open(creditOf(v, data.nextCredit))}
             changed={refresh}
           />
           {data.invoices.length >= 500 && (

@@ -4,6 +4,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { FileSpreadsheet, Loader2, RefreshCw } from "lucide-react";
 import { AccountsTab } from "@/components/books/AccountsTab";
+import { AssetsTab } from "@/components/books/AssetsTab";
+import { AuditTab } from "@/components/books/AuditTab";
 import { BalanceTab } from "@/components/books/BalanceTab";
 import { ClosingTab } from "@/components/books/ClosingTab";
 import { exportBooks } from "@/components/books/export-books";
@@ -26,6 +28,7 @@ import { readBooks } from "@/lib/books.functions";
 import { useCompany } from "@/lib/use-company";
 import { fmtMonth } from "@/lib/format-time";
 import { generateEntriesFromData, initScfAccounts } from "@/lib/tax.functions";
+import { useTrainingStart } from "@/lib/student/use-training-start";
 import { tr } from "@/lib/tr";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 
@@ -42,8 +45,10 @@ function ScfPage() {
   const qc = useQueryClient();
   const ownerArg = useOwnerArg();
   const thisYear = new Date().getFullYear();
-  const [year, setYear] = useState(thisYear);
+  // In January the books at work are those of the year that has just ended.
+  const [year, setYear] = useState(new Date().getMonth() === 0 ? thisYear - 1 : thisYear);
   const [month, setMonth] = useState(0);
+  useTrainingStart((y) => setYear(y));
   const readFn = useTypedServerFn(readBooks);
   const initFn = useTypedServerFn(initScfAccounts);
   const generateFn = useTypedServerFn(generateEntriesFromData);
@@ -94,6 +99,8 @@ function ScfPage() {
     ["balance", tr("ميزان المراجعة")],
     ["statements", tr("النتيجة والميزانية")],
     ["closing", tr("إقفال الشهر")],
+    ["assets", tr("التثبيتات")],
+    ["audit", tr("ملف المراقبة")],
     ["accounts", tr("الحسابات")],
   ] as const;
 
@@ -198,6 +205,12 @@ function ScfPage() {
           </TabsContent>
           <TabsContent value="closing" className="mt-4">
             <ClosingTab books={books} refresh={refresh} />
+          </TabsContent>
+          <TabsContent value="assets" className="mt-4">
+            <AssetsTab year={year} refresh={refresh} />
+          </TabsContent>
+          <TabsContent value="audit" className="mt-4">
+            <AuditTab books={books} year={year} />
           </TabsContent>
           <TabsContent value="accounts" className="mt-4">
             <AccountsTab books={books} refresh={refresh} />

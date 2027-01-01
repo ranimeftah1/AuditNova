@@ -76,6 +76,8 @@ const InvoiceSchema = z.object({
   invoice_number: z.string().min(1).max(50),
   invoice_date: z.string().date(),
   invoice_type: z.enum(["sale", "purchase"]).default("sale"),
+  /** A credit note: the invoice it corrects. */
+  credit_of: z.string().uuid().optional().nullable(),
   nature: z.enum(INVOICE_NATURES).default("goods"),
   seller_name: z.string().min(1).max(200),
   seller_nif: z.string().max(50).optional().nullable(),
@@ -237,7 +239,18 @@ export const listInvoices = createServerFn({ method: "GET" })
   .handler(async ({ data: input, context }) => {
     const owner = await resolveOwner(context, input.ownerId);
     const db = context.supabase;
-    const [invoices, payments, last] = await Promise.all([
+    const lastOf = (credit: boolean) => {
+      const q = db
+        .from("tax_invoices")
+        .select("invoice_number")
+        .eq("user_id", owner)
+        .eq("invoice_type", "sale");
+      return (credit ? q.not("credit_of", "is", null) : q.is("credit_of", null))
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+    };
+    const [invoices, payments, last, lastCredit] = await Promise.all([
       db
         .from("tax_invoices")
         .select("*")
@@ -251,16 +264,10 @@ export const listInvoices = createServerFn({ method: "GET" })
         .eq("user_id", owner)
         .order("paid_on")
         .limit(1000),
-      db
-        .from("tax_invoices")
-        .select("invoice_number")
-        .eq("user_id", owner)
-        .eq("invoice_type", "sale")
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle(),
+      lastOf(false),
+      lastOf(true),
     ]);
-    for (const r of [invoices, payments, last]) if (r.error) dbFail(r.error.message);
+    for (const r of [invoices, payments, last, lastCredit]) if (r.error) dbFail(r.error.message);
     const year = new Date(Date.now() + 3_600_000).getUTCFullYear();
     const { workersAi } = await import("@/lib/workers-ai.server");
     return {
@@ -269,18 +276,75 @@ export const listInvoices = createServerFn({ method: "GET" })
       invoices: invoices.data ?? [],
       payments: payments.data ?? [],
       nextNumber: nextInvoiceNumber(last.data?.invoice_number, year),
+      /** Credit notes have their own series. */
+      nextCredit: nextInvoiceNumber(lastCredit.data?.invoice_number ?? "AV-2000-0000", year),
     };
   });
+
+/** What is left to take away from an invoice, and how its TVA was counted. */
+async function readCorrected(
+  db: SupabaseClient<Database>,
+  owner: string,
+  id: string,
+  except?: string,
+) {
+  let credits = db.from("tax_invoices").select("totals").eq("user_id", owner).eq("credit_of", id);
+  if (except) credits = credits.neq("id", except);
+  const [invoice, others] = await Promise.all([
+    db
+      .from("tax_invoices")
+      .select("invoice_date,invoice_type,credit_of,totals")
+      .eq("id", id)
+      .eq("user_id", owner)
+      .maybeSingle(),
+    credits,
+  ]);
+  if (invoice.error) dbFail(invoice.error.message);
+  if (others.error) dbFail(others.error.message);
+  const ttc = (t: unknown) => Number((t as InvoiceTotals | null)?.totalTtc ?? 0);
+  return {
+    invoice: invoice.data,
+    credited: roundDzd((others.data ?? []).reduce((s, c) => s + ttc(c.totals), 0)),
+    total: ttc(invoice.data?.totals),
+  };
+}
 
 /** Creates or updates an invoice and its journal entry. */
 export async function saveInvoiceFor(context: Ctx, data: z.output<typeof InvoiceSchema>) {
   const owner = await resolveOwner(context, data.ownerId);
   const { vat } = await readCompanyTax(context.supabase, owner);
-  const totals = calcInvoiceTotals(data.lines, {
-    cash: data.payment_method === "cash",
-    purchase: data.invoice_type === "purchase",
-    vatLost: !vat && data.invoice_type === "purchase",
-  });
+  const original = data.credit_of
+    ? await readCorrected(context.supabase, owner, data.credit_of, data.id)
+    : null;
+  const totals = calcInvoiceTotals(
+    data.lines,
+    original
+      ? // The TVA goes back the way it came; no money changes hands on the paper itself.
+        { vatLost: Boolean((original.invoice?.totals as InvoiceTotals | null)?.vatLost) }
+      : {
+          cash: data.payment_method === "cash",
+          purchase: data.invoice_type === "purchase",
+          vatLost: !vat && data.invoice_type === "purchase",
+          date: data.invoice_date,
+        },
+  );
+  if (original) {
+    const { invoice } = original;
+    if (!invoice || invoice.credit_of || invoice.invoice_type !== data.invoice_type) {
+      throw new Error("الفاتورة الأصلية غير موجودة.");
+    }
+    if (data.invoice_date < invoice.invoice_date) {
+      throw new Error("تاريخ فاتورة الإنقاص قبل تاريخ الفاتورة الأصلية.");
+    }
+    if (totals.totalTtc > original.total - original.credited + 0.01) {
+      throw new Error("المبلغ أكبر مما بقي على الفاتورة الأصلية. أنقص الكمية أو السعر.");
+    }
+  } else if (data.id) {
+    const own = await readCorrected(context.supabase, owner, data.id);
+    if (own.credited > totals.totalTtc + 0.01) {
+      throw new Error("عليها فاتورة إنقاص أكبر من مبلغها الجديد. عدّل فاتورة الإنقاص أولاً.");
+    }
+  }
   if (data.due_date && data.due_date < data.invoice_date) {
     throw new Error("أجل الدفع قبل تاريخ الفاتورة. صحّح أحدهما.");
   }
@@ -346,6 +410,12 @@ export const deleteInvoice = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const owner = await resolveOwner(context, data.ownerId);
+    const { count, error: credits } = await context.supabase
+      .from("tax_invoices")
+      .select("id", { count: "exact", head: true })
+      .eq("credit_of", data.id);
+    if (credits) dbFail(credits.message);
+    if (count) throw new Error("لهذه الفاتورة فاتورة إنقاص. احذف فاتورة الإنقاص أولاً.");
     const { error } = await context.supabase
       .from("tax_invoices")
       .delete()
@@ -632,7 +702,7 @@ export const upsertJournalEntry = createServerFn({ method: "POST" })
       })
       .select()
       .single();
-    if (entryErr) throw new Error(entryErr.message);
+    if (entryErr) dbFail(entryErr.message);
     const lines = data.lines.map((l, i) => ({
       entry_id: entry.id,
       account_code: l.account_code,
@@ -642,21 +712,25 @@ export const upsertJournalEntry = createServerFn({ method: "POST" })
       position: i,
     }));
     const { error: linesErr } = await context.supabase.from("scf_journal_lines").insert(lines);
-    if (linesErr) throw new Error(linesErr.message);
+    if (linesErr) {
+      // An entry without its lines would stay in the journal for nothing.
+      await context.supabase.from("scf_journal_entries").delete().eq("id", entry.id);
+      dbFail(linesErr.message);
+    }
     return { entry };
   });
 
-/**
- * Everything the G50 page needs for one return: the saved declaration (if any), the
- * lines built from the invoices and payslips of its month or quarter, and the TVA
- * credit brought forward from the return before it.
- */
 /** Invoices of earlier months that a saved return brought back on its own line. */
 export const broughtBack = (input: unknown): string[] =>
   ((input as G50Input | null)?.tvaLines ?? [])
     .filter((l) => l.source !== "invoices")
     .flatMap((l) => l.invoiceIds ?? []);
 
+/**
+ * Everything the G50 page needs for one return: the saved declaration (if any), the
+ * lines built from the invoices and payslips of its month or quarter, and the TVA
+ * credit brought forward from the return before it.
+ */
 export async function readG50Month(
   db: SupabaseClient<Database>,
   owner: string,
@@ -676,7 +750,7 @@ export async function readG50Month(
     allRows((a, b) =>
       db
         .from("tax_invoices")
-        .select("id, invoice_type, totals")
+        .select("id, invoice_type, credit_of, totals")
         .eq("user_id", owner)
         .gte("invoice_date", `${periodKey(year, first)}-01`)
         .lte("invoice_date", monthEnd(year, last))

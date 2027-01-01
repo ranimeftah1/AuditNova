@@ -14558,5 +14558,573 @@
  "في هذا التصريح تسبيق على ضريبة الأرباح، وضريبة السنة المرجعية فارغة. اكتبها في خانة التسبيقات، إلا إذا كنت معفى.": {
   "fr": "Cette déclaration comporte un acompte sur l'impôt sur les bénéfices, et l'impôt de l'année de référence est vide. Saisissez-le dans la case des acomptes, sauf si vous êtes exonéré.",
   "en": "This return carries an advance on the tax on profit, and the tax of the reference year is empty. Enter it in the advances field, unless you are exempt."
+ },
+ "أضاف تثبيتاً": {
+  "fr": "a ajouté une immobilisation",
+  "en": "added an asset"
+ },
+ "عدّل تثبيتاً": {
+  "fr": "a modifié une immobilisation",
+  "en": "changed an asset"
+ },
+ "حذف تثبيتاً": {
+  "fr": "a supprimé une immobilisation",
+  "en": "removed an asset"
+ },
+ "عدّل بطاقة المؤسسة": {
+  "fr": "a modifié la fiche de l'entreprise",
+  "en": "changed the company card"
+ },
+ "حُذف من الجدول": {
+  "fr": "Supprimé du tableau",
+  "en": "Removed from the register"
+ },
+ "كُتب قيد اهتلاك {{v0}}: {{v1}} دج": {
+  "fr": "Écriture d'amortissement {{v0}} passée : {{v1}} DA",
+  "en": "Depreciation entry for {{v0}} written: {{v1}} DA"
+ },
+ "لا اهتلاك في {{v0}}، فلا قيد.": {
+  "fr": "Aucun amortissement en {{v0}}, donc aucune écriture.",
+  "en": "No depreciation in {{v0}}, so no entry."
+ },
+ "التثبيتات والاهتلاك": {
+  "fr": "Immobilisations et amortissements",
+  "en": "Assets and depreciation"
+ },
+ "ما تشتريه ليبقى سنوات لا يُحسب كله في سنة الشراء: كل سنة تحمل جزءاً من ثمنه، بالتساوي وحسب الأيام.": {
+  "fr": "Ce que vous achetez pour plusieurs années n'est pas compté en entier l'année de l'achat : chaque année porte une part du prix, égale, au prorata des jours.",
+  "en": "What you buy to keep for years is not all counted in the year you buy it: each year carries an equal part of the price, by the day."
+ },
+ "أضف تثبيتاً": {
+  "fr": "Ajouter une immobilisation",
+  "en": "Add an asset"
+ },
+ "لا تثبيتات في {{v0}}. أضف الآلات والسيارات والحواسيب التي تملكها المؤسسة.": {
+  "fr": "Aucune immobilisation en {{v0}}. Ajoutez les machines, véhicules et ordinateurs de l'entreprise.",
+  "en": "No assets in {{v0}}. Add the machines, vehicles and computers the company owns."
+ },
+ "من {{v0}}، المدة بالسنوات: {{v1}}.": {
+  "fr": "Depuis le {{v0}}, durée en années : {{v1}}.",
+  "en": "From {{v0}}, life in years: {{v1}}."
+ },
+ "من {{v0}}.": {
+  "fr": "Depuis le {{v0}}.",
+  "en": "From {{v0}}."
+ },
+ "خرج في {{v0}}.": {
+  "fr": "Sortie le {{v0}}.",
+  "en": "Left on {{v0}}."
+ },
+ "ثمن الشراء": {
+  "fr": "Prix d'achat",
+  "en": "Purchase price"
+ },
+ "اهتلاك السنة": {
+  "fr": "Amortissement de l'année",
+  "en": "This year's depreciation"
+ },
+ "مجموع الاهتلاك": {
+  "fr": "Amortissement cumulé",
+  "en": "Depreciation so far"
+ },
+ "القيمة الباقية": {
+  "fr": "Valeur restante",
+  "en": "Value left"
+ },
+ "عدّل {{v0}}": {
+  "fr": "Modifier {{v0}}",
+  "en": "Edit {{v0}}"
+ },
+ "احذف {{v0}}": {
+  "fr": "Supprimer {{v0}}",
+  "en": "Remove {{v0}}"
+ },
+ "حذف «{{v0}}» من الجدول؟": {
+  "fr": "Supprimer « {{v0}} » du tableau ?",
+  "en": "Remove \"{{v0}}\" from the register?"
+ },
+ "إذا بيع أو أُتلف فلا تحذفه: افتحه واكتب تاريخ خروجه، ليبقى اهتلاك سنواته.": {
+  "fr": "S'il a été vendu ou détruit, ne le supprimez pas : ouvrez-le et écrivez sa date de sortie, pour garder l'amortissement de ses années.",
+  "en": "If it was sold or destroyed, do not remove it: open it and write the date it left, so that its years keep their depreciation."
+ },
+ "احذفه": {
+  "fr": "Supprimer",
+  "en": "Remove it"
+ },
+ "اهتلاك {{v0}}: {{v1}} دج": {
+  "fr": "Amortissement {{v0}} : {{v1}} DA",
+  "en": "Depreciation {{v0}}: {{v1}} DA"
+ },
+ "قيده لم يُكتب بعد. يُكتب بتاريخ 31 ديسمبر، قبل إقفال الشهر.": {
+  "fr": "L'écriture n'est pas encore passée. Elle est datée du 31 décembre, avant la clôture du mois.",
+  "en": "The entry is not written yet. It is dated 31 December, before the month is closed."
+ },
+ "قيده مكتوب بتاريخ 31 ديسمبر (681 / 28).": {
+  "fr": "L'écriture est passée au 31 décembre (681 / 28).",
+  "en": "The entry is written on 31 December (681 / 28)."
+ },
+ "القيد المكتوب فيه {{v0}} دج: أعد كتابته.": {
+  "fr": "L'écriture passée porte {{v0}} DA : passez-la de nouveau.",
+  "en": "The entry says {{v0}} DA: write it again."
+ },
+ "اكتب قيد الاهتلاك": {
+  "fr": "Passer l'écriture d'amortissement",
+  "en": "Write the depreciation entry"
+ },
+ "ديسمبر {{v0}} مقفل. أعد فتحه لتكتب القيد.": {
+  "fr": "Décembre {{v0}} est clôturé. Rouvrez-le pour passer l'écriture.",
+  "en": "December {{v0}} is closed. Open it again to write the entry."
+ },
+ "اشتريتها ولم تدخل الجدول بعد": {
+  "fr": "Achetées, mais pas encore dans le tableau",
+  "en": "Bought, but not in the register yet"
+ },
+ "الفاتورة {{v0}}، {{v1}} دج": {
+  "fr": "Facture {{v0}}, {{v1}} DA",
+  "en": "Invoice {{v0}}, {{v1}} DA"
+ },
+ "أدخلها": {
+  "fr": "L'ajouter",
+  "en": "Add it"
+ },
+ "اكتب ما هو: سيارة، آلة، حاسوب…": {
+  "fr": "Écrivez ce que c'est : véhicule, machine, ordinateur…",
+  "en": "Write what it is: vehicle, machine, computer…"
+ },
+ "اكتب ثمن الشراء.": {
+  "fr": "Saisissez le prix d'achat.",
+  "en": "Enter the purchase price."
+ },
+ "من سنة إلى 50 سنة.": {
+  "fr": "De 1 à 50 ans.",
+  "en": "From 1 to 50 years."
+ },
+ "الخروج قبل الاستعمال. صحّح أحدهما.": {
+  "fr": "La sortie précède la mise en service. Corrigez l'une des deux.",
+  "en": "It leaves before it is used. Correct one of them."
+ },
+ "حُفظ في الجدول": {
+  "fr": "Enregistré dans le tableau",
+  "en": "Saved in the register"
+ },
+ "ما هو": {
+  "fr": "Désignation",
+  "en": "What it is"
+ },
+ "ثمن الشراء دون TVA (دج)": {
+  "fr": "Prix d'achat hors TVA (DA)",
+  "en": "Purchase price without TVA (DA)"
+ },
+ "مع مصاريف النقل والتركيب. إن لم تُسترجع TVA فأدخلها في الثمن.": {
+  "fr": "Transport et installation compris. Si la TVA n'est pas récupérée, ajoutez-la au prix.",
+  "en": "With carriage and installation. If the TVA is not recovered, add it to the price."
+ },
+ "مدة الاستعمال بالسنوات": {
+  "fr": "Durée d'utilisation en années",
+  "en": "Useful life in years"
+ },
+ "مدة مقترحة. اكتب المدة الحقيقية، واسأل محاسبك عن المدة المقبولة جبائياً.": {
+  "fr": "Durée proposée. Saisissez la durée réelle et demandez à votre comptable celle que le fisc accepte.",
+  "en": "A suggested life. Enter the real one, and ask your accountant which one the tax office accepts."
+ },
+ "تاريخ بداية الاستعمال": {
+  "fr": "Date de mise en service",
+  "en": "Date it is first used"
+ },
+ "تاريخ الخروج": {
+  "fr": "Date de sortie",
+  "en": "Date it leaves"
+ },
+ "إذا بيع أو أُتلف. سجّل البيع أيضاً بقيد في اليومية.": {
+  "fr": "En cas de vente ou de destruction. Passez aussi l'écriture de vente au journal.",
+  "en": "When it is sold or destroyed. Write the sale in the journal too."
+ },
+ "احفظ في الجدول": {
+  "fr": "Enregistrer dans le tableau",
+  "en": "Save in the register"
+ },
+ "لا قيود في هذه السنة.": {
+  "fr": "Aucune écriture cette année.",
+  "en": "No entries in this year."
+ },
+ "نسخة القيود الرقمية لسنة {{v0}}": {
+  "fr": "Copie numérique des écritures {{v0}}",
+  "en": "Digital copy of the entries of {{v0}}"
+ },
+ "ابتداءً من سنة 2027، من يمسك محاسبته ببرنامج يسلّم المفتش نسخة رقمية من القيود في أول زيارة، وتعهد ناشر البرنامج (CPF 20 ter).": {
+  "fr": "À partir de l'exercice 2027, l'entreprise qui tient sa comptabilité sur un logiciel remet au vérificateur, dès la première visite, une copie numérique des écritures et l'engagement de l'éditeur du logiciel (CPF 20 ter).",
+  "en": "From the year 2027, a company that keeps its books on software gives the inspector a digital copy of the entries on the first visit, and the commitment of the software's publisher (CPF 20 ter)."
+ },
+ "حمّل ملف القيود (CSV)": {
+  "fr": "Télécharger les écritures (CSV)",
+  "en": "Download the entries (CSV)"
+ },
+ "اطبع بطاقة الملف": {
+  "fr": "Imprimer la fiche du fichier",
+  "en": "Print the sheet of the file"
+ },
+ "عدد القيود {{v0}}. مجموع المدين {{v1}} دج، ومجموع الدائن {{v2}} دج.": {
+  "fr": "Écritures : {{v0}}. Total débit {{v1}} DA, total crédit {{v2}} DA.",
+  "en": "Entries: {{v0}}. Total debit {{v1}} DA, total credit {{v2}} DA."
+ },
+ "بصمة الملف (SHA-256):": {
+  "fr": "Empreinte du fichier (SHA-256) :",
+  "en": "Fingerprint of the file (SHA-256):"
+ },
+ "إذا تغيّر حرف واحد في الملف تغيّرت بصمته. احفظها مع البطاقة المطبوعة.": {
+  "fr": "Si une seule lettre du fichier change, son empreinte change. Gardez-la avec la fiche imprimée.",
+  "en": "If one letter of the file changes, its fingerprint changes. Keep it with the printed sheet."
+ },
+ "لم تنشر الإدارة بعد نموذجاً رسمياً لهذا الملف. كل سطر فيه حركة واحدة: الرقم واليومية والتاريخ والوثيقة والحساب والمبلغ.": {
+  "fr": "L'administration n'a pas encore publié de modèle officiel. Chaque ligne est un mouvement : numéro, journal, date, pièce, compte et montant.",
+  "en": "The tax office has not published an official format yet. Each line is one movement: number, journal, date, document, account and amount."
+ },
+ "سلامة الدفاتر": {
+  "fr": "Intégrité des livres",
+  "en": "Integrity of the books"
+ },
+ "لا شهر مقفل بعد. عند إقفال شهر تُختم قيوده ببصمة تكشف أي تغيير لاحق.": {
+  "fr": "Aucun mois clôturé. À la clôture, les écritures du mois reçoivent une empreinte qui révèle tout changement ultérieur.",
+  "en": "No closed month yet. When a month is closed, its entries get a fingerprint that shows any later change."
+ },
+ "قيود {{v0}} لا تطابق ختمها. راسل إدارة المنصة.": {
+  "fr": "Les écritures de {{v0}} ne correspondent plus à leur sceau. Écrivez à l'administration de la plateforme.",
+  "en": "The entries of {{v0}} do not match their seal. Write to the platform's administrators."
+ },
+ "كل الأشهر المقفلة تطابق أختامها ({{v0}}).": {
+  "fr": "Tous les mois clôturés correspondent à leur sceau ({{v0}}).",
+  "en": "Every closed month matches its seal ({{v0}})."
+ },
+ "سجل التغييرات لا يتطابق ابتداءً من {{v0}}. راسل إدارة المنصة.": {
+  "fr": "Le journal des modifications ne se suit plus à partir du {{v0}}. Écrivez à l'administration de la plateforme.",
+  "en": "The change log no longer follows from {{v0}}. Write to the platform's administrators."
+ },
+ "سجل التغييرات متصل، لم يُحذف منه سطر ({{v0}}).": {
+  "fr": "Le journal des modifications est continu, aucune ligne n'a été retirée ({{v0}}).",
+  "en": "The change log is unbroken, no line was removed ({{v0}})."
+ },
+ "أختام الأشهر": {
+  "fr": "Sceaux des mois",
+  "en": "Seals of the months"
+ },
+ "تعهد ناشر البرنامج": {
+  "fr": "Engagement de l'éditeur du logiciel",
+  "en": "Commitment of the software's publisher"
+ },
+ "وقّعه {{v0}} في {{v1}}.": {
+  "fr": "Signé par {{v0}} le {{v1}}.",
+  "en": "Signed by {{v0}} on {{v1}}."
+ },
+ "افتح التعهد الموقّع": {
+  "fr": "Ouvrir l'engagement signé",
+  "en": "Open the signed commitment"
+ },
+ "لم يُوقّع بعد. ننتظر النموذج الذي تحدده وزارة المالية، ونضعه هنا يوم يُوقّع. إلى ذلك الحين اسأل محاسبك أين تُمسك دفاترك الرسمية.": {
+  "fr": "Pas encore signé. Nous attendons le modèle que fixe le ministère des Finances, et nous le mettrons ici dès sa signature. D'ici là, demandez à votre comptable où tenir vos livres officiels.",
+  "en": "Not signed yet. We are waiting for the model set by the Ministry of Finance, and will put it here the day it is signed. Until then, ask your accountant where to keep your official books."
+ },
+ "الأسطر": {
+  "fr": "Lignes",
+  "en": "Lines"
+ },
+ "العنوان الكامل": {
+  "fr": "Adresse complète",
+  "en": "Full address"
+ },
+ "الختم": {
+  "fr": "Sceau",
+  "en": "Seal"
+ },
+ "كل إضافة أو تعديل أو حذف في الملف، بصاحبه ووقته. لا يُمحى منه سطر دون أن يظهر.": {
+  "fr": "Chaque ajout, modification ou suppression dans le dossier, avec son auteur et son heure. Aucune ligne ne disparaît sans que cela se voie.",
+  "en": "Every addition, change or removal in the file, with its author and time. No line disappears without showing."
+ },
+ "لا تغيير مسجل بعد.": {
+  "fr": "Aucune modification enregistrée.",
+  "en": "No change recorded yet."
+ },
+ "غيّر الملف": {
+  "fr": "a modifié le dossier",
+  "en": "changed the file"
+ },
+ "ما حُذف": {
+  "fr": "Ce qui a été supprimé",
+  "en": "What was removed"
+ },
+ "الأقدم": {
+  "fr": "Plus anciens",
+  "en": "Older"
+ },
+ "فاتورة إنقاص (avoir) للفاتورة {{v0}}": {
+  "fr": "Facture d'avoir pour la facture {{v0}}",
+  "en": "Credit note for invoice {{v0}}"
+ },
+ "اترك ما أُلغي أو رُدّ فقط، بكميته وسعره. الفاتورة الأصلية تبقى كما سُلّمت، وهذه تُنقص منها.": {
+  "fr": "Ne laissez que ce qui est annulé ou retourné, avec sa quantité et son prix. La facture d'origine reste telle qu'elle a été remise ; celle-ci en déduit.",
+  "en": "Leave only what is cancelled or returned, with its quantity and price. The original invoice stays as it was given; this one takes away from it."
+ },
+ "المبلغ الذي يُنقَص": {
+  "fr": "Montant déduit",
+  "en": "Amount taken away"
+ },
+ "فواتير إنقاص": {
+  "fr": "Avoirs",
+  "en": "Credit notes"
+ },
+ "فاتورة إنقاص": {
+  "fr": "Avoir",
+  "en": "Credit note"
+ },
+ "فاتورة إنقاص (avoir)": {
+  "fr": "Facture d'avoir",
+  "en": "Credit note (avoir)"
+ },
+ "إذا سلّمتها للزبون فلا تحذفها: رقمها يبقى ناقصاً في التسلسل. اكتب لها فاتورة إنقاص بدل الحذف.": {
+  "fr": "Si vous l'avez remise au client, ne la supprimez pas : son numéro manquerait dans la série. Faites plutôt une facture d'avoir.",
+  "en": "If you gave it to the customer, do not delete it: its number would be missing in the series. Write a credit note instead."
+ },
+ "تُنقص من الفاتورة {{v0}}": {
+  "fr": "En déduction de la facture {{v0}}",
+  "en": "Taken from invoice {{v0}}"
+ },
+ "للزبون عندك {{v0}} دج بعد الإنقاص": {
+  "fr": "Vous devez {{v0}} DA au client après l'avoir",
+  "en": "You owe the customer {{v0}} DA after the credit note"
+ },
+ "لك عند المورّد {{v0}} دج بعد الإنقاص": {
+  "fr": "Le fournisseur vous doit {{v0}} DA après l'avoir",
+  "en": "The supplier owes you {{v0}} DA after the credit note"
+ },
+ "أُلغيت بفاتورة إنقاص": {
+  "fr": "Annulée par un avoir",
+  "en": "Cancelled by a credit note"
+ },
+ "تاريخ الخروج قبل تاريخ الاستعمال. صحّح أحدهما.": {
+  "fr": "La date de sortie précède la mise en service. Corrigez l'une des deux.",
+  "en": "The date it leaves is before the date it is used. Correct one of them."
+ },
+ "اكتب تاريخ توقيع التعهد.": {
+  "fr": "Saisissez la date de signature de l'engagement.",
+  "en": "Enter the date the commitment was signed."
+ },
+ "عدم قابلية التغيير": {
+  "fr": "Inaltérabilité",
+  "en": "Cannot be altered"
+ },
+ "الشهر المقفل لا يُضاف إليه ولا يُعدّل ولا يُحذف منه شيء. وكل تغيير قبل الإقفال يُسجَّل بتاريخه وصاحبه والقيمة قبله وبعده.": {
+  "fr": "Rien ne s'ajoute, ne se modifie ni ne se supprime dans un mois clôturé. Avant la clôture, chaque changement est noté avec sa date, son auteur et la valeur avant et après.",
+  "en": "Nothing is added, changed or removed in a closed month. Before closing, each change is recorded with its date, its author and the value before and after."
+ },
+ "التأمين": {
+  "fr": "Sécurisation",
+  "en": "Secured"
+ },
+ "لكل شخص حسابه وكلمة سره، ولا يرى الملف إلا صاحبه ومن أذن له. ولكل شهر مقفل بصمة تكشف أي تغيير.": {
+  "fr": "Chacun a son compte et son mot de passe ; seuls le titulaire du dossier et la personne qu'il autorise le voient. Chaque mois clôturé a une empreinte qui révèle tout changement.",
+  "en": "Everyone has their own account and password; only the owner of the file and the person they allow can see it. Each closed month has a fingerprint that shows any change."
+ },
+ "الحفظ": {
+  "fr": "Conservation",
+  "en": "Kept"
+ },
+ "تبقى القيود محفوظة ما دام الحساب مفتوحاً. القانون يطلب حفظ الدفاتر ووثائقها 10 سنوات: احتفظ بنسختك أيضاً.": {
+  "fr": "Les écritures restent tant que le compte est ouvert. La loi demande de garder les livres et les pièces 10 ans : gardez aussi votre copie.",
+  "en": "The entries stay as long as the account is open. The law asks for books and papers to be kept 10 years: keep your own copy too."
+ },
+ "الأرشفة": {
+  "fr": "Archivage",
+  "en": "Archived"
+ },
+ "ملف القيود السنوي يُحمَّل متى شئت، ويُقرأ بأي برنامج جداول دون الرجوع إلى المنصة.": {
+  "fr": "Le fichier annuel des écritures se télécharge à tout moment et s'ouvre dans n'importe quel tableur, sans la plateforme.",
+  "en": "The yearly file of entries can be downloaded at any time and opens in any spreadsheet, without the platform."
+ },
+ "الفاتورة الأصلية غير موجودة.": {
+  "fr": "La facture d'origine est introuvable.",
+  "en": "The original invoice was not found."
+ },
+ "تاريخ فاتورة الإنقاص قبل تاريخ الفاتورة الأصلية.": {
+  "fr": "La date de l'avoir précède celle de la facture d'origine.",
+  "en": "The credit note is dated before the original invoice."
+ },
+ "المبلغ أكبر مما بقي على الفاتورة الأصلية. أنقص الكمية أو السعر.": {
+  "fr": "Le montant dépasse ce qui reste sur la facture d'origine. Réduisez la quantité ou le prix.",
+  "en": "The amount is more than what is left on the original invoice. Lower the quantity or the price."
+ },
+ "عليها فاتورة إنقاص أكبر من مبلغها الجديد. عدّل فاتورة الإنقاص أولاً.": {
+  "fr": "Un avoir plus élevé que le nouveau montant existe sur cette facture. Modifiez d'abord l'avoir.",
+  "en": "This invoice has a credit note larger than its new amount. Change the credit note first."
+ },
+ "لهذه الفاتورة فاتورة إنقاص. احذف فاتورة الإنقاص أولاً.": {
+  "fr": "Cette facture a un avoir. Supprimez d'abord l'avoir.",
+  "en": "This invoice has a credit note. Delete the credit note first."
+ },
+ "مبانٍ ومحلات": {
+  "fr": "Bâtiments et locaux",
+  "en": "Buildings and premises"
+ },
+ "برمجيات": {
+  "fr": "Logiciels",
+  "en": "Software"
+ },
+ "براءات ورخص وعلامات": {
+  "fr": "Brevets, licences et marques",
+  "en": "Patents, licences and trademarks"
+ },
+ "أراضٍ (لا تُهتلك)": {
+  "fr": "Terrains (non amortis)",
+  "en": "Land (not depreciated)"
+ },
+ "النسبة العادية 19% والمخفضة 9%. تدفع الفرق بين TVA مبيعاتك وTVA مشترياتك. إذا كانت المشتريات أكبر، يُرحَّل الرصيد إلى الشهر التالي.": {
+  "fr": "Taux normal 19 %, taux réduit 9 %. Vous payez la différence entre la TVA de vos ventes et celle de vos achats. Si celle des achats est plus élevée, le crédit est reporté au mois suivant.",
+  "en": "The normal rate is 19% and the reduced one 9%. You pay the difference between the TVA on your sales and the TVA on your purchases. If the purchases come to more, the credit is carried to the next month."
+ },
+ "CTCA 21، 23": {
+  "fr": "CTCA 21, 23",
+  "en": "CTCA 21, 23"
+ },
+ "متى تُخصم TVA المشتريات": {
+  "fr": "Quand la TVA des achats est déductible",
+  "en": "When the TVA on purchases is deducted"
+ },
+ "تحتاج فاتورة كاملة البيانات، وجدولاً بالمورّدين مع التصريح: لكل فاتورة NIF المورّد واسمه وعنوانه وسجله وتاريخها ومبلغها وTVA المخصومة. لا تُخصم TVA فاتورة تتجاوز 1 000 000 دج مع الرسم مدفوعة نقداً، إلا إذا دُفع المبلغ في حساب المورّد البنكي أو البريدي. TVA التي نسيتها تُخصم في سطر منفصل حتى تصريح ديسمبر، أو الثلاثي الأخير، من السنة التالية.": {
+  "fr": "Il faut une facture complète et un état des fournisseurs joint à la déclaration : pour chaque facture, le NIF du fournisseur, son nom, son adresse, son registre, la date, le montant et la TVA déduite. Pas de déduction pour une facture de plus de 1 000 000 DA TTC payée en espèces, sauf si la somme a été versée sur le compte bancaire ou postal du fournisseur. Une TVA oubliée se déduit sur une ligne à part jusqu'à la déclaration de décembre, ou du dernier trimestre, de l'année suivante.",
+  "en": "You need a complete invoice and a supplier statement with the return: for each invoice, the supplier's NIF, name, address and trade register, the date, the amount and the TVA deducted. No deduction for an invoice above 1 000 000 DA with tax paid in cash, unless the amount was paid into the supplier's bank or postal account. Forgotten TVA is deducted on a separate line until the return of December, or of the last quarter, of the next year."
+ },
+ "CTCA 29، 30، قانون المالية 2027": {
+  "fr": "CTCA 29, 30, loi de finances 2027",
+  "en": "CTCA 29, 30, finance law 2027"
+ },
+ "G12 تصريح تقديري قبل 30 جوان، وتدفع معه نصف الضريبة، ثم ربعها بين 1 و15 سبتمبر وربعها بين 1 و15 ديسمبر. G12 bis تصريح برقم الأعمال المحقق قبل 20 جانفي من السنة التالية، وتدفع معه الفرق. من بدأ نشاطه خلال السنة يقدّم G12 bis فقط. التأخر يزيد الضريبة 10% ثم 20% ثم 25%. منذ 2027: التصريح عن بعد واجب عند المصالح المجهزة، وعدم تقديم G12 غرامته 30 000 دج.": {
+  "fr": "La G12 est une déclaration prévisionnelle, avant le 30 juin, avec la moitié de l'impôt ; un quart se paie du 1er au 15 septembre et un quart du 1er au 15 décembre. La G12 bis déclare le chiffre d'affaires réalisé avant le 20 janvier de l'année suivante, avec le complément. Qui commence en cours d'année ne dépose que la G12 bis. Le retard majore l'impôt de 10 %, puis 20 %, puis 25 %. Depuis 2027 : télédéclaration obligatoire auprès des services équipés, et amende de 30 000 DA sans G12.",
+  "en": "The G12 is a forecast, due before 30 June with half of the tax; a quarter is paid from 1 to 15 September and a quarter from 1 to 15 December. The G12 bis declares the turnover really made, before 20 January of the next year, with the difference. Those who start during the year file only the G12 bis. Filing late adds 10%, then 20%, then 25%. Since 2027: online filing is compulsory with offices that are equipped, and a missing G12 is fined 30 000 DA."
+ },
+ "CPF 1، CIDTA 282 quater، 365، 282 nonies، 282 decies، قانون المالية 2027": {
+  "fr": "CPF 1, CIDTA 282 quater, 365, 282 nonies, 282 decies, loi de finances 2027",
+  "en": "CPF 1, CIDTA 282 quater, 365, 282 nonies, 282 decies, finance law 2027"
+ },
+ "تخفيض 10% لمن يقبض إلكترونياً": {
+  "fr": "10 % de moins pour qui encaisse par voie électronique",
+  "en": "10% off for electronic payments"
+ },
+ "من قبض نصف رقم أعماله على الأقل بالدفع الإلكتروني يُخفَّض له 10% من الضريبة. يخص الخاضعين للضريبة الجزافية والمهن غير التجارية، للعمليات حتى 31 ديسمبر 2028. قدّم ما يثبت القبض الإلكتروني مع التصريح السنوي.": {
+  "fr": "Si au moins la moitié du chiffre d'affaires est encaissée par paiement électronique, l'impôt est réduit de 10 %. Cela concerne l'impôt forfaitaire unique et les professions non commerciales, pour les opérations jusqu'au 31 décembre 2028. Joignez les justificatifs à la déclaration annuelle.",
+  "en": "If at least half of the turnover is collected by electronic payment, the tax is reduced by 10%. This is for the flat-rate tax and the non-commercial professions, for operations until 31 December 2028. Send the proof with the yearly return."
+ },
+ "قانون المالية 2027": {
+  "fr": "Loi de finances 2027",
+  "en": "Finance law 2027"
+ },
+ "لا شيء حتى 300 دج. ثم عن كل 100 دج، ولو لم تكتمل: 1 دج إذا كان المبلغ حتى 30 000 دج، و1,5 دج حتى 100 000 دج، و2 دج فوقها. الحد الأدنى 5 دج، والأقصى 10 000 دج منذ 1 جانفي 2027. الدفع بالصك أو التحويل أو البطاقة معفى.": {
+  "fr": "Rien jusqu'à 300 DA. Ensuite, par tranche de 100 DA même incomplète : 1 DA jusqu'à 30 000 DA, 1,5 DA jusqu'à 100 000 DA et 2 DA au-delà. Minimum 5 DA, maximum 10 000 DA depuis le 1er janvier 2027. Le paiement par chèque, virement ou carte en est exempté.",
+  "en": "Nothing up to 300 DA. Then for each 100 DA, even a started one: 1 DA up to 30 000 DA, 1.5 DA up to 100 000 DA and 2 DA above. At least 5 DA, at most 10 000 DA since 1 January 2027. Paying by cheque, transfer or card is exempt."
+ },
+ "قانون الطابع 100، قانون المالية 2025 المادة 46، قانون المالية 2027": {
+  "fr": "Code du timbre 100, loi de finances 2025 art. 46, loi de finances 2027",
+  "en": "Stamp code 100, finance law 2025 art. 46, finance law 2027"
+ },
+ "المحاسبة ببرنامج منذ 2027": {
+  "fr": "Comptabilité sur logiciel depuis 2027",
+  "en": "Books on software since 2027"
+ },
+ "من يمسك محاسبته ببرنامج يسلّم المفتش نسخة رقمية من القيود في أول زيارة، وتعهد الناشر بأن البيانات لا تتغيّر، ومؤمّنة ومحفوظة ومؤرشفة. والتاجر الذي يبيع دون فاتورة ببرنامج صندوق يحتاج التعهد أو شهادة، وإلا غرامة 500 000 دج عن كل برنامج. لم تُنشر بعد نماذج التعهد وملف القيود.": {
+  "fr": "Qui tient sa comptabilité sur un logiciel remet au vérificateur une copie numérique des écritures dès la première visite, et l'engagement de l'éditeur que les données sont inaltérables, sécurisées, conservées et archivées. Le commerçant qui vend sans facture avec un logiciel de caisse a besoin de l'engagement ou d'un certificat, sous peine d'une amende de 500 000 DA par logiciel. Les modèles d'engagement et de fichier ne sont pas encore publiés.",
+  "en": "Those who keep their books on software give the inspector a digital copy of the entries on the first visit, and the publisher's commitment that the data cannot be altered and is secured, kept and archived. A shop that sells without invoices on till software needs the commitment or a certificate, or is fined 500 000 DA for each program. The models of the commitment and of the file are not published yet."
+ },
+ "CPF 20 ter، CTCA 51 bis و115 bis، قانونا المالية 2026 و2027": {
+  "fr": "CPF 20 ter, CTCA 51 bis et 115 bis, lois de finances 2026 et 2027",
+  "en": "CPF 20 ter, CTCA 51 bis and 115 bis, finance laws 2026 and 2027"
+ },
+ "اكتب الاسم الكامل أو اسم المؤسسة.": {
+  "fr": "Saisissez le nom complet ou celui de l'entreprise.",
+  "en": "Enter the full name or the company's name."
+ },
+ "حجم الملف أكبر من 5 ميغابايت.": {
+  "fr": "Le fichier dépasse 5 Mo.",
+  "en": "The file is larger than 5 MB."
+ },
+ "لم يُرفع الملف. تأكد أنه PDF وأعد المحاولة.": {
+  "fr": "Le fichier n'a pas été envoyé. Vérifiez que c'est un PDF et réessayez.",
+  "en": "The file was not uploaded. Check that it is a PDF and try again."
+ },
+ "حُفظت بيانات الناشر": {
+  "fr": "Éditeur enregistré",
+  "en": "Publisher saved"
+ },
+ "الناشر والتعهد": {
+  "fr": "Éditeur et engagement",
+  "en": "Publisher and commitment"
+ },
+ "ابتداءً من سنة 2027 يطلب المفتش من كل مؤسسة تمسك محاسبتها ببرنامج تعهداً موقّعاً من ناشره (CPF 20 ter). اكتب من ينشر المنصة، ثم اطبع المشروع، واعرضه على محامٍ أو خبير محاسب قبل التوقيع.": {
+  "fr": "À partir de l'exercice 2027, le vérificateur demande à toute entreprise qui tient sa comptabilité sur un logiciel un engagement signé par son éditeur (CPF 20 ter). Indiquez qui édite la plateforme, imprimez le projet, et faites-le relire par un avocat ou un expert-comptable avant de signer.",
+  "en": "From the year 2027, the inspector asks every company that keeps its books on software for a commitment signed by its publisher (CPF 20 ter). Say who publishes the platform, print the draft, and have a lawyer or a chartered accountant read it before you sign."
+ },
+ "الاسم الكامل أو اسم المؤسسة": {
+  "fr": "Nom complet ou nom de l'entreprise",
+  "en": "Full name or company name"
+ },
+ "الهوية القانونية": {
+  "fr": "Identité légale",
+  "en": "Legal identity"
+ },
+ "رقم بطاقة المقاول الذاتي أو السجل التجاري، وNIF.": {
+  "fr": "Numéro de la carte d'auto-entrepreneur ou du registre de commerce, et NIF.",
+  "en": "Number of the auto-entrepreneur card or of the trade register, and NIF."
+ },
+ "الهاتف أو البريد": {
+  "fr": "Téléphone ou e-mail",
+  "en": "Telephone or email"
+ },
+ "اطبع مشروع التعهد": {
+  "fr": "Imprimer le projet d'engagement",
+  "en": "Print the draft commitment"
+ },
+ "التعهد الموقّع (PDF)": {
+  "fr": "Engagement signé (PDF)",
+  "en": "Signed commitment (PDF)"
+ },
+ "يوجد تعهد موقّع يراه الأعضاء. اختر ملفاً آخر لتعويضه.": {
+  "fr": "Les membres voient déjà un engagement signé. Choisissez un autre fichier pour le remplacer.",
+  "en": "Members already see a signed commitment. Choose another file to replace it."
+ },
+ "بعد الحفظ يستطيع كل عضو فتحه من «ملف المراقبة» في المحاسبة.": {
+  "fr": "Une fois enregistré, chaque membre peut l'ouvrir dans « Contrôle fiscal », dans la comptabilité.",
+  "en": "Once saved, every member can open it in \"Tax audit\", in the books."
+ },
+ "تاريخ التوقيع": {
+  "fr": "Date de signature",
+  "en": "Date signed"
+ },
+ "احفظ بيانات الناشر": {
+  "fr": "Enregistrer l'éditeur",
+  "en": "Save the publisher"
+ },
+ "ملف المراقبة": {
+  "fr": "Contrôle fiscal",
+  "en": "Tax audit"
+ },
+ "قواعد 2027 بكلمات بسيطة، ومرجع كل قاعدة تحتها.": {
+  "fr": "Les règles 2027 en mots simples, avec la référence de chacune.",
+  "en": "The 2027 rules in plain words, each with its reference."
+ },
+ "السيارات والآلات والحواسيب: ما تحمله كل سنة من ثمنها وما بقي، وقيد آخر السنة جاهز.": {
+  "fr": "Véhicules, machines, ordinateurs : la part de prix que porte chaque année, ce qui reste, et l'écriture de fin d'année prête.",
+  "en": "Vehicles, machines, computers: the part of the price each year carries, what is left, and the year-end entry ready."
+ },
+ "ملف المراقبة الجبائية": {
+  "fr": "Dossier de contrôle fiscal",
+  "en": "Tax audit file"
+ },
+ "نسخة القيود الرقمية التي يطلبها المفتش منذ 2027، وأشهر مختومة، وسجل يقول من غيّر ماذا.": {
+  "fr": "La copie numérique des écritures que le vérificateur demande depuis 2027, des mois scellés, et un journal qui dit qui a changé quoi.",
+  "en": "The digital copy of the entries an inspector asks for since 2027, sealed months, and a log that says who changed what."
+ },
+ "ملخص راجعناه في {{v0}}، مع ما أعلنته المديرية العامة للضرائب من قانون المالية 2027 ومشروع نصه. النص المنشور في الجريدة الرسمية هو الحَكَم دائماً.": {
+  "fr": "Résumé relu en {{v0}}, avec ce que la DGI a annoncé de la loi de finances 2027 et le projet de texte. Le texte publié au Journal officiel fait toujours foi.",
+  "en": "A summary read again in {{v0}}, with what the tax office announced of the finance law for 2027 and the text of the bill. The text in the Journal officiel always decides."
+ },
+ "اهتلاك السنة {{v0}} دج لم يُكتب في المحاسبة بعد، فالنتيجة أكبر من حقيقتها. اكتبه من «التثبيتات».": {
+  "fr": "L'amortissement de l'année, {{v0}} DA, n'est pas encore en comptabilité : le résultat est trop élevé. Passez-le depuis « Immobilisations ».",
+  "en": "This year's depreciation, {{v0}} DA, is not in the books yet: the result is too high. Write it from \"Fixed assets\"."
  }
 }

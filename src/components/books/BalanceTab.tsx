@@ -1,3 +1,4 @@
+import { accountNames } from "@/lib/tax/scf-chart";
 import { CheckCircle2, TriangleAlert } from "lucide-react";
 import { Money, usedAccounts } from "@/components/books/LedgerTab";
 import type { Books } from "@/lib/books.functions";
@@ -24,7 +25,7 @@ export function balanceRows(books: Books) {
 
 export function BalanceTab({ books }: { books: Books }) {
   const rows = balanceRows(books);
-  const names = new Map(books.accounts.map((a) => [a.code, a.label]));
+  const names = accountNames(books.accounts);
   const sum = (k: "debit" | "credit") => roundDzd(rows.reduce((s, r) => s + r[k], 0));
   const even = Math.abs(sum("debit") - sum("credit")) < 0.01;
   if (!rows.length) {

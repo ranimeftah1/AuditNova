@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { ADVANCE_RATE, NEW_COMPANY_BASE, stampDuty } from "@/lib/tax/calculations";
+import {
+  ADVANCE_RATE,
+  CASH_LIMIT,
+  NEW_COMPANY_BASE,
+  STAMP_MAX,
+  stampDuty,
+} from "@/lib/tax/calculations";
 import { CNAS_EMPLOYEE_RATE, CNAS_EMPLOYER_RATE, IBS_RATES, TVA_RATES } from "@/lib/tax/constants";
 import { IFU_RULES } from "@/lib/tax/ifu";
-import { RULES, searchRules } from "@/lib/tax/rules-2026";
+import { RULES, searchRules } from "@/lib/tax/rules";
 
 const text = (id: string) => RULES.find((r) => r.id === id)!.text;
 const has = (id: string, ...parts: string[]) => {
@@ -29,6 +35,8 @@ describe("the written rules say what the tools compute", () => {
       0, 5, 300, 1500,
     ]);
     expect(stampDuty(100_001)).toBe(2002);
+    has("stamp", da(STAMP_MAX.amount));
+    has("tva-right", da(CASH_LIMIT));
   });
   it("every rule has a reference and its own id", () => {
     expect(new Set(RULES.map((r) => r.id)).size).toBe(RULES.length);

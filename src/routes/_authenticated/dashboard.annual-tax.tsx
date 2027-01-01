@@ -200,6 +200,17 @@ function AnnualWork({
               </Link>
             </p>
           )}
+          {data.pendingWear > 0 && (
+            <p className="rounded-lg bg-warning/10 p-3 text-sm sm:col-span-2">
+              {tr(
+                "اهتلاك السنة {{v0}} دج لم يُكتب في المحاسبة بعد، فالنتيجة أكبر من حقيقتها. اكتبه من «التثبيتات».",
+                { v0: dz(data.pendingWear) },
+              )}{" "}
+              <Link to="/dashboard/scf" className="font-medium text-primary underline">
+                {tr("افتح المحاسبة")}
+              </Link>
+            </p>
+          )}
         </Part>
         <Part title={tr("2. ما يغيّره قانون الضرائب")}>
           <Field

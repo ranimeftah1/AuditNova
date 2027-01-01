@@ -43,6 +43,7 @@ import { calcPayrollLine, roundDzd } from "@/lib/tax/calculations";
 import { exportPayrollPdf } from "@/lib/tax/export-payroll-pdf";
 import { isTrainingMode } from "@/lib/training-mode";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
+import { useTrainingStart } from "@/lib/student/use-training-start";
 import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/payroll")({
@@ -95,6 +96,10 @@ function PayrollPage() {
   const now = new Date(Date.now() + 3_600_000);
   const [year, setYear] = useState(now.getUTCFullYear());
   const [month, setMonth] = useState(now.getUTCMonth() + 1);
+  useTrainingStart((y, m) => {
+    setYear(y);
+    setMonth(m);
+  });
   const [form, setForm] = useState<Form | null>(null);
   const [removing, setRemoving] = useState<Slip | null>(null);
 

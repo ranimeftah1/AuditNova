@@ -1,3 +1,4 @@
+import { accountNames } from "@/lib/tax/scf-chart";
 import { useState } from "react";
 import { Label } from "@/components/ui/label";
 import {
@@ -62,7 +63,7 @@ export function LedgerTab({ books }: { books: Books }) {
       </p>
     );
   }
-  const names = new Map(books.accounts.map((a) => [a.code, a.label]));
+  const names = accountNames(books.accounts);
   const { opening, rows, closing } = ledgerOf(books, code);
   return (
     <div className="space-y-4">

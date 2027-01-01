@@ -1,3 +1,4 @@
+import { accountNames } from "@/lib/tax/scf-chart";
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -180,7 +181,7 @@ function EntryForm({
   const saveFn = useTypedServerFn(upsertJournalEntry);
   const [d, setD] = useState(start);
   const [asked, setAsked] = useState(false);
-  const known = new Map(books.accounts.map((a) => [a.code, a.label]));
+  const known = accountNames(books.accounts);
   const lines = d.lines.filter((l) => l.account_code || l.debit || l.credit);
   const sum = (k: "debit" | "credit") => roundDzd(lines.reduce((s, l) => s + l[k], 0));
   const gap = roundDzd(sum("debit") - sum("credit"));
@@ -261,9 +262,9 @@ function EntryForm({
         </div>
       </div>
       <datalist id="my-accounts">
-        {books.accounts.map((a) => (
-          <option key={a.code} value={a.code}>
-            {a.label}
+        {[...known].map(([code, label]) => (
+          <option key={code} value={code}>
+            {label}
           </option>
         ))}
       </datalist>

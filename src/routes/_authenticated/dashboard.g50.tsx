@@ -57,6 +57,7 @@ import { fmtMoney as fmt, fmtMonth } from "@/lib/format-time";
 import { Field } from "@/components/Field";
 import { Review } from "@/components/g50/Review";
 import { NumberInput } from "@/components/memo/NumberInput";
+import { useTrainingStart } from "@/lib/student/use-training-start";
 import { dz } from "@/lib/dz";
 
 const STATUS_LABELS: Record<string, string> = {
@@ -115,9 +116,15 @@ function G50Page() {
     queryFn: () => listFn(ownerArg),
   });
 
+  // Until the 20th, the return to prepare is the one of the month before.
   const now = new Date();
+  if (now.getDate() <= 20) now.setDate(0);
   const [year, setYear] = useState(now.getFullYear());
   const [month, setMonth] = useState(now.getMonth() + 1);
+  useTrainingStart((y, m) => {
+    setYear(y);
+    setMonth(m);
+  });
   const [tvaLines, setTvaLines] = useState<TvaLineInput[]>([]);
   const [payrollLines, setPayrollLines] = useState<PayrollInput[]>([]);
   const [tlsActivity, setTlsActivity] = useState<"none" | "mining" | "pipeline">("none");
