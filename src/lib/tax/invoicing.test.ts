@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stampDuty } from "@/lib/tax/calculations";
+import { calcInvoiceTotals, stampDuty } from "@/lib/tax/calculations";
 import { ageing, nextInvoiceNumber, paymentState } from "@/lib/tax/invoicing";
 import { amountInArabic, amountInFrench, arabicWords, frenchWords } from "@/lib/tax/words";
 import { calcIfu, ifuAdjustment, ifuOf } from "@/lib/tax/ifu";
@@ -129,5 +129,19 @@ describe("the flat-rate tax", () => {
   it("one activity gives the same as before", () => {
     expect(calcIfu(1_000_000, "services")).toMatchObject({ rate: 0.12, due: 120_000 });
     expect(calcIfu(4_000_000, "auto")).toMatchObject({ rate: 0.005, due: 20_000 });
+  });
+  it("a purchase above one million paid in cash keeps its TVA as a cost (CTCA 30)", () => {
+    const line = {
+      description: "x",
+      quantity: 1,
+      unitPrice: 900_000,
+      tvaRateKey: "standard",
+    } as const;
+    const of = (o: object, price = 900_000) =>
+      calcInvoiceTotals([{ ...line, unitPrice: price }], o).vatLost;
+    expect(of({ purchase: true, cash: true })).toBe(true);
+    expect(of({ purchase: true, cash: false })).toBeUndefined();
+    expect(of({ purchase: false, cash: true })).toBeUndefined();
+    expect(of({ purchase: true, cash: true }, 840_000)).toBeUndefined();
   });
 });

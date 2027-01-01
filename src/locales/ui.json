@@ -1056,7 +1056,7 @@
   "en": "Add opportunity"
  },
  "أعد المحاولة": {
-  "fr": "Try again",
+  "fr": "Réessayer",
   "en": "Try again"
  },
  "أكاديمي": {
@@ -2144,15 +2144,15 @@
   "en": "Role"
  },
  "الصفحة التي تبحث عنها غير موجودة.": {
-  "fr": "The page you're looking for doesn't exist.",
-  "en": "The page you're looking for doesn't exist."
+  "fr": "La page que vous cherchez n'existe pas.",
+  "en": "The page you are looking for does not exist."
  },
  "الصفحة الرئيسية": {
   "fr": "Accueil",
   "en": "Home"
  },
  "الصفحة غير موجودة": {
-  "fr": "Page not found",
+  "fr": "Page introuvable",
   "en": "Page not found"
  },
  "الصنف": {
@@ -3476,7 +3476,7 @@
   "en": "File size exceeds 10 MB"
  },
  "حدث خطأ ما": {
-  "fr": "Something went wrong",
+  "fr": "Une erreur s'est produite",
   "en": "Something went wrong"
  },
  "حدث خطأ: {{v0}}": {
@@ -5484,7 +5484,7 @@
   "en": "Please fill in the following fields — {{v0}}"
  },
  "يرجى المحاولة مرة أخرى.": {
-  "fr": "Please try again.",
+  "fr": "Veuillez réessayer.",
   "en": "Please try again."
  },
  "يرجى تصحيح الحقول التالية — {{v0}}": {
@@ -14074,5 +14074,489 @@
  "ألغِ علامة: {{v0}}": {
   "fr": "Décocher : {{v0}}",
   "en": "Untick: {{v0}}"
+ },
+ "أرقام مؤسستي": {
+  "fr": "les chiffres de mon entreprise",
+  "en": "my company's figures"
+ },
+ "أرقام مؤسستي التدريبية": {
+  "fr": "les chiffres de mon entreprise d'entraînement",
+  "en": "my training company's figures"
+ },
+ "أرقام ملف {{v0}}": {
+  "fr": "les chiffres du dossier {{v0}}",
+  "en": "the figures of {{v0}}'s file"
+ },
+ "أرفق بسؤالي {{v0}}": {
+  "fr": "Joindre à ma question {{v0}}",
+  "en": "Attach {{v0}} to my question"
+ },
+ "مجاميع فقط، بلا أسماء ولا أرقام فواتير.": {
+  "fr": "Des totaux seulement, sans nom ni numéro de facture.",
+  "en": "Totals only, without names or invoice numbers."
+ },
+ "ملفك فارغ: سجّل فواتيرك أولاً ليجيب عن أرقامك.": {
+  "fr": "Votre dossier est vide : enregistrez d'abord vos factures pour obtenir une réponse sur vos chiffres.",
+  "en": "Your file is empty: record your invoices first to get an answer about your figures."
+ },
+ "شاهد ما يُرسل إلى Google Gemini": {
+  "fr": "Voir ce qui est envoyé à Google Gemini",
+  "en": "See what is sent to Google Gemini"
+ },
+ "افتح الفواتير": {
+  "fr": "Ouvrir les factures",
+  "en": "Open the invoices"
+ },
+ "افتح الأجور": {
+  "fr": "Ouvrir la paie",
+  "en": "Open the payroll"
+ },
+ "مراجعة قبل الإيداع": {
+  "fr": "Contrôle avant dépôt",
+  "en": "Check before filing"
+ },
+ "آخر أجل {{v0}}. الأيام الباقية: {{v1}}.": {
+  "fr": "Date limite : {{v0}}. Jours restants : {{v1}}.",
+  "en": "Due on {{v0}}. Days left: {{v1}}."
+ },
+ "آخر أجل كان {{v0}}.": {
+  "fr": "La date limite était le {{v0}}.",
+  "en": "It was due on {{v0}}."
+ },
+ "هذه المراجعة قواعد مكتوبة تُطبق على فواتيرك، بلا ذكاء اصطناعي.": {
+  "fr": "Ce contrôle applique des règles écrites à vos factures, sans intelligence artificielle.",
+  "en": "This check applies written rules to your invoices, without artificial intelligence."
+ },
+ "لم يُحفظ الملف. أعد المحاولة.": {
+  "fr": "Le fichier n'a pas été enregistré. Réessayez.",
+  "en": "The file was not saved. Try again."
+ },
+ "جدول المورّدين (Excel)": {
+  "fr": "État des fournisseurs (Excel)",
+  "en": "Supplier statement (Excel)"
+ },
+ "لم نجد خطأ ولا نقصاً في هذه الفترة.": {
+  "fr": "Ni erreur ni oubli trouvé pour cette période.",
+  "en": "No mistake or omission found for this period."
+ },
+ "نقاط للتصحيح قبل الإيداع: {{v0}}.": {
+  "fr": "Points à corriger avant le dépôt : {{v0}}.",
+  "en": "Points to correct before filing: {{v0}}."
+ },
+ "لا خطأ ظاهر. انظر في هذه النقاط.": {
+  "fr": "Aucune erreur visible. Regardez ces points.",
+  "en": "No visible mistake. Look at these points."
+ },
+ "TVA أُغفلت في أشهر سابقة": {
+  "fr": "TVA omise les mois précédents",
+  "en": "TVA left out in earlier months"
+ },
+ "أُضيف السطر. احفظ التصريح ليدخل في الحساب.": {
+  "fr": "Ligne ajoutée. Enregistrez la déclaration pour qu'elle soit prise en compte.",
+  "en": "Line added. Save the return so that it counts."
+ },
+ "أضفها إلى هذا التصريح": {
+  "fr": "L'ajouter à cette déclaration",
+  "en": "Add it to this return"
+ },
+ "جدول المورّدين هو القائمة التي تطلبها المادة 29 مع G50: لكل فاتورة NIF المورّد واسمه وعنوانه وسجله وتاريخها ومبلغها وTVA المخصومة.": {
+  "fr": "L'état des fournisseurs est la liste que l'article 29 demande avec le G50 : pour chaque facture, le NIF du fournisseur, son nom, son adresse, son registre, la date, le montant et la TVA déduite.",
+  "en": "The supplier statement is the list article 29 asks for with the G50: for each invoice, the supplier's NIF, name, address and trade register, the date, the amount and the TVA deducted."
+ },
+ "للتصحيح:": {
+  "fr": "À corriger :",
+  "en": "To correct:"
+ },
+ "للتأكد:": {
+  "fr": "À vérifier :",
+  "en": "To check:"
+ },
+ "و{{v0}} أخرى": {
+  "fr": "et {{v0}} autres",
+  "en": "and {{v0}} more"
+ },
+ "فوق 1 000 000 دج نقداً، TVA لا تُخصم وتدخل في التكلفة (المادة 30). إن دُفع المبلغ في حساب المورّد فاختر «تحويل».": {
+  "fr": "Au-dessus de 1 000 000 DA en espèces, la TVA n'est pas déductible et entre dans le coût (art. 30). Si la somme a été versée sur le compte du fournisseur, choisissez « Virement ».",
+  "en": "Above 1 000 000 DA in cash, TVA is not deductible and becomes part of the cost (art. 30). If the amount was paid into the supplier's account, choose \"Transfer\"."
+ },
+ "على الورقة: {{v0}}": {
+  "fr": "Sur le papier : {{v0}}",
+  "en": "On the paper: {{v0}}"
+ },
+ "يساوي ما على الورقة": {
+  "fr": "Égal au papier",
+  "en": "Same as on the paper"
+ },
+ "عدد صفحات الملف {{v0}}. قرأنا الأولى والثانية والأخيرة: أضف ما نقص من الأسطر.": {
+  "fr": "Le fichier compte {{v0}} pages. Nous avons lu la première, la deuxième et la dernière : ajoutez les lignes manquantes.",
+  "en": "The file has {{v0}} pages. We read the first, the second and the last: add the missing lines."
+ },
+ "صور الفواتير": {
+  "fr": "Photos de factures",
+  "en": "Pictures of invoices"
+ },
+ "اقرأ من صورة": {
+  "fr": "Lire une photo",
+  "en": "Read a picture"
+ },
+ "فاتورة من صورة": {
+  "fr": "Une facture à partir d'une photo",
+  "en": "An invoice from a picture"
+ },
+ "اختر صورة أو PDF، فتتعبأ خانات الفاتورة. أنت تراجعها ثم تحفظ.": {
+  "fr": "Choisissez une photo ou un PDF : les champs de la facture se remplissent. Vous vérifiez, puis vous enregistrez.",
+  "en": "Choose a picture or a PDF: the fields of the invoice are filled in. You check, then you save."
+ },
+ "صوّر الورقة كاملة، من فوقها وفي ضوء جيد.": {
+  "fr": "Photographiez la feuille entière, d'au-dessus et avec une bonne lumière.",
+  "en": "Photograph the whole sheet, from above and in good light."
+ },
+ "تستطيع اختيار عدة فواتير: نقرؤها واحدة بعد الأخرى.": {
+  "fr": "Vous pouvez choisir plusieurs factures : nous les lisons l'une après l'autre.",
+  "en": "You can choose several invoices: we read them one after the other."
+ },
+ "كل ورقة تُحسب سؤالاً واحداً من أسئلة المساعد لهذا اليوم.": {
+  "fr": "Chaque papier compte comme une question posée à l'assistant aujourd'hui.",
+  "en": "Each paper counts as one of today's questions to the assistant."
+ },
+ "تقرأ الصورة خدمة Cloudflare التي تستضيف الموقع. لا نحتفظ بالصورة، ولا تُستعمل لتدريب النماذج.": {
+  "fr": "La photo est lue par Cloudflare, qui héberge le site. Nous ne la gardons pas, et elle ne sert pas à entraîner des modèles.",
+  "en": "The picture is read by Cloudflare, which hosts the site. We do not keep it, and it is not used to train models."
+ },
+ "اختر الصور": {
+  "fr": "Choisir les photos",
+  "en": "Choose the pictures"
+ },
+ "الورقة {{v0}} من {{v1}}": {
+  "fr": "Papier {{v0}} sur {{v1}}",
+  "en": "Paper {{v0}} of {{v1}}"
+ },
+ "نقرأ الورقة. قد يأخذ هذا نصف دقيقة.": {
+  "fr": "Lecture du papier. Cela peut prendre une demi-minute.",
+  "en": "Reading the paper. This can take half a minute."
+ },
+ "الورقة التالية": {
+  "fr": "Papier suivant",
+  "en": "Next paper"
+ },
+ "إغلاق": {
+  "fr": "Fermer",
+  "en": "Close"
+ },
+ "قرأنا الورقة. راجع هذه النقاط قبل الحفظ:": {
+  "fr": "Papier lu. Vérifiez ces points avant d'enregistrer :",
+  "en": "Paper read. Check these points before saving:"
+ },
+ "قرأنا الورقة ومجموعها صحيح. قارنها بعينك ثم احفظ.": {
+  "fr": "Papier lu et total juste. Comparez à l'œil, puis enregistrez.",
+  "en": "Paper read and the total is right. Compare it by eye, then save."
+ },
+ "طبيعة العملية حسب الورقة: {{v0}}، حساب {{v1}}.": {
+  "fr": "Nature de l'opération d'après le papier : {{v0}}, compte {{v1}}.",
+  "en": "Kind of operation according to the paper: {{v0}}, account {{v1}}."
+ },
+ "الورقة": {
+  "fr": "Le papier",
+  "en": "The paper"
+ },
+ "صغّر": {
+  "fr": "Réduire",
+  "en": "Zoom out"
+ },
+ "كبّر": {
+  "fr": "Agrandir",
+  "en": "Zoom in"
+ },
+ "صفحة {{v0}} من الورقة": {
+  "fr": "Page {{v0}} du papier",
+  "en": "Page {{v0}} of the paper"
+ },
+ "تاريخ الأرقام: {{v0}}. المبالغ بالدينار، دون الرسم.": {
+  "fr": "Chiffres au {{v0}}. Montants en dinars, hors taxe.",
+  "en": "Figures on {{v0}}. Amounts in dinars, before tax."
+ },
+ "الشكل القانوني: {{v0}}": {
+  "fr": "Forme juridique : {{v0}}",
+  "en": "Legal form: {{v0}}"
+ },
+ "النظام الجبائي: {{v0}}": {
+  "fr": "Régime fiscal : {{v0}}",
+  "en": "Tax regime: {{v0}}"
+ },
+ "عدد العمال: {{v0}}": {
+  "fr": "Nombre de salariés : {{v0}}",
+  "en": "Number of employees: {{v0}}"
+ },
+ "رأس المال: {{v0}}": {
+  "fr": "Capital : {{v0}}",
+  "en": "Capital: {{v0}}"
+ },
+ "{{v0}}: مبيعات {{v1}}، مشتريات {{v2}}، TVA محصّلة {{v3}}، TVA مخصومة {{v4}}": {
+  "fr": "{{v0}} : ventes {{v1}}, achats {{v2}}, TVA collectée {{v3}}, TVA déduite {{v4}}",
+  "en": "{{v0}}: sales {{v1}}, purchases {{v2}}, TVA collected {{v3}}, TVA deducted {{v4}}"
+ },
+ "مشتريات 12 شهراً، {{v0}}: {{v1}}": {
+  "fr": "Achats sur 12 mois, {{v0}} : {{v1}}",
+  "en": "Purchases over 12 months, {{v0}}: {{v1}}"
+ },
+ "حصة أكبر زبون من المبيعات: {{v0}}%": {
+  "fr": "Part du premier client dans les ventes : {{v0}} %",
+  "en": "Share of the biggest customer in sales: {{v0}}%"
+ },
+ "لم يدفعه الزبائن بعد: {{v0}} (عدد الفواتير {{v1}}).": {
+  "fr": "Pas encore payé par les clients : {{v0}} (factures : {{v1}}).",
+  "en": "Not yet paid by customers: {{v0}} (invoices: {{v1}})."
+ },
+ "المتأخر منها: {{v0}} (عدد الفواتير {{v1}}).": {
+  "fr": "Dont en retard : {{v0}} (factures : {{v1}}).",
+  "en": "Of which late: {{v0}} (invoices: {{v1}})."
+ },
+ "لم يُدفع للمورّدين بعد: {{v0}} (عدد الفواتير {{v1}}).": {
+  "fr": "Pas encore payé aux fournisseurs : {{v0}} (factures : {{v1}}).",
+  "en": "Not yet paid to suppliers: {{v0}} (invoices: {{v1}})."
+ },
+ "الأجور (عدد الأشهر {{v0}}): خام {{v1}}، حصة المؤسسة في CNAS {{v2}}": {
+  "fr": "Salaires (mois : {{v0}}) : brut {{v1}}, part patronale CNAS {{v2}}",
+  "en": "Wages (months: {{v0}}): gross {{v1}}, employer's CNAS share {{v2}}"
+ },
+ "من المحاسبة منذ أول السنة: النتيجة {{v0}}، والخزينة {{v1}}": {
+  "fr": "Comptabilité depuis le 1er janvier : résultat {{v0}}, trésorerie {{v1}}",
+  "en": "Books since 1 January: result {{v0}}, cash {{v1}}"
+ },
+ "مشتريات لم تدخل بعد في النتيجة، تُحسب عند إقفال الشهر: {{v0}}": {
+  "fr": "Achats pas encore dans le résultat, comptés à la clôture du mois : {{v0}}",
+  "en": "Purchases not yet in the result, counted when the month is closed: {{v0}}"
+ },
+ "أجل فات: {{v0}}، {{v1}}": {
+  "fr": "Échéance dépassée : {{v0}}, {{v1}}",
+  "en": "Missed date: {{v0}}, {{v1}}"
+ },
+ "أجل قادم: {{v0}}، {{v1}}": {
+  "fr": "Prochaine échéance : {{v0}}, {{v1}}",
+  "en": "Next date: {{v0}}, {{v1}}"
+ },
+ "قراءة الصور غير متاحة الآن. اكتب الفاتورة بيدك.": {
+  "fr": "La lecture des photos n'est pas disponible. Saisissez la facture à la main.",
+  "en": "Reading pictures is not available now. Enter the invoice by hand."
+ },
+ "لم نستطع قراءة هذه الصورة. صوّر الورقة كاملة، من فوقها وفي ضوء جيد.": {
+  "fr": "Nous n'avons pas pu lire cette photo. Photographiez la feuille entière, d'au-dessus et avec une bonne lumière.",
+  "en": "We could not read this picture. Photograph the whole sheet, from above and in good light."
+ },
+ "هذه الورقة ليست فاتورة حسب ما ظهر لنا. اختر صورة فاتورة.": {
+  "fr": "Ce papier ne semble pas être une facture. Choisissez la photo d'une facture.",
+  "en": "This paper does not look like an invoice. Choose the picture of an invoice."
+ },
+ "انتهت حصة قراءة الصور لهذا اليوم. تعود غداً، أو اكتب الفاتورة بيدك.": {
+  "fr": "La part de lecture d'aujourd'hui est épuisée. Elle revient demain, ou saisissez la facture à la main.",
+  "en": "Today's share of reading is used up. It comes back tomorrow, or enter the invoice by hand."
+ },
+ "لم تصلنا نتيجة القراءة. لم يُحسب عليك شيء: حاول بعد قليل.": {
+  "fr": "La lecture n'a pas abouti. Rien ne vous est compté : réessayez dans un moment.",
+  "en": "The reading did not come back. Nothing was counted: try again in a moment."
+ },
+ "لم نجد اسم مؤسستك على الورقة. اعتبرناها فاتورة شراء: تأكد من النوع.": {
+  "fr": "Le nom de votre entreprise n'est pas sur le papier. Nous l'avons pris pour un achat : vérifiez le type.",
+  "en": "Your company's name is not on the paper. We took it for a purchase: check the type."
+ },
+ "لم نستطع قراءة الأسطر. وضعنا المجموع في سطر واحد: اكتب وصفه.": {
+  "fr": "Nous n'avons pas pu lire les lignes. Le total est sur une seule ligne : écrivez sa description.",
+  "en": "We could not read the lines. The total is on one line: write its description."
+ },
+ "على الورقة تخفيض: كتبنا سعر كل سطر بعد التخفيض.": {
+  "fr": "Il y a une remise sur le papier : le prix de chaque ligne est celui après remise.",
+  "en": "There is a discount on the paper: the price of each line is the one after the discount."
+ },
+ "نسبة TVA غير واضحة على الورقة. وضعنا 19%: صحّحها إن لزم.": {
+  "fr": "Le taux de TVA n'est pas clair sur le papier. Nous avons mis 19 % : corrigez si besoin.",
+  "en": "The TVA rate is not clear on the paper. We put 19%: correct it if needed."
+ },
+ "مجموع الأسطر {{v0}} دج، والمكتوب على الورقة {{v1}} دج دون رسم. راجع الكميات والأسعار.": {
+  "fr": "Les lignes font {{v0}} DA, et le papier indique {{v1}} DA hors taxe. Vérifiez quantités et prix.",
+  "en": "The lines add up to {{v0}} DA, and the paper says {{v1}} DA before tax. Check quantities and prices."
+ },
+ "TVA المحسوبة {{v0}} دج، والمكتوبة على الورقة {{v1}} دج. راجع النسب.": {
+  "fr": "TVA calculée : {{v0}} DA ; sur le papier : {{v1}} DA. Vérifiez les taux.",
+  "en": "TVA worked out: {{v0}} DA; on the paper: {{v1}} DA. Check the rates."
+ },
+ "رقم الفاتورة غير واضح: اكتبه من الورقة.": {
+  "fr": "Le numéro de la facture n'est pas clair : écrivez-le d'après le papier.",
+  "en": "The invoice number is not clear: write it from the paper."
+ },
+ "التاريخ غير واضح. وضعنا تاريخ اليوم: صحّحه من الورقة.": {
+  "fr": "La date n'est pas claire. Nous avons mis celle d'aujourd'hui : corrigez-la d'après le papier.",
+  "en": "The date is not clear. We put today's: correct it from the paper."
+ },
+ "التاريخ المقروء في المستقبل: {{v0}}. راجعه.": {
+  "fr": "La date lue est dans le futur : {{v0}}. Vérifiez-la.",
+  "en": "The date read is in the future: {{v0}}. Check it."
+ },
+ "اسم الزبون غير واضح.": {
+  "fr": "Le nom du client n'est pas clair.",
+  "en": "The customer's name is not clear."
+ },
+ "اسم المورّد غير واضح.": {
+  "fr": "Le nom du fournisseur n'est pas clair.",
+  "en": "The supplier's name is not clear."
+ },
+ "لم نعرف طبيعة العملية من الورقة: اخترها.": {
+  "fr": "Le papier ne dit pas la nature de l'opération : choisissez-la.",
+  "en": "The paper does not say what kind of operation it is: choose it."
+ },
+ "هذه الفاتورة مسجّلة من قبل بنفس الرقم. لا تحفظها مرتين.": {
+  "fr": "Cette facture est déjà enregistrée avec le même numéro. Ne l'enregistrez pas deux fois.",
+  "en": "This invoice is already recorded with the same number. Do not save it twice."
+ },
+ "لم نستطع فتح هذا الملف. جرّب صورة JPG أو PNG أو ملف PDF.": {
+  "fr": "Nous n'avons pas pu ouvrir ce fichier. Essayez une image JPG ou PNG, ou un PDF.",
+  "en": "We could not open this file. Try a JPG or PNG picture, or a PDF."
+ },
+ "الملف محمي بكلمة سر. احفظ منه نسخة بلا كلمة سر ثم اخترها.": {
+  "fr": "Le fichier est protégé par un mot de passe. Enregistrez-en une copie sans mot de passe, puis choisissez-la.",
+  "en": "The file is protected by a password. Save a copy without a password, then choose it."
+ },
+ "المبالغ صحيحة، لكن طبيعة العملية غير صحيحة. ماذا اشترت المؤسسة أو باعت؟": {
+  "fr": "Les montants sont justes, mais pas la nature de l'opération. Qu'a acheté ou vendu l'entreprise ?",
+  "en": "The amounts are right, but not the kind of operation. What did the company buy or sell?"
+ },
+ "طبيعة العملية لا تناسب فاتورة بيع.": {
+  "fr": "Cette nature d'opération ne convient pas à une facture de vente.",
+  "en": "This kind of operation does not fit a sales invoice."
+ },
+ "بيع منتجات تامة": {
+  "fr": "Vente de produits finis",
+  "en": "Sale of finished products"
+ },
+ "شراء بضائع للبيع": {
+  "fr": "Achat de marchandises à revendre",
+  "en": "Goods bought to resell"
+ },
+ "كهرباء، ماء، وقود، مكتبيات": {
+  "fr": "Électricité, eau, carburant, fournitures",
+  "en": "Electricity, water, fuel, stationery"
+ },
+ "كراء": {
+  "fr": "Loyer",
+  "en": "Rent"
+ },
+ "صيانة وتصليح": {
+  "fr": "Entretien et réparation",
+  "en": "Maintenance and repair"
+ },
+ "تأمين": {
+  "fr": "Assurance",
+  "en": "Insurance"
+ },
+ "أتعاب محاسب أو محامٍ أو موثق": {
+  "fr": "Honoraires (comptable, avocat, notaire)",
+  "en": "Fees (accountant, lawyer, notary)"
+ },
+ "إشهار": {
+  "fr": "Publicité",
+  "en": "Advertising"
+ },
+ "نقل السلع": {
+  "fr": "Transport de marchandises",
+  "en": "Carriage of goods"
+ },
+ "تنقل ومهمات واستقبال": {
+  "fr": "Déplacements, missions, réception",
+  "en": "Travel, assignments, hospitality"
+ },
+ "هاتف وإنترنت وبريد": {
+  "fr": "Téléphone, internet, poste",
+  "en": "Telephone, internet, post"
+ },
+ "آلات ومعدات": {
+  "fr": "Machines et matériel",
+  "en": "Machines and equipment"
+ },
+ "سيارة، حاسوب، أثاث": {
+  "fr": "Véhicule, ordinateur, mobilier",
+  "en": "Vehicle, computer, furniture"
+ },
+ "بطاقة مؤسستك بلا رقم تعريف جبائي (NIF). التصريح لا يُقبل بدونه.": {
+  "fr": "Votre fiche d'entreprise n'a pas de NIF. La déclaration n'est pas acceptée sans lui.",
+  "en": "Your company card has no tax number (NIF). The return is not accepted without it."
+ },
+ "فواتير شراء ينقصها NIF المورّد أو سجله التجاري أو عنوانه. خصم TVA يتطلب هذه المعلومات (المادة 29 من قانون الرسوم على رقم الأعمال).": {
+  "fr": "Il manque le NIF, le registre de commerce ou l'adresse du fournisseur sur des factures d'achat. Ces mentions sont nécessaires pour déduire la TVA (art. 29 du code des taxes sur le chiffre d'affaires).",
+  "en": "Some purchase invoices lack the supplier's NIF, trade register or address. They are needed to deduct TVA (art. 29 of the turnover tax code)."
+ },
+ "فواتير شراء فوق 1 000 000 دج مدفوعة نقداً: TVA عليها لا تُخصم، إلا إذا دُفع المبلغ في حساب المورّد البنكي أو البريدي (المادة 30).": {
+  "fr": "Achats de plus de 1 000 000 DA payés en espèces : leur TVA n'est pas déductible, sauf si la somme a été versée sur le compte bancaire ou postal du fournisseur (art. 30).",
+  "en": "Purchases above 1 000 000 DA paid in cash: their TVA is not deductible, unless the amount was paid into the supplier's bank or postal account (art. 30)."
+ },
+ "فاتورة شراء مسجلة مرتين: نفس الرقم ونفس المورّد. احذف الزائدة.": {
+  "fr": "Une facture d'achat est enregistrée deux fois : même numéro, même fournisseur. Supprimez celle en trop.",
+  "en": "A purchase invoice is recorded twice: same number, same supplier. Delete the extra one."
+ },
+ "فواتير شراء من أشهر سابقة سُجلت بعد تصريح شهرها. TVA عليها لم تُخصم بعد، وتستطيع خصمها الآن في سطر منفصل (المادة 30).": {
+  "fr": "Des achats des mois précédents ont été enregistrés après leur déclaration. Leur TVA n'a pas encore été déduite ; vous pouvez la déduire maintenant sur une ligne à part (art. 30).",
+  "en": "Purchases of earlier months were recorded after their return. Their TVA has not been deducted yet; you can deduct it now on a separate line (art. 30)."
+ },
+ "رصيد TVA المرحّل {{v0}} دج، وتصريح الفترة السابقة يقول {{v1}} دج.": {
+  "fr": "Crédit de TVA reporté : {{v0}} DA, alors que la déclaration précédente indique {{v1}} DA.",
+  "en": "TVA credit carried over: {{v0}} DA, but the previous return says {{v1}} DA."
+ },
+ "تصريح الفترة السابقة غير محفوظ في المنصة، وعدد فواتيرها {{v0}}. إن بقي لها رصيد TVA فاكتبه.": {
+  "fr": "La déclaration de la période précédente n'est pas enregistrée ici et compte {{v0}} factures. S'il en reste un crédit de TVA, saisissez-le.",
+  "en": "The return of the previous period is not recorded here; its invoices: {{v0}}. If it left a TVA credit, enter it."
+ },
+ "أرقام ناقصة في تسلسل فواتير البيع. إن أُلغيت فاتورة فاحتفظ بأصلها.": {
+  "fr": "Il manque des numéros dans la série des factures de vente. Si une facture a été annulée, gardez son original.",
+  "en": "Numbers are missing in the series of sales invoices. If an invoice was cancelled, keep its original."
+ },
+ "مبيعات بنسبة 0%. احتفظ بوثيقة الإعفاء أو بشهادة الشراء دون رسم لكل زبون.": {
+  "fr": "Ventes à 0 %. Gardez pour chaque client le justificatif d'exonération ou l'attestation d'achat en franchise.",
+  "en": "Sales at 0%. Keep the proof of exemption or the tax-free purchase certificate for each customer."
+ },
+ "عدد العمال في بطاقتك {{v0}}، ولا يوجد أي كشف أجر لهذه الفترة. IRG الأجور يُصرَّح به هنا.": {
+  "fr": "Votre fiche indique {{v0}} salariés, et aucun bulletin n'existe pour cette période. L'IRG sur salaires se déclare ici.",
+  "en": "Employees on your card: {{v0}}, and there is no payslip for this period. IRG on wages is declared here."
+ },
+ "TVA المحصّلة {{v0}} دج، ومتوسط الفترات السابقة {{v1}} دج. تأكد أن كل فواتير البيع مسجلة.": {
+  "fr": "TVA collectée : {{v0}} DA ; moyenne des périodes précédentes : {{v1}} DA. Vérifiez que toutes les ventes sont enregistrées.",
+  "en": "TVA collected: {{v0}} DA; average of earlier periods: {{v1}} DA. Check that every sale is recorded."
+ },
+ "لخّص وضع مؤسستي في خمسة أسطر": {
+  "fr": "Résume la situation de mon entreprise en cinq lignes",
+  "en": "Sum up my company's situation in five lines"
+ },
+ "قارن مبيعاتي ومشترياتي شهراً بشهر": {
+  "fr": "Compare mes ventes et mes achats mois par mois",
+  "en": "Compare my sales and purchases month by month"
+ },
+ "ماذا أفعل مع المبالغ المتأخرة عند الزبائن؟": {
+  "fr": "Que faire des montants en retard chez les clients ?",
+  "en": "What should I do about late customer payments?"
+ },
+ "ما الذي يجب أن أدفعه أو أصرّح به قريباً؟": {
+  "fr": "Que dois-je bientôt payer ou déclarer ?",
+  "en": "What do I have to pay or declare soon?"
+ },
+ "لم نستطع قراءة أرقام الملف. أطفئ الزر وأرسل السؤال وحده، أو حاول بعد قليل.": {
+  "fr": "Nous n'avons pas pu lire les chiffres du dossier. Désactivez l'option et envoyez la question seule, ou réessayez dans un moment.",
+  "en": "We could not read the figures of the file. Turn the switch off and send the question alone, or try again in a moment."
+ },
+ "صوّر الورقة أو اختر PDF، فتتعبأ الخانات ويُقارن المجموع. أنت تراجع وتحفظ، والصورة لا تبقى عندنا.": {
+  "fr": "Photographiez le papier ou choisissez un PDF : les champs se remplissent et le total est comparé. Vous vérifiez et enregistrez, et la photo ne reste pas chez nous.",
+  "en": "Photograph the paper or choose a PDF: the fields fill in and the total is compared. You check and save, and the picture does not stay with us."
+ },
+ "مورّد بلا NIF، فاتورة مكررة، رقم ناقص، TVA منسية: تراها قبل أن تراها الإدارة. ومعها جدول المورّدين.": {
+  "fr": "Fournisseur sans NIF, facture en double, numéro manquant, TVA oubliée : vous les voyez avant l'administration. Avec l'état des fournisseurs.",
+  "en": "Supplier without a NIF, invoice entered twice, missing number, forgotten TVA: you see them before the tax office does. With the supplier statement."
+ },
+ "يجيب عن أسئلة المحاسبة والجباية ويذكر المرجع، وعن أرقام مؤسستك إذا أرفقتها. وقد يخطئ، فراجعه.": {
+  "fr": "Répond aux questions de comptabilité et de fiscalité avec la référence, et sur les chiffres de votre entreprise si vous les joignez. Il peut se tromper : vérifiez.",
+  "en": "Answers accounting and tax questions with the reference, and about your company's figures if you attach them. It can be wrong: check it."
+ },
+ "أسئلة للمساعد وصور فواتير في اليوم": {
+  "fr": "Questions à l'assistant et photos de factures par jour",
+  "en": "Questions to the assistant and pictures of invoices per day"
+ },
+ "في هذا التصريح تسبيق على ضريبة الأرباح، وضريبة السنة المرجعية فارغة. اكتبها في خانة التسبيقات، إلا إذا كنت معفى.": {
+  "fr": "Cette déclaration comporte un acompte sur l'impôt sur les bénéfices, et l'impôt de l'année de référence est vide. Saisissez-le dans la case des acomptes, sauf si vous êtes exonéré.",
+  "en": "This return carries an advance on the tax on profit, and the tax of the reference year is empty. Enter it in the advances field, unless you are exempt."
  }
 }

@@ -21,6 +21,8 @@ export type TvaLineInput = {
   baseHt: number;
   rateKey: TvaRateKey;
   type: "collectee" | "deductible";
+  /** The invoices this line adds up: the month's own, or left out of an earlier return. */
+  invoiceIds?: string[];
   /** Where the line came from: the month's invoices, or typed by hand. */
   source?: "invoices" | "manual";
 };
@@ -332,9 +334,12 @@ export function stampDuty(amount: number): number {
   return Math.max(5, roundDzd(Math.ceil(amount / 100) * perHundred));
 }
 
+/** TVA is not deducted on an invoice above this, tax included, paid in cash (CTCA art. 30). */
+export const CASH_LIMIT = 1_000_000;
+
 export function calcInvoiceTotals(
   lines: InvoiceLineInput[],
-  { cash = false, vatLost = false } = {},
+  { cash = false, purchase = false, vatLost = false } = {},
 ): InvoiceTotals {
   const computed = lines.map((line) => {
     const rate = TVA_RATES[line.tvaRateKey];
@@ -351,6 +356,6 @@ export function calcInvoiceTotals(
     totalTtc,
     stampDuty: stamp,
     totalToPay: roundDzd(totalTtc + stamp),
-    ...(vatLost ? { vatLost } : {}),
+    ...(vatLost || (purchase && cash && totalTtc > CASH_LIMIT) ? { vatLost: true } : {}),
   };
 }

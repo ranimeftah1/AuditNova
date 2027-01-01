@@ -12,7 +12,7 @@ export const loadMermaid = () => (import.meta.env.SSR ? onServer() : import("mer
 export const loadPdf = async () => {
   if (import.meta.env.SSR) return onServer();
   const [pdf, worker] = await Promise.all([
-    import("pdfjs-dist/legacy/build/pdf.min.mjs"),
+    import("pdfjs-dist/legacy/build/pdf.mjs"),
     import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url"),
   ]);
   pdf.GlobalWorkerOptions.workerSrc = worker.default;

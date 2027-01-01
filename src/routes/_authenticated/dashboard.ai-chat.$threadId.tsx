@@ -26,6 +26,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { getMessages } from "@/lib/chat.functions";
 import { AiChatLayout } from "@/components/AiChatLayout";
 import { exportChatToPdf } from "@/lib/export-chat-pdf";
+import { FileSwitch } from "@/components/chat/FileSwitch";
+import { useOwnerArg } from "@/lib/acting-client";
 import { MessageFeedback } from "@/components/MessageFeedback";
 import {
   ACCEPT_ATTR,
@@ -47,6 +49,14 @@ const SUGGESTIONS = trDeep([
   "ما هي الإجراءات الجبائية لمؤسسة SARL جزائرية جديدة؟",
   "كيف أقيّم المخاطر التشغيلية وفق إطار COSO؟",
   "ما الفرق بين CASNOS و CNAS من حيث الاشتراكات؟",
+]);
+
+/** What the figures of a file can answer. */
+const FILE_SUGGESTIONS = trDeep([
+  "لخّص وضع مؤسستي في خمسة أسطر",
+  "قارن مبيعاتي ومشترياتي شهراً بشهر",
+  "ماذا أفعل مع المبالغ المتأخرة عند الزبائن؟",
+  "ما الذي يجب أن أدفعه أو أصرّح به قريباً؟",
 ]);
 
 function ThreadPage() {
@@ -129,6 +139,9 @@ function ChatInner({
   const [input, setInput] = useState("");
   const [attachments, setAttachments] = useState<AttachedFile[]>([]);
   const [processing, setProcessing] = useState(false);
+  // Off each time the page opens: figures leave only when the member says so.
+  const [withFile, setWithFile] = useState(false);
+  const ownerArg = useOwnerArg();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -198,7 +211,10 @@ function ChatInner({
         fileAttachments.forEach((f) => dt.items.add(f));
         files = dt.files;
       }
-      await sendMessage({ text: finalText, files });
+      await sendMessage(
+        { text: finalText, files },
+        withFile ? { body: { withFile: true, ...ownerArg } } : undefined,
+      );
     } finally {
       setProcessing(false);
     }
@@ -244,7 +260,7 @@ function ChatInner({
                 )}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-2xl mx-auto">
-                {SUGGESTIONS.map((s) => (
+                {(withFile ? FILE_SUGGESTIONS : SUGGESTIONS).map((s) => (
                   <button
                     key={s}
                     type="button"
@@ -284,7 +300,7 @@ function ChatInner({
               className="text-sm rounded-lg p-3 border"
               style={{ color: "#b91c1c", backgroundColor: "#fef2f2", borderColor: "#fecaca" }}
             >
-              {tr("حدث خطأ: {{v0}}", { v0: error.message })}
+              {tr("حدث خطأ: {{v0}}", { v0: tr(error.message) })}
             </div>
           )}
         </div>
@@ -292,6 +308,7 @@ function ChatInner({
 
       <div className="border-t bg-background p-3 md:p-4">
         <div className="max-w-3xl mx-auto">
+          <FileSwitch on={withFile} set={setWithFile} />
           {attachments.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-2">
               {attachments.map((a) => (

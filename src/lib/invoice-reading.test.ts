@@ -16,6 +16,7 @@ const answer = {
   date: "12/10/2026",
   due_date: "2026-11-12",
   payment: "cheque",
+  kind: "products",
   seller: {
     name: "Papeterie de la Mitidja",
     nif: "0009 1234 5678 901",
@@ -51,7 +52,8 @@ describe("amounts and days as they are written here", () => {
       ["12500", 12500],
       ["1.250.000", 1250000],
       ["2,5", 2.5],
-      ["0,125 kg", 125],
+      ["0,125 kg", 0.125],
+      ["12,500", 12500],
       ["٣٥٠٫٥٠ دج", 350.5],
       [19, 19],
       ["", null],
@@ -91,6 +93,7 @@ describe("the form to confirm", () => {
     expect(notes).toEqual([]);
     expect(form).toMatchObject({
       invoice_type: "purchase",
+      nature: "products",
       invoice_number: "F-1187",
       invoice_date: "2026-10-12",
       due_date: "2026-11-12",
@@ -139,6 +142,37 @@ describe("the form to confirm", () => {
       total_tva: 9000,
     });
     expect(formOfReading(r, me, at).form.lines[0].tvaRateKey).toBe("reduced");
+  });
+  it("keeps the price after the discount when the line totals give the printed total", () => {
+    const line = {
+      description: "Cartons",
+      quantity: 10,
+      unit_price: 1000,
+      tva_percent: 19,
+      total: 9000,
+    };
+    const r = read({ ...answer, lines: [line], total_ht: 9000, total_tva: 1710 });
+    const { form, notes } = formOfReading(r, me, at);
+    expect(form.lines[0]).toMatchObject({ quantity: 10, unitPrice: 900 });
+    expect(notes.map((n) => n.text)).toEqual([expect.stringContaining("تخفيض")]);
+  });
+  it("rent is rent when bought, and a service when sold", () => {
+    expect(formOfReading(read({ ...answer, kind: "rent" }), me, at).form.nature).toBe("rent");
+    const sold = read({
+      ...answer,
+      kind: "rent",
+      seller: { ...answer.seller, name: "El Amel Emballage" },
+      buyer: { ...answer.buyer, name: "Autre" },
+    });
+    expect(formOfReading(sold, me, at).form.nature).toBe("services");
+  });
+  it("notices the same paper read twice", () => {
+    const known = [
+      { type: "purchase", number: "f 1187", party: "PAPETERIE DE LA MITIDJA", nif: null },
+    ];
+    expect(formOfReading(read(), me, { ...at, known }).notes[0].text).toContain("مسجّلة من قبل");
+    const other = [{ ...known[0], party: "Autre" }];
+    expect(formOfReading(read(), me, { ...at, known: other }).notes).toEqual([]);
   });
   it("never keeps a due date before the invoice, nor hides a date in the future", () => {
     const r = read({ ...answer, date: "2027-02-01", due_date: "2026-11-12" });

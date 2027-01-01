@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { allRows } from "@/lib/all-rows";
 import { totalsOf } from "@/lib/books.functions";
 import { readCompanyTax } from "@/lib/company-tax";
 import { resolveOwner } from "@/lib/tax.functions";
@@ -51,12 +52,9 @@ type InvoiceRow = {
   totals: unknown;
 };
 
-/** Every invoice of a year: a shop can pass the thousand rows one read gives. */
-async function invoicesOf(db: SupabaseClient<Database>, owner: string, year: number) {
-  const out: InvoiceRow[] = [];
-  const size = 1000;
-  for (let from = 0; ; from += size) {
-    const { data, error } = await db
+const invoicesOf = (db: SupabaseClient<Database>, owner: string, year: number) =>
+  allRows<InvoiceRow>((from, to) =>
+    db
       .from("tax_invoices")
       .select(
         "invoice_number,invoice_date,invoice_type,nature,seller_name,buyer_name,payment_method,totals",
@@ -66,12 +64,8 @@ async function invoicesOf(db: SupabaseClient<Database>, owner: string, year: num
       .lte("invoice_date", `${year}-12-31`)
       .order("invoice_date")
       .order("id")
-      .range(from, from + size - 1);
-    if (error) dbFail(error.message);
-    out.push(...(data ?? []));
-    if ((data?.length ?? 0) < size) return out;
-  }
-}
+      .range(from, to),
+  );
 
 /** The flat-rate year: what was typed, and what the invoices add up to. */
 export const readIfuYear = createServerFn({ method: "GET" })

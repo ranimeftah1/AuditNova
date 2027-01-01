@@ -1,7 +1,14 @@
 import { z } from "zod";
 import type { InvoiceForm } from "@/components/invoices/model";
 import { roundDzd, type InvoiceLineInput } from "@/lib/tax/calculations";
-import { TVA_RATES, type TvaRateKey } from "@/lib/tax/constants";
+import {
+  INVOICE_NATURES,
+  isSaleNature,
+  natureOf,
+  TVA_RATES,
+  type InvoiceNature,
+  type TvaRateKey,
+} from "@/lib/tax/constants";
 import { PAYMENT_METHODS, type PaymentMethod } from "@/lib/tax/invoicing";
 
 /**
@@ -19,6 +26,7 @@ export const readingSchema = z.object({
   date: text,
   due_date: text,
   payment: z.enum(PAYMENT_METHODS).nullable(),
+  kind: z.enum(INVOICE_NATURES).nullable(),
   seller: party,
   buyer: party,
   lines: z.array(
@@ -51,6 +59,7 @@ Rules:
 - seller is who issues the invoice (vendeur, fournisseur, البائع). buyer is who receives it (client, doit, الزبون).
 - unit_price and total of a line are before tax (HT). tva_percent is 19, 9 or 0.
 - payment: "cash" for espèces/نقدا, "cheque" for chèque/صك, "transfer" for virement/تحويل, "card" for carte/بطاقة, else null.
+- kind is what the buyer gets: goods (things bought to sell again), products (raw materials), services (studies, software, other services), supplies (electricity, water, gas, fuel, stationery), rent, repair, insurance, fees (accountant, lawyer, notary), ads (advertising), transport (carriage of goods), travel (hotel, tickets, restaurant), telecom (telephone, internet, post), equipment (machines, tools), assets (vehicles, computers, furniture).
 - stamp_duty is the "timbre" amount. total_to_pay is the last total (net à payer).
 - Lines continue from one page to the next: give each one once. The totals are on the last page.
 - is_invoice is false when the pictures do not show an invoice, a proforma or a receipt.`;
@@ -68,8 +77,9 @@ export function amountOf(v: unknown): number | null {
   if (!/\d/.test(s)) return null;
   const cut = Math.max(s.lastIndexOf(","), s.lastIndexOf("."));
   const tail = cut < 0 ? "" : s.slice(cut + 1);
-  // The last separator is a decimal point unless exactly three digits follow it.
-  const decimal = tail.length > 0 && tail.length !== 3;
+  // The last separator is a decimal point unless three digits follow it, as in 12,500.
+  // "0,125" cannot be a group of thousands.
+  const decimal = tail.length > 0 && (tail.length !== 3 || /^-?0?$/.test(s.slice(0, cut)));
   const whole = (decimal ? s.slice(0, cut) : s).replace(/[.,]/g, "");
   const n = Number(decimal ? `${whole}.${tail}` : whole);
   return Number.isFinite(n) ? n : null;
@@ -120,6 +130,7 @@ export function parseReading(answer: string): InvoiceReading | null {
     return null;
   }
   const payment = clean(raw.payment);
+  const kind = clean(raw.kind);
   const reading: InvoiceReading = {
     is_invoice: raw.is_invoice !== false,
     number: clean(raw.number),
@@ -127,6 +138,9 @@ export function parseReading(answer: string): InvoiceReading | null {
     due_date: dayOf(raw.due_date),
     payment: (PAYMENT_METHODS as readonly string[]).includes(payment ?? "")
       ? (payment as PaymentMethod)
+      : null,
+    kind: (INVOICE_NATURES as readonly string[]).includes(kind ?? "")
+      ? (kind as InvoiceNature)
       : null,
     seller: partyOf(raw.seller),
     buyer: partyOf(raw.buyer),
@@ -187,12 +201,37 @@ function rateKey(percent: number | null): TvaRateKey | null {
 
 const near = (a: number, b: number) => Math.abs(a - b) <= 1;
 
+/** An invoice already in the file, to notice the same paper read twice. */
+export type KnownInvoice = { type: string; number: string; party: string; nif: string | null };
+function alreadyThere(f: InvoiceForm, known: KnownInvoice[]) {
+  const number = letters(f.invoice_number);
+  if (!number) return false;
+  return known.some(
+    (k) =>
+      k.type === f.invoice_type &&
+      letters(k.number) === number &&
+      (f.invoice_type === "sale" ||
+        letters(k.party) === letters(f.party_name) ||
+        (digits(k.nif).length >= 9 && digits(k.nif) === digits(f.party_nif))),
+  );
+}
+
+/** What the paper says it adds up to, shown next to what the form adds up to. */
+export type PaperTotals = { ht: number | null; tva: number | null; toPay: number | null };
+export type ReadInvoice = {
+  form: InvoiceForm;
+  notes: ReadingNote[];
+  totals: PaperTotals;
+  /** The paper says what was bought or sold: it decides the account. */
+  kindRead: boolean;
+};
+
 /** The form to confirm, and what the member should look at first. */
 export function formOfReading(
   r: InvoiceReading,
   me: Me,
-  { today, nextNumber }: { today: string; nextNumber: string },
-): { form: InvoiceForm; notes: ReadingNote[] } {
+  { today, nextNumber, known = [] }: { today: string; nextNumber: string; known?: KnownInvoice[] },
+): ReadInvoice {
   const notes: ReadingNote[] = [];
   const sale = isMe(r.seller, me);
   if (!sale && !isMe(r.buyer, me)) {
@@ -203,21 +242,33 @@ export function formOfReading(
     r.total_ht && r.total_tva !== null
       ? rateKey(Math.round((r.total_tva / r.total_ht) * 1000) / 10)
       : null;
+  const read = r.lines.filter((l) => l.description || l.unit_price || l.total);
+  // With a discount on the lines, their totals are right and price × quantity is not.
+  const sumOfTotals = read.reduce((s, l) => s + (l.total ?? NaN), 0);
+  const trustTotals = r.total_ht !== null && near(sumOfTotals, r.total_ht);
   let unsure = false;
-  const lines: InvoiceLineInput[] = r.lines
-    .filter((l) => l.description || l.unit_price || l.total)
-    .map((l) => {
-      const quantity = l.quantity && l.quantity > 0 ? l.quantity : 1;
-      const unitPrice = l.unit_price ?? (l.total !== null ? roundDzd(l.total / quantity) : 0);
-      const key = rateKey(l.tva_percent) ?? whole;
-      if (!key) unsure = true;
-      return {
-        description: (l.description ?? "").slice(0, 300),
-        quantity,
-        unitPrice: Math.max(0, unitPrice),
-        tvaRateKey: key ?? "standard",
-      };
-    });
+  let discounted = false;
+  const lines: InvoiceLineInput[] = read.map((l) => {
+    const quantity =
+      l.quantity && l.quantity > 0
+        ? l.quantity
+        : l.total && l.unit_price
+          ? Math.round((l.total / l.unit_price) * 1000) / 1000 || 1
+          : 1;
+    let unitPrice = l.unit_price ?? (l.total !== null ? l.total / quantity : 0);
+    if (trustTotals && l.total !== null && !near(quantity * unitPrice, l.total)) {
+      discounted = true;
+      unitPrice = l.total / quantity;
+    }
+    const key = rateKey(l.tva_percent) ?? whole;
+    if (!key) unsure = true;
+    return {
+      description: (l.description ?? "").slice(0, 300),
+      quantity,
+      unitPrice: Math.max(0, Math.round(unitPrice * 10_000) / 10_000),
+      tvaRateKey: key ?? "standard",
+    };
+  });
   if (!lines.length && r.total_ht) {
     lines.push({
       description: "",
@@ -227,19 +278,22 @@ export function formOfReading(
     });
     notes.push({ text: "لم نستطع قراءة الأسطر. وضعنا المجموع في سطر واحد: اكتب وصفه." });
   }
+  if (discounted) notes.push({ text: "على الورقة تخفيض: كتبنا سعر كل سطر بعد التخفيض." });
   if (unsure) notes.push({ text: "نسبة TVA غير واضحة على الورقة. وضعنا 19%: صحّحها إن لزم." });
 
   const ht = roundDzd(lines.reduce((s, l) => s + roundDzd(l.quantity * l.unitPrice), 0));
+  const tva = roundDzd(
+    lines.reduce(
+      (s, l) => s + roundDzd(roundDzd(l.quantity * l.unitPrice) * TVA_RATES[l.tvaRateKey]),
+      0,
+    ),
+  );
   if (r.total_ht !== null && !near(ht, r.total_ht)) {
     notes.push({
       text: "مجموع الأسطر {{v0}} دج، والمكتوب على الورقة {{v1}} دج دون رسم. راجع الكميات والأسعار.",
       vars: { v0: ht, v1: r.total_ht },
     });
-  }
-  const tva = roundDzd(
-    lines.reduce((s, l) => s + roundDzd(l.quantity * l.unitPrice * TVA_RATES[l.tvaRateKey]), 0),
-  );
-  if (r.total_tva !== null && near(ht, r.total_ht ?? ht) && !near(tva, r.total_tva)) {
+  } else if (r.total_tva !== null && !near(tva, r.total_tva)) {
     notes.push({
       text: "TVA المحسوبة {{v0}} دج، والمكتوبة على الورقة {{v1}} دج. راجع النسب.",
       vars: { v0: tva, v1: r.total_tva },
@@ -255,24 +309,40 @@ export function formOfReading(
   if (!other.name) {
     notes.push({ text: sale ? "اسم الزبون غير واضح." : "اسم المورّد غير واضح." });
   }
+  const type = sale ? "sale" : "purchase";
+  const nature: InvoiceNature = sale
+    ? isSaleNature(r.kind ?? "goods")
+      ? (r.kind ?? "goods")
+      : "services"
+    : (r.kind ?? "goods");
+  if (!r.kind) notes.push({ text: "لم نعرف طبيعة العملية من الورقة: اخترها." });
   const date = r.date ?? today;
+  const form: InvoiceForm = {
+    invoice_type: type,
+    nature,
+    invoice_number: (r.number ?? (sale ? nextNumber : "")).slice(0, 50),
+    invoice_date: date,
+    due_date: r.due_date && r.due_date >= date ? r.due_date : "",
+    payment_method: r.payment ?? "",
+    party_name: (other.name ?? "").slice(0, 200),
+    party_nif: (other.nif ?? "").slice(0, 50),
+    party_rc: (other.rc ?? "").slice(0, 50),
+    party_nis: (other.nis ?? "").slice(0, 50),
+    party_address: (other.address ?? "").slice(0, 500),
+    lines: lines.length
+      ? lines
+      : [{ description: "", quantity: 1, unitPrice: 0, tvaRateKey: "standard" }],
+  };
+  if (alreadyThere(form, known)) {
+    notes.unshift({ text: "هذه الفاتورة مسجّلة من قبل بنفس الرقم. لا تحفظها مرتين." });
+  }
   return {
+    form,
     notes,
-    form: {
-      invoice_type: sale ? "sale" : "purchase",
-      nature: "goods",
-      invoice_number: (r.number ?? (sale ? nextNumber : "")).slice(0, 50),
-      invoice_date: date,
-      due_date: r.due_date && r.due_date >= date ? r.due_date : "",
-      payment_method: r.payment ?? "",
-      party_name: (other.name ?? "").slice(0, 200),
-      party_nif: (other.nif ?? "").slice(0, 50),
-      party_rc: (other.rc ?? "").slice(0, 50),
-      party_nis: (other.nis ?? "").slice(0, 50),
-      party_address: (other.address ?? "").slice(0, 500),
-      lines: lines.length
-        ? lines
-        : [{ description: "", quantity: 1, unitPrice: 0, tvaRateKey: "standard" }],
-    },
+    kindRead: r.kind !== null,
+    totals: { ht: r.total_ht, tva: r.total_tva, toPay: r.total_to_pay },
   };
 }
+
+/** What the reading took the invoice for, in words: it decides the account. */
+export const kindOf = (f: InvoiceForm) => natureOf(f.invoice_type, f.nature);

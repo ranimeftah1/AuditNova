@@ -163,7 +163,7 @@ function PricingPage() {
                     ["فواتير في الشهر", "invoices"],
                     ["كشوف أجر في الشهر", "payslips"],
                     ["ملفات زبائن تعمل عليها", "clients"],
-                    ["أسئلة للمساعد في اليوم", "assistant"],
+                    ["أسئلة للمساعد وصور فواتير في اليوم", "assistant"],
                   ] as const
                 ).map(([label, key]) => (
                   <tr key={key} className="border-b last:border-0">

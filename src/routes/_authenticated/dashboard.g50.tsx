@@ -55,6 +55,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { tr } from "@/lib/tr";
 import { fmtMoney as fmt, fmtMonth } from "@/lib/format-time";
 import { Field } from "@/components/Field";
+import { Review } from "@/components/g50/Review";
 import { NumberInput } from "@/components/memo/NumberInput";
 import { dz } from "@/lib/dz";
 
@@ -320,6 +321,39 @@ function G50Page() {
         </div>
       </div>
 
+      <div className="grid max-w-md grid-cols-2 gap-4">
+        <Field id="g50-year" label={tr("السنة")}>
+          <Select value={String(year)} onValueChange={(v) => v && setYear(Number(v))}>
+            <SelectTrigger id="g50-year">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {yearsAround(year).map((y) => (
+                <SelectItem key={y} value={String(y)}>
+                  {y}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field id="g50-month" label={quarterly ? tr("الثلاثي") : tr("الشهر")}>
+          <Select value={String(month)} onValueChange={(v) => v && setMonth(Number(v))}>
+            <SelectTrigger id="g50-month">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {(quarterly ? [3, 6, 9, 12] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).map((m) => (
+                <SelectItem key={m} value={String(m)}>
+                  {quarterly
+                    ? tr("الثلاثي {{v0}}", { v0: m / 3 })
+                    : fmtMonth(year, m).replace(/\s*\d{4}\s*/, "")}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      </div>
+
       {result && (
         <div className="grid sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-3">
           {tax?.vat !== false && (
@@ -452,38 +486,19 @@ function G50Page() {
         </div>
       )}
 
-      <div className="grid max-w-md grid-cols-2 gap-4">
-        <Field id="g50-year" label={tr("السنة")}>
-          <Select value={String(year)} onValueChange={(v) => v && setYear(Number(v))}>
-            <SelectTrigger id="g50-year">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {yearsAround(year).map((y) => (
-                <SelectItem key={y} value={String(y)}>
-                  {y}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Field>
-        <Field id="g50-month" label={quarterly ? tr("الثلاثي") : tr("الشهر")}>
-          <Select value={String(month)} onValueChange={(v) => v && setMonth(Number(v))}>
-            <SelectTrigger id="g50-month">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {(quarterly ? [3, 6, 9, 12] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).map((m) => (
-                <SelectItem key={m} value={String(m)}>
-                  {quarterly
-                    ? tr("الثلاثي {{v0}}", { v0: m / 3 })
-                    : fmtMonth(year, m).replace(/\s*\d{4}\s*/, "")}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Field>
-      </div>
+      {result && monthData && (
+        <Review
+          year={year}
+          month={month}
+          current={{
+            collected: result.tva.collectee,
+            creditCarried,
+            creditExpected: monthData.tvaCreditCarried,
+            advance: { number: result.ibs.number ?? 0, yearTax: result.ibs.yearTax ?? 0 },
+          }}
+          addLines={(lines) => setTvaLines([...tvaLines, ...lines])}
+        />
+      )}
 
       {tax?.vat === false ? (
         <p className="rounded-lg border p-4">

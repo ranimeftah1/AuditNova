@@ -17,30 +17,25 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useOwnerArg } from "@/lib/acting-client";
-import { num } from "@/lib/dz";
+import { dz, num } from "@/lib/dz";
 import { joinFacts } from "@/lib/format-time";
+import type { PaperTotals } from "@/lib/invoice-reading";
 import { upsertInvoice } from "@/lib/tax.functions";
 import { calcInvoiceTotals, toPay, type InvoiceLineInput } from "@/lib/tax/calculations";
-import type { InvoiceNature } from "@/lib/tax/constants";
+import {
+  INVOICE_NATURES,
+  isSaleNature,
+  natureOf,
+  SALE_NATURES,
+  type InvoiceNature,
+} from "@/lib/tax/constants";
 import { isIfu } from "@/lib/tax/deadlines";
 import { METHOD_NAMES, PAYMENT_METHODS, type PaymentMethod } from "@/lib/tax/invoicing";
 import { buildInvoiceEntry } from "@/lib/tax/journal";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
+import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
 
-/** What the invoice is about, with the SCF account it is written to. */
-const NATURES: Record<InvoiceForm["invoice_type"], { value: InvoiceNature; label: string }[]> = {
-  sale: [
-    { value: "goods", label: "بيع بضائع (700)" },
-    { value: "products", label: "بيع منتجات تامة (701)" },
-    { value: "services", label: "تقديم خدمات (706)" },
-  ],
-  purchase: [
-    { value: "goods", label: "شراء بضائع (380)" },
-    { value: "products", label: "شراء مواد أولية (381)" },
-    { value: "services", label: "شراء خدمات (604)" },
-  ],
-};
 const RATES = [
   ["standard", "19%"],
   ["reduced", "9%"],
@@ -63,11 +58,14 @@ const addDays = (iso: string, days: number) => {
 export function InvoiceEditor({
   start,
   company,
+  paper,
   close,
   saved,
 }: {
   start: InvoiceForm;
   company: Company;
+  /** The sums printed on the paper this form was read from. */
+  paper?: PaperTotals;
   close: () => void;
   saved: () => void;
 }) {
@@ -84,6 +82,7 @@ export function InvoiceEditor({
     .map((l) => (noVat ? { ...l, tvaRateKey: "exempt" as const } : l));
   const totals = calcInvoiceTotals(lines, {
     cash: f.payment_method === "cash",
+    purchase: !sale,
     vatLost: !sale && isIfu(company?.tax_regime),
   });
   const entry = buildInvoiceEntry({
@@ -178,7 +177,14 @@ export function InvoiceEditor({
         <Field id="type" label={tr("النوع")}>
           <Select
             value={f.invoice_type}
-            onValueChange={(v) => v && patch({ invoice_type: v as InvoiceForm["invoice_type"] })}
+            onValueChange={(v) =>
+              v &&
+              patch({
+                invoice_type: v as InvoiceForm["invoice_type"],
+                // Rent or electricity is bought, never sold, here.
+                ...(v === "sale" && !isSaleNature(f.nature) ? { nature: "services" } : {}),
+              })
+            }
           >
             <SelectTrigger id="type">
               <SelectValue />
@@ -198,11 +204,14 @@ export function InvoiceEditor({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {NATURES[f.invoice_type].map((n) => (
-                <SelectItem key={n.value} value={n.value}>
-                  {tr(n.label)}
-                </SelectItem>
-              ))}
+              {(sale ? SALE_NATURES : INVOICE_NATURES).map((n) => {
+                const { name, account } = natureOf(f.invoice_type, n);
+                return (
+                  <SelectItem key={n} value={n}>
+                    {tr(name)} <bdi dir="ltr">({account})</bdi>
+                  </SelectItem>
+                );
+              })}
             </SelectContent>
           </Select>
         </Field>
@@ -254,9 +263,13 @@ export function InvoiceEditor({
           id="method"
           label={tr("طريقة الدفع")}
           help={
-            f.payment_method === "cash"
-              ? tr("الدفع نقداً يضيف طابع المخالصة (المادة 100 من قانون الطابع).")
-              : undefined
+            f.payment_method !== "cash"
+              ? undefined
+              : totals.vatLost && !isIfu(company?.tax_regime)
+                ? tr(
+                    "فوق 1 000 000 دج نقداً، TVA لا تُخصم وتدخل في التكلفة (المادة 30). إن دُفع المبلغ في حساب المورّد فاختر «تحويل».",
+                  )
+                : tr("الدفع نقداً يضيف طابع المخالصة (المادة 100 من قانون الطابع).")
           }
         >
           <Select
@@ -449,12 +462,12 @@ export function InvoiceEditor({
           </div>
         </details>
         <dl className="space-y-1.5 tabular-nums">
-          <Sum label={tr("المجموع دون الرسم")} n={totals.totalHt} />
-          <Sum label="TVA" n={totals.totalTva} />
+          <Sum label={tr("المجموع دون الرسم")} n={totals.totalHt} paper={paper?.ht} />
+          <Sum label="TVA" n={totals.totalTva} paper={paper?.tva} />
           {(totals.stampDuty ?? 0) > 0 && (
             <Sum label={tr("طابع المخالصة")} n={totals.stampDuty ?? 0} />
           )}
-          <Sum label={tr("المبلغ الواجب دفعه")} n={toPay(totals)} strong />
+          <Sum label={tr("المبلغ الواجب دفعه")} n={toPay(totals)} paper={paper?.toPay} strong />
         </dl>
       </div>
 
@@ -484,17 +497,36 @@ export function InvoiceEditor({
   );
 }
 
-function Sum({ label, n, strong }: { label: string; n: number; strong?: boolean }) {
+function Sum({
+  label,
+  n,
+  paper,
+  strong,
+}: {
+  label: string;
+  n: number;
+  paper?: number | null;
+  strong?: boolean;
+}) {
+  const differs = typeof paper === "number" && Math.abs(paper - n) > 1;
   return (
-    <div
-      className={
-        strong ? "flex justify-between border-t pt-2 text-lg font-bold" : "flex justify-between"
-      }
-    >
-      <dt>{label}</dt>
-      <dd>
-        <bdi dir="ltr">{num(n)}</bdi>
-      </dd>
+    <div className={cn(strong && "border-t pt-2")}>
+      <div className={cn("flex justify-between", strong && "text-lg font-bold")}>
+        <dt>{label}</dt>
+        <dd>
+          <bdi dir="ltr">{num(n)}</bdi>
+        </dd>
+      </div>
+      {differs && (
+        <p className="text-end text-sm font-medium text-destructive">
+          {tr("على الورقة: {{v0}}", { v0: dz(paper) })}
+        </p>
+      )}
+      {strong && typeof paper === "number" && !differs && (
+        <p className="text-end text-sm text-emerald-700 dark:text-emerald-400">
+          {tr("يساوي ما على الورقة")}
+        </p>
+      )}
     </div>
   );
 }

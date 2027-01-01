@@ -3,7 +3,7 @@
  * Written against Algerian Law 18-07 on personal data, as amended by Law 25-11 (2025).
  * Bump LEGAL_VERSION whenever the text changes: signup stores the version the user accepted.
  */
-export const LEGAL_VERSION = "2026-12-27.2";
+export const LEGAL_VERSION = "2027-01-01";
 export const LEGAL_CONTACT_EMAIL = "ranimeftah1@gmail.com";
 
 export type LegalSection = { h: string; p?: string[]; list?: string[] };
@@ -57,8 +57,8 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         h: "من يعالج معطياتك معنا",
         list: [
           "Supabase: قاعدة البيانات والملفات والمصادقة، على خوادم في فرانكفورت بألمانيا.",
-          "Cloudflare: تشغيل الموقع وإيصاله، ومساعدة متصفحات أعضاء الغرفة على الاتصال ببعضها. عند تعذّر الاتصال المباشر يمرّ الصوت مشفّراً عبر خوادمها. الاتصال المباشر يُظهر عنوان الإنترنت (IP) لأجهزة بقية أعضاء الغرفة.",
-          "Google (Gemini): معالجة الأسئلة والنصوص التي ترسلها إلى المساعد الذكي وأدوات التحليل الذكي.",
+          "Cloudflare: تشغيل الموقع وإيصاله، ومساعدة متصفحات أعضاء الغرفة على الاتصال ببعضها. عند تعذّر الاتصال المباشر يمرّ الصوت مشفّراً عبر خوادمها. الاتصال المباشر يُظهر عنوان الإنترنت (IP) لأجهزة بقية أعضاء الغرفة. وتقرأ أيضاً صور الفواتير التي تختارها في صفحة الفواتير: لا نحتفظ بالصورة بعد القراءة، ولا تُستعمل لتدريب النماذج.",
+          "Google (Gemini): معالجة الأسئلة والنصوص والملفات التي ترسلها إلى المساعد الذكي وأدوات التحليل الذكي. إذا شغّلت «أرفق بسؤالي أرقام مؤسستي» تُرسل معه مجاميع ملفك بلا أسماء ولا أرقام فواتير، وتراها قبل الإرسال. الخدمة المجانية من Google قد تستعمل ما يُرسل إليها لتحسين منتجاتها: لا تكتب فيها سراً.",
           "Brevo: إرسال رسائل البريد الإلكتروني الخاصة بالحساب.",
           "Telegram: إشعار الإدارة بوصول طلب اشتراك أو وصل أو رسالة، دون اسمك ولا بريدك ولا محتواها.",
         ],
@@ -145,8 +145,8 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         h: "Sous-traitants",
         list: [
           "Supabase : base de données, fichiers et authentification, serveurs à Francfort (Allemagne).",
-          "Cloudflare : hébergement et diffusion du site, et mise en relation des navigateurs des membres d'une salle. Si la connexion directe est impossible, la voix passe, chiffrée, par ses serveurs. Une connexion directe rend votre adresse IP visible des appareils des autres membres de la salle.",
-          "Google (Gemini) : traitement des questions et textes envoyés à l'assistant IA et aux outils d'analyse.",
+          "Cloudflare : hébergement et diffusion du site, et mise en relation des navigateurs des membres d'une salle. Si la connexion directe est impossible, la voix passe, chiffrée, par ses serveurs. Une connexion directe rend votre adresse IP visible des appareils des autres membres de la salle. Il lit aussi les photos de factures que vous choisissez dans la page Factures : la photo n'est pas conservée après la lecture et ne sert pas à entraîner des modèles.",
+          "Google (Gemini) : traitement des questions, textes et fichiers envoyés à l'assistant IA et aux outils d'analyse. Si vous activez « Joindre les chiffres de mon entreprise », les totaux de votre dossier partent avec la question, sans nom ni numéro de facture, et vous les voyez avant l'envoi. Le service gratuit de Google peut utiliser ce qu'il reçoit pour améliorer ses produits : n'y écrivez rien de secret.",
           "Brevo : envoi des e-mails du compte.",
           "Telegram : prévenir l'administration qu'une demande, un reçu ou un message est arrivé, sans votre nom, votre e-mail ni son contenu.",
         ],
@@ -233,8 +233,8 @@ export const PRIVACY: Record<Lang, LegalDoc> = {
         h: "Who processes your data with us",
         list: [
           "Supabase: database, files and authentication, on servers in Frankfurt, Germany.",
-          "Cloudflare: hosting and delivery of the site, and helping the browsers of a room's members reach each other. When a direct connection is not possible, the voice passes, encrypted, through its servers. A direct connection makes your IP address visible to the other room members' devices.",
-          "Google (Gemini): processing questions and text sent to the AI assistant and analysis tools.",
+          "Cloudflare: hosting and delivery of the site, and helping the browsers of a room's members reach each other. When a direct connection is not possible, the voice passes, encrypted, through its servers. A direct connection makes your IP address visible to the other room members' devices. It also reads the pictures of invoices you choose on the Invoices page: the picture is not kept after it is read and is not used to train models.",
+          "Google (Gemini): processing questions, text and files sent to the AI assistant and analysis tools. If you turn on “Attach my company’s figures”, the totals of your file go with the question, without names or invoice numbers, and you see them before they are sent. Google's free service may use what it receives to improve its products: do not write secrets in it.",
           "Brevo: sending account emails.",
           "Telegram: telling the administrators that a request, a receipt or a message has arrived, without your name, email or its content.",
         ],
