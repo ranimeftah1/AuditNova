@@ -9,6 +9,7 @@ import {
   Pencil,
   Printer,
   Trash2,
+  Undo2,
 } from "lucide-react";
 import { isSale, partyOf, type Company, type InvoiceView } from "@/components/invoices/model";
 import {
@@ -106,6 +107,7 @@ const FILTERS = [
   ["owed", "غير مدفوعة"],
   ["late", "متأخرة"],
   ["paid", "مدفوعة"],
+  ["credit", "فواتير إنقاص"],
 ] as const;
 type Filter = (typeof FILTERS)[number][0];
 const SHOWN = 50;
@@ -116,6 +118,7 @@ export function InvoiceList({
   onEdit,
   onPay,
   onRemind,
+  onCredit,
   changed,
 }: {
   views: InvoiceView[];
@@ -123,6 +126,7 @@ export function InvoiceList({
   onEdit: (v: InvoiceView) => void;
   onPay: (v: InvoiceView) => void;
   onRemind: (v: InvoiceView) => void;
+  onCredit: (v: InvoiceView) => void;
   changed: () => void;
 }) {
   const ownerArg = useOwnerArg();
@@ -147,7 +151,8 @@ export function InvoiceList({
     f === "all" ||
     (f === "owed" && v.left > 0) ||
     (f === "late" && v.state === "late") ||
-    (f === "paid" && v.state === "paid");
+    (f === "paid" && v.state === "paid" && !v.invoice.credit_of) ||
+    (f === "credit" && v.invoice.credit_of !== null);
   const needle = q.trim().toLowerCase();
   const found = views.filter(
     (v) =>
@@ -162,18 +167,20 @@ export function InvoiceList({
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2" role="group" aria-label={tr("صفّ الفواتير")}>
-          {FILTERS.map(([id, name]) => (
-            <Button
-              key={id}
-              size="sm"
-              variant={filter === id ? "default" : "outline"}
-              aria-pressed={filter === id}
-              onClick={() => setFilter(id)}
-            >
-              {tr(name)}
-              <span className="tabular-nums">{views.filter((v) => fits(v, id)).length}</span>
-            </Button>
-          ))}
+          {FILTERS.filter(([id]) => id !== "credit" || views.some((v) => v.invoice.credit_of)).map(
+            ([id, name]) => (
+              <Button
+                key={id}
+                size="sm"
+                variant={filter === id ? "default" : "outline"}
+                aria-pressed={filter === id}
+                onClick={() => setFilter(id)}
+              >
+                {tr(name)}
+                <span className="tabular-nums">{views.filter((v) => fits(v, id)).length}</span>
+              </Button>
+            ),
+          )}
         </div>
         <Input
           type="search"
@@ -203,7 +210,12 @@ export function InvoiceList({
                   <bdi>{partyOf(v.invoice)}</bdi>
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  {isSale(v.invoice) ? tr("بيع") : tr("شراء")} <bdi>{v.invoice.invoice_number}</bdi>
+                  {v.invoice.credit_of
+                    ? tr("فاتورة إنقاص")
+                    : isSale(v.invoice)
+                      ? tr("بيع")
+                      : tr("شراء")}{" "}
+                  <bdi>{v.invoice.invoice_number}</bdi>
                   {comma()}
                   <bdi>{v.invoice.invoice_date}</bdi>
                 </p>
@@ -213,14 +225,16 @@ export function InvoiceList({
                 <StateText view={v} />
               </div>
               <div className="flex items-center gap-1 sm:justify-end">
-                <Button
-                  size="sm"
-                  variant={v.left > 0 ? "outline" : "ghost"}
-                  onClick={() => onPay(v)}
-                >
-                  <Banknote aria-hidden />
-                  {v.left > 0 ? tr("سجّل دفعة") : tr("الدفعات")}
-                </Button>
+                {!v.invoice.credit_of && (
+                  <Button
+                    size="sm"
+                    variant={v.left > 0 ? "outline" : "ghost"}
+                    onClick={() => onPay(v)}
+                  >
+                    <Banknote aria-hidden />
+                    {v.left > 0 ? tr("سجّل دفعة") : tr("الدفعات")}
+                  </Button>
+                )}
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button
@@ -241,6 +255,11 @@ export function InvoiceList({
                     {isSale(v.invoice) && v.state === "late" && (
                       <DropdownMenuItem onSelect={() => onRemind(v)}>
                         <Mail aria-hidden /> {tr("رسالة تذكير")}
+                      </DropdownMenuItem>
+                    )}
+                    {!v.invoice.credit_of && v.credited < v.total && (
+                      <DropdownMenuItem onSelect={() => onCredit(v)}>
+                        <Undo2 aria-hidden /> {tr("فاتورة إنقاص (avoir)")}
                       </DropdownMenuItem>
                     )}
                     <DropdownMenuItem onSelect={() => onEdit(v)}>
@@ -279,7 +298,9 @@ export function InvoiceList({
                 : tr("يُحذف معها قيدها المحاسبي.")}{" "}
               {removing &&
                 isSale(removing.invoice) &&
-                tr("إذا سلّمت الفاتورة للزبون فلا تحذفها: رقمها يبقى ناقصاً في التسلسل.")}
+                tr(
+                  "إذا سلّمتها للزبون فلا تحذفها: رقمها يبقى ناقصاً في التسلسل. اكتب لها فاتورة إنقاص بدل الحذف.",
+                )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -301,6 +322,25 @@ export function InvoiceList({
 }
 
 function StateText({ view: v }: { view: InvoiceView }) {
+  if (v.invoice.credit_of) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        {tr("تُنقص من الفاتورة {{v0}}", { v0: v.corrects?.invoice_number ?? "—" })}
+      </p>
+    );
+  }
+  if (v.back > 0) {
+    return (
+      <p className="text-sm text-destructive">
+        {isSale(v.invoice)
+          ? tr("للزبون عندك {{v0}} دج بعد الإنقاص", { v0: dz(v.back) })
+          : tr("لك عند المورّد {{v0}} دج بعد الإنقاص", { v0: dz(v.back) })}
+      </p>
+    );
+  }
+  if (v.credited > 0 && v.credited >= v.total) {
+    return <p className="text-sm text-muted-foreground">{tr("أُلغيت بفاتورة إنقاص")}</p>;
+  }
   const tone = { paid: "text-success", late: "text-destructive", partial: "", open: "" }[v.state];
   const text = {
     paid: tr("مدفوعة"),
@@ -321,6 +361,9 @@ function printOf(v: InvoiceView, company: Company) {
     method: i.payment_method as PaymentMethod | null,
     company,
     sale,
+    corrects: v.corrects
+      ? { number: v.corrects.invoice_number, date: v.corrects.invoice_date }
+      : null,
     party: sale
       ? {
           name: i.buyer_name,

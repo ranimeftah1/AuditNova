@@ -7,8 +7,9 @@ import { allRows } from "@/lib/all-rows";
 import { totalsOf } from "@/lib/books.functions";
 import { readCompanyTax } from "@/lib/company-tax";
 import { resolveOwner } from "@/lib/tax.functions";
-import { roundDzd, type InvoiceTotals } from "@/lib/tax/calculations";
+import { roundDzd, signOf, type InvoiceTotals } from "@/lib/tax/calculations";
 import { dbFail } from "@/lib/tax/db-error";
+import { depreciationEntry } from "@/lib/tax/depreciation";
 import { incomeStatement } from "@/lib/tax/statements";
 
 const YearSchema = z.object({
@@ -22,10 +23,30 @@ export const readYearResult = createServerFn({ method: "GET" })
   .inputValidator((d: z.input<typeof YearSchema>) => YearSchema.parse(d))
   .handler(async ({ data, context }) => {
     const owner = await resolveOwner(context, data.ownerId);
-    const [tax, rows] = await Promise.all([
+    const [tax, rows, assets, booked] = await Promise.all([
       readCompanyTax(context.supabase, owner),
       totalsOf(context.supabase, owner, `${data.year}-01-01`, `${data.year}-12-31`),
+      context.supabase
+        .from("company_assets")
+        .select("account,in_service,cost_dzd,years,out_on")
+        .eq("user_id", owner),
+      context.supabase
+        .from("scf_journal_entries")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", owner)
+        .eq("source_type", "assets")
+        .eq("source_key", String(data.year)),
     ]);
+    if (assets.error) dbFail(assets.error.message);
+    if (booked.error) dbFail(booked.error.message);
+    const wear = depreciationEntry(
+      (assets.data ?? []).map((a) => ({
+        ...a,
+        cost_dzd: Number(a.cost_dzd),
+        years: a.years === null ? null : Number(a.years),
+      })),
+      data.year,
+    );
     const s = incomeStatement(rows);
     const incomeTax = roundDzd(
       rows
@@ -38,6 +59,8 @@ export const readYearResult = createServerFn({ method: "GET" })
       /** Before the tax on profit, which is what is being worked out. */
       result: roundDzd(s.net + incomeTax),
       pendingPurchases: s.pendingPurchases,
+      /** Depreciation of the year that is not in the books yet. */
+      pendingWear: wear && !booked.count ? wear.lines[0].debit : 0,
     };
   });
 
@@ -46,6 +69,7 @@ type InvoiceRow = {
   invoice_date: string;
   invoice_type: string;
   nature: string;
+  credit_of: string | null;
   seller_name: string;
   buyer_name: string;
   payment_method: string | null;
@@ -57,7 +81,7 @@ const invoicesOf = (db: SupabaseClient<Database>, owner: string, year: number) =
     db
       .from("tax_invoices")
       .select(
-        "invoice_number,invoice_date,invoice_type,nature,seller_name,buyer_name,payment_method,totals",
+        "invoice_number,invoice_date,invoice_type,nature,credit_of,seller_name,buyer_name,payment_method,totals",
       )
       .eq("user_id", owner)
       .gte("invoice_date", `${year}-01-01`)
@@ -91,7 +115,7 @@ export const readIfuYear = createServerFn({ method: "GET" })
         service: i.nature === "services",
         method: i.payment_method,
         // A flat-rate company buys with tax and sells without.
-        amount: Number((sale ? totals?.totalHt : totals?.totalTtc) ?? 0),
+        amount: signOf(i) * Number((sale ? totals?.totalHt : totals?.totalTtc) ?? 0),
       };
     });
     const sales = (service: boolean) =>

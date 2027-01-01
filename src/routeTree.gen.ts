@@ -87,6 +87,7 @@ import { Route as AuthenticatedDashboardCdeModuleRouteImport } from './routes/_a
 import { Route as AuthenticatedDashboardAiChatThreadIdRouteImport } from './routes/_authenticated/dashboard.ai-chat.$threadId'
 import { Route as AuthenticatedDashboardAdminUsersRouteImport } from './routes/_authenticated/dashboard.admin.users'
 import { Route as AuthenticatedDashboardAdminSubscriptionsRouteImport } from './routes/_authenticated/dashboard.admin.subscriptions'
+import { Route as AuthenticatedDashboardAdminPublisherRouteImport } from './routes/_authenticated/dashboard.admin.publisher'
 import { Route as AuthenticatedDashboardAdminPagesRouteImport } from './routes/_authenticated/dashboard.admin.pages'
 import { Route as AuthenticatedDashboardAdminNotificationsRouteImport } from './routes/_authenticated/dashboard.admin.notifications'
 import { Route as AuthenticatedDashboardAdminMessagesRouteImport } from './routes/_authenticated/dashboard.admin.messages'
@@ -547,6 +548,12 @@ const AuthenticatedDashboardAdminSubscriptionsRoute =
     path: '/subscriptions',
     getParentRoute: () => AuthenticatedDashboardAdminRoute,
   } as any)
+const AuthenticatedDashboardAdminPublisherRoute =
+  AuthenticatedDashboardAdminPublisherRouteImport.update({
+    id: '/publisher',
+    path: '/publisher',
+    getParentRoute: () => AuthenticatedDashboardAdminRoute,
+  } as any)
 const AuthenticatedDashboardAdminPagesRoute =
   AuthenticatedDashboardAdminPagesRouteImport.update({
     id: '/pages',
@@ -647,6 +654,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/admin/messages': typeof AuthenticatedDashboardAdminMessagesRoute
   '/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
   '/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
+  '/dashboard/admin/publisher': typeof AuthenticatedDashboardAdminPublisherRoute
   '/dashboard/admin/subscriptions': typeof AuthenticatedDashboardAdminSubscriptionsRoute
   '/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
   '/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
@@ -728,6 +736,7 @@ export interface FileRoutesByTo {
   '/dashboard/admin/messages': typeof AuthenticatedDashboardAdminMessagesRoute
   '/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
   '/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
+  '/dashboard/admin/publisher': typeof AuthenticatedDashboardAdminPublisherRoute
   '/dashboard/admin/subscriptions': typeof AuthenticatedDashboardAdminSubscriptionsRoute
   '/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
   '/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
@@ -814,6 +823,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/admin/messages': typeof AuthenticatedDashboardAdminMessagesRoute
   '/_authenticated/dashboard/admin/notifications': typeof AuthenticatedDashboardAdminNotificationsRoute
   '/_authenticated/dashboard/admin/pages': typeof AuthenticatedDashboardAdminPagesRoute
+  '/_authenticated/dashboard/admin/publisher': typeof AuthenticatedDashboardAdminPublisherRoute
   '/_authenticated/dashboard/admin/subscriptions': typeof AuthenticatedDashboardAdminSubscriptionsRoute
   '/_authenticated/dashboard/admin/users': typeof AuthenticatedDashboardAdminUsersRoute
   '/_authenticated/dashboard/ai-chat/$threadId': typeof AuthenticatedDashboardAiChatThreadIdRoute
@@ -900,6 +910,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin/messages'
     | '/dashboard/admin/notifications'
     | '/dashboard/admin/pages'
+    | '/dashboard/admin/publisher'
     | '/dashboard/admin/subscriptions'
     | '/dashboard/admin/users'
     | '/dashboard/ai-chat/$threadId'
@@ -981,6 +992,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin/messages'
     | '/dashboard/admin/notifications'
     | '/dashboard/admin/pages'
+    | '/dashboard/admin/publisher'
     | '/dashboard/admin/subscriptions'
     | '/dashboard/admin/users'
     | '/dashboard/ai-chat/$threadId'
@@ -1066,6 +1078,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/admin/messages'
     | '/_authenticated/dashboard/admin/notifications'
     | '/_authenticated/dashboard/admin/pages'
+    | '/_authenticated/dashboard/admin/publisher'
     | '/_authenticated/dashboard/admin/subscriptions'
     | '/_authenticated/dashboard/admin/users'
     | '/_authenticated/dashboard/ai-chat/$threadId'
@@ -1646,6 +1659,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardAdminSubscriptionsRouteImport
       parentRoute: typeof AuthenticatedDashboardAdminRoute
     }
+    '/_authenticated/dashboard/admin/publisher': {
+      id: '/_authenticated/dashboard/admin/publisher'
+      path: '/publisher'
+      fullPath: '/dashboard/admin/publisher'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminPublisherRouteImport
+      parentRoute: typeof AuthenticatedDashboardAdminRoute
+    }
     '/_authenticated/dashboard/admin/pages': {
       id: '/_authenticated/dashboard/admin/pages'
       path: '/pages'
@@ -1690,6 +1710,7 @@ interface AuthenticatedDashboardAdminRouteChildren {
   AuthenticatedDashboardAdminMessagesRoute: typeof AuthenticatedDashboardAdminMessagesRoute
   AuthenticatedDashboardAdminNotificationsRoute: typeof AuthenticatedDashboardAdminNotificationsRoute
   AuthenticatedDashboardAdminPagesRoute: typeof AuthenticatedDashboardAdminPagesRoute
+  AuthenticatedDashboardAdminPublisherRoute: typeof AuthenticatedDashboardAdminPublisherRoute
   AuthenticatedDashboardAdminSubscriptionsRoute: typeof AuthenticatedDashboardAdminSubscriptionsRoute
   AuthenticatedDashboardAdminUsersRoute: typeof AuthenticatedDashboardAdminUsersRoute
   AuthenticatedDashboardAdminIndexRoute: typeof AuthenticatedDashboardAdminIndexRoute
@@ -1707,6 +1728,8 @@ const AuthenticatedDashboardAdminRouteChildren: AuthenticatedDashboardAdminRoute
       AuthenticatedDashboardAdminNotificationsRoute,
     AuthenticatedDashboardAdminPagesRoute:
       AuthenticatedDashboardAdminPagesRoute,
+    AuthenticatedDashboardAdminPublisherRoute:
+      AuthenticatedDashboardAdminPublisherRoute,
     AuthenticatedDashboardAdminSubscriptionsRoute:
       AuthenticatedDashboardAdminSubscriptionsRoute,
     AuthenticatedDashboardAdminUsersRoute:

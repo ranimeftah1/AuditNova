@@ -39,19 +39,23 @@ export const addInvoicePayment = createServerFn({ method: "POST" })
     const db = context.supabase;
     const owner = await resolveOwner(context, data.ownerId);
     if (data.paidOn > today()) throw new Error("تاريخ الدفع لم يحن بعد. سجّله يوم يصل المال.");
-    const [invoice, paid] = await Promise.all([
+    const [invoice, paid, credits] = await Promise.all([
       db
         .from("tax_invoices")
-        .select("invoice_number,invoice_type,nature,seller_name,buyer_name,totals")
+        .select("invoice_number,invoice_type,nature,credit_of,seller_name,buyer_name,totals")
         .eq("id", data.invoiceId)
         .eq("user_id", owner)
         .maybeSingle(),
       db.from("invoice_payments").select("amount_dzd").eq("invoice_id", data.invoiceId),
+      db.from("tax_invoices").select("totals").eq("credit_of", data.invoiceId),
     ]);
     if (invoice.error) dbFail(invoice.error.message);
     if (paid.error) dbFail(paid.error.message);
-    if (!invoice.data) throw new Error("الفاتورة غير موجودة");
-    const before = (paid.data ?? []).reduce((s, p) => s + Number(p.amount_dzd), 0);
+    if (credits.error) dbFail(credits.error.message);
+    if (!invoice.data || invoice.data.credit_of) throw new Error("الفاتورة غير موجودة");
+    const before =
+      (paid.data ?? []).reduce((s, p) => s + Number(p.amount_dzd), 0) +
+      (credits.data ?? []).reduce((s, c) => s + toPay(c.totals as InvoiceTotals | null), 0);
     const left = roundDzd(toPay(invoice.data.totals as InvoiceTotals | null) - before);
     if (data.amount > left + 0.01) {
       throw new Error("المبلغ أكبر مما بقي على الفاتورة. راجع المبلغ أو الدفعات السابقة.");
@@ -96,39 +100,49 @@ const ENTRY =
 /** More than this is a sign the period is too long for one page. */
 const MOST_ENTRIES = 5000;
 
+export async function entriesPage(
+  db: Db,
+  owner: string,
+  from: string,
+  to: string,
+  start: number,
+  size: number,
+): Promise<BookEntry[]> {
+  const { data, error } = await db
+    .from("scf_journal_entries")
+    .select(ENTRY)
+    .eq("user_id", owner)
+    .gte("entry_date", from)
+    .lte("entry_date", to)
+    .order("entry_date")
+    .order("created_at")
+    .order("id")
+    .range(start, start + size - 1);
+  if (error) dbFail(error.message);
+  return (data ?? []).map((e) => ({
+    id: e.id,
+    date: e.entry_date,
+    reference: e.reference,
+    description: e.description,
+    source: e.source_type,
+    lines: [...e.scf_journal_lines]
+      .sort((a, b) => a.position - b.position)
+      .map((l) => ({
+        account_code: l.account_code,
+        label: l.label,
+        debit: Number(l.debit),
+        credit: Number(l.credit),
+      })),
+  }));
+}
+
 async function entriesOf(db: Db, owner: string, from: string, to: string) {
   const page = 500;
   const all: BookEntry[] = [];
   for (let start = 0; start < MOST_ENTRIES; start += page) {
-    const { data, error } = await db
-      .from("scf_journal_entries")
-      .select(ENTRY)
-      .eq("user_id", owner)
-      .gte("entry_date", from)
-      .lte("entry_date", to)
-      .order("entry_date")
-      .order("created_at")
-      .order("id")
-      .range(start, start + page - 1);
-    if (error) dbFail(error.message);
-    all.push(
-      ...(data ?? []).map((e) => ({
-        id: e.id,
-        date: e.entry_date,
-        reference: e.reference,
-        description: e.description,
-        source: e.source_type,
-        lines: [...e.scf_journal_lines]
-          .sort((a, b) => a.position - b.position)
-          .map((l) => ({
-            account_code: l.account_code,
-            label: l.label,
-            debit: Number(l.debit),
-            credit: Number(l.credit),
-          })),
-      })),
-    );
-    if ((data ?? []).length < page) break;
+    const rows = await entriesPage(db, owner, from, to, start, page);
+    all.push(...rows);
+    if (rows.length < page) break;
   }
   return all;
 }
@@ -366,7 +380,8 @@ export const closeMonth = createServerFn({ method: "POST" })
       (months.data ?? []).map((m) => periodKey(m.period_year, m.period_month)).concat(key),
     );
     const { error } = await db.from("month_closings").insert(
-      [...keys].map((k) => {
+      // In order: the seal of a month holds the one before it.
+      [...keys].sort().map((k) => {
         const [y, m] = k.split("-").map(Number);
         const last = k === key;
         return {

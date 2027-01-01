@@ -12,31 +12,40 @@ export type Database = {
         Row: {
           action: string;
           actor_id: string | null;
+          changes: Json | null;
           created_at: string;
           entity: string;
           entity_id: string | null;
+          hash: string | null;
           id: string;
           owner_id: string;
+          seq: number | null;
           summary: string | null;
         };
         Insert: {
           action: string;
           actor_id?: string | null;
+          changes?: Json | null;
           created_at?: string;
           entity: string;
           entity_id?: string | null;
+          hash?: string | null;
           id?: string;
           owner_id: string;
+          seq?: number | null;
           summary?: string | null;
         };
         Update: {
           action?: string;
           actor_id?: string | null;
+          changes?: Json | null;
           created_at?: string;
           entity?: string;
           entity_id?: string | null;
+          hash?: string | null;
           id?: string;
           owner_id?: string;
+          seq?: number | null;
           summary?: string | null;
         };
         Relationships: [];
@@ -470,6 +479,53 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "wilayas";
             referencedColumns: ["code"];
+          },
+        ];
+      };
+      company_assets: {
+        Row: {
+          account: string;
+          cost_dzd: number;
+          created_at: string;
+          id: string;
+          in_service: string;
+          invoice_id: string | null;
+          name: string;
+          out_on: string | null;
+          user_id: string;
+          years: number | null;
+        };
+        Insert: {
+          account: string;
+          cost_dzd: number;
+          created_at?: string;
+          id?: string;
+          in_service: string;
+          invoice_id?: string | null;
+          name: string;
+          out_on?: string | null;
+          user_id: string;
+          years?: number | null;
+        };
+        Update: {
+          account?: string;
+          cost_dzd?: number;
+          created_at?: string;
+          id?: string;
+          in_service?: string;
+          invoice_id?: string | null;
+          name?: string;
+          out_on?: string | null;
+          user_id?: string;
+          years?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "company_assets_invoice_id_fkey";
+            columns: ["invoice_id"];
+            isOneToOne: false;
+            referencedRelation: "tax_invoices";
+            referencedColumns: ["id"];
           },
         ];
       };
@@ -1763,6 +1819,7 @@ export type Database = {
           id: string;
           period_month: number;
           period_year: number;
+          seal: string | null;
           stock_goods: number;
           stock_materials: number;
           totals: Json;
@@ -1774,6 +1831,7 @@ export type Database = {
           id?: string;
           period_month: number;
           period_year: number;
+          seal?: string | null;
           stock_goods?: number;
           stock_materials?: number;
           totals?: Json;
@@ -1785,6 +1843,7 @@ export type Database = {
           id?: string;
           period_month?: number;
           period_year?: number;
+          seal?: string | null;
           stock_goods?: number;
           stock_materials?: number;
           totals?: Json;
@@ -3122,6 +3181,7 @@ export type Database = {
           buyer_nis: string | null;
           buyer_rc: string | null;
           created_at: string;
+          credit_of: string | null;
           due_date: string | null;
           id: string;
           invoice_date: string;
@@ -3148,6 +3208,7 @@ export type Database = {
           buyer_nis?: string | null;
           buyer_rc?: string | null;
           created_at?: string;
+          credit_of?: string | null;
           due_date?: string | null;
           id?: string;
           invoice_date?: string;
@@ -3174,6 +3235,7 @@ export type Database = {
           buyer_nis?: string | null;
           buyer_rc?: string | null;
           created_at?: string;
+          credit_of?: string | null;
           due_date?: string | null;
           id?: string;
           invoice_date?: string;
@@ -3193,7 +3255,15 @@ export type Database = {
           updated_at?: string;
           user_id?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "tax_invoices_credit_of_fkey";
+            columns: ["credit_of"];
+            isOneToOne: false;
+            referencedRelation: "tax_invoices";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       tax_legal_documents: {
         Row: {
@@ -3283,9 +3353,29 @@ export type Database = {
           debit: number;
         }[];
       };
+      activity_line: {
+        Args: { a: unknown };
+        Returns: string;
+      };
       can_write_room: {
         Args: { _assignee?: string; _room: string };
         Returns: boolean;
+      };
+      check_activity: {
+        Args: { p_owner: string };
+        Returns: {
+          broken_at: string;
+          lines: number;
+        }[];
+      };
+      check_seals: {
+        Args: { p_owner: string };
+        Returns: {
+          intact: boolean;
+          period_month: number;
+          period_year: number;
+          seal: string;
+        }[];
       };
       community_stats: {
         Args: { _posts: string[] };
@@ -3327,6 +3417,10 @@ export type Database = {
       is_room_member: {
         Args: { _room: string };
         Returns: boolean;
+      };
+      month_seal: {
+        Args: { p_before: string; p_month: number; p_owner: string; p_year: number };
+        Returns: string;
       };
       move_to_dlq: {
         Args: { dlq_name: string; message_id: number; payload: Json; source_queue: string };

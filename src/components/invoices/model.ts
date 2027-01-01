@@ -1,5 +1,5 @@
 import type { Tables } from "@/integrations/supabase/types";
-import { toPay, type InvoiceLineInput, type InvoiceTotals } from "@/lib/tax/calculations";
+import { roundDzd, toPay, type InvoiceLineInput, type InvoiceTotals } from "@/lib/tax/calculations";
 import type { InvoiceNature } from "@/lib/tax/constants";
 import { paymentState, type PaymentMethod } from "@/lib/tax/invoicing";
 
@@ -12,6 +12,9 @@ export type Company = Tables<"companies"> | null | undefined;
 
 export type InvoiceForm = {
   id?: string;
+  /** A credit note: the invoice it corrects, and its number for the page. */
+  credit_of?: string;
+  corrects?: string;
   invoice_type: "sale" | "purchase";
   nature: InvoiceNature;
   invoice_number: string;
@@ -36,6 +39,12 @@ export type InvoiceView = {
   invoice: Invoice;
   total: number;
   paid: Payment[];
+  /** Taken away by credit notes. */
+  credited: number;
+  /** For a credit note: the invoice it corrects. */
+  corrects: Invoice | null;
+  /** Paid, or taken away after being paid: owed back. */
+  back: number;
 } & ReturnType<typeof paymentState>;
 
 export function viewsOf(invoices: Invoice[], payments: Payment[], today: string): InvoiceView[] {
@@ -43,15 +52,29 @@ export function viewsOf(invoices: Invoice[], payments: Payment[], today: string)
   for (const p of payments) {
     byInvoice.set(p.invoice_id, [...(byInvoice.get(p.invoice_id) ?? []), p]);
   }
+  const byId = new Map(invoices.map((i) => [i.id, i]));
+  const credits = new Map<string, number>();
+  for (const i of invoices) {
+    if (!i.credit_of) continue;
+    const t = toPay(i.totals as InvoiceTotals | null);
+    credits.set(i.credit_of, roundDzd((credits.get(i.credit_of) ?? 0) + t));
+  }
   return invoices.map((invoice) => {
     const paid = byInvoice.get(invoice.id) ?? [];
-    const total = toPay(invoice.totals as InvoiceTotals | null);
+    const amount = toPay(invoice.totals as InvoiceTotals | null);
+    const credited = credits.get(invoice.id) ?? 0;
     const sum = paid.reduce((s, p) => s + Number(p.amount_dzd), 0);
+    const total = invoice.credit_of ? -amount : amount;
+    // A credit note is settled by the invoice it corrects.
+    const owed = invoice.credit_of ? 0 : amount - credited;
     return {
       invoice,
       total,
       paid,
-      ...paymentState({ total, due: invoice.due_date }, sum, today),
+      credited,
+      corrects: invoice.credit_of ? (byId.get(invoice.credit_of) ?? null) : null,
+      back: invoice.credit_of ? 0 : roundDzd(Math.max(0, sum - owed)),
+      ...paymentState({ total: owed, due: invoice.due_date }, sum, today),
     };
   });
 }

@@ -134,6 +134,9 @@ export type InvoiceTotals = {
 export const toPay = (t: Partial<InvoiceTotals> | null | undefined): number =>
   Number(t?.totalToPay ?? t?.totalTtc ?? 0) || 0;
 
+/** A credit note takes away what it says: its amounts are kept positive. */
+export const signOf = (i: { credit_of?: string | null }) => (i.credit_of ? -1 : 1);
+
 export function roundDzd(n: number): number {
   return Math.round(n * 100) / 100;
 }
@@ -326,12 +329,16 @@ export function calcG50(input: G50Input): G50Result {
 /**
  * Stamp duty on a sum paid in cash (Code du timbre, art. 100, amended by the
  * finance law for 2025, art. 46): nothing up to 300 DA, then 1, 1.50 or 2 DA for
- * each 100 DA, a started 100 counting as whole, on the full amount. At least 5 DA.
+ * each 100 DA, a started 100 counting as whole, on the full amount. At least 5 DA, and
+ * again at most 10 000 DA since 1 January 2027 (finance law for 2027).
  */
-export function stampDuty(amount: number): number {
+export const STAMP_MAX = { from: "2027-01-01", amount: 10_000 };
+export function stampDuty(amount: number, date?: string): number {
   if (amount <= 300) return 0;
   const perHundred = amount <= 30_000 ? 1 : amount <= 100_000 ? 1.5 : 2;
-  return Math.max(5, roundDzd(Math.ceil(amount / 100) * perHundred));
+  const duty = Math.max(5, roundDzd(Math.ceil(amount / 100) * perHundred));
+  // Without a date, the rule of today.
+  return !date || date >= STAMP_MAX.from ? Math.min(duty, STAMP_MAX.amount) : duty;
 }
 
 /** TVA is not deducted on an invoice above this, tax included, paid in cash (CTCA art. 30). */
@@ -339,7 +346,12 @@ export const CASH_LIMIT = 1_000_000;
 
 export function calcInvoiceTotals(
   lines: InvoiceLineInput[],
-  { cash = false, purchase = false, vatLost = false } = {},
+  {
+    cash = false,
+    purchase = false,
+    vatLost = false,
+    date,
+  }: { cash?: boolean; purchase?: boolean; vatLost?: boolean; date?: string } = {},
 ): InvoiceTotals {
   const computed = lines.map((line) => {
     const rate = TVA_RATES[line.tvaRateKey];
@@ -348,7 +360,7 @@ export function calcInvoiceTotals(
     return { ...line, ht, tva, ttc: roundDzd(ht + tva), rate };
   });
   const totalTtc = roundDzd(computed.reduce((s, l) => s + l.ttc, 0));
-  const stamp = cash ? stampDuty(totalTtc) : 0;
+  const stamp = cash ? stampDuty(totalTtc, date) : 0;
   return {
     lines: computed,
     totalHt: roundDzd(computed.reduce((s, l) => s + l.ht, 0)),

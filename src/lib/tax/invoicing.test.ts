@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { calcInvoiceTotals, stampDuty } from "@/lib/tax/calculations";
+import { viewsOf, type Invoice, type Payment } from "@/components/invoices/model";
 import { ageing, nextInvoiceNumber, paymentState } from "@/lib/tax/invoicing";
 import { amountInArabic, amountInFrench, arabicWords, frenchWords } from "@/lib/tax/words";
 import { calcIfu, ifuAdjustment, ifuOf } from "@/lib/tax/ifu";
@@ -14,6 +15,12 @@ describe("stamp duty on cash", () => {
     expect(stampDuty(50_000)).toBe(750);
     expect(stampDuty(50_050)).toBe(751.5);
     expect(stampDuty(119_000)).toBe(2380);
+  });
+  it("stops at 10 000 DA from 1 January 2027, and not before", () => {
+    expect(stampDuty(499_950)).toBe(10_000);
+    expect(stampDuty(900_000)).toBe(10_000);
+    expect(stampDuty(900_000, "2027-01-01")).toBe(10_000);
+    expect(stampDuty(900_000, "2026-12-31")).toBe(18_000);
   });
 });
 
@@ -143,5 +150,21 @@ describe("the flat-rate tax", () => {
     expect(of({ purchase: true, cash: false })).toBeUndefined();
     expect(of({ purchase: false, cash: true })).toBeUndefined();
     expect(of({ purchase: true, cash: true }, 840_000)).toBeUndefined();
+  });
+  it("a credit note lowers what its invoice still asks for, and shows what is owed back", () => {
+    const row = (id: string, ttc: number, credit_of: string | null = null) =>
+      ({
+        id,
+        credit_of,
+        invoice_type: "sale",
+        due_date: null,
+        totals: { totalTtc: ttc },
+      }) as unknown as Invoice;
+    const paid = [{ id: "p", invoice_id: "a", amount_dzd: 900 }] as unknown as Payment[];
+    const [a, credit] = viewsOf([row("a", 1000), row("c", 300, "a")], paid, "2027-01-02");
+    expect(a).toMatchObject({ total: 1000, credited: 300, left: 0, back: 200, state: "paid" });
+    expect(credit).toMatchObject({ total: -300, left: 0, back: 0 });
+    const [b] = viewsOf([row("a", 1000), row("c", 300, "a")], [], "2027-01-02");
+    expect(b).toMatchObject({ left: 700, state: "open" });
   });
 });

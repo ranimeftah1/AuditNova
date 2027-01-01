@@ -1,5 +1,5 @@
 import { num } from "@/lib/dz";
-import { roundDzd, toPay, type InvoiceTotals } from "@/lib/tax/calculations";
+import { roundDzd, signOf, toPay, type InvoiceTotals } from "@/lib/tax/calculations";
 import { natureOf } from "@/lib/tax/constants";
 import { FORM_NAMES, REGIME_NAMES, type LegalForm, type TaxRegime } from "@/lib/tax/deadlines";
 import { paymentState } from "@/lib/tax/invoicing";
@@ -16,6 +16,7 @@ export type DigestRow = {
   invoice_date: string;
   due_date: string | null;
   nature: string;
+  credit_of?: string | null;
   seller_name: string;
   buyer_name: string;
   totals: unknown;
@@ -73,15 +74,22 @@ export function digestOf(input: DigestInput): FileDigest {
   for (const p of input.payments) {
     paid.set(p.invoice_id, (paid.get(p.invoice_id) ?? 0) + Number(p.amount_dzd));
   }
+  for (const i of input.invoices) {
+    if (i.credit_of) {
+      const t = toPay(i.totals as InvoiceTotals | null);
+      paid.set(i.credit_of, (paid.get(i.credit_of) ?? 0) + t);
+    }
+  }
   const debt = (): Debt => ({ left: 0, count: 0, late: 0, lateCount: 0 });
   const customers = debt();
   const suppliers = debt();
   for (const i of input.invoices) {
     const t = i.totals as InvoiceTotals | null;
     const sale = i.invoice_type !== "purchase";
-    const ht = Number(t?.totalHt ?? 0);
-    const tva = Number(t?.totalTva ?? 0);
-    const s = paymentState({ total: toPay(t), due: i.due_date }, paid.get(i.id) ?? 0, today);
+    const ht = signOf(i) * Number(t?.totalHt ?? 0);
+    const tva = signOf(i) * Number(t?.totalTva ?? 0);
+    const total = i.credit_of ? 0 : toPay(t);
+    const s = paymentState({ total, due: i.due_date }, paid.get(i.id) ?? 0, today);
     if (s.left > 0) {
       const side = sale ? customers : suppliers;
       side.left = roundDzd(side.left + s.left);

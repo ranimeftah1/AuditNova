@@ -5,7 +5,7 @@ import { resolveChatModel } from "@/lib/ai-model.server";
 import type { Database } from "@/integrations/supabase/types";
 import { digestLines } from "@/lib/file-digest";
 import { resolveOwner } from "@/lib/tax.functions";
-import { closestTexts, RULES_CHECKED, rulesForAssistant } from "@/lib/tax/rules-2026";
+import { closestTexts, RULES_CHECKED, rulesForAssistant } from "@/lib/tax/rules";
 
 const SYSTEM_PROMPT = `أنت "مساعد AuditNova" — خبير ذكاء اصطناعي متخصص في:
 
@@ -147,7 +147,7 @@ export const Route = createFileRoute("/api/chat")({
           // administration only when they share words with it.
           const question =
             lastMessage?.parts?.map((p) => (p.type === "text" ? p.text : "")).join(" ") ?? "";
-          let ragContext = `\n\n**قواعد 2026 (آخر مراجعة ${RULES_CHECKED}):**\n${rulesForAssistant()}`;
+          let ragContext = `\n\n**قواعد 2027 (آخر مراجعة ${RULES_CHECKED}):**\n${rulesForAssistant()}`;
           const { data: texts } = await supabase
             .from("tax_legal_documents")
             .select("title,content,keywords")

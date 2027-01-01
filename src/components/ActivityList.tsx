@@ -2,7 +2,11 @@ import { Loader2 } from "lucide-react";
 import { dateLocale, tr } from "@/lib/tr";
 
 /** "<action>:<table>" → the phrase shown, e.g. "update:tax_invoices" → "عدّل فاتورة". */
-const PHRASES: Record<string, string> = {
+export const PHRASES: Record<string, string> = {
+  "insert:company_assets": "أضاف تثبيتاً",
+  "update:company_assets": "عدّل تثبيتاً",
+  "delete:company_assets": "حذف تثبيتاً",
+  "update:companies": "عدّل بطاقة المؤسسة",
   "insert:g50_declarations": "أضاف تصريحاً",
   "insert:tax_invoices": "أضاف فاتورة",
   "insert:payroll_slips": "أضاف كشف أجر",

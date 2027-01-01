@@ -1,3 +1,4 @@
+import { accountNames } from "@/lib/tax/scf-chart";
 import { balanceRows } from "@/components/books/BalanceTab";
 import { ledgerOf, usedAccounts } from "@/components/books/LedgerTab";
 import type { Books } from "@/lib/books.functions";
@@ -11,7 +12,7 @@ import { isTrainingMode } from "@/lib/training-mode";
  */
 export async function exportBooks(books: Books, company: string) {
   const XLSX = await loadXlsx();
-  const names = new Map(books.accounts.map((a) => [a.code, a.label]));
+  const names = accountNames(books.accounts);
   const mark = isTrainingMode() ? [["تدريب — SPÉCIMEN"], []] : [];
   const head = (title: string) => [
     ...mark,

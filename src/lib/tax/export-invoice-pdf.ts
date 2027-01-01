@@ -24,6 +24,8 @@ export type PrintInvoice = {
   /** The company of the file: seller of a sale, buyer of a purchase. */
   company: Company;
   sale: boolean;
+  /** A credit note names the invoice it corrects. */
+  corrects?: { number: string; date: string } | null;
   party: PrintParty;
   totals: InvoiceTotals;
 };
@@ -67,7 +69,12 @@ export function exportInvoicePdf(inv: PrintInvoice) {
   const body = `
   <div class="paper">
     <div class="top">
-      <div><h1>Facture – فاتورة</h1></div>
+      <div><h1>${inv.corrects ? "Facture d'avoir – فاتورة إنقاص" : "Facture – فاتورة"}</h1>
+      ${
+        inv.corrects
+          ? `<div>En déduction de la facture – تُنقص من الفاتورة : <strong><span class="ltr">${escapeHtml(inv.corrects.number)}</span></strong>, <span class="ltr">${escapeHtml(inv.corrects.date)}</span></div>`
+          : ""
+      }</div>
       <div class="ref">
         <div><strong>N° <span class="ltr">${escapeHtml(inv.number)}</span></strong></div>
         <div>Date – التاريخ : <span class="ltr">${escapeHtml(inv.date)}</span></div>
@@ -90,11 +97,11 @@ export function exportInvoicePdf(inv: PrintInvoice) {
       ${vat}
       <tr><td>Total TTC – المجموع مع الرسم</td><td class="n">${num(totals.totalTtc)}</td></tr>
       ${stamp ? `<tr><td>Droit de timbre – طابع المخالصة</td><td class="n">${num(stamp)}</td></tr>` : ""}
-      <tr class="due"><td>Net à payer – المبلغ الواجب دفعه</td><td class="n">${num(total)} DA</td></tr>
+      <tr class="due"><td>${inv.corrects ? "Montant de l'avoir – المبلغ المُنقَص" : "Net à payer – المبلغ الواجب دفعه"}</td><td class="n">${num(total)} DA</td></tr>
     </table>
     ${noVat ? `<p>Opération non soumise à la TVA : régime de l'impôt forfaitaire unique (IFU).<br />عملية غير خاضعة للرسم على القيمة المضافة: نظام الضريبة الجزافية الوحيدة.</p>` : ""}
     <div class="words">
-      <div dir="ltr">Arrêtée la présente facture à la somme de : <b>${amountInFrench(total)}</b>.</div>
+      <div dir="ltr">${inv.corrects ? "Arrêté le présent avoir" : "Arrêtée la présente facture"} à la somme de : <b>${amountInFrench(total)}</b>.</div>
       <div dir="rtl">أوقفت هذه الفاتورة على مبلغ: <b>${amountInArabic(total)}</b>.</div>
     </div>
     <div class="sign"><div>Cachet et signature du vendeur – ختم البائع وتوقيعه</div></div>
@@ -117,7 +124,8 @@ export function exportInvoiceExcel(inv: PrintInvoice) {
     const name = inv.company?.legal_name ?? "";
     const rows: (string | number)[][] = [
       ...(isTrainingMode() ? [["تدريب — SPÉCIMEN"]] : []),
-      ["Facture", inv.number],
+      [inv.corrects ? "Facture d'avoir" : "Facture", inv.number],
+      ...(inv.corrects ? [["En déduction de la facture", inv.corrects.number]] : []),
       ["Date", inv.date],
       ["Échéance", inv.due ?? ""],
       ["Vendeur", inv.sale ? name : inv.party.name],

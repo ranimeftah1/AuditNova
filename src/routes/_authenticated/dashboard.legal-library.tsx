@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input";
 import { listLegalTexts } from "@/lib/tax.functions";
 import { fmtMonth } from "@/lib/format-time";
-import { RULE_TOPICS, RULES_CHECKED, searchRules, TOPIC_NAMES } from "@/lib/tax/rules-2026";
+import { RULE_TOPICS, RULES_CHECKED, searchRules, TOPIC_NAMES } from "@/lib/tax/rules";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { tr } from "@/lib/tr";
 
@@ -45,7 +45,7 @@ function LegalLibraryPage() {
         />
         <p className="rounded-lg bg-warning/10 p-3 text-sm">
           {tr(
-            "ملخص راجعناه في {{v0}}. قانون المالية 2027 وُقّع في 20 ديسمبر 2026، ونراجع القواعد عليه بعد نشره في الجريدة الرسمية. النص الرسمي هو الحَكَم دائماً.",
+            "ملخص راجعناه في {{v0}}، مع ما أعلنته المديرية العامة للضرائب من قانون المالية 2027 ومشروع نصه. النص المنشور في الجريدة الرسمية هو الحَكَم دائماً.",
             { v0: fmtMonth(y, m) },
           )}
         </p>

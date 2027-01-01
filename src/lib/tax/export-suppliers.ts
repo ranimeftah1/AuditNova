@@ -16,10 +16,10 @@ export const SUPPLIER_HEAD = [
   "TVA déduite (DA)",
 ];
 
-/** One row for each purchase whose TVA is deducted, by supplier then by date. */
+/** One row for each purchase whose TVA is deducted, by supplier then by date; a credit note is negative. */
 export function supplierRows(invoices: ReviewInvoice[]): (string | number)[][] {
   return invoices
-    .filter((i) => i.type === "purchase" && i.tva > 0 && !i.vatLost)
+    .filter((i) => i.type === "purchase" && i.tva !== 0 && !i.vatLost)
     .sort((a, b) => a.party.localeCompare(b.party) || a.date.localeCompare(b.date))
     .map((i) => [
       i.nif ?? "",

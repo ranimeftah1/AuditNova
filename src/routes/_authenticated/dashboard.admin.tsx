@@ -10,6 +10,7 @@ import {
   Map,
   ShieldCheck,
   CreditCard,
+  FileCheck2,
 } from "lucide-react";
 import { ensureAdmin } from "@/lib/admin-access";
 import { adminListContactMessages } from "@/lib/contact.functions";
@@ -34,6 +35,7 @@ const TABS = trDeep([
   { to: "/dashboard/admin/content", label: "المحتوى", icon: FolderKanban },
   { to: "/dashboard/admin/messages", label: "الرسائل", icon: Mail },
   { to: "/dashboard/admin/notifications", label: "الإشعارات", icon: Megaphone },
+  { to: "/dashboard/admin/publisher", label: "الناشر والتعهد", icon: FileCheck2 },
   { to: "/dashboard/admin/pages", label: "صفحات المنصة", icon: Map },
 ] as const);
 

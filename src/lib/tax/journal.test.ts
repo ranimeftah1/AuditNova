@@ -3,6 +3,7 @@ import { calcG50, calcInvoiceTotals } from "./calculations";
 import {
   buildG50SettlementEntry,
   buildInvoiceEntry,
+  buildPaymentEntry,
   buildPayrollMonthEntry,
   creditFromPrevious,
   deriveG50Sources,
@@ -276,5 +277,54 @@ describe("G50 lines from the month's data", () => {
     ]);
     const { tvaLines } = deriveG50Sources([{ id: "x", invoice_type: "purchase", totals }], []);
     expect(tvaLines).toMatchObject([{ baseHt: 150, type: "deductible", invoiceIds: ["x"] }]);
+  });
+  it("a credit note takes away, and never leaves a negative base", () => {
+    const of = (amount: number) =>
+      calcInvoiceTotals([
+        { description: "a", quantity: 1, unitPrice: amount, tvaRateKey: "standard" },
+      ]);
+    const sale = (amount: number, credit_of?: string) => ({
+      id: String(amount),
+      invoice_type: "sale",
+      credit_of,
+      totals: of(amount),
+    });
+    const some = deriveG50Sources([sale(1000), sale(300, "x")], []);
+    expect(some.tvaLines).toMatchObject([{ baseHt: 700, type: "collectee" }]);
+    expect(some.invoiceTva).toEqual({ collectee: 133, deductible: 0 });
+    const only = deriveG50Sources([sale(300, "x")], []);
+    expect(only.tvaLines).toMatchObject([{ baseHt: 300, type: "deductible" }]);
+    const entry = buildInvoiceEntry({
+      invoice_number: "AV-1",
+      invoice_date: "2027-01-05",
+      invoice_type: "sale",
+      nature: "goods",
+      counterparty: "C",
+      totals: of(100),
+      credit: true,
+    });
+    expect(amounts(entry.lines)).toEqual({ "411": -119, "700": 100, "4457": 19 });
+    expect(isBalanced(entry.lines)).toBe(true);
+  });
+  it("an asset is owed to its own supplier account, and paid from it", () => {
+    const asset = { invoice_number: "M-1", invoice_type: "purchase", counterparty: "S" } as const;
+    const totals = calcInvoiceTotals([
+      { description: "Machine", quantity: 1, unitPrice: 1000, tvaRateKey: "standard" },
+    ]);
+    const bought = buildInvoiceEntry({
+      ...asset,
+      invoice_date: "2027-01-05",
+      nature: "equipment",
+      totals,
+    });
+    expect(amounts(bought.lines)).toEqual({ "215": 1000, "4456": 190, "404": -1190 });
+    const paid = buildPaymentEntry({
+      ...asset,
+      nature: "equipment",
+      paid_on: "2027-01-06",
+      amount: 1190,
+      method: "transfer",
+    });
+    expect(amounts(paid.lines)).toEqual({ "404": 1190, "512": -1190 });
   });
 });
