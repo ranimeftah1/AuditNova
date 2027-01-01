@@ -67,7 +67,7 @@ export const TRAINING_INVOICES: TrainingInvoice[] = [
     number: "FT-77",
     date: "2026-03-12",
     type: "purchase",
-    nature: "services",
+    nature: "transport",
     party: "نقل السهول",
     line: "نقل البضاعة إلى المخزن",
     quantity: 1,
@@ -123,7 +123,7 @@ export function trainingAnswers() {
     result: roundDzd(
       ht("sale", "goods") -
         (ht("purchase", "goods") - TRAINING_STOCK.value) -
-        ht("purchase", "services") -
+        ht("purchase", "transport") -
         sum(slips.map((s) => s.grossSalary + s.cnasEmployer)),
     ),
     collected,
@@ -182,7 +182,7 @@ export function checkTraining(r: TrainingRecords): TaskState[] {
     if (!near(row.totalHt, t.totalHt)) return wrong("المبلغ خارج الرسم لا يطابق الوثيقة.");
     if (!near(row.totalTva, t.totalTva)) return wrong("المبلغ صحيح، لكن معدل TVA غير صحيح.");
     if (row.nature !== paper.nature) {
-      return wrong("المبالغ صحيحة، لكن طبيعة الفاتورة (بضاعة أو خدمة) غير صحيحة.");
+      return wrong("المبالغ صحيحة، لكن طبيعة العملية غير صحيحة. ماذا اشترت المؤسسة أو باعت؟");
     }
     return { id: paper.id, state: "done", hint: "" };
   });

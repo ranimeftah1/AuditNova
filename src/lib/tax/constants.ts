@@ -105,12 +105,85 @@ export const SCF_DEFAULT_ACCOUNTS = [
   { code: "706", label: "Prestations de services", class: 7 },
 ] as const;
 
-/** What an invoice is about; decides its revenue or purchase account. */
-export const INVOICE_NATURES = ["goods", "products", "services"] as const;
+/** What an invoice is about; decides the account it is written to. Sales use the first three. */
+export const SALE_NATURES = ["goods", "products", "services"] as const;
+export const INVOICE_NATURES = [
+  ...SALE_NATURES,
+  "supplies",
+  "rent",
+  "repair",
+  "insurance",
+  "fees",
+  "ads",
+  "transport",
+  "travel",
+  "telecom",
+  "equipment",
+  "assets",
+] as const;
+export type SaleNature = (typeof SALE_NATURES)[number];
 export type InvoiceNature = (typeof INVOICE_NATURES)[number];
 
 /** SCF account of an invoice, by direction and nature. */
-export const INVOICE_ACCOUNTS: Record<"sale" | "purchase", Record<InvoiceNature, string>> = {
+export const INVOICE_ACCOUNTS: {
+  sale: Record<SaleNature, string>;
+  purchase: Record<InvoiceNature, string>;
+} = {
   sale: { goods: "700", products: "701", services: "706" },
-  purchase: { goods: "380", products: "381", services: "604" },
+  purchase: {
+    goods: "380",
+    products: "381",
+    services: "604",
+    supplies: "607",
+    rent: "613",
+    repair: "615",
+    insurance: "616",
+    fees: "622",
+    ads: "623",
+    transport: "624",
+    travel: "625",
+    telecom: "626",
+    equipment: "215",
+    assets: "218",
+  },
 };
+export const isSaleNature = (n: string): n is SaleNature =>
+  (SALE_NATURES as readonly string[]).includes(n);
+
+/** The same choices wherever an invoice is written. */
+export const NATURE_NAMES: {
+  sale: Record<SaleNature, string>;
+  purchase: Record<InvoiceNature, string>;
+} = {
+  sale: { goods: "بيع بضائع", products: "بيع منتجات تامة", services: "تقديم خدمات" },
+  purchase: {
+    goods: "شراء بضائع للبيع",
+    products: "شراء مواد أولية",
+    services: "خدمات ودراسات",
+    supplies: "كهرباء، ماء، وقود، مكتبيات",
+    rent: "كراء",
+    repair: "صيانة وتصليح",
+    insurance: "تأمين",
+    fees: "أتعاب محاسب أو محامٍ أو موثق",
+    ads: "إشهار",
+    transport: "نقل السلع",
+    travel: "تنقل ومهمات واستقبال",
+    telecom: "هاتف وإنترنت وبريد",
+    equipment: "آلات ومعدات",
+    assets: "سيارة، حاسوب، أثاث",
+  },
+};
+/** What is bought to last is an asset, owed to another supplier account. */
+export const isAsset = (nature: string) => nature === "equipment" || nature === "assets";
+
+/** The account and the name of what an invoice is about. */
+export function natureOf(type: string, nature: string) {
+  if (type === "purchase") {
+    const n = (INVOICE_NATURES as readonly string[]).includes(nature)
+      ? (nature as InvoiceNature)
+      : "goods";
+    return { account: INVOICE_ACCOUNTS.purchase[n], name: NATURE_NAMES.purchase[n] };
+  }
+  const n = isSaleNature(nature) ? nature : "goods";
+  return { account: INVOICE_ACCOUNTS.sale[n], name: NATURE_NAMES.sale[n] };
+}

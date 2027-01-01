@@ -8,3 +8,13 @@ const onServer = () => Promise.reject(new Error("This library runs in the browse
 export const loadXlsx = () => (import.meta.env.SSR ? onServer() : import("xlsx"));
 export const loadPptx = () => (import.meta.env.SSR ? onServer() : import("pptxgenjs"));
 export const loadMermaid = () => (import.meta.env.SSR ? onServer() : import("mermaid"));
+/** The build of PDF.js for older browsers: some members still use Chrome on Windows 7. */
+export const loadPdf = async () => {
+  if (import.meta.env.SSR) return onServer();
+  const [pdf, worker] = await Promise.all([
+    import("pdfjs-dist/legacy/build/pdf.mjs"),
+    import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url"),
+  ]);
+  pdf.GlobalWorkerOptions.workerSrc = worker.default;
+  return pdf;
+};

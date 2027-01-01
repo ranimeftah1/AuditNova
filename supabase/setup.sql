@@ -1,6 +1,6 @@
 -- AuditNova: full database setup for a NEW, EMPTY Supabase project.
 -- Supabase dashboard > SQL Editor > New query > paste this whole file > Run.
--- Generated from supabase/migrations (43 files). Run it once only.
+-- Generated from supabase/migrations (44 files). Run it once only.
 
 -- ===== 20260606173954_a8bdf257-4ad1-48b3-870b-bd7ad29fae0d.sql =====
 
@@ -4285,6 +4285,22 @@ WHERE title IN (
 );
 commit;
 
+-- ===== 20270101090000_purchase_kinds.sql =====
+-- What a purchase is about decides its account: electricity, rent, telephone, a
+-- lawyer's fee, a machine... Until now every purchase was goods, raw materials or services.
+ALTER TABLE public.tax_invoices DROP CONSTRAINT IF EXISTS tax_invoices_nature_check;
+ALTER TABLE public.tax_invoices ADD CONSTRAINT tax_invoices_nature_check CHECK (
+  nature IN ('goods', 'products', 'services')
+  OR (
+    invoice_type = 'purchase'
+    AND nature IN (
+      'supplies', 'rent', 'repair', 'insurance', 'fees', 'ads', 'transport', 'travel',
+      'telecom', 'equipment', 'assets'
+    )
+  )
+);
+commit;
+
 -- ===== Migration history (lets `supabase db push` know these are applied) =====
 create schema if not exists supabase_migrations;
 create table if not exists supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
@@ -4331,5 +4347,6 @@ insert into supabase_migrations.schema_migrations (version, name) values
   ('20261226190000', 'contact_messages'),
   ('20261227090000', 'student_path'),
   ('20261227110000', 'plans'),
-  ('20261227130000', 'tax_depth')
+  ('20261227130000', 'tax_depth'),
+  ('20270101090000', 'purchase_kinds')
 on conflict (version) do nothing;

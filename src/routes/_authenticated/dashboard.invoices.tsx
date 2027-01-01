@@ -7,11 +7,19 @@ import { emptyLine, InvoiceEditor } from "@/components/invoices/InvoiceEditor";
 import { InvoiceList, Owed } from "@/components/invoices/InvoiceList";
 import {
   isSale,
+  partyOf,
   todayIso,
   viewsOf,
   type InvoiceForm,
   type InvoiceView,
 } from "@/components/invoices/model";
+import {
+  PaperNotes,
+  PaperProgress,
+  PaperView,
+  ReadPaperButton,
+  usePapers,
+} from "@/components/invoices/PaperReader";
 import { PaymentDialog } from "@/components/invoices/PaymentDialog";
 import { ReminderDialog } from "@/components/invoices/ReminderDialog";
 import { Button } from "@/components/ui/button";
@@ -23,6 +31,7 @@ import type { InvoiceLineInput } from "@/lib/tax/calculations";
 import type { InvoiceNature } from "@/lib/tax/constants";
 import type { PaymentMethod } from "@/lib/tax/invoicing";
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
+import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
 
 export const Route = createFileRoute("/_authenticated/dashboard/invoices")({
@@ -109,10 +118,25 @@ function InvoicesPage() {
       }),
     onError: (e: Error) => toast.error(tr(e.message)),
   });
+  const papers = usePapers({
+    company,
+    nextNumber: data?.nextNumber ?? "",
+    known: (data?.invoices ?? []).map((i) => ({
+      type: i.invoice_type,
+      number: i.invoice_number,
+      party: partyOf(i),
+      nif: isSale(i) ? i.buyer_nif : i.seller_nif,
+    })),
+    open,
+  });
+  const closeForm = () => {
+    setForm(null);
+    if (papers.active) papers.next();
+  };
   const views = data ? viewsOf(data.invoices, data.payments, todayIso()) : [];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 md:p-6">
+    <div className={cn("mx-auto space-y-6 p-4 md:p-6", papers.paper ? "max-w-7xl" : "max-w-6xl")}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">{tr("الفواتير")}</h1>
@@ -120,8 +144,8 @@ function InvoicesPage() {
             {tr("بيع وشراء، ومن دفع ومن تأخر. كل فاتورة تكتب قيدها وتدخل في G50 شهرها.")}
           </p>
         </div>
-        {!form && (
-          <div className="flex gap-2">
+        {!form && !papers.active && (
+          <div className="flex flex-wrap gap-2">
             <Button
               variant="outline"
               disabled={!data || example.isPending}
@@ -129,23 +153,40 @@ function InvoicesPage() {
             >
               {tr("جرّب بمثال")}
             </Button>
+            {data?.readsPictures && (
+              <ReadPaperButton disabled={company === undefined} start={papers.start} />
+            )}
             <Button disabled={!data} onClick={() => open(blank(data?.nextNumber ?? ""))}>
               <Plus aria-hidden /> {tr("فاتورة جديدة")}
             </Button>
           </div>
         )}
       </div>
+      <PaperProgress papers={papers} />
+      {form && papers.paper && <PaperNotes papers={papers} form={papers.paper.form} />}
       {form && (
-        <InvoiceEditor
-          key={form.id ?? form.invoice_number + form.party_name}
-          start={form}
-          company={company}
-          close={() => setForm(null)}
-          saved={() => {
-            setForm(null);
-            refresh();
-          }}
-        />
+        <div
+          className={
+            papers.paper ? "grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_24rem]" : undefined
+          }
+        >
+          {papers.paper && (
+            <div className="xl:sticky xl:top-20 xl:order-last">
+              <PaperView pages={papers.paper.pages} />
+            </div>
+          )}
+          <InvoiceEditor
+            key={papers.active ? `paper-${papers.at}` : (form.id ?? form.invoice_number)}
+            start={form}
+            company={company}
+            paper={papers.paper?.totals}
+            close={closeForm}
+            saved={() => {
+              refresh();
+              closeForm();
+            }}
+          />
+        </div>
       )}
       {error && (
         <p role="alert" className="text-destructive">

@@ -269,4 +269,12 @@ describe("G50 lines from the month's data", () => {
       },
     ]);
   });
+  it("keeps the invoices of each line, to know later what was left out", () => {
+    const totals = calcInvoiceTotals([
+      { description: "a", quantity: 1, unitPrice: 100, tvaRateKey: "standard" },
+      { description: "b", quantity: 1, unitPrice: 50, tvaRateKey: "standard" },
+    ]);
+    const { tvaLines } = deriveG50Sources([{ id: "x", invoice_type: "purchase", totals }], []);
+    expect(tvaLines).toMatchObject([{ baseHt: 150, type: "deductible", invoiceIds: ["x"] }]);
+  });
 });

@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { allRows } from "@/lib/all-rows";
 import { readCompanyTax } from "@/lib/company-tax";
 import {
   calcG50,
@@ -13,7 +14,7 @@ import {
   type InvoiceTotals,
 } from "@/lib/tax/calculations";
 import { MOCK_G50_INPUT, MOCK_INVOICE, MOCK_PAYROLL } from "@/lib/tax/mock-data";
-import { INVOICE_NATURES, SCF_DEFAULT_ACCOUNTS } from "@/lib/tax/constants";
+import { INVOICE_NATURES, isSaleNature, SCF_DEFAULT_ACCOUNTS } from "@/lib/tax/constants";
 import { dbFail } from "@/lib/tax/db-error";
 import { nextInvoiceNumber, PAYMENT_METHODS } from "@/lib/tax/invoicing";
 import { creditFromPrevious, deriveG50Sources, monthEnd, periodKey } from "@/lib/tax/journal";
@@ -22,6 +23,7 @@ import {
   syncAllEntries,
   syncG50Entry,
   syncInvoiceEntry,
+  syncPaymentsOf,
   syncPayrollMonth,
 } from "@/lib/journal-sync";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -33,6 +35,7 @@ const TvaLineSchema = z.object({
   rateKey: z.enum(["standard", "reduced", "exempt"]),
   type: z.enum(["collectee", "deductible"]),
   source: z.enum(["invoices", "manual"]).optional(),
+  invoiceIds: z.array(z.string().uuid()).max(5000).optional(),
 });
 
 const PayrollLineSchema = z.object({
@@ -259,7 +262,10 @@ export const listInvoices = createServerFn({ method: "GET" })
     ]);
     for (const r of [invoices, payments, last]) if (r.error) dbFail(r.error.message);
     const year = new Date(Date.now() + 3_600_000).getUTCFullYear();
+    const { workersAi } = await import("@/lib/workers-ai.server");
     return {
+      /** The host gives the models that read a picture (not on a laptop). */
+      readsPictures: workersAi() !== null,
       invoices: invoices.data ?? [],
       payments: payments.data ?? [],
       nextNumber: nextInvoiceNumber(last.data?.invoice_number, year),
@@ -272,12 +278,14 @@ export async function saveInvoiceFor(context: Ctx, data: z.output<typeof Invoice
   const { vat } = await readCompanyTax(context.supabase, owner);
   const totals = calcInvoiceTotals(data.lines, {
     cash: data.payment_method === "cash",
+    purchase: data.invoice_type === "purchase",
     vatLost: !vat && data.invoice_type === "purchase",
   });
   if (data.due_date && data.due_date < data.invoice_date) {
     throw new Error("أجل الدفع قبل تاريخ الفاتورة. صحّح أحدهما.");
   }
   if (data.invoice_type === "sale") {
+    if (!isSaleNature(data.nature)) throw new Error("طبيعة العملية لا تناسب فاتورة بيع.");
     // The decree asks for a series without gaps or repeats.
     let same = context.supabase
       .from("tax_invoices")
@@ -310,6 +318,7 @@ export async function saveInvoiceFor(context: Ctx, data: z.output<typeof Invoice
       .single();
     if (error) dbFail(error.message);
     row = updated;
+    await syncPaymentsOf(context.supabase, owner, updated);
   } else {
     const { assertRoom } = await import("@/lib/plans.server");
     await assertRoom("invoices", owner, context.userId);
@@ -642,6 +651,12 @@ export const upsertJournalEntry = createServerFn({ method: "POST" })
  * lines built from the invoices and payslips of its month or quarter, and the TVA
  * credit brought forward from the return before it.
  */
+/** Invoices of earlier months that a saved return brought back on its own line. */
+export const broughtBack = (input: unknown): string[] =>
+  ((input as G50Input | null)?.tvaLines ?? [])
+    .filter((l) => l.source !== "invoices")
+    .flatMap((l) => l.invoiceIds ?? []);
+
 export async function readG50Month(
   db: SupabaseClient<Database>,
   owner: string,
@@ -650,7 +665,7 @@ export async function readG50Month(
 ) {
   const tax = await readCompanyTax(db, owner);
   const { first, last, quarter, previous } = g50Span(year, month, tax.quarterly);
-  const [decl, invoices, slips, prev] = await Promise.all([
+  const [decl, all, slips, prev, others] = await Promise.all([
     db
       .from("g50_declarations")
       .select("*")
@@ -658,12 +673,16 @@ export async function readG50Month(
       .eq("period_year", year)
       .eq("period_month", last)
       .maybeSingle(),
-    db
-      .from("tax_invoices")
-      .select("invoice_type, totals")
-      .eq("user_id", owner)
-      .gte("invoice_date", `${periodKey(year, first)}-01`)
-      .lte("invoice_date", monthEnd(year, last)),
+    allRows((a, b) =>
+      db
+        .from("tax_invoices")
+        .select("id, invoice_type, totals")
+        .eq("user_id", owner)
+        .gte("invoice_date", `${periodKey(year, first)}-01`)
+        .lte("invoice_date", monthEnd(year, last))
+        .order("id")
+        .range(a, b),
+    ),
     db
       .from("payroll_slips")
       .select("employee_name, matricule, gross_salary, days_worked")
@@ -680,14 +699,27 @@ export async function readG50Month(
       .eq("period_year", previous.year)
       .eq("period_month", previous.month)
       .maybeSingle(),
+    db
+      .from("g50_declarations")
+      .select("period_year, period_month, input_data")
+      .eq("user_id", owner)
+      .gte("period_year", year)
+      .lte("period_year", year + 1),
   ]);
-  for (const r of [decl, invoices, slips, prev]) if (r.error) dbFail(r.error.message);
-  const sources = deriveG50Sources(tax.vat ? (invoices.data ?? []) : [], slips.data ?? []);
-  const cash = (invoices.data ?? []).filter((i) => i.invoice_type !== "purchase");
+  for (const r of [decl, slips, prev, others]) if (r.error) dbFail(r.error.message);
+  // A purchase whose TVA was brought back in a later return is not deducted again here.
+  const later = new Set(
+    (others.data ?? [])
+      .filter((d) => periodKey(d.period_year, d.period_month) > periodKey(year, last))
+      .flatMap((d) => broughtBack(d.input_data)),
+  );
+  const invoices = all.filter((i) => !later.has(i.id));
+  const sources = deriveG50Sources(tax.vat ? invoices : [], slips.data ?? []);
+  const cash = invoices.filter((i) => i.invoice_type !== "purchase");
   return {
     declaration: decl.data,
     sources,
-    counts: { invoices: invoices.data?.length ?? 0, slips: slips.data?.length ?? 0 },
+    counts: { invoices: invoices.length, slips: slips.data?.length ?? 0 },
     tvaCreditCarried: creditFromPrevious(prev.data?.computed_data ?? null),
     /** Stamp duty taken from customers who paid in cash. */
     stampDuty: roundDzd(

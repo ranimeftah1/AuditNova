@@ -11,7 +11,7 @@ import {
   type PayrollInput,
   type TvaLineInput,
 } from "./calculations";
-import { INVOICE_ACCOUNTS, TVA_RATES, type InvoiceNature, type TvaRateKey } from "./constants";
+import { isAsset, natureOf, TVA_RATES, type InvoiceNature, type TvaRateKey } from "./constants";
 import type { PaymentMethod } from "./invoicing";
 
 export type EntryLine = { account_code: string; label: string; debit: number; credit: number };
@@ -63,11 +63,14 @@ export type InvoiceForEntry = {
   totals: InvoiceTotals;
 };
 
+/** Suppliers of assets have their own account (404). */
+const supplierAccount = (nature: string | undefined) => (isAsset(nature ?? "") ? "404" : "401");
+
 export function buildInvoiceEntry(inv: InvoiceForEntry): BuiltEntry {
   const { totalHt, totalTva } = inv.totals;
   const stamp = inv.totals.stampDuty ?? 0;
   const total = toPay(inv.totals);
-  const account = INVOICE_ACCOUNTS[inv.invoice_type][inv.nature];
+  const { account } = natureOf(inv.invoice_type, inv.nature);
   const lost = inv.totals.vatLost ? totalTva : 0;
   const lines =
     inv.invoice_type === "sale"
@@ -81,7 +84,7 @@ export function buildInvoiceEntry(inv: InvoiceForEntry): BuiltEntry {
           debit(account, `Achat ${inv.invoice_number}`, totalHt + lost),
           debit("4456", "TVA récupérable", totalTva - lost),
           debit("645", "Droit de timbre", stamp),
-          credit("401", inv.counterparty, total),
+          credit(supplierAccount(inv.nature), inv.counterparty, total),
         ];
   return {
     entry_date: inv.invoice_date,
@@ -97,6 +100,7 @@ export type PaymentForEntry = {
   method: PaymentMethod;
   invoice_type: "sale" | "purchase";
   invoice_number: string;
+  nature?: string;
   counterparty: string;
 };
 
@@ -106,7 +110,10 @@ export function buildPaymentEntry(p: PaymentForEntry): BuiltEntry {
   const lines =
     p.invoice_type === "sale"
       ? [debit(account, name, p.amount), credit("411", p.counterparty, p.amount)]
-      : [debit("401", p.counterparty, p.amount), credit(account, name, p.amount)];
+      : [
+          debit(supplierAccount(p.nature), p.counterparty, p.amount),
+          credit(account, name, p.amount),
+        ];
   return {
     entry_date: p.paid_on,
     reference: p.invoice_number,
@@ -186,7 +193,11 @@ export function creditFromPrevious(computed: unknown): number {
   return typeof v === "number" && v > 0 ? v : 0;
 }
 
-type InvoiceForG50 = { invoice_type: string; totals: unknown };
+type InvoiceForG50 = {
+  id?: string;
+  invoice_type: string;
+  totals: unknown;
+};
 type SlipForG50 = {
   employee_name: string;
   matricule?: string | null;
@@ -200,6 +211,7 @@ const RATE_ORDER: TvaRateKey[] = ["standard", "reduced", "exempt"];
 /** G50 lines built from a month's invoices (grouped by direction and rate) and payslips. */
 export function deriveG50Sources(invoices: InvoiceForG50[], slips: SlipForG50[]) {
   const bases = new Map<string, number>();
+  const papers = new Map<string, Set<string>>();
   for (const inv of invoices) {
     const type = inv.invoice_type === "purchase" ? "deductible" : "collectee";
     const totals = inv.totals as InvoiceTotals | null;
@@ -208,6 +220,7 @@ export function deriveG50Sources(invoices: InvoiceForG50[], slips: SlipForG50[])
     for (const l of lines) {
       const k = `${type}:${l.tvaRateKey}`;
       bases.set(k, roundDzd((bases.get(k) ?? 0) + Number(l.ht)));
+      if (inv.id) papers.set(k, (papers.get(k) ?? new Set<string>()).add(inv.id));
     }
   }
   const tvaLines: TvaLineInput[] = [];
@@ -222,6 +235,9 @@ export function deriveG50Sources(invoices: InvoiceForG50[], slips: SlipForG50[])
         rateKey,
         type,
         source: "invoices",
+        ...(papers.has(`${type}:${rateKey}`)
+          ? { invoiceIds: [...papers.get(`${type}:${rateKey}`)!] }
+          : {}),
       });
     }
   }

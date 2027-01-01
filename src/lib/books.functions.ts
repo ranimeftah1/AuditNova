@@ -42,7 +42,7 @@ export const addInvoicePayment = createServerFn({ method: "POST" })
     const [invoice, paid] = await Promise.all([
       db
         .from("tax_invoices")
-        .select("invoice_number,invoice_type,seller_name,buyer_name,totals")
+        .select("invoice_number,invoice_type,nature,seller_name,buyer_name,totals")
         .eq("id", data.invoiceId)
         .eq("user_id", owner)
         .maybeSingle(),

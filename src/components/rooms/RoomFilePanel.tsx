@@ -15,25 +15,12 @@ import {
 import { useTypedServerFn } from "@/lib/use-typed-server-fn";
 import { addRoomInvoice, decideRoomG50, type getRoomFile } from "@/lib/rooms.functions";
 import { monthEnd } from "@/lib/tax/journal";
-import type { InvoiceNature } from "@/lib/tax/constants";
+import { INVOICE_NATURES, natureOf, SALE_NATURES, type InvoiceNature } from "@/lib/tax/constants";
 import { fmtDate, fmtMoney, fmtMonth, joinFacts } from "@/lib/format-time";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
 
 export type RoomFile = NonNullable<Awaited<ReturnType<typeof getRoomFile>>>;
-
-const NATURES: Record<"sale" | "purchase", [InvoiceNature, string][]> = {
-  sale: [
-    ["goods", "بيع بضائع"],
-    ["products", "بيع منتجات مصنّعة"],
-    ["services", "تقديم خدمات"],
-  ],
-  purchase: [
-    ["goods", "شراء بضائع"],
-    ["products", "شراء مواد أولية"],
-    ["services", "خدمات ودراسات"],
-  ],
-};
 
 /** The rows whose amount has just changed, lit for a few seconds: everyone sees what moved. */
 function useMoved(figures: RoomFile["figures"]) {
@@ -108,7 +95,14 @@ function AddInvoice({
     >
       <div className="space-y-1.5">
         <Label>{tr("نوع الفاتورة")}</Label>
-        <Select value={type} onValueChange={(v) => setType(v as typeof type)}>
+        <Select
+          value={type}
+          onValueChange={(v) => {
+            if (!v) return;
+            setType(v as typeof type);
+            setNature("goods");
+          }}
+        >
           <SelectTrigger aria-label={tr("نوع الفاتورة")}>
             <SelectValue />
           </SelectTrigger>
@@ -120,14 +114,14 @@ function AddInvoice({
       </div>
       <div className="space-y-1.5">
         <Label>{tr("طبيعة العملية")}</Label>
-        <Select value={nature} onValueChange={(v) => setNature(v as InvoiceNature)}>
+        <Select value={nature} onValueChange={(v) => v && setNature(v as InvoiceNature)}>
           <SelectTrigger aria-label={tr("طبيعة العملية")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {NATURES[type].map(([k, l]) => (
+            {(type === "sale" ? SALE_NATURES : INVOICE_NATURES).map((k) => (
               <SelectItem key={k} value={k}>
-                {tr(l)}
+                {tr(natureOf(type, k).name)}
               </SelectItem>
             ))}
           </SelectContent>

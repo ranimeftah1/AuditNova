@@ -76,7 +76,10 @@ export async function syncPaymentEntry(
   db: Db,
   owner: string,
   payment: PaymentRow,
-  inv: Pick<InvoiceRow, "invoice_number" | "invoice_type" | "seller_name" | "buyer_name">,
+  inv: Pick<
+    InvoiceRow,
+    "invoice_number" | "invoice_type" | "nature" | "seller_name" | "buyer_name"
+  >,
 ) {
   const type = inv.invoice_type === "purchase" ? "purchase" : "sale";
   const built = buildPaymentEntry({
@@ -85,9 +88,21 @@ export async function syncPaymentEntry(
     method: payment.method as PaymentMethod,
     invoice_type: type,
     invoice_number: inv.invoice_number,
+    nature: inv.nature ?? undefined,
     counterparty: type === "sale" ? inv.buyer_name : inv.seller_name,
   });
   await writeSourceEntry(db, owner, "payment", payment.id, payment.id, built);
+}
+
+/** An invoice that changes name or kind changes the entries of its payments too. */
+export async function syncPaymentsOf(db: Db, owner: string, inv: InvoiceRow) {
+  const { data, error } = await db
+    .from("invoice_payments")
+    .select("id, paid_on, amount_dzd, method")
+    .eq("user_id", owner)
+    .eq("invoice_id", inv.id);
+  if (error) dbFail(error.message);
+  for (const p of data ?? []) await syncPaymentEntry(db, owner, p, inv);
 }
 
 /** Rewrites (or removes, when no slip is left) the payroll entry of one month. */

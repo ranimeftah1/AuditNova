@@ -27,9 +27,10 @@ export default defineConfig({
     cloudflare: {
       nodeCompat: true,
       deployConfig: true,
-      // Worker name: the site is www.auditnova.workers.dev. Nitro reads this option,
-      // but the Lovable wrapper's type does not list it yet.
-      ...({ wrangler: { name: "www" } } as object),
+      // Worker name: the site is www.auditnova.workers.dev. `AI` gives the Worker the
+      // models Cloudflare runs, used to read a picture of an invoice. Nitro reads this
+      // option, but the Lovable wrapper's type does not list it yet.
+      ...({ wrangler: { name: "www", ai: { binding: "AI" } } } as object),
     },
   },
 });
